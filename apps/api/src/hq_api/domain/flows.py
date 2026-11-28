@@ -233,7 +233,7 @@ FLOWS = {
     "dotcoin_reels": Flow(
         key="dotcoin_reels",
         company="IG",
-        account="dotcoinme",
+        account="dot.coin.me",
         title_fa="ریلز آموزشی دات‌کوین",
         kit="/home/studio/kits/dotcoin-reels",
         start=date(2026, 11, 17),
@@ -256,7 +256,7 @@ FLOWS = {
     "dotcoin_reels_2": Flow(
         key="dotcoin_reels_2",  # gitleaks:allow (a flow's name, not a key)
         company="IG",
-        account="dotcoinme",
+        account="dot.coin.me",
         title_fa="ریلز اطلاع‌رسانی دات‌کوین",
         kit="/home/studio/kits/dotcoin-reels",
         start=date(2026, 11, 17),
@@ -285,7 +285,7 @@ FLOWS = {
     "dotcoin_stories": Flow(
         key="dotcoin_stories",
         company="IG",
-        account="dotcoinme",
+        account="dot.coin.me",
         title_fa="استوری‌های آموزشی دات‌کوین",
         kit="/home/studio/kits/dotcoin-stories",
         start=date(2026, 11, 17),

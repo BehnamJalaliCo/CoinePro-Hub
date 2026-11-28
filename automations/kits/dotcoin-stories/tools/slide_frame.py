@@ -1,4 +1,4 @@
-"""One DotCoin.me (@DotCoinMe) story slide (1080×1920 JPEG): ChatGPT's designed slide with the
+"""One DotCoin.me (@dot.coin.me) story slide (1080×1920 JPEG): ChatGPT's designed slide with the
 page's frame on top — the round mark with «DotCoinMe», the slide's number and the day's reply word —
 in IRANYekanX Pro, rendered by Chromium (Persian shaped right). (2026-11-17, the owner: the day's
 educational stories designed by ChatGPT in one chat, «اسلاید های مجزا».)

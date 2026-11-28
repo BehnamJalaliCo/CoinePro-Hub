@@ -1,4 +1,4 @@
-# DotCoin.me (Instagram @DotCoinMe since 2026-11-26) — the day's educational stories (owner, 2026-11-17)
+# DotCoin.me (Instagram @dot.coin.me since 2026-11-29) — the day's educational stories (owner, 2026-11-17)
 
 The owner: «ریلز عکس نداریم اصلا، منظورم تعدادی عکس برای استوری که هم آموزشی باشه و در آینده هر وقت
 گفتم تبلیغاتی باشه» and «چت جی پی تی میتونه ۱۰ الی ۱۵ عکس رو یکجا طراحی بکنه و تحویل بده در اسلاید
@@ -223,7 +223,7 @@ running out of its box. Its own score said 8.5–8.8. From now on:
    keyword: <the day's word>
    reply: <a warm one-line hello tied to the lesson>
    reply: <the lesson's summary in 4–6 short lines, numbered with emoji 1️⃣ 2️⃣ 3️⃣ …>
-   reply: <one line: «برای درس‌های بیشتر @DotCoinMe رو فالو کن»>
+   reply: <one line: «برای درس‌های بیشتر @dot.coin.me رو فالو کن»>
    ```
    - The summary keeps the lesson's real numbers and the action to take.
    - ≤ 900 characters, no hashtags.
