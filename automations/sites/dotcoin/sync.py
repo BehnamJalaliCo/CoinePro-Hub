@@ -56,8 +56,8 @@ STATE, LOCK = HOME / "dotcoin-sync.json", HOME / "dotcoin-sync.lock"
 BRANCH = "site/dotcoin-content"
 API, PG = "coinepro-hq-api-1", "coinepro-hq-postgres-1"
 ACCOUNT = "dotcoin.me"
-# ⟨2026-11-26⟩ the owner's new Instagram page @DotCoinMe (dotcoinme) replaced @dotcoin.me: reels of both count
-ACCOUNTS_SQL = "'dotcoin.me', 'dotcoinme'"
+# ⟨2026-11-26⟩ @DotCoinMe (dotcoinme) replaced @dotcoin.me; ⟨2026-11-29⟩ dot.coin.me replaced the disabled dotcoinme: reels of all count
+ACCOUNTS_SQL = "'dotcoin.me', 'dotcoinme', 'dot.coin.me'"
 SITEMAP = "https://dotcoin.me/sitemap.xml"
 GITLEAKS_IMAGE = "zricethezav/gitleaks:v8.30.1"
 FFMPEG_IMAGE = "jrottenberg/ffmpeg:7.1-alpine"

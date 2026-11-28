@@ -70,12 +70,12 @@ SYNC_STATE, SYNC_LOCK = HOME / "dotcoin-sync.json", HOME / "dotcoin-sync.lock"
 SHOTS = HOME / "dotcoin-youtube-shots"
 API, PG, WORKER = "coinepro-hq-api-1", "coinepro-hq-postgres-1", "coinepro-hq-worker-1"
 ACCOUNT, PROFILE = "dotcoin.me", "youtube-web"
-# ⟨2026-11-26⟩ the owner's new Instagram page @DotCoinMe (dotcoinme) replaced @dotcoin.me: reels of both count
-ACCOUNTS_SQL = "'dotcoin.me', 'dotcoinme'"
+# ⟨2026-11-26⟩ @DotCoinMe (dotcoinme) replaced @dotcoin.me; ⟨2026-11-29⟩ dot.coin.me replaced the disabled dotcoinme: reels of all count
+ACCOUNTS_SQL = "'dotcoin.me', 'dotcoinme', 'dot.coin.me'"
 CHANNEL = "youtube:@DotCoin-me"
 RECIPE = Path(os.environ.get("DOTCOIN_YT_RECIPE", "/home/Hub/CoinePro-Hub/infra/egress/recipes/youtube-web.yaml"))
 ARTICLE_URL = "https://dotcoin.me/learn/{slug}/"
-INSTAGRAM = "https://www.instagram.com/dotcoinme"
+INSTAGRAM = "https://www.instagram.com/dot.coin.me"
 FFMPEG_IMAGE = "jrottenberg/ffmpeg:7.1-alpine"
 MAX_VIDEO = 300 * 1024 * 1024  # a reel's original (read limit)
 UPLOAD_CAP = 90 * 1024 * 1024  # under egress's upload cap (recipes.TASK_FILE_BYTES, 96 MB)
