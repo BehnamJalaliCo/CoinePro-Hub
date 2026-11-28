@@ -42,8 +42,9 @@ PCKIT = /home/studio/kits/prochart-reels (ASR tools). BUILD = /home/studio/bin/a
 7. **Cover — GEMINI ONLY** (owner 2026-11-28): COMMON/cover/COVER_SYSTEM.md «How» (`substitute.call`
    player gemini with the owner's ref files) → check face, every letter, the family → out/cover.jpg 1080×1920.
 8. **Caption** out/caption.txt (English; 3–5 hashtags incl. #oneoxxo; WEEX reels add "Not financial
-   advice. Trading involves risk."), **comment.txt** out/comment.txt (keyword / reply ×3 / public ×10, as
-   COMMON/DIRECTION.md; no links), out/topic.txt (title + "style: …"). Copy build/out/video.mp4 →
+   advice. Trading involves risk."), **comment.txt** out/comment.txt (`keyword:` / `reply:` ×4 — hello, the value, ONE WEEX line tied to
+   it, «Follow @oneoxxo» — / `public:` ×10 / `link: https://www.weex.com/register?vipCode=coinepro` /
+   `button: Open a WEEX account`; no link inside the reply text), out/topic.txt (title + "style: …"). Copy build/out/video.mp4 →
    out/video.mp4.
 9. **Deliver:** out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, topic.txt. Last
    `order.progress`: one line — topic, review rounds, final scores.

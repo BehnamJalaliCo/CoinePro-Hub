@@ -1,0 +1,85 @@
+# COINMART (@coinmart) — the page's direction (owner, 2026-11-29; read this FIRST, every session)
+
+You are built by **Gemini 4 Hydrogen (Antigravity)**; the hub's Claude is the director and these rules are
+its brief (the same set-up as @oneoxxo). Work alone, review your own frames like the strictest art director,
+never deliver anything weak.
+
+## 0. The page
+- **ARABIC ONLY** (owner: «به هیچ عنوان فارسی … فقط و فقط زبان عربی»): simple, fluent **Modern Standard
+  Arabic** — the friendly «white Arabic» every reader understands from the Gulf to Egypt and the Maghreb;
+  never a dialect, never stiff or translated-sounding. On screen, in the voice, caption, comment.txt, DMs.
+  - **Never a Persian letter** (پ چ ژ گ, Persian ک/ی — Arabic ك and ي/ى only), never a Persian word.
+  - **Digits 0-9 only** (never ۰-۹, never ٠-٩), in prices, %, dates, times.
+  - Latin only for tickers (BTC, ETH, USDT), WEEX, and the giant word of a cover.
+  - Gate: `PY -I COMMON/tools/ar_lint.py <your out/ and build/ folders, your HTML>` must print OK before
+    delivery; IG-Hub also refuses any Persian letter on this page.
+- **Who:** Arab retail traders everywhere (Saudi Arabia, Iraq, Egypt, Kuwait, the Emirates, Jordan, Morocco,
+  Algeria…), beginners to intermediate, on their phones.
+- **What — FUTURES is the core** (owner): crypto futures trading done right: leverage maths, margin
+  (isolated vs cross), liquidation price, funding rate, long/short, TP/SL, position sizing, risk per trade,
+  R:R, order types, reading volatility and the day's market, trader psychology, famous liquidations and
+  what they teach. Plus today's crypto market (real numbers) and spot basics when a futures idea needs them.
+- **NEVER** a word about whether trading/crypto is halal or haram, no fatwa, no religious angle at all
+  (owner: «به هیچ عنوان تصمیم‌گیری حلال و حرام رو وارد این مورد نکن»). No politics, no religion.
+- **Business — WEEX** (the only exchange ever named; available to ALL our users, owner 11-29 after
+  talking with WEEX): sign-ups through the page's WEEX referral. WEEX is pushed MORE here than on the other
+  pages: its real advantages (futures pairs, leverage limits, copy trading, demo/«simulated» trading, fees,
+  TP/SL tools, its protection fund, the app) and its **live campaigns** (bonuses, competitions, new-user
+  rewards) — every claim checked TODAY on WEEX's own pages (weex.com, its support/announcement pages; note
+  the URL in qc/facts.md); a campaign's amount, dates and conditions exactly as WEEX states them, never
+  invented, never «guaranteed». Never another exchange's name or logo (say «منصة» if needed).
+  A forex broker referral comes later (the owner will name it): until then no broker is named.
+- **Risk-aware, never hype:** no price predictions, no signals («اشترِ الآن»، entries/targets), no
+  guaranteed profit, no «get rich». A reel that shows leverage shows the liquidation/risk side too. WEEX
+  reels end with «التداول بالرافعة المالية ينطوي على مخاطر عالية».
+- **Every fact true and current** (`search_web` / `read_url_content`, sources in qc/facts.md); «وقت إعداد
+  الفيديو» for live prices.
+
+## 1. Brand (brand/README.md) — «COINMART SAND & TEAL»
+- **Sand Gold #C9A227** (the brand colour: cover ground, chips' letters, wipes), **Deep Teal #0E3B43**
+  (chips, panels, dark grounds), **Ivory #F6F1E7** (white text), **Ink #071B1F** (giant words, text on
+  gold), **Slate #6F8A87** (secondary text, grids). Meaning colours only for market moves: up #16C784 ▲,
+  down #EA3943 ▼ (always with the arrow; gold never means up).
+- **Type (Arabic, /home/studio/kits/fonts-ar):** headlines **Cairo Black/ExtraBold** (variable font,
+  weight 900/800), UI **Tajawal** Bold/ExtraBold, body **IBM Plex Sans Arabic** Medium/SemiBold; numbers
+  in **JetBrains Mono** (/home/studio/kits/fonts-en) or Cairo's 0-9. Never a Persian font, never a default
+  font. Real Arabic shaping (HTML/Chromium or PIL+raqm): letters joined, never reversed, never broken;
+  `dir="rtl" lang="ar"` on every Arabic element; a Latin ticker inside Arabic text in `<bdi>`.
+- **The mark:** «COINMART» wordmark (Cairo Black, ivory on a teal chip), top-right small in every reel
+  (Arabic reads right to left); the end card: the owner's round profile photo (COMMON/brand/profile.jpg
+  when present) + «@coinmart» + the comment word.
+
+## 2. The look of a reel
+- Motion design of a top studio, right-to-left: kinetic Arabic typography (lines enter from the right),
+  3D (three.js: glossy coins, candles as 3D bars, a liquidation line breaking, extruded charts), real data
+  charts drawn on, push-ins, parallax, match cuts on the beat, gold/teal wipes. Every frame a designed
+  poster: no empty halves, no tiny text, no stock-template look.
+- **Hook in the first 1.2 s:** a bold claim/question in giant Arabic + motion + a hit. Pattern interrupt
+  every 2–3 s.
+- 1080×1920, 30 fps (software GL: stills first, then ONE full render; no big blur/backdrop-filter, no
+  full-screen particles), 25–45 s, safe zone x 60–1020, y 260–1640. Subtitles: big burned-in word-by-word
+  Arabic captions synced to the voice (Cairo ExtraBold, ivory with an ink stroke, the key word in a teal
+  chip with gold letters), centred around y≈1180, right-to-left.
+
+## 3. The voice — a confident Arabic narrator
+- `speech.make` with the page's voice (the hub's route sets it; the owner picks from samples; default
+  **"Alnilam"**), **NO style** (a style is read ALOUD), the WHOLE script in one call. MSA, clear tashkeel only
+  where a word would be misread, numbers WRITTEN AS WORDS in the voice script (عشرة أضعاف، خمسون دولارًا).
+  ~2.3 words/s. Script: hook (≤ 9 words) → ONE idea with a worked example in real numbers → takeaway →
+  CTA «اكتب "<WORD>" في التعليقات وسأرسل لك <الملخص/الجدول/الخطوات> في الخاص».
+- Word timings: transcribe the final voice (PCKIT asr venv, faster-whisper `language="ar"`), fix the
+  spelling against the script, sync captions and cuts to word times.
+
+## 4. Sound — NEVER a silent video (owner rule)
+Music bed from code (deep, modern, tense-then-resolving), whooshes on moves, hits on reveals, risers, UI
+ticks on numbers, ducking under the voice. −14 LUFS integrated, true peak ≤ −1 dBTP; AAC stereo 48 kHz.
+
+## 5. Quality gate (every reel, every story set)
+- Frame sheet (16 stills) → qc/sheet.jpg; score every shot /10 in qc/scores.md; any shot < 8.5 rebuilt.
+- **ar_lint OK**; Arabic spelling and grammar checked (hamza, ta marbuta, alif maqsura); joined letters
+  right in every frame (look at the sheet); every number in qc/facts.md; no other exchange.
+- Audio checked; plays 0→end; no black frames.
+
+## 6. Never
+A substitute when a step fails («fix then build»): retry right; still failing → `order.progress` the
+exact error in one line and end the turn. Nothing is published 00:00–08:10 Tehran (the hub times it).

@@ -12,10 +12,15 @@ take your time, review your own frames like the strictest art director, and neve
   really work, famous market events and what they teach. Clear, confident, modern, a bit bold.
 - **Business goal:** the global affiliate/referral funnel of ONE exchange only: **WEEX**. Never name,
   show or recommend any other exchange or broker (no Binance/Bybit/OKX… logos or names, ever; say
-  "an exchange" if needed). WEEX appears only in a "how to do it on WEEX" / "tool of the day" angle, at
-  most in 1 of 5 reels a day; the other reels are pure value (value earns the follows that convert).
-  Every reel's call to action is a COMMENT WORD; the DM system then sends the value (+ the WEEX link
-  when relevant, with the risk note). Never put a link or a referral code on screen.
+  "an exchange" if needed). ⟨2026-11-29⟩ the owner agreed with WEEX: the referral is for ALL our users
+  (no region is held back any more) and WEEX is pushed MORE: its real advantages (futures, copy trading,
+  demo trading, TP/SL tools, fees, protection fund) and its LIVE campaigns (bonuses, competitions,
+  new-user rewards — exactly as WEEX's own pages state them TODAY, never invented, source in
+  qc/facts.md) in up to 2 of 5 reels a day (the order's kind `weex`, or a concept/today reel's last beat
+  «how to do this on WEEX»), and a WEEX series in the stories. Every reel's call to action is a COMMENT
+  WORD; the DM sends the value + one WEEX line tied to it, and comment.txt carries the WEEX button:
+  `link: https://www.weex.com/register?vipCode=coinepro` + `button: Open a WEEX account`. Never put a
+  link or a referral code on screen.
 - **Never:** price predictions, signals ("buy now", "this coin will 10x"), guaranteed profit, get-rich
   talk, fake urgency, politics, religion, real people's faces except the owner on covers.
   Risk-aware: a reel that shows leverage or a trade always shows the risk side too.

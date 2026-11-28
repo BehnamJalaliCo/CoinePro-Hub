@@ -27,6 +27,8 @@ Four series of five, in this order (each story must also make sense alone):
 3. **story_11–15 · TRADER MIND**: a mistake → why it happens → the fix → a rule card → a question
    to the viewer ("Which one is you? Reply 1, 2 or 3").
 4. **story_16–20 · DEEP DIVE / CASE**: a famous market event or a myth vs data, ending with the DM CTA.
+   ⟨2026-11-29⟩ every other day this series is **WEEX** instead: one real advantage or LIVE campaign of WEEX
+   (checked today on its own pages: name, reward, dates, conditions), how to join step by step, the risk note.
 Every story has the bottom bar «DM "<WORD>" for the full cheat sheet» (the day's word, fresh, uppercase,
 tied to the lesson; never one already used — your order lists them) and the small ONEOXXO mark.
 
@@ -51,9 +53,12 @@ tied to the lesson; never one already used — your order lists them) and the sm
   keyword: <WORD>
   reply: <hello tied to the lesson>
   reply: <the cheat sheet in 4–6 numbered lines with the real numbers>
+  reply: <one line on WEEX tied to the lesson (a real advantage or today's real campaign)>
   reply: <«Follow @oneoxxo — one sharp trading lesson every day»>
+  link: https://www.weex.com/register?vipCode=coinepro
+  button: Open a WEEX account
   ```
-  ≤ 900 characters, no hashtags, no links.
+  ≤ 900 characters, no hashtags, no link inside the reply text (the link is the button).
 - out/topic.txt: one line, the lesson's title + "style: <look>".
 Deliver only these. Last `order.progress`: one line (the lesson, the look, stories redone).
 
