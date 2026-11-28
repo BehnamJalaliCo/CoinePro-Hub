@@ -27,6 +27,11 @@ export PLAYWRIGHT_BROWSERS_PATH=/home/studio/kits/prochart-reels/ms-playwright.
 Every story has the bottom bar «أرسل "<WORD>" في الخاص لتحصل على الملخص الكامل» (the set's word, fresh,
 Latin capitals; never one already used — your order lists them) and the small COINMART mark (top-right).
 
+## Growth (COMMON/DIRECTION.md §0b)
+Story 1 of a set is a HOOK (a shocking number or a question), not a header; every set has one interaction
+(«ردّ بـ 1 أو 2 أو 3», guess-the-number before the answer) and one «احفظ هذه» cheat card; the last story
+gives the DM reward in concrete words.
+
 ## Design
 - Premium Arabic finance-media look (Bloomberg Arabic × a top trading creator): bold Cairo headlines, big
   numbers (0-9) in JetBrains Mono or Cairo, sand/teal/ivory/ink brand layer, full-colour content visuals,

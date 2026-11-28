@@ -35,6 +35,35 @@ never deliver anything weak.
 - **Every fact true and current** (`search_web` / `read_url_content`, sources in qc/facts.md); «وقت إعداد
   الفيديو» for live prices.
 
+## 0b. GROWTH — every piece is made to WIN FOLLOWERS (owner 11-29: «محتوا رو جذاب‌ترش بکن تا کاربر زیاد بگیریم»)
+Value alone is not enough: each reel and story set must be the thing an Arab trader stops for, watches to
+the end, saves, sends to a friend and follows for. Before writing, answer in build/BRIEF.md: *why would
+someone in Riyadh, Baghdad or Cairo send this to a friend?* No good answer → another angle.
+- **The hook (0–1.5 s) decides everything.** Use a proven pattern, on screen AND in the voice at once:
+  a shocking real number («خسر 90% من المتداولين…»), a direct «you» («إذا كنت تستخدم رافعة 20x، شاهد
+  هذا»), a mistake callout («توقف عن فعل هذا في العقود الآجلة»), a secret/curiosity gap («الشيء الذي لا
+  تخبرك به المنصات عن…»), a challenge («هل تعرف أين سعر التصفية؟ لديك 3 ثوانٍ»), a before/after money
+  result. Never a slow intro, a greeting or a logo first.
+- **Open loops:** promise the payoff early («في النهاية سأعطيك القاعدة التي…») and pay it off at the end;
+  a new reveal every 2–3 s; the last line loops visually into the first (rewatches).
+- **Relatable & local:** real people's situations (salary, a first $100 account, a friend who got
+  liquidated), money examples in USD with round, believable numbers; Gulf/Egypt/Iraq viewers all feel
+  it is for them. Emotion first (fear of liquidation, the joy of a clean win), then the maths.
+- **Formats that travel:** «3 أخطاء…», «لو بدأت من جديد…», myth vs truth, quiz/«ما الخطأ هنا؟» freeze,
+  calculator walk-through on screen, «جرّب هذا اليوم» challenge, a famous liquidation story told like a
+  thriller, series with numbered episodes («الحلقة 3 من سلسلة الرافعة») so people follow for the next.
+- **Save & share triggers:** a clean cheat-sheet frame worth screenshotting (hold it ≥ 2 s), «احفظ الفيديو
+  قبل صفقتك القادمة», «أرسله لصديق يستخدم الرافعة».
+- **Comments:** the comment word is a reward the viewer wants (a calculator table, a checklist, a
+  template), named concretely; ask ONE easy question too («كم رافعتك؟ اكتب الرقم») — comments grow reach.
+- **Caption:** line 1 = a second hook (not the title), 2–4 short lines of value, the CTA, then hashtags
+  mixing big (#تداول #بيتكوين #العملات_الرقمية) and niche (#العقود_الآجلة #الرافعة_المالية) + #coinmart.
+- **Stories:** interaction every set — a «reply with 1/2/3» question, a guess-the-number slide before the
+  answer, a «screenshot this» card; the first story of a set is a hook, not a header.
+- **Trends:** today's real crypto event (a big liquidation day, an ETF headline, a halving talk) beats an
+  evergreen topic — check what moved today first.
+- Never clickbait that the reel does not pay off, never fake numbers, never hype or guarantees (§0).
+
 ## 1. Brand (brand/README.md) — «COINMART SAND & TEAL»
 - **Sand Gold #C9A227** (the brand colour: cover ground, chips' letters, wipes), **Deep Teal #0E3B43**
   (chips, panels, dark grounds), **Ivory #F6F1E7** (white text), **Ink #071B1F** (giant words, text on

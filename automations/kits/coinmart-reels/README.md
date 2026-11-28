@@ -30,9 +30,12 @@ PY = /home/studio/kits/prochart-reels/venv-render/bin/python.
    Arabic set in HTML with `dir="rtl" lang="ar"` and the fonts of /home/studio/kits/fonts-ar.
 5. **Build:** `BUILD build build/BRIEF.md --detach`, then `BUILD --wait build` until exit 0 (3 = running;
    1 = read build/.agy/log.txt, fix, run again).
+   **Growth check before building (COMMON/DIRECTION.md §0b):** the hook pattern you used, the open loop and
+   its payoff, the save/share frame, the share reason, the comment reward + question — one line each in
+   build/BRIEF.md. A topic without a strong hook is changed, not built.
 6. **Review (you are the editor):** build/qc/sheet.jpg + 8 frames you extract yourself + audio (ffprobe;
    loudnorm −14 ±1 LUFS) + `PY -I COMMON/tools/ar_lint.py build` (OK). Look closely at the Arabic in every
-   frame: letters joined, right to left, no reversed/isolated letters, spelling exact. Score hook, clarity,
+   frame: letters joined, right to left, no reversed/isolated letters, spelling exact. Score hook (would a stranger stop in 1.5 s?), retention (a reveal every 2–3 s?), shareability, clarity,
    typography, motion, brand, sound, pacing, CTA; anything < 9/10 → build/notes.md (numbered, exact) →
    `BUILD build build/notes.md --resume <AGY_CONVERSATION_ID> --detach` → wait → review (≤ 3 rounds).
 7. **Cover — GEMINI ONLY + our Arabic type:** COMMON/cover/COVER_SYSTEM.md «How» → out/cover.jpg.
