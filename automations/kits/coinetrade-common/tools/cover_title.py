@@ -1,0 +1,110 @@
+# -*- coding: utf-8 -*-
+"""COINETRADE — sets the cover's PERSIAN words on Gemini's picture (cover/COVER_SYSTEM.md, How 3). Gemini
+draws the magenta ground, the giant Latin word and Paniz, and leaves the lower third flat and EMPTY; this
+sets, in IRANYekanX Pro FaNum ExtraBlack (real shaping), the title (1–3 lines, ivory; the key word in
+[brackets] goes into a rounded BLACK chip with GOLD letters) and the black pill «کامنت کن «WORD»» with a
+down arrow. It refuses Arabic ي/ك and Arabic-Indic digits.
+  PY -I COMMON/tools/cover_title.py build/cover.json
+build/cover.json = {"background": "build/cover_gemini.jpg", "title": ["بزرگ‌ترین اشتباه", "با [اهرم]"],
+                    "word": "ریسک", "top": 1300, "out": "out/cover.jpg"}   # top = the first line's top (px)
+The background is scaled to 1080 wide (Lanczos) and centre-cropped to 1920."""
+import json
+import re
+import sys
+
+from PIL import Image, ImageDraw, ImageFont
+
+FONTS = "/home/studio/kits/fonts-pro"
+GOLD, BLACK, IVORY = (232, 195, 106), (11, 11, 15), (247, 242, 238)
+BAD = re.compile(r"[يك٠-٩ة]")
+
+
+def font(px: int, weight: str = "ExtraBlack") -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(f"{FONTS}/IRANYekanXFaNum-{weight}.ttf", px, layout_engine=ImageFont.Layout.RAQM)
+
+
+def box(d: ImageDraw.ImageDraw, text: str, f: ImageFont.FreeTypeFont) -> tuple[int, int, int, int]:
+    return d.textbbox((0, 0), text, font=f, direction="rtl", language="fa")
+
+
+def parts_of(s: str) -> list[str]:
+    return [p for p in re.split(r"(\[[^\]]+\])", s) if p.strip()]
+
+
+def width(d: ImageDraw.ImageDraw, s: str, px: int) -> int:
+    f, pad, gap = font(px), int(px * 0.28), int(px * 0.22)
+    ws = []
+    for p in parts_of(s):
+        l, t, r, b = box(d, p.strip("[]").strip(), f)
+        ws.append(r - l + (2 * pad if p.startswith("[") else 0))
+    return sum(ws) + gap * (len(ws) - 1)
+
+
+def line(d: ImageDraw.ImageDraw, s: str, top: int, px: int) -> int:
+    """One RTL line centred; [..] in the black chip. Returns the line's height."""
+    parts = parts_of(s)
+    f = font(px)
+    pad, gap = int(px * 0.28), int(px * 0.22)
+    widths = []
+    for p in parts:
+        l, t, r, b = box(d, p.strip("[]").strip(), f)
+        widths.append(r - l + (2 * pad if p.startswith("[") else 0))
+    total = sum(widths) + gap * (len(parts) - 1)
+    x = 540 + total / 2  # right edge: Persian runs right to left
+    asc = box(d, "بزرگ", f)
+    h = asc[3] - asc[1]
+    for p, w in zip(parts, widths):
+        word = p.strip("[]").strip()
+        l, t, r, b = box(d, word, f)
+        if p.startswith("["):
+            d.rounded_rectangle([x - w, top - int(px * 0.12), x, top + h + int(px * 0.26)], radius=int(px * 0.24), fill=BLACK)
+            d.text((x - w + pad - l, top - asc[1]), word, font=f, fill=GOLD, direction="rtl", language="fa")
+        else:
+            d.text((x - w - l, top - asc[1]), word, font=f, fill=IVORY, direction="rtl", language="fa")
+        x -= w + gap
+    return h + int(px * 0.46)
+
+
+def main() -> None:
+    spec = json.load(open(sys.argv[1], encoding="utf-8"))
+    said = " ".join(spec["title"]) + " " + spec.get("word", "")
+    if BAD.search(said):
+        sys.exit(f"cover_title: Arabic letter or digit in «{said}»: Persian ی/ک and digits only")
+    im = Image.open(spec["background"]).convert("RGB")
+    im = im.resize((1080, round(im.height * 1080 / im.width)), Image.LANCZOS)
+    if im.height >= 1920:
+        y0 = (im.height - 1920) // 2
+        im = im.crop((0, y0, 1080, y0 + 1920))
+    else:  # extend only the flat ground
+        bg = Image.new("RGB", (1080, 1920), im.getpixel((5, im.height - 5)))
+        bg.paste(im, (0, 0))
+        im = bg
+    d = ImageDraw.Draw(im)
+    n = len(spec["title"])
+    px = int(spec.get("px") or (118 if n <= 2 else 96))
+    while px > 56 and max(width(d, s_, px) for s_ in spec["title"]) > 960:  # every line inside x 60-1020
+        px -= 2
+    h1 = box(d, "بزرگ", font(px))
+    block = n * ((h1[3] - h1[1]) + int(px * 0.46)) + (18 + 96 + 112 + 100 if spec.get("word") else 0)
+    y = min(int(spec.get("top", 1300)), 1860 - block)  # the whole block on the cover, the arrow included
+    for s in spec["title"]:
+        y += line(d, s, y, px)
+    if spec.get("word"):
+        f, fw = font(50, "Bold"), font(54, "Black")
+        lead, word = "کامنت کن", f"«{spec['word']}»"
+        w1, w2 = box(d, lead, f), box(d, word, fw)
+        tw = (w1[2] - w1[0]) + 22 + (w2[2] - w2[0])
+        top = y + 18
+        d.rounded_rectangle([540 - tw / 2 - 44, top, 540 + tw / 2 + 44, top + 96], radius=48, fill=BLACK)
+        xr = 540 + tw / 2
+        d.text((xr - (w1[2] - w1[0]) - w1[0], top + 48 - (w1[1] + w1[3]) / 2), lead, font=f, fill=IVORY, direction="rtl", language="fa")
+        d.text((540 - tw / 2 - w2[0], top + 48 - (w2[1] + w2[3]) / 2), word, font=fw, fill=GOLD, direction="rtl", language="fa")
+        ay = top + 112  # a hand-drawn-feel arrow pointing down
+        d.line([(540, ay), (548, ay + 46), (540, ay + 86)], fill=BLACK, width=9, joint="curve")
+        d.polygon([(518, ay + 62), (562, ay + 62), (540, ay + 98)], fill=BLACK)
+    im.save(spec.get("out", "out/cover.jpg"), quality=92, subsampling=0)
+    print("wrote", spec.get("out", "out/cover.jpg"))
+
+
+if __name__ == "__main__":
+    main()
