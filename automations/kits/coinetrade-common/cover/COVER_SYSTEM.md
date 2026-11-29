@@ -16,7 +16,8 @@ write Persian: **Gemini draws the picture with NO Persian in it; our tool sets t
    title (arms crossed, pointing at the element, holding a phone with a chart, a hand on the hip…). Her face
    EXACTLY as in the reference photos (face shape, eyes and eyebrows, nose with the small nose ring, lips,
    long brown hair with blonde highlights), natural proportions, natural skin (no plastic/beauty-filter
-   look — photo 3 is filtered: use 1 and 2 for the face). Waist-up or knees-up, body ending by y ≈ 62 %.
+   look — photo 3 is filtered: use 1 and 2 for the face). Waist-up (head and shoulders large), her body ENDING by y ≈ 58 % of the picture — say it in the brief
+   (Gemini tends to run lower; the tool melts anything under the title into the ground, but the less it hides the better).
 3. **The lower 35 % of the picture is FLAT MAGENTA and EMPTY** (no text, no objects, no shadow): our tool
    writes there: the Persian title (1–3 lines, ivory, ONE key word in a **black chip with gold letters**)
    and the black pill «کامنت کن «WORD»» with a down arrow.

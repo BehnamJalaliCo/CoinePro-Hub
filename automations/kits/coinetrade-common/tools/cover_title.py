@@ -87,6 +87,18 @@ def main() -> None:
     h1 = box(d, "بزرگ", font(px))
     block = n * ((h1[3] - h1[1]) + int(px * 0.46)) + (18 + 96 + 112 + 100 if spec.get("word") else 0)
     y = min(int(spec.get("top", 1300)), 1860 - block)  # the whole block on the cover, the arrow included
+    # ⟨2026-11-29⟩ Gemini may let her body run lower than asked: under the title the picture melts into
+    # the flat ground (a 220 px fade, then solid), so the ivory title never sits on her clothes
+    ground = im.getpixel((8, 1912))
+    fade = 220
+    top0 = max(0, y - int(px * 0.3) - fade)
+    over = Image.new("RGB", (1080, 1920 - top0), ground)
+    mask = Image.new("L", (1080, 1920 - top0), 255)
+    md = ImageDraw.Draw(mask)
+    for i in range(fade):
+        md.line([(0, i), (1080, i)], fill=int(255 * (i / fade) ** 1.6))
+    im.paste(over, (0, top0), mask)
+    d = ImageDraw.Draw(im)
     for s in spec["title"]:
         y += line(d, s, y, px)
     if spec.get("word"):
