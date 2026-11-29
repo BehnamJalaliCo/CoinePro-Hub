@@ -6,7 +6,8 @@ sets, in IRANYekanX Pro FaNum ExtraBlack (real shaping), the title (1–3 lines,
 down arrow. It refuses Arabic ي/ك and Arabic-Indic digits.
   PY -I COMMON/tools/cover_title.py build/cover.json
 build/cover.json = {"background": "build/cover_gemini.jpg", "title": ["بزرگ‌ترین اشتباه", "با [اهرم]"],
-                    "word": "ریسک", "top": 1300, "out": "out/cover.jpg"}   # top = the first line's top (px)
+                    "word": "ریسک", "top": 1300, "look": "magenta", "out": "out/cover.jpg"}
+top = the first line's top (px); look = magenta | black | ivory (the picture's ground, COVER_SYSTEM «Six looks»).
 The background is scaled to 1080 wide (Lanczos) and centre-cropped to 1920."""
 import json
 import re
@@ -15,7 +16,14 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 FONTS = "/home/studio/kits/fonts-pro"
-GOLD, BLACK, IVORY = (232, 195, 106), (11, 11, 15), (247, 242, 238)
+GOLD, BLACK, IVORY, MAGENTA = (232, 195, 106), (11, 11, 15), (247, 242, 238), (216, 27, 96)
+# ⟨2026-11-29⟩ the six looks (COVER_SYSTEM «Six looks»): spec "look" sets the type colours on its ground
+LOOKS = {  # title, chip ground, chip letters, pill ground, pill letters, pill word, arrow
+    "magenta": (IVORY, BLACK, GOLD, BLACK, IVORY, GOLD, BLACK),
+    "black": (IVORY, MAGENTA, IVORY, MAGENTA, IVORY, BLACK, MAGENTA),
+    "ivory": (BLACK, MAGENTA, IVORY, BLACK, IVORY, GOLD, BLACK),
+}
+C = dict(zip(("title", "chip", "chip_ink", "pill", "pill_ink", "pill_word", "arrow"), LOOKS["magenta"]))
 BAD = re.compile(r"[يك٠-٩ة]")
 
 
@@ -57,16 +65,17 @@ def line(d: ImageDraw.ImageDraw, s: str, top: int, px: int) -> int:
         word = p.strip("[]").strip()
         l, t, r, b = box(d, word, f)
         if p.startswith("["):
-            d.rounded_rectangle([x - w, top - int(px * 0.12), x, top + h + int(px * 0.26)], radius=int(px * 0.24), fill=BLACK)
-            d.text((x - w + pad - l, top - asc[1]), word, font=f, fill=GOLD, direction="rtl", language="fa")
+            d.rounded_rectangle([x - w, top - int(px * 0.12), x, top + h + int(px * 0.26)], radius=int(px * 0.24), fill=C["chip"])
+            d.text((x - w + pad - l, top - asc[1]), word, font=f, fill=C["chip_ink"], direction="rtl", language="fa")
         else:
-            d.text((x - w - l, top - asc[1]), word, font=f, fill=IVORY, direction="rtl", language="fa")
+            d.text((x - w - l, top - asc[1]), word, font=f, fill=C["title"], direction="rtl", language="fa")
         x -= w + gap
     return h + int(px * 0.46)
 
 
 def main() -> None:
     spec = json.load(open(sys.argv[1], encoding="utf-8"))
+    C.update(zip(C, LOOKS[spec.get("look", "magenta")]))
     said = " ".join(spec["title"]) + " " + spec.get("word", "")
     if BAD.search(said):
         sys.exit(f"cover_title: Arabic letter or digit in «{said}»: Persian ی/ک and digits only")
@@ -107,13 +116,13 @@ def main() -> None:
         w1, w2 = box(d, lead, f), box(d, word, fw)
         tw = (w1[2] - w1[0]) + 22 + (w2[2] - w2[0])
         top = y + 18
-        d.rounded_rectangle([540 - tw / 2 - 44, top, 540 + tw / 2 + 44, top + 96], radius=48, fill=BLACK)
+        d.rounded_rectangle([540 - tw / 2 - 44, top, 540 + tw / 2 + 44, top + 96], radius=48, fill=C["pill"])
         xr = 540 + tw / 2
-        d.text((xr - (w1[2] - w1[0]) - w1[0], top + 48 - (w1[1] + w1[3]) / 2), lead, font=f, fill=IVORY, direction="rtl", language="fa")
-        d.text((540 - tw / 2 - w2[0], top + 48 - (w2[1] + w2[3]) / 2), word, font=fw, fill=GOLD, direction="rtl", language="fa")
+        d.text((xr - (w1[2] - w1[0]) - w1[0], top + 48 - (w1[1] + w1[3]) / 2), lead, font=f, fill=C["pill_ink"], direction="rtl", language="fa")
+        d.text((540 - tw / 2 - w2[0], top + 48 - (w2[1] + w2[3]) / 2), word, font=fw, fill=C["pill_word"], direction="rtl", language="fa")
         ay = top + 112  # a hand-drawn-feel arrow pointing down
-        d.line([(540, ay), (548, ay + 46), (540, ay + 86)], fill=BLACK, width=9, joint="curve")
-        d.polygon([(518, ay + 62), (562, ay + 62), (540, ay + 98)], fill=BLACK)
+        d.line([(540, ay), (548, ay + 46), (540, ay + 86)], fill=C["arrow"], width=9, joint="curve")
+        d.polygon([(518, ay + 62), (562, ay + 62), (540, ay + 98)], fill=C["arrow"])
     im.save(spec.get("out", "out/cover.jpg"), quality=92, subsampling=0)
     print("wrote", spec.get("out", "out/cover.jpg"))
 

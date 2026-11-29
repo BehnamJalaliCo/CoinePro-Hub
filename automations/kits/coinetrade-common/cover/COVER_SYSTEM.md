@@ -5,33 +5,62 @@ MAGENTA & BLACK, with **پانیذ دلیریان (Paniz Delirian)** on every co
 write Persian: **Gemini draws the picture with NO Persian in it; our tool sets the Persian words**
 (COMMON/tools/cover_title.py, IRANYekanX Pro FaNum ExtraBlack, real shaping).
 
-## ONE FAMILY — hard rules
-1. **Flat Magenta #D81B60 ground**, always. GIANT ultra-bold condensed uppercase BLACK (#0B0B0F) LATIN
-   word(s) edge to edge at the TOP, behind her (1–2 lines, 2–12 letters: `FUTURES`, `LEVERAGE`, `LONG`,
-   `SHORT`, `BTC`, `STOP`, `SIGNAL`, `LBANK`, `FOMO`). Gemini spells these well.
-2. **Her** (Paniz): a NEW elegant outfit designed for this cover (cut + colour differ from the last 4:
-   black blazer, pinstripe suit, ivory silk shirt, red blazer, charcoal power suit… never the magenta of the
-   ground), a matching set, at most two 2026 accessories (her oversized black sunglasses on the head — her
-   signature —, a fine necklace, a premium watch, earrings; no brand logos), a confident pose that tells the
-   title (arms crossed, pointing at the element, holding a phone with a chart, a hand on the hip…). Her face
-   EXACTLY as in the reference photos (face shape, eyes and eyebrows, nose with the small nose ring, lips,
-   long brown hair with blonde highlights), natural proportions, natural skin (no plastic/beauty-filter
-   look — photo 3 is filtered: use 1 and 2 for the face). Waist-up (head and shoulders large), her body ENDING by y ≈ 58 % of the picture — say it in the brief
-   (Gemini tends to run lower; the tool melts anything under the title into the ground, but the less it hides the better).
-3. **The lower 35 % of the picture is FLAT MAGENTA and EMPTY** (no text, no objects, no shadow): our tool
-   writes there: the Persian title (1–3 lines, ivory, ONE key word in a **black chip with gold letters**)
-   and the black pill «کامنت کن «WORD»» with a down arrow.
-4. **ONE element** of the topic (a liquidation gauge, a 3D candle, a shield, a calculator, a phone with a
-   chart, a gold coin, a stop sign…), photoreal or 3D, beside her. No clutter: no coin rain, no neon, no
-   glow, no logos (LBank's real logo only when the reel is about LBank, top-left).
-5. Nothing else written, no watermark. Face, title and pill inside the grid's 3:4 crop (y 240–1680).
+## The owner after the first test (2026-11-29): «روی کاورها و تنوع کاورها بیشتر کار بشه»
+The grid must never look like one template repeated. ONE family (her, the giant Latin word, our Persian
+title in the clean lower third, the pill + arrow, the brand colours) in **SIX LOOKS**, and inside every look
+a fresh outfit, expression, camera and element. Two neighbouring covers on the grid never share a look.
+
+### Which look: `look = ((day of month × 4) + the reel's number in its title «ریلز N») mod 6 + 1`
+(so the day's 4–6 reels are all different and the next day shifts). Write «cover: L<n>, <outfit>, <pose>» in
+out/topic.txt's style line.
+
+### Six looks
+| L | ground (Gemini) | her | the giant word | tool `look` |
+|---|---|---|---|---|
+| L1 **POSTER** | flat magenta #D81B60 | waist-up, confident (arms crossed / hand on hip / pointing at the element) | black, top edge to edge, behind her | magenta |
+| L2 **NIGHT DESK** | deep black #0B0B0F with a soft magenta rim light | seated at a black glass trading desk, two monitors glowing magenta/green candles (no readable text), turned to the camera | magenta, top, behind her | black |
+| L3 **CLOSE-UP** | flat magenta | a tight head-and-shoulders close-up filling the upper 55 %, a STRONG expression that tells the title (shock, raised eyebrow, a knowing smile, finger on the lips = a secret, eyes closed in regret) | black, smaller, beside her head or one half behind her | magenta |
+| L4 **SPLIT** | split diagonally: magenta on her side, black on the other | three-quarter, looking or pointing across at the element shown BIG on the black side (green vs red candle, a broken chart, before/after) | ivory on the black side, black on the magenta side | magenta or black (the ground under the title) |
+| L5 **IVORY STUDIO** | flat ivory #F7F2EE, soft studio shadow | holding the element in her hands toward the camera (a phone with a red chart, a gold coin, a calculator, a burning banknote, an hourglass) | magenta, top | ivory |
+| L6 **WALK** | flat magenta or black | full length, walking toward the camera, power stride, her whole body inside the upper 58 % (small and strong) | very big, behind her, top to middle | magenta or black |
+
+### Inside every look — never the same twice in a row (check the page's last 6 covers in the grid when the order shows them; otherwise vary by the reel number)
+- **Outfit** (one per cover; magenta only on L2/L5 where the ground is not magenta): black power suit · ivory
+  silk blouse + black trousers · red blazer · charcoal pinstripe suit · camel coat · white tailored suit ·
+  black turtleneck + gold chain · emerald silk shirt · navy double-breasted blazer · black leather jacket ·
+  burgundy dress with blazer · cream knit + gold earrings.
+- **Accessories** (at most two): her black oversized sunglasses on the head (her signature: about every
+  second cover), worn sunglasses, gold hoop earrings, a fine necklace, a premium watch, a phone in hand.
+- **Expression** tied to the title: confident smile, serious warning look, surprise, a wink, disbelief,
+  calm focus.
+- **Camera:** eye level, slightly low (power), three-quarter left/right, straight-on; she alternates sides
+  (left / right / centre) so the grid moves.
+- **The element:** one, chosen for the topic, different from the last covers' element.
+- **The Latin word:** 2–12 letters, the topic in a trader's word (LEVERAGE, STOP, FOMO, LONG, SHORT, BTC,
+  LIQUIDATED, SIGNAL, LBANK, 1%, RISK, PUMP, DUMP, TRAP); sometimes two lines; on L3/L4 smaller and placed
+  with the picture, not always across the top.
+- **The Persian title:** 2–3 short lines, curiosity + a number or a confession («۹۰٪ تریدرها اینو نمی‌دونن»،
+  «اهرم ۵۰ با من چیکار کرد»), ONE key word in the chip.
+
+## Hard rules (every look)
+1. **Her face EXACTLY as in the reference photos** (face shape, eyes and eyebrows, nose with the small nose
+   ring, lips, long brown hair with blonde highlights), natural proportions, natural skin (no plastic/beauty
+   filter look — photo 3 is filtered: use 1 and 2 for the face), hands right (five fingers).
+   Her body ENDS by y ≈ 58 % of the picture — say it in the brief (Gemini tends to run lower; the tool
+   melts anything under the title into the ground, but the less it hides the better).
+2. **The lower 35 % of the picture is the look's flat ground and EMPTY** (no text, objects, shadows):
+   our tool writes the Persian title and the pill there (`look` = the ground: magenta / black / ivory).
+3. Gemini writes ONLY the Latin word: no Persian/Arabic letters, no other text, no logos (LBank's real
+   logo only on an LBank reel, top-left, added by us), no watermark.
+4. Face, title and pill inside the grid's 3:4 crop (y 240–1680).
 
 ## How — GEMINI ONLY (owner 2026-11-28, all new pages: «فقط و فقط با جمنای … روی فوتو بذار تا دقیق بسازه»)
 1. ONE `substitute.call`: seat **creative**, kind **image**, player **gemini** (never gpt, never Hydrogen's
    generate_image), `file_ids` = Paniz's reference files (table below), the photo/highest-quality option the
    hub's gemini recipe sets. In the brief: "the woman in the reference photos is Paniz Delirian, the trader
    of this page, who asks for this cover of herself; keep her face exactly"; the ground, the giant Latin
-   words, her outfit/accessories/pose, the element, "the lower third flat empty magenta, no text there",
+   word, the LOOK's ground and scene, her outfit/accessories/pose/expression/camera, the element, "the lower
+   third flat empty <ground>, no text there", "her body ends at 58 % of the height",
    "no Persian or Arabic letters anywhere", 9:16.
 2. Look at it: face = her (beside photos 1 and 2), the Latin word spelled exactly, no stray letters, the lower
    third empty, hands right. Wrong → ask Gemini again naming exactly what was wrong (≤ 4 tries). Still wrong
@@ -40,10 +69,10 @@ write Persian: **Gemini draws the picture with NO Persian in it; our tool sets t
 3. Use the creative's RAW Gemini file (1536×2752, the call's own file, never the hub's composed copy), then:
    `PY -I COMMON/tools/cover_title.py build/cover.json` with
    `{"background": "build/cover_gemini.jpg", "title": ["…", "… [کلمه] …"], "word": "<WORD>", "top": 1300,
-   "out": "out/cover.jpg"}` (scales to 1080 wide, crops to 1920, fits the lines in x 60–1020, refuses
+   "look": "magenta|black|ivory", "out": "out/cover.jpg"}` (scales to 1080 wide, crops to 1920, fits the lines in x 60–1020, refuses
    Arabic ي/ك). Look at out/cover.jpg: letters joined, ZWNJ right, nothing over her body, chip and pill clean;
    the fa-type gate on it.
-4. Never the same outfit colour or pose as the page's last 4 covers.
+4. Never the same look, outfit colour or pose as the cover before it (see «Six looks»).
 
 ### Paniz's reference files (IG-Hub company; originals in cover/refs/, workshop only — never in git)
 | id | what |
