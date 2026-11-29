@@ -80,5 +80,10 @@ out/topic.txt's style line.
 | `ee26cb27-e63a-4602-b4e3-38689ae1314b` | photo 1 — pink zip shirt, sunglasses on head, front (face reference) |
 | `3988d440-cf83-4bb8-9212-0a3d57a2be4f` | photo 2 — red shirt + black pinstripe blazer, three-quarter (face reference) |
 | `56d3c15d-5fd0-4db3-b6ba-895466f97299` | photo 3 — black outfit (beauty filter: hair/outfit only, not the face) |
+| `f168c350-6526-4044-b282-3c0022d08735` | image 4 — the ONLY test cover the owner judged «شبیه» (11-29, LEVERAGE): the face anchor; send it FIRST |
 (files.files is in the hub wipe: after a wipe the hub's Claude registers them again — company IG — and puts
 the new ids here.)
+**Owner 11-29 after 4 tests: «فقط کاور لوریج شبیه هستش».** Until her new photos arrive: send image 4 first
+and say "the face must be exactly the woman of image 4 and photos 1–2"; compare every result with image 4
+side by side; a face that is not clearly her = ask again (≤ 4 tries), never publish a near-likeness. Close-ups
+(L3) drift most: until the new photos, use L3 only with a three-quarter head, not an extreme close-up.
