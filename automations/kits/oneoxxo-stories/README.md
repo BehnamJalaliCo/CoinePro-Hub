@@ -1,4 +1,9 @@
 # ONEOXXO (@oneoxxo) — the day's 20 picture stories. YOU = DIRECTOR + EDITOR (Claude); HYDROGEN = BUILDER.
+
+> **⟨2026-11-29⟩ VOLUME CUT (owner, after 5 pages were suspended): make EXACTLY as many stories as your order's
+> hours (5 on the new pages for now; the numbers below are the old full day).** Choose the strongest story of
+> each series so the day still flows; never pad, never a story the order has no hour for. No trial reels, no location.
+
 (owner 2026-11-28: «روزانه ۲۰ تا استوری»، «سطح کیفیت جهانی»، content by the hub's Claude, building only by Hydrogen)
 
 Your job: research and WRITE the day's 20 stories' content (every headline, number, chart's data and source —

@@ -1,4 +1,9 @@
 # COINETRADE (@coinetrade) — 10 picture stories of the day (one set of the day's two). YOU = DIRECTOR + EDITOR
+
+> **⟨2026-11-29⟩ VOLUME CUT (owner, after 5 pages were suspended): make EXACTLY as many stories as your order's
+> hours (5 on the new pages for now; the numbers below are the old full day).** Choose the strongest story of
+> each series so the day still flows; never pad, never a story the order has no hour for. No trial reels, no location.
+
 (Claude); HYDROGEN = BUILDER. (owner 2026-11-29: 20 stories a day in two sets of 10)
 
 Your job: research and WRITE the set's 10 stories (every headline, number, chart's data and source — the

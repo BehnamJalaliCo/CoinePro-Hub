@@ -1,5 +1,10 @@
 # DotCoin.me (Instagram @dot.coin.me since 2026-11-29) — the day's educational stories (owner, 2026-11-17)
 
+> **⟨2026-11-29⟩ VOLUME CUT (owner, after 5 pages were suspended): make EXACTLY as many stories as your order's
+> hours (5 on the new pages for now; the numbers below are the old full day).** Choose the strongest story of
+> each series so the day still flows; never pad, never a story the order has no hour for. No trial reels, no location.
+
+
 The owner: «ریلز عکس نداریم اصلا، منظورم تعدادی عکس برای استوری که هم آموزشی باشه و در آینده هر وقت
 گفتم تبلیغاتی باشه» and «چت جی پی تی میتونه ۱۰ الی ۱۵ عکس رو یکجا طراحی بکنه و تحویل بده در اسلاید
 های مجزا و جداگانه و فقط باید ازش بخواهی».

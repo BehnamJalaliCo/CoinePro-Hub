@@ -1,5 +1,10 @@
 # @behnamjalali.tech — the day's 12 stories (owner 2026-11-18: «۱۰ تا ۱۵ استوری در روز: آموزش، معرفی، تکنولوژی، خبرهای داغ»)
 
+> **⟨2026-11-29⟩ VOLUME CUT (owner, after 5 pages were suspended): make EXACTLY as many stories as your order's
+> hours (5 on the new pages for now; the numbers below are the old full day).** Choose the strongest story of
+> each series so the day still flows; never pad, never a story the order has no hour for. No trial reels, no location.
+
+
 Flow `bjtech_stories`: built at 05:00 Tehran the same day, twelve picture stories, each at its hour (your order
 lists them). Every story is a **LUMEN card set in code** (COMMON/tools/card.py, type `story`), so every Persian
 letter is exact; the pictures inside the cards come from the vendors' official pages, ChatGPT and Gemini.

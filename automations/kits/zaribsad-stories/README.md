@@ -1,5 +1,10 @@
 # Zarib100x (@Zarib100x) — the day's seven stories (owner, 2026-11-15; THE DESK look 2026-11-26)
 
+> **⟨2026-11-29⟩ VOLUME CUT (owner, after 5 pages were suspended): make EXACTLY as many stories as your order's
+> hours (5 on the new pages for now; the numbers below are the old full day).** Choose the strongest story of
+> each series so the day still flows; never pad, never a story the order has no hour for. No trial reels, no location.
+
+
 The owner: «اتوماسیون استوری ضریب صد روزانه ۷ عدد که مطالبی باشه که برای کاربر جذاب باشه که وارد کانال
 سیگنال بشه و جواب‌های دایرکت استوری طوری باشه که کاربر رو ترغیب بکنه برای ورود به کانال سیگنال vip».
 Earlier: stories are PICTURES (no video), very REALISTIC (photoreal, not anime), made with ChatGPT or
