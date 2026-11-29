@@ -27,6 +27,20 @@ C = dict(zip(("title", "chip", "chip_ink", "pill", "pill_ink", "pill_word", "arr
 BAD = re.compile(r"[يك٠-٩ة]")
 
 
+GROUND = {"magenta": MAGENTA, "black": BLACK, "ivory": IVORY}
+
+
+def ground_of(im: Image.Image, nominal: tuple[int, int, int]) -> tuple[int, int, int]:
+    """Gemini's own shade of the look's ground (the median of the pixels near the nominal colour); Gemini
+    sometimes fills the lower third with something else, so never sample one corner."""
+    small = im.resize((108, 192)).tobytes()
+    px3 = [tuple(small[i:i + 3]) for i in range(0, len(small), 3)]
+    near = [p for p in px3 if sum((a - b) ** 2 for a, b in zip(p, nominal)) < 70 ** 2]
+    if len(near) < 200:
+        return nominal
+    return tuple(sorted(c[i] for c in near)[len(near) // 2] for i in range(3))  # type: ignore[return-value]
+
+
 def font(px: int, weight: str = "ExtraBlack") -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(f"{FONTS}/IRANYekanXFaNum-{weight}.ttf", px, layout_engine=ImageFont.Layout.RAQM)
 
@@ -98,7 +112,7 @@ def main() -> None:
     y = min(int(spec.get("top", 1300)), 1860 - block)  # the whole block on the cover, the arrow included
     # ⟨2026-11-29⟩ Gemini may let her body run lower than asked: under the title the picture melts into
     # the flat ground (a 220 px fade, then solid), so the ivory title never sits on her clothes
-    ground = im.getpixel((8, 1912))
+    ground = ground_of(im, GROUND[spec.get("look", "magenta")])
     fade = 220
     top0 = max(0, y - int(px * 0.3) - fade)
     over = Image.new("RGB", (1080, 1920 - top0), ground)
