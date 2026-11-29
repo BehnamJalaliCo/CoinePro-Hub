@@ -1,4 +1,4 @@
-# COINMART — the cover system (owner 2026-11-29: the DotCoin cover family, in ARABIC, covers ONLY by Gemini)
+# BITCALLS — the cover system (owner 2026-11-29: the DotCoin cover family, in ARABIC, covers ONLY by Gemini)
 
 The DotCoin family (read /home/studio/kits/dotcoin-common/cover/COVER_SYSTEM.md for the craft) in SAND &
 TEAL. The owner is on every cover. AI pictures cannot be trusted to write Arabic: **Gemini draws the

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""COINMART — the Arabic gate (owner 2026-11-29: «به هیچ عنوان فارسی ... فقط و فقط زبان عربی»).
+"""BITCALLS — the Arabic gate (owner 2026-11-29: «به هیچ عنوان فارسی ... فقط و فقط زبان عربی»).
 Fails (exit 1) on any Persian-only letter (پ چ ژ گ ک ی ۀ), any Persian digit (۰-۹) or any Arabic-Indic
 digit (٠-٩: this page writes numbers with 0-9 only) in the given files or folders (.txt .md .json .html
 .js .css .srt .vtt) and in --text strings. Run it on out/ and build/ (and your HTML) before delivery.

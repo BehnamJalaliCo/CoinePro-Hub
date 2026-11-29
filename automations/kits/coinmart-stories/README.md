@@ -1,4 +1,4 @@
-# COINMART (@coinmart) — a set of the day's picture stories. YOU = DIRECTOR + EDITOR (Claude); HYDROGEN = BUILDER.
+# BITCALLS (@bitcalls) — a set of the day's picture stories. YOU = DIRECTOR + EDITOR (Claude); HYDROGEN = BUILDER.
 (owner 2026-11-29: up to 20 stories a day, ARABIC ONLY, futures first, WEEX campaigns pushed more)
 
 Your order lists the hours: make ONE story per hour (10 a set). Research and WRITE every story's content
@@ -25,7 +25,7 @@ export PLAYWRIGHT_BROWSERS_PATH=/home/studio/kits/prochart-reels/ms-playwright.
      reward, dates, conditions), how to join step by step (screens you draw, never fake UI numbers), the risk
      note, ending with the DM CTA.
 Every story has the bottom bar «أرسل "<WORD>" في الخاص لتحصل على الملخص الكامل» (the set's word, fresh,
-Latin capitals; never one already used — your order lists them) and the small COINMART mark (top-right).
+Latin capitals; never one already used — your order lists them) and the small BITCALLS mark (top-right).
 
 ## Growth (COMMON/DIRECTION.md §0b)
 Story 1 of a set is a HOOK (a shocking number or a question), not a header; every set has one interaction
@@ -51,7 +51,7 @@ gives the DM reward in concrete words.
   reply: <hello tied to the set>
   reply: <the summary in 4–6 numbered lines with the real numbers>
   reply: <one line on WEEX tied to it (set B: the campaign's exact name and how to join)>
-  reply: <«تابع @coinmart لدرس تداول جديد كل يوم»>
+  reply: <«تابع @bitcalls لدرس تداول جديد كل يوم»>
   link: https://www.weex.com/register?vipCode=coinepro
   button: افتح حساب WEEX
   ```

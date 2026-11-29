@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""COINMART — sets the cover's ARABIC words on Gemini's picture (cover/COVER_SYSTEM.md step 3). Gemini draws
+"""BITCALLS — sets the cover's ARABIC words on Gemini's picture (cover/COVER_SYSTEM.md step 3). Gemini draws
 the ground, the giant Latin word and the owner, and leaves the lower third flat and EMPTY; this sets, in our
 Arabic type (Cairo Black, real shaping), the title (1–3 lines; the key word in [brackets] goes into a rounded
 TEAL chip with GOLD letters) and the pill «علّق بكلمة "WORD"» with a down arrow. It refuses Persian letters.

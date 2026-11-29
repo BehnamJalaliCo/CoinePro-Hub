@@ -1,4 +1,4 @@
-# COINMART (@coinmart) — one daily reel. YOU = DIRECTOR + EDITOR (Claude). HYDROGEN = BUILDER. (owner 2026-11-29)
+# BITCALLS (@bitcalls) — one daily reel. YOU = DIRECTOR + EDITOR (Claude). HYDROGEN = BUILDER. (owner 2026-11-29)
 
 The Arabic page: like @oneoxxo (same set-up, same bar: «سطح کیفیت جهانی»), in ARABIC, FUTURES first, WEEX
 pushed with its real advantages and live campaigns. You never build the video yourself: you write the
@@ -14,7 +14,7 @@ PY = /home/studio/kits/prochart-reels/venv-render/bin/python.
 
 ## Steps (`order.ack` the plan; `order.progress` each step — your notes to the hub may be Persian)
 1. **Topic + facts** (kinds below; the order lists the page's published topics — never repeat;
-   `topic.claim` "COINMART: <title>"). Research with web tools; qc/facts.md with sources. A WEEX/campaign
+   `topic.claim` "BITCALLS: <title>"). Research with web tools; qc/facts.md with sources. A WEEX/campaign
    reel: read WEEX's own pages TODAY (the campaign's name, reward, dates, conditions exactly).
 2. **Script** script/voice.txt (Arabic, MSA): 70–90 words, hook ≤ 9 words, ONE idea, a worked example in
    real numbers (numbers as words for the voice), the takeaway, CTA «اكتب "<WORD>" في التعليقات وسأرسل لك
@@ -39,7 +39,7 @@ PY = /home/studio/kits/prochart-reels/venv-render/bin/python.
    typography, motion, brand, sound, pacing, CTA; anything < 9/10 → build/notes.md (numbered, exact) →
    `BUILD build build/notes.md --resume <AGY_CONVERSATION_ID> --detach` → wait → review (≤ 3 rounds).
 7. **Cover — GEMINI ONLY + our Arabic type:** COMMON/cover/COVER_SYSTEM.md «How» → out/cover.jpg.
-8. **Caption** out/caption.txt (Arabic; 3–5 hashtags incl. #coinmart and Arabic ones like #تداول
+8. **Caption** out/caption.txt (Arabic; 3–5 hashtags incl. #bitcalls and Arabic ones like #تداول
    #العقود_الآجلة #عملات_رقمية; WEEX reels end «التداول بالرافعة المالية ينطوي على مخاطر عالية.»),
    **out/comment.txt**, one `label: value` a line:
    ```
@@ -47,7 +47,7 @@ PY = /home/studio/kits/prochart-reels/venv-render/bin/python.
    reply: <a warm one-line hello tied to the reel>
    reply: <the value: the cheat sheet / steps in 4–6 short lines with the real numbers, 1️⃣ 2️⃣ 3️⃣ …>
    reply: <one line on WEEX tied to the lesson (a real advantage or today's real campaign)>
-   reply: <«تابع @coinmart لدرس تداول جديد كل يوم»>
+   reply: <«تابع @bitcalls لدرس تداول جديد كل يوم»>
    public: <a short public answer, e.g. «أرسلت لك التفاصيل في الخاص 📩»>   (ten different ones)
    link: https://www.weex.com/register?vipCode=coinepro
    button: افتح حساب WEEX

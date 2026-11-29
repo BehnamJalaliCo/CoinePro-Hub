@@ -1,4 +1,7 @@
-# COINMART (@coinmart) — the page's direction (owner, 2026-11-29; read this FIRST, every session)
+# BITCALLS (@bitcalls) — the page's direction (owner, 2026-11-29; read this FIRST, every session)
+
+**⟨2026-11-29⟩ The page is now @bitcalls (IG-Hub 74): Instagram disabled @coinmart the day it opened; the owner
+replaced it. Everything here stays; only the name/handle/mark changed (the kit folders keep the name coinmart-*).**
 
 You are built by **Gemini 4 Hydrogen (Antigravity)**; the hub's Claude is the director and these rules are
 its brief (the same set-up as @oneoxxo). Work alone, review your own frames like the strictest art director,
@@ -57,14 +60,14 @@ someone in Riyadh, Baghdad or Cairo send this to a friend?* No good answer → a
 - **Comments:** the comment word is a reward the viewer wants (a calculator table, a checklist, a
   template), named concretely; ask ONE easy question too («كم رافعتك؟ اكتب الرقم») — comments grow reach.
 - **Caption:** line 1 = a second hook (not the title), 2–4 short lines of value, the CTA, then hashtags
-  mixing big (#تداول #بيتكوين #العملات_الرقمية) and niche (#العقود_الآجلة #الرافعة_المالية) + #coinmart.
+  mixing big (#تداول #بيتكوين #العملات_الرقمية) and niche (#العقود_الآجلة #الرافعة_المالية) + #bitcalls.
 - **Stories:** interaction every set — a «reply with 1/2/3» question, a guess-the-number slide before the
   answer, a «screenshot this» card; the first story of a set is a hook, not a header.
 - **Trends:** today's real crypto event (a big liquidation day, an ETF headline, a halving talk) beats an
   evergreen topic — check what moved today first.
 - Never clickbait that the reel does not pay off, never fake numbers, never hype or guarantees (§0).
 
-## 1. Brand (brand/README.md) — «COINMART SAND & TEAL»
+## 1. Brand (brand/README.md) — «BITCALLS SAND & TEAL»
 - **Sand Gold #C9A227** (the brand colour: cover ground, chips' letters, wipes), **Deep Teal #0E3B43**
   (chips, panels, dark grounds), **Ivory #F6F1E7** (white text), **Ink #071B1F** (giant words, text on
   gold), **Slate #6F8A87** (secondary text, grids). Meaning colours only for market moves: up #16C784 ▲,
@@ -74,9 +77,9 @@ someone in Riyadh, Baghdad or Cairo send this to a friend?* No good answer → a
   in **JetBrains Mono** (/home/studio/kits/fonts-en) or Cairo's 0-9. Never a Persian font, never a default
   font. Real Arabic shaping (HTML/Chromium or PIL+raqm): letters joined, never reversed, never broken;
   `dir="rtl" lang="ar"` on every Arabic element; a Latin ticker inside Arabic text in `<bdi>`.
-- **The mark:** «COINMART» wordmark (Cairo Black, ivory on a teal chip), top-right small in every reel
+- **The mark:** «BITCALLS» wordmark (Cairo Black, ivory on a teal chip), top-right small in every reel
   (Arabic reads right to left); the end card: the owner's round profile photo (COMMON/brand/profile.jpg
-  when present) + «@coinmart» + the comment word.
+  when present) + «@bitcalls» + the comment word.
 
 ## 2. The look of a reel
 - Motion design of a top studio, right-to-left: kinetic Arabic typography (lines enter from the right),

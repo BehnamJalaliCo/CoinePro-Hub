@@ -1,4 +1,4 @@
-# COINMART brand (2026-11-29)
+# BITCALLS brand (2026-11-29)
 | token | hex | use |
 |---|---|---|
 | Sand Gold | #C9A227 | brand colour: cover ground, chip letters, wipes |
@@ -13,4 +13,4 @@ IBM Plex Sans Arabic (body), Noto Kufi Arabic (spare display); JetBrains Mono fo
 Why sand & teal: no other page of the holding uses it (oneoxxo cobalt, fxbyfx lime, dot.coin.me mustard,
 Zarib mint/oxblood, bitmart orange/navy); gold reads «value, trust» across the Arab world, teal keeps it
 modern and calm, and both survive IG's compression as flat grounds.
-Handle: **@coinmart**. Digits 0-9 only. Arabic only (never Persian letters).
+Handle: **@bitcalls**. Digits 0-9 only. Arabic only (never Persian letters).
