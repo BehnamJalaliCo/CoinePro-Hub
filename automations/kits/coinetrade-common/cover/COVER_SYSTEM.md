@@ -5,6 +5,23 @@ MAGENTA & BLACK, with **پانیذ دلیریان (Paniz Delirian)** on every co
 write Persian: **Gemini draws the picture with NO Persian in it; our tool sets the Persian words**
 (COMMON/tools/cover_title.py, IRANYekanX Pro FaNum ExtraBlack, real shaping).
 
+## ⟨2026-11-29⟩ NOW — NO FACE ON THE COVERS (owner: «کل ویدیوها کاورش تایتل و المان مناسب با موضوع باشه … تا بهت چندین تا عکس بدم»)
+Until the owner sends Paniz's new photos and says so, **no person on any cover**: never pass her ref files,
+never ask for a woman/person/hands. The cover = the look's ground + the giant Latin word + ONE big hero
+ELEMENT of the topic + our Persian title and pill. Everything below about «her» waits for the photos; the
+six looks become:
+| L | ground | the hero element (photoreal or premium 3D, big, centred or a third off-centre, a strong shadow/reflection) | tool `look` |
+|---|---|---|---|
+| L1 POSTER | flat magenta | the topic's object huge (a liquidation gauge in the red, a cracked glass candle, a golden bitcoin, a stop sign, a calculator) | magenta |
+| L2 NIGHT DESK | deep black + magenta rim light | a black glass trading desk with two monitors glowing candles (no readable text), a coffee cup, a phone — no one sitting | black |
+| L3 MACRO | flat magenta | an extreme macro of one detail (a red candle wick, a coin edge, a cracked screen, a melting ice cube of a coin) | magenta |
+| L4 SPLIT | magenta / black diagonal | the topic as two objects: before vs after, green vs red candle, full vs empty glass jar of coins | magenta or black |
+| L5 IVORY STUDIO | flat ivory, studio shadow | a still life on a pedestal (gold coins stacked, an hourglass, a scale, a shield, a padlock) | ivory |
+| L6 MOTION | flat magenta or black | the object in motion: a candle shooting up through the giant word, coins falling, a chart line breaking a glass floor | magenta or black |
+Rules stay: the lower 35 % flat empty ground, only the Latin word written, no logos (LBank's real logo
+only on an LBank reel, added by us), the look chosen by the formula below, never the same element twice in
+a row. Brief to Gemini: "No people, no hands, no faces." (no `file_ids`).
+
 ## The owner after the first test (2026-11-29): «روی کاورها و تنوع کاورها بیشتر کار بشه»
 The grid must never look like one template repeated. ONE family (her, the giant Latin word, our Persian
 title in the clean lower third, the pill + arrow, the brand colours) in **SIX LOOKS**, and inside every look
