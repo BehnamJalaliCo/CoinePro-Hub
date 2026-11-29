@@ -9,6 +9,7 @@ The brief chooses the behaviour:
     [[tool:NAME:{json}]] one MCP call of the first server of $HOME/.gemini/config/mcp_config.json
     [[fake:sleep]]       never finishes (cancel and timeout tests)
     [[fake:error]]       ends with an ERROR result and exit code 1
+    [[fake:quota:A,B]]   when $HOME's folder name is A or B: Google's quota answer (stderr, exit 1)
     anything else        one text answer, then a SUCCESS result with usage
 If FAKE_AGY_RECORD is set, argv, cwd, HOME, the stdin line and the MCP config go to that file.
 """
@@ -95,6 +96,14 @@ def main() -> int:
             sys.argv += ["--mcp-config", cfg]
             said += mcp_calls(brief)
     text = " ".join(said)
+    q = re.search(r"\[\[fake:quota:([^\]]*)\]\]", brief)
+    if q and os.path.basename(os.environ.get("HOME", "").rstrip("/")) in q.group(1).split(","):
+        msg = ("Individual quota reached. Please upgrade your subscription to increase your limits. "
+               "Resets in 4h2m10s.")  # fmt: skip
+        emit({"event": "result", "result": {"conversation_id": cid, "status": "ERROR", "response": "",
+              "error": msg, "num_turns": 1, "usage": usage}})  # fmt: skip
+        print(f"error: {msg}", file=sys.stderr)
+        return 1
     if "[[fake:error]]" in brief:
         emit({"event": "result", "result": {"conversation_id": cid, "status": "ERROR", "response": "",
               "error": "model request failed", "num_turns": 1, "usage": usage}})  # fmt: skip

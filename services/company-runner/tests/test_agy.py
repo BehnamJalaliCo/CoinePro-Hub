@@ -259,3 +259,74 @@ def test_agy_build_detached_is_followed_with_wait(
     out = capsys.readouterr().out
     assert "echo detached" in out and "AGY_STATUS=SUCCESS" in out
     assert sys.executable  # the child ran this same file with this Python
+
+
+def _login(d: Path, name: str) -> Path:
+    a = d / name
+    (a / ".gemini" / "antigravity-cli").mkdir(parents=True)
+    (a / ".gemini" / "antigravity-cli" / "antigravity-oauth-token").write_text("{}")
+    return a
+
+
+def test_agy_build_moves_to_the_next_google_account_when_a_quota_is_used_up(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """⟨2026-11-29⟩ the owner's second Google AI Pro: account 1 used up → the same brief on account
+    2 at once; account 1 rests until Google's reset time; every run booked; high → medium."""
+    accts = tmp_path / "accts"
+    _login(accts, "pro1")
+    _login(accts, "pro2")
+    (accts / "order").write_text("pro1\npro2\n")
+    monkeypatch.setenv("AGY_ACCOUNTS", str(accts))
+    monkeypatch.delenv("AGY_ALLOW_HIGH", raising=False)
+    work = tmp_path / "w"
+    work.mkdir()
+    brief = work / "brief.md"
+    brief.write_text("[[fake:quota:pro1]] [[write:coin.txt]]")
+    code = agy_build.main([str(work), str(brief), "--agy", str(FAKE_AGY), "--model",
+                           "gemini-4-hydrogen-xhigh", "--timeout", "60"])  # fmt: skip
+    out = capsys.readouterr().out
+    assert code == 0 and "AGY_STATUS=SUCCESS" in out and (work / "coin.txt").is_file()
+    assert "account pro1: quota used up" in out and "on account pro2" in out
+    assert "gemini-4-hydrogen-medium" in out and "xhigh" not in out
+    rest_s = float((accts / "pro1" / "limited_until").read_text()) - __import__("time").time()
+    assert 4 * 3600 < rest_s < 4 * 3600 + 400
+    state = json.loads((work / ".agy" / "state.json").read_text())
+    assert state["status"] == "SUCCESS" and state["account"] == "pro2"
+    booked = [json.loads(x) for x in (accts / "usage.log").read_text().splitlines()]
+    assert [(b["account"], b["status"]) for b in booked] == [("pro1", "QUOTA"), ("pro2", "SUCCESS")]
+    # pro1 rests: the next build goes straight to pro2; a resume of a pro2 conversation stays there
+    brief.write_text("again")
+    assert agy_build.main([str(work), str(brief), "--agy", str(FAKE_AGY), "--resume",
+                           state["conversation_id"]]) == 0  # fmt: skip
+    out = capsys.readouterr().out
+    assert "on account pro2 resume" in out and "pro1" not in out
+    # both used up: QUOTA with the first time one is back
+    (accts / "pro1" / "limited_until").write_text("0")
+    brief.write_text("[[fake:quota:pro1,pro2]]")
+    assert agy_build.main([str(work), str(brief), "--agy", str(FAKE_AGY)]) == 1
+    out = capsys.readouterr().out
+    assert "AGY_STATUS=QUOTA" in out and "every Google account" in out
+    assert json.loads((work / ".agy" / "state.json").read_text())["status"] == "QUOTA"
+
+
+def test_agy_build_a_resume_from_a_resting_account_starts_afresh_with_a_note(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    accts = tmp_path / "accts"
+    _login(accts, "pro1")
+    _login(accts, "pro2")
+    (accts / "pro1" / "limited_until").write_text(str(__import__("time").time() + 3600))
+    monkeypatch.setenv("AGY_ACCOUNTS", str(accts))
+    rec = tmp_path / "rec.txt"
+    monkeypatch.setenv("FAKE_AGY_RECORD", str(rec))
+    work = tmp_path / "w"
+    (work / ".agy").mkdir(parents=True)
+    (work / ".agy" / "state.json").write_text(json.dumps({"status": "SUCCESS", "account": "pro1"}))
+    notes = work / "notes.md"
+    notes.write_text("make the title bigger")
+    assert agy_build.main([str(work), str(notes), "--agy", str(FAKE_AGY), "--resume", CID]) == 0
+    out = capsys.readouterr().out
+    assert "on account pro2" in out and f"resume {CID}" not in out
+    seen = rec.read_text()
+    assert "--conversation" not in seen and "another Google account" in seen

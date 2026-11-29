@@ -24,6 +24,16 @@ log.txt, state.json, response.md). A Bash call of Claude Code ends after 10 minu
 and a Hydrogen build takes 5-25: `--detach` starts it and returns at once; `--wait` follows it
 for up to `--max` seconds (default 540) and can be called again.
 
+⟨2026-11-29⟩ ACCOUNTS (the owner bought a second Google AI Pro): ~/.agy-accounts/<name>/ is one
+Google login each (a HOME of its own for agy: .gemini/…, .config/antigravity/…); `order` lists
+them (else by name). A build runs on the first account that is not resting; when Google answers
+«Individual quota reached … Resets in 4h2m», that account rests until then
+(<name>/limited_until) and the SAME brief runs again at once on the next one (a --resume cannot
+cross accounts: the notes then go to a fresh conversation with a line saying so). All resting =
+AGY_STATUS=QUOTA with the first reset time. Every run is booked in ~/.agy-accounts/usage.log
+(the owner wants to know how long a quota lasts). No ~/.agy-accounts = the plain HOME, as before.
+Above-medium Hydrogen is turned down to medium (the owner, 2026-11-28) unless AGY_ALLOW_HIGH=1.
+
 Stdlib only: it runs with the system Python as well as with the runner's.
 """
 
@@ -33,6 +43,7 @@ import argparse
 import contextlib
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -47,6 +58,62 @@ WAIT_MAX_S = 540
 STATE_DIR = ".agy"
 LOG_TEXT = 400  # characters of one line of the short log
 EXIT_RUNNING = 3
+QUOTA_RE = re.compile(r"Individual quota reached|RESOURCE_EXHAUSTED")
+RESET_RE = re.compile(r"Resets in (?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?")
+QUOTA_REST_S = 75 * 60  # a quota answer without a time: rest this long
+HIGH = {"gemini-4-hydrogen-high", "gemini-4-hydrogen-xhigh", "gemini-4-hydrogen-max"}
+SWITCH_NOTE = (
+    "(The earlier builder conversation lived on another Google account whose quota is used up, so "
+    "this is a fresh conversation: the folder holds everything built so far; read it first, then "
+    "apply the following.)\n\n"
+)
+
+
+def accounts_dir() -> Path:
+    return Path(os.environ.get("AGY_ACCOUNTS") or (Path.home() / ".agy-accounts"))
+
+
+def accounts() -> list[Path]:
+    """The Google logins agy may use, in order; [] = the plain HOME."""
+    d = accounts_dir()
+    if not d.is_dir():
+        return []
+    names: list[str] = []
+    with contextlib.suppress(OSError):
+        names = [n.strip() for n in (d / "order").read_text().splitlines() if n.strip()]
+    if not names:
+        names = sorted(p.name for p in d.iterdir() if p.is_dir())
+    return [d / n for n in names if (d / n / ".gemini/antigravity-cli/antigravity-oauth-token").is_file()]
+
+
+def resting_until(acct: Path) -> float:
+    try:
+        return float((acct / "limited_until").read_text().strip())
+    except (OSError, ValueError):
+        return 0.0
+
+
+def rest(acct: Path, text: str) -> float:
+    """Marks an account resting until Google's reset time; returns that epoch."""
+    m = RESET_RE.search(text)
+    secs = QUOTA_REST_S
+    if m and any(m.groups()):
+        h, mi, se = (int(x or 0) for x in m.groups())
+        secs = h * 3600 + mi * 60 + se + 60
+    until = time.time() + secs
+    with contextlib.suppress(OSError):
+        (acct / "limited_until").write_text(f"{until:.0f}\n")
+    return until
+
+
+def book(**kv: Any) -> None:
+    """One line per run in ~/.agy-accounts/usage.log (account, model, seconds, status, tokens)."""
+    d = accounts_dir()
+    if not d.is_dir():
+        return
+    kv = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **kv}
+    with contextlib.suppress(OSError), open(d / "usage.log", "a", encoding="utf-8") as f:
+        f.write(json.dumps(kv, ensure_ascii=False) + "\n")
 
 
 def find_agy(configured: str | None = None) -> str | None:
@@ -282,10 +349,61 @@ def run(args: argparse.Namespace) -> int:
         print(f"agy-build: a build is already running in {workdir} (pid {st['pid']}); "
               "use --wait or --stop", file=sys.stderr)  # fmt: skip
         return 4
-    argv = argv_for(agy, model=args.model, resume=args.resume, timeout_s=args.timeout)
+    model = args.model
+    if model in HIGH and os.environ.get("AGY_ALLOW_HIGH") != "1":
+        model = DEFAULT_MODEL  # the owner, 2026-11-28: Hydrogen two steps down, the quota lasts longer
+    d = _state_dir(workdir)
+    accts = accounts()
+    prev = st.get("account")
+    resume = args.resume
+    if accts:
+        # a --resume stays on the account that holds its conversation while it is not resting
+        accts.sort(key=lambda a: (a.name != prev) if resume else 0)
+    tried: list[str] = []
+    status, code = "ERROR", 1
+    for acct in accts or [None]:
+        if acct is not None:
+            if resting_until(acct) > time.time():
+                continue
+            if resume and acct.name != prev:  # its conversation lives on another login
+                resume, brief = None, SWITCH_NOTE + brief
+        tried.append(acct.name if acct else "home")
+        status, code, quota_text = _attempt(args, workdir, d, agy, model, resume, brief, acct)
+        if status == "QUOTA" and acct is not None:
+            until = rest(acct, quota_text)
+            with open(d / "log.txt", "a", encoding="utf-8") as log:
+                _say(f"account {acct.name}: quota used up, resting until "
+                     f"{time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(until))}; next account", log)  # fmt: skip
+            if resume and prev == acct.name:
+                resume, brief = None, SWITCH_NOTE + brief
+            continue
+        break
+    else:
+        if accts:
+            first = min(resting_until(a) for a in accts)
+            msg = ("every Google account's Hydrogen quota is used up; the first one is back at "
+                   f"{time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(first))}")  # fmt: skip
+            with open(d / "log.txt", "a", encoding="utf-8") as log:
+                _say(f"agy-build: {msg}", log)
+                _say("AGY_STATUS=QUOTA", log)
+            _write_state(d, pid=os.getpid(), status="QUOTA", ended=time.time(), exit=1,
+                         quota_until=first, tried=tried)  # fmt: skip
+            return 1
+    return 0 if status == "SUCCESS" else 1
+
+
+def _attempt(args: argparse.Namespace, workdir: Path, d: Path, agy: str, model: str,
+             resume: str | None, brief: str, acct: Path | None) -> tuple[str, int, str]:
+    """One agy run on one account. Returns (status, exit, the quota text when Google refused)."""
+    argv = argv_for(agy, model=model, resume=resume, timeout_s=args.timeout)
+    env = dict(os.environ)
+    if acct is not None:
+        env["HOME"] = str(acct)
+        env.pop("XDG_CONFIG_HOME", None)
+    st: dict[str, Any] = {}
     started = time.time()
     _write_state(d, pid=os.getpid(), status="running", started=started, ended=None,
-                 conversation_id=args.resume, model=args.model, brief=str(brief_path),
+                 conversation_id=resume, model=model, brief=str(args.brief),
                  exit=None, tokens=None)  # fmt: skip
     stream = Stream()
     stopped = False
@@ -294,13 +412,14 @@ def run(args: argparse.Namespace) -> int:
         open(d / "run.jsonl", "a", encoding="utf-8") as raw,
     ):
         _say(
-            f"agy-build {args.model} in {workdir}"
-            + (f" resume {args.resume}" if args.resume else ""),
+            f"agy-build {model} in {workdir}"
+            + (f" on account {acct.name}" if acct is not None else "")
+            + (f" resume {resume}" if resume else ""),
             log,
         )
         proc = subprocess.Popen(
             argv, cwd=str(workdir), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE, start_new_session=True,
+            stderr=subprocess.PIPE, start_new_session=True, env=env,
         )  # fmt: skip
         _write_state(d, agy_pid=proc.pid)
 
@@ -345,18 +464,33 @@ def run(args: argparse.Namespace) -> int:
         elif status != "SUCCESS" and time.time() - started >= args.timeout - 5:
             status = "TIMEOUT"
         response = stream.response
+        quota_text = ""
+        if status != "SUCCESS" and not stopped:
+            for txt in (err, response, stream.status or ""):
+                if QUOTA_RE.search(txt):
+                    quota_text, status = txt, "QUOTA"
+                    break
         (d / "response.md").write_text(response, encoding="utf-8")
+        if status == "QUOTA" and acct is not None:
+            # not the end: run() tries the next account (a --wait must keep following)
+            _say(f"account {acct.name}: {_cut(quota_text.strip().splitlines()[-1] if quota_text.strip() else 'quota')}", log)
+            _write_state(d, status="running", exit=code)
+            book(account=acct.name, model=model, workdir=str(workdir), status="QUOTA",
+                 seconds=round(time.time() - started), tokens=stream.total_tokens)  # fmt: skip
+            return status, code, quota_text
         _write_state(d, status=status, ended=time.time(), exit=code, tokens=stream.total_tokens,
-                     conversation_id=stream.conversation_id or args.resume,
+                     conversation_id=stream.conversation_id or resume, account=acct.name if acct else None,
                      files=stream.files)  # fmt: skip
         _say(f"response: {_cut(response, 1500)}", log)
         for end_line in (
-            f"AGY_CONVERSATION_ID={stream.conversation_id or args.resume or ''}",
+            f"AGY_CONVERSATION_ID={stream.conversation_id or resume or ''}",
             f"AGY_STATUS={status}",
             f"AGY_TOKENS={stream.total_tokens}",
         ):
             _say(end_line, log)
-    return 0 if status == "SUCCESS" else 1
+    book(account=acct.name if acct else "home", model=model, workdir=str(workdir), status=status,
+         seconds=round(time.time() - started), tokens=stream.total_tokens)  # fmt: skip
+    return status, code, quota_text
 
 
 def detach(args: argparse.Namespace) -> int:
