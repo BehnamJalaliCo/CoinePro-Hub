@@ -41,24 +41,22 @@
    "cluster": "exchange-lbank",
    "suggest": "suggest: کد رفرال ال بانک / کجاست",
    "gsc": {
-    "7d_to": "2026-11-27",
-    "impressions": 6,
-    "clicks": 0,
-    "position": 58.2
+    "7d_impressions": 2,
+    "position": 53.0,
+    "export": "2026-11-28"
    },
-   "updated": "2026-11-28"
+   "updated": "2026-11-29"
   },
   "کد رفرال اوربیت": {
    "page": "/exchanges/ourbit/",
    "cluster": "exchange-ourbit",
    "suggest": "suggest «کد رفرال» #3",
    "gsc": {
-    "7d_to": "2026-11-27",
-    "impressions": 4,
-    "clicks": 0,
-    "position": 44.0
+    "7d_impressions": 2,
+    "position": 41.5,
+    "export": "2026-11-28"
    },
-   "updated": "2026-11-28"
+   "updated": "2026-11-29"
   },
   "صرافی weex": {
    "page": "/exchanges/weex/",
@@ -77,12 +75,11 @@
    "cluster": "exchange-lbank",
    "suggest": null,
    "gsc": {
-    "7d_to": "2026-11-27",
-    "impressions": 4,
-    "clicks": 0,
-    "position": 65.2
+    "7d_impressions": 2,
+    "position": 56.5,
+    "export": "2026-11-28"
    },
-   "updated": "2026-11-28"
+   "updated": "2026-11-29"
   },
   "ثبت نام در lbank": {
    "page": "/exchanges/lbank/",
@@ -217,12 +214,11 @@
    "cluster": "bitcoin-halving",
    "suggest": null,
    "gsc": {
-    "7d_to": "2026-11-27",
-    "impressions": 1,
-    "clicks": 0,
-    "position": 8.0
+    "7d_impressions": 1,
+    "position": 8.0,
+    "export": "2026-11-28"
    },
-   "updated": "2026-11-28"
+   "updated": "2026-11-29"
   },
   "دانلود صرافی ال بانک": {
    "page": "/exchanges/lbank/",
@@ -417,6 +413,69 @@
    "suggest": "suggest «پامپ ارز» 2026-11-28 («پامپ» alone = a TV show: not a target)",
    "gsc": null,
    "updated": "2026-11-28"
+  },
+  "معاملات مارجین چیست": {
+   "page": "/learn/margin-trading/",
+   "cluster": "margin-trading",
+   "suggest": "suggest «معاملات مارجین» --deep 19 (چیست، یعنی چه، و فیوچرز، آموزش) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+   "gsc": null,
+   "updated": "2026-11-29"
+  },
+  "مارجین در ترید چیست": {
+   "page": "/learn/margin-trading/",
+   "cluster": "margin-trading",
+   "suggest": "suggest «مارجین ترید» --deep 13 (مارجین در ترید یعنی چه/چی، به چه معناست) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+   "gsc": null,
+   "updated": "2026-11-29"
+  },
+  "فرق کراس و ایزوله": {
+   "page": "/learn/margin-trading/",
+   "cluster": "margin-trading",
+   "suggest": "suggest «کراس و ایزوله» --deep 32 (فرق/تفاوت/معنی، در فیوچرز، کراس یا ایزوله) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+   "gsc": null,
+   "updated": "2026-11-29"
+  },
+  "کراس یا ایزوله": {
+   "page": "/learn/margin-trading/",
+   "cluster": "margin-trading",
+   "suggest": "suggest «کراس و ایزوله» --deep 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+   "gsc": null,
+   "updated": "2026-11-29"
+  },
+  "فرق معاملات مارجین و فیوچرز": {
+   "page": "/learn/margin-trading/",
+   "cluster": "margin-trading",
+   "suggest": "suggest «معاملات مارجین» and «مارجین» --deep (تفاوت مارجین و فیوچرز) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+   "gsc": null,
+   "updated": "2026-11-29"
+  },
+  "کال مارجین در ترید چیست": {
+   "page": "/learn/margin-trading/",
+   "cluster": "margin-trading",
+   "suggest": "suggest «مارجین ترید» --deep 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+   "gsc": null,
+   "updated": "2026-11-29"
+  },
+  "مارجین آزاد در ترید چیست": {
+   "page": "/learn/margin-trading/",
+   "cluster": "margin-trading",
+   "suggest": "suggest «مارجین ترید» --deep 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+   "gsc": null,
+   "updated": "2026-11-29"
+  },
+  "سطح مارجین چیست": {
+   "page": "/learn/margin-trading/",
+   "cluster": "margin-trading",
+   "suggest": "suggest «مارجین» --deep (سطح مارجین، سطح مارجین یعنی چه) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+   "gsc": null,
+   "updated": "2026-11-29"
+  },
+  "فرق مارجین و لوریج": {
+   "page": "/learn/margin-trading/",
+   "cluster": "margin-trading",
+   "suggest": "suggest «مارجین» --deep (رابطه مارجین و لوریج) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+   "gsc": null,
+   "updated": "2026-11-29"
   }
  }
 }

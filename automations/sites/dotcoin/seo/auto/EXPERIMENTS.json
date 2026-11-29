@@ -318,5 +318,58 @@
   "opened": "2026-11-28",
   "judge_on": "2026-12-12",
   "verdict": null
+ },
+ {
+  "id": "exp-2026-11-29-01",
+  "page": "/learn/margin-trading/",
+  "query": "معاملات مارجین چیست",
+  "change": "new page (cluster margin-trading: مارجین در ترید، کراس و ایزوله، کال مارجین، مارجین و فیوچرز)",
+  "baseline": {
+   "index": "new",
+   "impressions": 0,
+   "clicks": 0
+  },
+  "opened": "2026-11-29",
+  "judge_on": "2026-12-13",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-11-29-02",
+  "page": "/learn/margin-trading/",
+  "query": "(links in)",
+  "change": "a link in from /learn/crypto-signal/ («معاملات مارجین», paragraph on leverage and collateral)",
+  "baseline": {
+   "index": "new",
+   "impressions": 0
+  },
+  "opened": "2026-11-29",
+  "judge_on": "2026-12-13",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-11-29-03",
+  "page": "/learn/margin-trading/",
+  "query": "(links in)",
+  "change": "a link in from /learn/how-to-buy-crypto/ («معاملات اهرمی یا مارجین», step 5 table note)",
+  "baseline": {
+   "index": "new",
+   "impressions": 0
+  },
+  "opened": "2026-11-29",
+  "judge_on": "2026-12-13",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-11-29-04",
+  "page": "/learn/spot-vs-futures/",
+  "query": "(index state)",
+  "change": "a second content link in, from /learn/margin-trading/ («فرق اسپات و فیوچرز»)",
+  "baseline": {
+   "index": "not on Google (inspected 2026-11-27)",
+   "impressions": 0
+  },
+  "opened": "2026-11-29",
+  "judge_on": "2026-12-13",
+  "verdict": null
  }
 ]

@@ -23,7 +23,7 @@ instead of writing a second one.
 | 4 | `price-action` | پرایس اکشن چیست | آموزش پرایس اکشن، پرایس اکشن ارز دیجیتال | info | market | technical-analysis (video), support-resistance | P1 | candidate |
 | 5 | `kyc` | kyc چیست | احراز هویت صرافی ارز دیجیتال، kyc مخفف چیست، مدارک احراز هویت صرافی، احراز هویت در صرافی چقدر طول میکشد | info / how-to | exchange | how-to-buy-crypto, /exchanges/ (links in: how-to-buy-crypto, /exchanges/lbank/, /exchanges/ourbit/, glossary kyc) | P1 | live:2026-11-27 |
 | 6 | `usdc` | usdc چیست | یو اس دی سی، فرق تتر و usdc | info | basics | stablecoin, tether, usdt-networks (links in: stablecoin, tether, usdt-networks) | P1 | live:2026-11-26 |
-| 7 | `margin-trading` | معاملات مارجین چیست | مارجین ترید، کراس و ایزوله | info | market | leverage, futures-trading (video) | P1 | candidate |
+| 7 | `margin-trading` | معاملات مارجین چیست | مارجین در ترید چیست، فرق کراس و ایزوله، فرق معاملات مارجین و فیوچرز، کال مارجین در ترید، سطح مارجین چیست | info | market | spot-vs-futures, crypto-signal, tether, how-to-buy-crypto, /exchanges/lbank/ (links in: crypto-signal, how-to-buy-crypto, glossary margin-trading) | P1 | live:2026-11-29 |
 | 8 | `altseason` | آلت سیزن چیست | فصل آلت کوین ها، شاخص آلت سیزن | info | market | altcoins (video), bitcoin-dominance | P1 | candidate |
 | 9 | `bitcoin-etf` | ای تی اف بیت کوین چیست | etf بیت کوین، بلک راک بیت کوین | info | market | bitcoin, news lessons | P1 | candidate |
 | 10 | `open-interest` | اوپن اینترست چیست | open interest در ارز دیجیتال | info | market | funding-rate (video), long-short (video) | P1 | candidate |

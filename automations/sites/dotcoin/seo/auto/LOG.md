@@ -182,3 +182,36 @@ the next day's input pack (applied.json); the session copies the outcome here th
 - **Index requests first:** /learn/pump-and-dump/, /learn/spot-vs-futures/, /.
 - **Measure (2026-12-12):** exp-2026-11-28-01…04: pump-and-dump indexed and its queries; spot-vs-futures, fear-greed-…,
   coin-vs-token inspections. First earlier judgements fall due 2026-12-06 (exp-2026-11-22-*).
+
+## 2026-11-29 — the daily session (F-0283)
+- **Yesterday (applied.json):** 2026-11-28 (W-001281) done: /learn/pump-and-dump/ live, nothing left out, IndexNow 200;
+  «Request indexing»: pump-and-dump requested (/ and spot-vs-futures not reached).
+- **Data (Search Console, 28 days to the 2026-11-28 export):** unchanged since 2026-11-24 (35 impressions, 1 click, position
+  42.7; 2026-11-22…26 show 0, the lag). 7-day queries: کد رفرال lbank 5→2 (63.0→53.0), کد رفرال اوربیت 4→2 (48.8→41.5), ال بانک
+  ثبت نام 2→2 (74.0→56.5), هاوینگ بعدی بیت کوین 0→1 (8.0). No striking-distance or CTR row (all under 50 impressions).
+  Experiments due: 0. Index: 31 of 45 seen on Google (29 of 43 yesterday). Not on Google: /, pump-and-dump, bitcoin-whales-
+  accumulate (both new), binance-withdrawals-restored, spot-vs-futures, fear-greed-extreme-fear-2026-11, trust-wallet-guide,
+  proof-of-stake, bitcoin-history, south-korea-bank-stablecoin-bill, coin-vs-token, smart-contract, bitcoin-mining, ethereum.
+  Indexing phase.
+- **Health:** build + audit 0 errors / 0 warnings (45 pages, 46 with today's); live_check all ok (pages, /vip/ dated ۶ آذر,
+  /go/vip-*, robots); Lighthouse mobile /exchanges/lbank/, /learn/pump-and-dump/, /vip/: performance 97/98/99, accessibility
+  100, best practices 100, SEO 92 (robots Content-Signal, known §8).
+- **New page:** /learn/margin-trading/ «معاملات مارجین چیست؟ مارجین در ترید، فرق کراس و ایزوله و کال مارجین» (TOPIC_MAP #7,
+  P1). Evidence: suggest --deep «کراس و ایزوله» 32 completions (فرق/تفاوت/معنی، در فیوچرز، کراس یا ایزوله), «معاملات مارجین» 19
+  (چیست، یعنی چه، و فیوچرز), «مارجین ترید» 13 (مارجین در ترید یعنی چه، کال مارجین، مارجین آزاد), «مارجین» (سطح مارجین، رابطه
+  مارجین و لوریج، فرق مارجین و فیوچرز). Dropped: حرام/حکم (religion), «در صرافی ایرانی» (sanctions rule), forex/CSS senses.
+  Covers: meaning + mortgage example, margin vs leverage (terms table), how spot margin works (5 steps; Binance hourly simple
+  interest, its own 1,000 USDT example), cross vs isolated (LBank's definitions, default Cross, no switch with an open
+  position; table), margin level and margin call (Binance formula; cross classic 3x: call 1.3, liquidation 1.1, worked),
+  a 200 USDT / 5x example cross vs isolated (table), spot margin vs perpetual futures (table), mistakes, 6 FAQ. Kept apart
+  from the reserved reel `leverage` («لوریج چیست و لیکویید شدن») and longform futures-trading/long-short/funding-rate: no H2 on
+  them, glossary links instead. Sources: LBank cross vs isolated, Binance margin level, Binance cross margin guide.
+  Glossary: + margin-trading, cross-margin, isolated-margin, margin-call.
+- **Changes (link additions; no `updated:`):**
+  - /learn/crypto-signal/ «سیگنال فیوچرز با سیگنال اسپات…»: +1 sentence («به این وثیقه مارجین می‌گویند…») → /learn/margin-trading/ (exp-02).
+  - /learn/how-to-buy-crypto/ step 5 note: «معاملات فیوچرز و اهرمی» → «معاملات فیوچرز و [معاملات اهرمی یا مارجین](/learn/margin-trading/)» (exp-03).
+  - /learn/margin-trading/ links out to spot-vs-futures (not on Google; exp-04), crypto-signal, tether, how-to-buy-crypto, /exchanges/lbank/.
+  - Not touched: the exchange pages (open exps 2026-11-27-02/03 on lbank/ourbit until 2026-12-11).
+- **Index requests first:** /learn/margin-trading/, /, /learn/spot-vs-futures/.
+- **Measure (2026-12-13):** exp-2026-11-29-01…04: margin-trading indexed and its queries; spot-vs-futures inspection.
+  First earlier judgements fall due 2026-12-06 (exp-2026-11-22-*).
