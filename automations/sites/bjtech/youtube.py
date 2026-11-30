@@ -82,6 +82,7 @@ VERIFY_AFTER, VERIFY_GIVE_UP = timedelta(minutes=10), timedelta(minutes=40)
 PUBLIC_THUMB = "https://i.ytimg.com/vi/{id}/sardefault.jpg"
 SIGNED_OUT_WAIT_S = 2 * 3600  # a signed-out profile: tried again after this
 TERMINAL = ("done", "exists", "check", "failed")
+HELD_AFTER_MIN = 90  # a reel still not on Instagram this long after its hour (IG-Hub's pace is ±6 min)
 
 WS_RE = re.compile(r"W-\d{3,9}")
 KEY_RE = re.compile(r"[0-9a-f]{16,64}")
@@ -107,7 +108,9 @@ REELS_SQL = f"""
            (SELECT c.args ->> 'caption' FROM infra.server_jobs c
              WHERE c.kind = 'publish' AND c.args -> 'session' ->> 'work' = j.args -> 'session' ->> 'work'
                AND coalesce(c.args ->> 'caption', '') <> '' ORDER BY c.created_at DESC LIMIT 1) AS caption,
-           j.result ->> 'url' AS url, f.storage_key AS key, f.sha256 AS sha, f.size AS size,
+           CASE WHEN j.result ->> 'url' LIKE 'https://www.instagram.com/%' THEN j.result ->> 'url' END AS url,
+           (j.result ->> 'url' IS NULL OR j.result ->> 'url' NOT LIKE 'https://www.instagram.com/%') AS held,
+           f.storage_key AS key, f.sha256 AS sha, f.size AS size,
            cover.storage_key AS cover_key, cover.sha256 AS cover_sha, cover.size AS cover_size,
            cover.mime AS cover_mime
       FROM infra.server_jobs j
@@ -127,7 +130,13 @@ REELS_SQL = f"""
                       AND x ->> 'role' = 'cover' AND x ->> 'file_id' ~ '^[0-9a-f]{{8}}(-[0-9a-f]{{4}}){{3}}-[0-9a-f]{{12}}$'
                     ORDER BY c.created_at DESC LIMIT 1))) cover ON true
      WHERE j.kind = 'publish' AND j.args ->> 'account' = '{ACCOUNT}' AND j.args ->> 'kind' = 'reel'
-       AND j.state = 'done' AND j.result ->> 'url' LIKE 'https://www.instagram.com/%'
+       AND ((j.state = 'done' AND j.result ->> 'url' LIKE 'https://www.instagram.com/%')
+            -- ⟨2026-11-30⟩ made but not on Instagram (IG-Hub still holds it) HELD_AFTER_MIN past its hour: to
+            -- Shorts alone (the owner's YouTube growth order; DotCoin's rule of 2026-11-21); never one cancelled
+            OR EXISTS (SELECT 1 FROM media.publications p
+                        WHERE p.kind = 'reel' AND p.account = '{ACCOUNT}' AND p.chain @> ARRAY[j.id]
+                          AND p.state IN ('scheduled', 'publishing', 'held')
+                          AND p.at < now() - interval '{HELD_AFTER_MIN} minutes'))
        AND j.created_at > now() - interval '30 days'
      ORDER BY j.args -> 'session' ->> 'work', j.created_at DESC"""
 
@@ -143,7 +152,8 @@ def now() -> str:
 # ------------------------------------------------------------------ the hub (read only)
 def published_reels() -> list[dict]:
     return [r for r in L.sql(REELS_SQL) if WS_RE.fullmatch(str(r.get("w") or ""))
-            and UUID_RE.fullmatch(str(r.get("video") or "")) and IG_URL.fullmatch(str(r.get("url") or ""))]
+            and UUID_RE.fullmatch(str(r.get("video") or ""))
+            and (IG_URL.fullmatch(str(r.get("url") or "")) or (r.get("held") is True and not r.get("url")))]
 
 
 def read_file(key: str, sha: str | None, size: int, cap: int, dest: Path) -> None:
@@ -382,7 +392,9 @@ def upload_one(state: dict, row: dict, titles: str, first_attach: int) -> None:
     up = state["uploads"].setdefault(key, {"source": f"instagram:{row['w']}", "w": row["w"]})
     caption = row.get("caption") or ""
     title = make_title(caption)
-    up.update(job=row["job"], chain=row.get("chain"), sha=row["sha"], instagram=row["url"], title=title)
+    up.update(job=row["job"], chain=row.get("chain"), sha=row["sha"], instagram=row.get("url"), title=title)
+    if not row.get("url"):
+        up["held_on_instagram"] = True
     if norm_title(title) and norm_title(title) in norm_title(titles):
         up.update(status="exists", why="the channel has a Short of this title", at=now())
         log(f"{row['w']}: the channel already has \"{title}\": not uploaded")
@@ -528,7 +540,7 @@ def one_pass(args) -> int:
     thumbs = [r for r in rows if thumb_due(state["uploads"].get(f"{CHANNEL}|instagram:{r['w']}") or {})]
     if args.dry_run:
         for row in todo:
-            log(f"--- {CHANNEL}|instagram:{row['w']} ({row['url']}; cover {'yes' if row.get('cover_key') else 'NO'})\n"
+            log(f"--- {CHANNEL}|instagram:{row['w']} ({row.get('url') or 'held on Instagram'}; cover {'yes' if row.get('cover_key') else 'NO'})\n"
                 f"{make_title(row.get('caption') or '')}\n\n{make_description(row.get('caption') or '', brand_links())}\n")
         return 0
     if todo or thumbs:

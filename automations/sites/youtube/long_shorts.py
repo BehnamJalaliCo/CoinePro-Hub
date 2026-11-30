@@ -114,7 +114,9 @@ def cut(state: dict, row: dict, dry: bool) -> bool:
         return False
     out = WORKSPACE / ref / "out"
     if sudo(["test", "-f", str(out / "video.mp4")]).returncode or sudo(["test", "-f", str(out / "subtitles.fa.srt")]).returncode:
-        if v.get("status") != "waiting":
+        if long_video(ch, ref) and sudo(["test", "-d", str(WORKSPACE / ref)]).returncode:
+            v.update(status="failed", why="the long video was uploaded and its workshop folder is gone: nothing to cut")
+        elif v.get("status") != "waiting":
             v.update(status="waiting", why="out/ has no video.mp4 or subtitles yet")
         return False
     load1 = os.getloadavg()[0]
