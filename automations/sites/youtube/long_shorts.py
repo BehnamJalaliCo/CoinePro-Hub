@@ -491,23 +491,29 @@ def upload_pass(state: dict, dry: bool) -> None:
 
 
 class channel_lock:
-    """The channel's uploaders' own lock (non-blocking): never in the middle of their pass."""
+    """BOTH channels' uploader locks (non-blocking; `ch` names the job's channel only for the log): the
+    two channels share one browser profile, so a growth job never runs while either channel's uploader is
+    in its pass, and an uploader that starts meanwhile waits for its next pass instead of meeting «busy»
+    (a long video's upload that met «busy» is set aside for a person)."""
 
     def __init__(self, ch: str):
-        self.path = CHANNELS[ch]["lock"]
-        self.fh = None
+        self.paths = sorted({c["lock"] for c in CHANNELS.values()} | {Y.HOME / "dotcoin-longform.lock"})
+        self.fhs: list = []
 
     def __enter__(self) -> bool:
-        self.fh = open(self.path, "a")
-        try:
-            fcntl.flock(self.fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            return True
-        except BlockingIOError:
-            return False
+        for path in self.paths:
+            fh = open(path, "a")
+            self.fhs.append(fh)
+            try:
+                fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return False
+        return True
 
     def __exit__(self, *exc) -> None:
-        if self.fh:
-            self.fh.close()
+        for fh in self.fhs:
+            fh.close()
+        self.fhs = []
 
 
 # ------------------------------------------------------------------ housekeeping
