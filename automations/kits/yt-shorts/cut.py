@@ -551,8 +551,8 @@ def make_short(n: int, m: dict, words: list[dict], src: Path, theme: dict, paint
            "-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", str(mask_c),
            "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]",
            "-t", f"{dur:.3f}", "-r", str(FPS),
-           "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-profile:v", "high", "-pix_fmt", "yuv420p",
-           "-threads", "3", "-x264-params", "aq-mode=3",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high", "-pix_fmt", "yuv420p",
+           "-threads", "2", "-x264-params", "aq-mode=3",
            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(short)]
     r = run(["nice", "-n", "12", *cmd], timeout=3600)

@@ -340,6 +340,24 @@ def set_thumb(state: dict, ch: str, sh: dict) -> None:
     Y.log(f"{ch}|{sh.get('video_id')}: thumbnail {'set' if ok else 'NOT set: ' + Y.why(ans)}")
 
 
+def set_related(state: dict, ch: str, sh: dict, long_: dict) -> None:
+    """The Short's «Related video» = its long video (recipe task `related`: Studio's picker, the card of
+    that video's id, Save). The Short's viewers get a tap to the whole video."""
+    c = CHANNELS[ch]
+    sh["related_tries"] = sh.get("related_tries", 0) + 1
+    save(state)
+    ans = Y.call({"account": c["account"], "task": "related", "prompt": "related", "video_id": sh["video_id"],
+                  "style": long_["id"], "timeout_s": 180})
+    if ans.get("error") in ("busy", "expired", "refused") or str(ans.get("error") or "").startswith("http_"):
+        sh["related_tries"] -= 1
+        return
+    seen = " ".join(str(ans.get("text_md") or "").split())
+    want = " ".join(str(long_.get("title") or "").split())[:25]
+    ok = bool(ans.get("ok")) and (not want or want in seen)
+    sh.update(related="yes" if ok else "no", related_at=Y.iso(), related_to=long_["id"])
+    Y.log(f"{ch}|{sh.get('video_id')}: related video {'set to ' + long_['id'] if ok else 'NOT set: ' + Y.why(ans) + ' ' + seen[:80]}")
+
+
 def verify_thumb(sh: dict) -> None:
     if sh.get("thumb_set") != "yes" or sh.get("thumb_verified") == "yes" or not sh.get("thumb_at"):
         return
@@ -375,8 +393,8 @@ def upload_pass(state: dict, dry: bool) -> None:
             continue
         shorts = v.get("shorts") or []
         if not any(s.get("status") == "ready" for s in shorts) and not any(
-                s.get("status") == "done" and s.get("thumb_set") != "yes" or s.get("thumb_set") == "yes" and s.get("thumb_verified") != "yes"
-                for s in shorts):
+                s.get("status") == "done" and (s.get("thumb_set") != "yes" or s.get("thumb_verified") != "yes"
+                                               or s.get("related") != "yes") for s in shorts):
             continue
         long_ = long_video(ch, v["ref"])
         if not long_:
@@ -412,14 +430,23 @@ def upload_pass(state: dict, dry: bool) -> None:
     for v in state["videos"].values():
         ch = v.get("channel")
         for s in v.get("shorts") or []:
-            if (s.get("status") == "done" and s.get("thumb_set") not in ("yes",) and s.get("thumb_tries", 0) < THUMB_TRIES
-                    and Y.YT_ID.fullmatch(str(s.get("video_id") or ""))):
+            if s.get("status") != "done" or not Y.YT_ID.fullmatch(str(s.get("video_id") or "")):
+                continue
+            if s.get("thumb_set") not in ("yes",) and s.get("thumb_tries", 0) < THUMB_TRIES:
                 with channel_lock(ch) as ok:
                     if ok:
                         try:
                             set_thumb(state, ch, s)
                         except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
                             Y.log(f"{ch}|{s.get('video_id')}: thumbnail: {str(e)[:200]}")
+                        save(state)
+            if s.get("related") != "yes" and s.get("related_tries", 0) < THUMB_TRIES and v.get("long"):
+                with channel_lock(ch) as ok:
+                    if ok:
+                        try:
+                            set_related(state, ch, s, v["long"])
+                        except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
+                            Y.log(f"{ch}|{s.get('video_id')}: related video: {str(e)[:200]}")
                         save(state)
     if not due:
         return
@@ -446,6 +473,11 @@ def upload_pass(state: dict, dry: bool) -> None:
                 set_thumb(state, ch, s)
             except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
                 Y.log(f"{ch}|{s.get('video_id')}: thumbnail: {str(e)[:200]}")
+            save(state)
+            try:
+                set_related(state, ch, s, long_)
+            except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
+                Y.log(f"{ch}|{s.get('video_id')}: related video: {str(e)[:200]}")
             save(state)
 
 
@@ -489,7 +521,7 @@ def status() -> int:
             slot = Y.parse(sh.get("at_jitter") or sh.get("slot"))
             print(f"   #{sh['n']} {sh.get('status'):7} {slot.astimezone(Y.TEHRAN):%m-%d %H:%M} Tehran " if slot else
                   f"   #{sh['n']} {sh.get('status'):7} (no slot yet) ", end="")
-            print(f"{sh.get('url') or ''} thumb={sh.get('thumb_set')}/{sh.get('thumb_verified')} «{sh.get('title')}» {sh.get('why') or ''}")
+            print(f"{sh.get('url') or ''} thumb={sh.get('thumb_set')}/{sh.get('thumb_verified')} related={sh.get('related')} «{sh.get('title')}» {sh.get('why') or ''}")
     return 0
 
 

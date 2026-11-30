@@ -55,6 +55,12 @@ Account = Literal[
 # language on its Studio page (the job's `video_id`, `tags`); `subtitles` uploads its subtitle
 # file (the job's one spooled file, an .srt) in its language; `thumbnail` sets its custom
 # thumbnail (the job's one spooled picture; the channel must be phone-verified).
+# ⟨2026-11-30⟩ YouTube growth (owner: «همه رو بساز»): `related` sets a Short's Related video
+# (the job's video_id the Short, its `style` the long video's id), `playlist_new` creates a
+# playlist (the prompt its title, the description its description), `playlist_add` puts a video
+# (video_id) into the playlist named by `style`, `post_poll` publishes a community text poll (the
+# prompt the question; its options the description, tags and style), `comment_pin` posts the
+# prompt as the channel's comment on a video (video_id) and pins it.
 # ⟨2026-11-18⟩ Search Console in the same Google account's profile (dotcoin.me's SEO automation):
 # `gsc_28d` / `gsc_7d` the Performance report's own export (a ZIP of CSV files), `gsc_pages` the
 # Page indexing report's text, `gsc_sitemap` the sitemap submitted again and the Sitemaps table
@@ -84,6 +90,11 @@ TASKS = (
     "gsc_sitemap",
     "gsc_inspect",
     "gsc_request",
+    "related",
+    "playlist_new",
+    "playlist_add",
+    "post_poll",
+    "comment_pin",
 )
 TaskName = Literal[
     "text",
@@ -109,6 +120,11 @@ TaskName = Literal[
     "gsc_sitemap",
     "gsc_inspect",
     "gsc_request",
+    "related",
+    "playlist_new",
+    "playlist_add",
+    "post_poll",
+    "comment_pin",
 ]
 HOST = re.compile(r"^(?=.{3,253}$)[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
 # The longest a task may wait for its answer (image 3 min, video 10 min, a set of slides 25 min).
@@ -117,7 +133,8 @@ TASK_CAP_S = {"text": 300, "image": 180, "video": 600, "tts": 300, "search": 120
               "public": 180, "upload_long": 1500, "features": 120, "videos": 120,
               "details": 240, "subtitles": 300, "thumbnail": 180, "gsc_28d": 150, "gsc_7d": 150,
               "gsc_pages": 120, "gsc_sitemap": 120, "gsc_inspect": 150,
-              "gsc_request": 240}  # fmt: skip
+              "gsc_request": 240, "related": 180, "playlist_new": 150, "playlist_add": 180,
+              "post_poll": 180, "comment_pin": 180}  # fmt: skip
 # ⟨2026-11-17⟩ the largest file a task's job carries, where it is over egress's web_file_bytes
 # (a Short's video: about 6 Mbit/s for up to two minutes; a long video: up to 20 minutes, spooled)
 TASK_FILE_BYTES = {"upload": 96 * 1024 * 1024, "upload_long": 1024 * 1024 * 1024}

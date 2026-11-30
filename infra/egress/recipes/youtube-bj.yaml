@@ -13,6 +13,8 @@
 #   videos       read only: the channel's long videos in Studio (a duplicate check)
 #   details      an uploaded video's tags and language (Persian); `subtitles` its Persian .srt;
 #   thumbnail    its custom thumbnail (the channel must be phone-verified)
+#   ⟨2026-11-30.1⟩ related / playlist_new / playlist_add (+ post_poll, comment_pin on the account's own
+#            channel): the YouTube growth tasks (automations/sites/youtube)
 # Driven by automations/sites/bjtech/youtube_long.py (a host timer), never by an agent.
 # 2026-11-21: every task runs behind browser_web.ProxyRelay (intercept: false). From 13:44Z this profile's
 # Chrome stopped answering the egress proxy's 407 with the job's credential (tcpdump: CONNECTs with no
@@ -20,7 +22,7 @@
 # real state (the Google account signed out). The relay adds the credential itself; egress still allows
 # only the recipe's hosts and its byte budget.
 key: youtube-bj
-version: "2026-11-21.3"
+version: "2026-11-30.1"
 site: studio.youtube.com
 start_url: "https://studio.youtube.com/channel/UCM6vlhPvok-WkZnTMmqQbRg"
 hosts:
@@ -295,3 +297,65 @@ tasks:
       - {do: click, selector: "ytcp-button#save:visible, #save:visible", timeout_s: 20}
       - {do: pause, ms: 5000}
       - {do: read, selector: "ytcp-thumbnails-compact-editor", alt: ["ytcp-thumbnail-uploader", "ytcp-video-metadata-editor"]}
+  # ---- ⟨2026-11-30⟩ YouTube growth (the owner: «همه رو بساز»; automations/sites/youtube) ----------
+  related:
+    # a Short's (the job's video_id) Related video: the job's `style` is the long video's id; Studio's
+    # picker lists the channel's newest videos and the card whose thumbnail is that video is chosen
+    # (never a search by title: a Short of the same words would match), then Save
+    timeout_s: 180
+    intercept: false  # (this profile's rule since 2026-11-21: the relay)
+    steps:
+      - {do: goto, url: "https://studio.youtube.com/video/{video_id}/edit?hl=en"}
+      - {do: wait, selector: "#title-textarea #textbox", timeout_s: 60}
+      - {do: pause, ms: 2500}
+      - {do: click, selector: "ytcp-shorts-content-links-picker #linked-video-editor-link", timeout_s: 20}
+      - {do: wait, selector: "ytcp-video-pick-dialog ytcp-entity-card[role=option]", timeout_s: 30}
+      - {do: pause, ms: 2000}
+      - {do: click, selector: "ytcp-video-pick-dialog ytcp-entity-card[role=option]:has(.thumbnail[style*='/vi/{style}/'])", timeout_s: 20}
+      - {do: pause, ms: 2500}
+      - {do: read, selector: "ytcp-shorts-content-links-picker #linked-video-editor-link", note: related, timeout_s: 10}
+      - {do: click, selector: "ytcp-button#save:visible, #save:visible", timeout_s: 20}
+      - {do: wait, selector: "text=/Changes saved/i", timeout_s: 30}
+      - {do: read, selector: "ytcp-shorts-content-links-picker #linked-video-editor-link"}
+  playlist_new:
+    # a new Public playlist: title = the job's prompt, description = the job's description (Studio's
+    # Create -> New playlist); the answer is the channel's playlists as Studio lists them after it
+    timeout_s: 150
+    intercept: false  # (this profile's rule since 2026-11-21: the relay)
+    steps:
+      - {do: goto, url: "https://studio.youtube.com/channel/UCM6vlhPvok-WkZnTMmqQbRg/videos?hl=en"}
+      - {do: wait, selector: "button[aria-label='Create']:visible", timeout_s: 60}
+      - {do: pause, ms: 3000}
+      - {do: click, selector: "button[aria-label='Create']:visible", timeout_s: 20}
+      - {do: click, selector: "tp-yt-paper-item[test-id='new-playlist']", timeout_s: 15}
+      - {do: wait, selector: "#textbox[aria-label='Add title']", timeout_s: 20}
+      - {do: pause, ms: 1000}
+      - {do: fill, selector: "#textbox[aria-label='Add title']", text: "{prompt}"}
+      - {do: fill, selector: "#textbox[aria-label='Add description']", text: "{description}", optional: true, timeout_s: 10}
+      - {do: pause, ms: 1000}
+      - {do: click, selector: "ytcp-button#create-button", timeout_s: 15}
+      - {do: pause, ms: 5000}
+      - {do: goto, url: "https://studio.youtube.com/channel/UCM6vlhPvok-WkZnTMmqQbRg/content/playlists?hl=en"}
+      - {do: wait, selector: "ytcp-playlist-section-content, ytcp-video-list, ytcp-table", state: attached, timeout_s: 45}
+      - {do: pause, ms: 4000}
+      - {do: read, selector: "ytcp-playlist-section-content, ytcp-video-list, ytcp-table"}
+  playlist_add:
+    # a video (video_id) into the channel's playlist named by the job's `style` (the playlist dialog's
+    # own search, then its row's checkbox), Done, Save; the answer is the video's playlists as saved
+    timeout_s: 180
+    intercept: false  # (this profile's rule since 2026-11-21: the relay)
+    steps:
+      - {do: goto, url: "https://studio.youtube.com/video/{video_id}/edit?hl=en"}
+      - {do: wait, selector: "#title-textarea #textbox", timeout_s: 60}
+      - {do: pause, ms: 2500}
+      - {do: click, selector: "ytcp-video-metadata-playlists ytcp-text-dropdown-trigger", timeout_s: 20}
+      - {do: wait, selector: "ytcp-playlist-dialog #search-input", timeout_s: 20}
+      - {do: fill, selector: "ytcp-playlist-dialog #search-input", text: "{style}"}
+      - {do: pause, ms: 2500}
+      - {do: click, selector: "ytcp-playlist-dialog ytcp-checkbox-group ytcp-checkbox-lit:has-text('{style}'), ytcp-playlist-dialog #items ytcp-checkbox-lit:has-text('{style}')", timeout_s: 15}
+      - {do: pause, ms: 1000}
+      - {do: click, selector: "ytcp-playlist-dialog ytcp-button:has-text('Done'):visible", timeout_s: 15}
+      - {do: pause, ms: 1500}
+      - {do: click, selector: "ytcp-button#save:visible, #save:visible", timeout_s: 20}
+      - {do: wait, selector: "text=/Changes saved/i", timeout_s: 30}
+      - {do: read, selector: "ytcp-video-metadata-playlists"}

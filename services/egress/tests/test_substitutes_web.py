@@ -48,7 +48,13 @@ def test_the_reviewed_recipes_load_and_keep_to_their_own_hosts() -> None:
     # ⟨2026-11-18⟩ @behnamjalali-tech's Studio is youtube-web's steps on its own account and profile
     # (⟨2026-11-18⟩ youtube-web also holds dotcoin.me's Search Console: its gsc_* tasks, and
     # search.google.com moved from its sign-in hosts to its own hosts)
-    yt_tasks = {t for t in got["youtube-web"].tasks if not t.startswith("gsc_")}
+    # (⟨2026-11-30⟩ a community poll and a pinned comment are the account's OWN channel's: an Editor
+    # gets no composer on another channel's page)
+    yt_tasks = {
+        t
+        for t in got["youtube-web"].tasks
+        if not t.startswith("gsc_") and t not in ("post_poll", "comment_pin")
+    }
     assert set(got["youtube-bj"].tasks) == yt_tasks
     assert set(got["youtube-bj"].login_hosts) - {"search.google.com"} == set(
         got["youtube-web"].login_hosts
@@ -327,7 +333,7 @@ def test_the_youtube_recipe_reads_or_uploads_one_public_short() -> None:
     assert set(yt.tasks) == {
         "channel", "titles", "upload", "public", "upload_long", "features", "videos", "details",
         "subtitles", "thumbnail", "gsc_28d", "gsc_7d", "gsc_pages", "gsc_sitemap", "gsc_inspect",
-        "gsc_request",
+        "gsc_request", "related", "playlist_new", "playlist_add", "post_poll", "comment_pin",
     }  # fmt: skip
     for name in ("channel", "titles"):
         assert {s.do for s in yt.tasks[name].steps} <= {"goto", "wait", "pause", "read", "click"}
