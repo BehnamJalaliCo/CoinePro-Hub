@@ -220,7 +220,9 @@ def pin_step(state: dict, dry: bool) -> bool:
         with LS.channel_lock("dotcoin") as ok:
             if not ok:
                 return False
-            ans = Y.call({"account": "youtube-web", "task": "comment_pin", "prompt": text, "video_id": vid, "timeout_s": 180})
+            head = " ".join(re.sub(r"[^\w\s،؟?!:‌]", " ", text).split()[:6])  # (the comment's first words: its thread)
+            ans = Y.call({"account": "youtube-web", "task": "comment_pin", "prompt": text, "video_id": vid, "style": head,
+                          "timeout_s": 180})
         seen = " ".join(str(ans.get("text_md") or "").split())
         done = bool(ans.get("ok")) and text[:20] in seen and re.search(r"Pinned|پین", seen, re.I) is not None
         state["pins"][vid] = {"status": "done" if done else "check", "text": text, "at": Y.iso(),

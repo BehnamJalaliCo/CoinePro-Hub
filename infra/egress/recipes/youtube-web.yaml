@@ -44,7 +44,7 @@
 # Driven by automations/sites/dotcoin/youtube.py, youtube_long.py and seo.py (host timers), never
 # by an agent.
 key: youtube-web
-version: "2026-11-30.4"
+version: "2026-11-30.6"
 site: studio.youtube.com
 # ⟨2026-11-21⟩ every Studio route names the channel by its id: this profile's account (dotcoin.me) is also an
 # EDITOR of @behnamjalali-tech, whose jobs (youtube-bj) now run in this same profile
@@ -439,10 +439,10 @@ tasks:
       - {do: click, selector: "button:has-text('Text poll'):visible", timeout_s: 15}
       - {do: wait, selector: "ytd-backstage-post-dialog-renderer #contenteditable-root", timeout_s: 20}
       - {do: fill, selector: "ytd-backstage-post-dialog-renderer #contenteditable-root", text: "{prompt}"}
-      - {do: fill, selector: "ytd-backstage-post-dialog-renderer input[aria-label='Add option'] >> nth=0", text: "{description}"}
-      - {do: fill, selector: "ytd-backstage-post-dialog-renderer input[aria-label='Add option'] >> nth=1", text: "{tags}"}
+      - {do: fill, selector: "ytd-backstage-post-dialog-renderer input[placeholder='Add option'] >> nth=0", text: "{description}"}
+      - {do: fill, selector: "ytd-backstage-post-dialog-renderer input[placeholder='Add option'] >> nth=1", text: "{tags}"}
       - {do: click, selector: "ytd-backstage-post-dialog-renderer button[aria-label='Add another option']", timeout_s: 10}
-      - {do: fill, selector: "ytd-backstage-post-dialog-renderer input[aria-label='Add option'] >> nth=2", text: "{style}"}
+      - {do: fill, selector: "ytd-backstage-post-dialog-renderer input[placeholder='Add option'] >> nth=2", text: "{style}"}
       - {do: pause, ms: 1500}
       - {do: click, selector: "ytd-backstage-post-dialog-renderer #submit-button button", timeout_s: 15}
       - {do: wait_gone, selector: "ytd-backstage-post-dialog-renderer #submit-button button", timeout_s: 30}
@@ -466,8 +466,12 @@ tasks:
       - {do: pause, ms: 1000}
       - {do: click, selector: "ytd-commentbox #submit-button button, ytd-commentbox #submit-button", timeout_s: 15}
       - {do: pause, ms: 5000}
-      - {do: click, selector: "ytd-comment-thread-renderer >> nth=0 >> #action-menu button", timeout_s: 15}
-      - {do: click, selector: "ytd-menu-service-item-renderer:has-text('Pin'):visible", timeout_s: 15}
-      - {do: click, selector: "#confirm-button button:visible, yt-button-renderer#confirm-button:visible", timeout_s: 15}
+      # (2026-11-30.5, seen live on jSd4xbMDqiA: the job's `style` is the comment's first words, so the
+      # menu opened is our new comment's even under an older pinned one; Pin is a navigation item)
+      - {do: click, selector: "ytd-comment-thread-renderer:has-text('{style}') #action-menu button", timeout_s: 20}
+      - {do: pause, ms: 1500}
+      - {do: click, selector: "tp-yt-iron-dropdown:visible :is(ytd-menu-navigation-item-renderer, ytd-menu-service-item-renderer, tp-yt-paper-item):has-text('Pin')", timeout_s: 15}
+      - {do: wait, selector: "yt-confirm-dialog-renderer #confirm-button button", timeout_s: 15}
+      - {do: click, selector: "yt-confirm-dialog-renderer #confirm-button button", timeout_s: 15}
       - {do: pause, ms: 3000}
-      - {do: read, selector: "ytd-comment-thread-renderer"}
+      - {do: read, selector: "ytd-comment-thread-renderer:has-text('{style}')", alt: ["ytd-comment-thread-renderer"]}
