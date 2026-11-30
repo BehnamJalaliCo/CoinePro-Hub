@@ -31,7 +31,7 @@
 # turns on Gemini's «ساختن تصویر» tool with 9:16 and the «تصویر» format, and takes the FULL-SIZE
 # file (1536x2752) through `capture` instead of the shown 768x1376 picture. Details at the task.
 key: gemini-web
-version: "2026-11-28.1"
+version: "2026-11-30.2"
 site: gemini.google.com
 start_url: "https://gemini.google.com/app"
 hosts:
@@ -50,6 +50,8 @@ hosts:
   # 2026-11-14.1 (owner's yes, story images by Gemini's «Argon»): the made image is served from
   # here; refused until now, it stayed grey and its download failed (host_not_allowed).
   - work.fife.usercontent.google.com
+  # ⟨2026-11-30⟩ a made video's file
+  - contribution.usercontent.google.com
   # 2026-11-20: Google rotates the sign-in cookies through accounts.google.com while a page is open;
   # refused in the jobs (it was a login host only), the session died on 11-18 (Gemini opened signed
   # out, every image failed). youtube-bj, chatgpt-web and deepseek-web allow it and stayed signed in.
@@ -107,7 +109,9 @@ tasks:
       - {do: wait, selector: "model-response message-actions", timeout_s: 30}
       - {do: read, selector: "model-response message-content"}
   image:
-    timeout_s: 180
+    # ⟨2026-11-30⟩ 420 (was 180): evenings (14–19 UTC) Gemini 4 Neon «High» draws for 3–6 min; every
+    # cover of those hours failed at the 150 s picture wait (40:wait) and held Gemini for 6 h
+    timeout_s: 420
     steps:
       - {do: goto, url: "{start_url}"}
       - {do: click, selector: "[data-test-id=temp-chat-button]", optional: true}
@@ -165,7 +169,7 @@ tasks:
       - {do: wait, selector: "button[aria-label*='ارسال'][aria-disabled=false], button[aria-label*='Send'][aria-disabled=false]", timeout_s: 40, optional: true}
       - {do: press, selector: "rich-textarea div[contenteditable=true]", key: Enter}
       - {do: wait, selector: "user-query", timeout_s: 20, optional: true}
-      - {do: wait, selector: "generated-image img, single-image img.image", timeout_s: 150}
+      - {do: wait, selector: "generated-image img, single-image img.image", timeout_s: 390}
       - {do: pause, ms: 3000}
       # 2026-11-15.4/.7: the shown picture (from its own pixels; Gemini revokes the blob) is the
       # answer when nothing better comes: 768x1376 at 9:16 (seen 2026-11-28)
@@ -185,5 +189,10 @@ tasks:
       - {do: wait, selector: "rich-textarea div[contenteditable=true]", timeout_s: 30}
       - {do: fill, selector: "rich-textarea div[contenteditable=true]", text: "{prompt}"}
       - {do: press, selector: "rich-textarea div[contenteditable=true]", key: Enter}
-      - {do: wait, selector: "button[aria-label='Download video'], button[aria-label*='دانلود'][aria-label*='وید']", timeout_s: 590}
-      - {do: download, selector: "button[aria-label='Download video'], button[aria-label*='دانلود'][aria-label*='وید']", timeout_s: 60}
+      # ⟨2026-11-30⟩ Gemini now answers «Your video is ready!» with a player; its Download button shows
+      # only on hover, so the wait is for the player and the file is the <video>'s own source
+      # (a blob or a usercontent URL, fetched with the profile's session); the button is the fallback
+      - {do: wait, selector: "video, button[aria-label='Download video'], button[aria-label*='دانلود'][aria-label*='وید']", timeout_s: 590}
+      - {do: pause, ms: 4000}
+      - {do: download_media, selector: "video", attr: src, timeout_s: 120, optional: true}
+      - {do: download, selector: "button[aria-label='Download video'], button[aria-label*='دانلود'][aria-label*='وید']", timeout_s: 60, optional: true}

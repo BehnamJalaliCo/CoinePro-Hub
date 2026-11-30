@@ -128,7 +128,7 @@ TaskName = Literal[
 ]
 HOST = re.compile(r"^(?=.{3,253}$)[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
 # The longest a task may wait for its answer (image 3 min, video 10 min, a set of slides 25 min).
-TASK_CAP_S = {"text": 300, "image": 180, "video": 600, "tts": 300, "search": 120, "cover": 300,
+TASK_CAP_S = {"text": 300, "image": 420, "video": 600, "tts": 300, "search": 120, "cover": 300,
               "slides": 1500, "channel": 120, "titles": 120, "upload": 600,
               "public": 180, "upload_long": 1500, "features": 120, "videos": 120,
               "details": 240, "subtitles": 300, "thumbnail": 180, "gsc_28d": 150, "gsc_7d": 150,
