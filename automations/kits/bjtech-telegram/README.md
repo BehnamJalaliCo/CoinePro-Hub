@@ -24,18 +24,59 @@ KIT = this folder. REELS = /home/studio/kits/bjtech-reels (sources.md: the offic
 - **Never silent on facts:** if a day has no real news, the brief is «۵ چیزی که این هفته باید بدونی» from the
   week's verified items, never invented news.
 
-## The daily rhythm (Tehran time; 8 posts, at least 15 minutes apart, in this order)
-| at | type | what | shape |
+## The daily rhythm — ⟨2026-11-30⟩ VARIETY (the owner: «همش یه طیف تکراری هر روز داره تکرار میشه … تلگرام که
+## محدودیت نداره جذابیتش رو بالا ببر … بیشتر هم بشه ایرادی نداره چرخشی هم میتونه باشه»)
+**12 posts a day** (the hub's maximum), at least 15 minutes apart, never before 08:30 or after 23:30. Only TWO
+anchors stay every day (people wait for them): 08:30 ☕️ «صبحانه‌ی هوش مصنوعی» (`brief`) and 23:00 🌙 «نکته‌ی شب»
+(`tip`, silent). The other TEN slots ROTATE through the format pool below by the day of the week (the table), so
+no day looks like yesterday: never the same format at the same hour two days running, at least FOUR interactive
+posts a day (poll, quiz, guess, challenge, myth-or-fact with the answer in a spoiler), at least ONE post with a
+picture/card every three posts, and the subjects spread over the whole tech world (not only AI news).
+
+### The subjects (mix them every day; AI is at most half of the day)
+AI models and tools · coding and open source · phones and gadgets (Android/iPhone tips, new devices) ·
+security and privacy (practical, never ways around filtering) · productivity apps and websites · science and
+space (NASA/ESA/arXiv, official pictures) · tech history and company stories · startups and products · the
+internet's weird and useful corners · games and consoles (news, not piracy) · careers and learning in tech.
+
+### The format pool (type in telegram.txt in brackets)
+| code | name | what | shape |
 |---|---|---|---|
-| 08:30 | `brief` | ☕️ «صبحانه‌ی هوش مصنوعی»: the 5–7 most important AI/tech items of the last 24 h | text, ≤ 4096; each item: bold title, 1–2 lines «یعنی چه برای تو», `<a href>` to the official source; buttons: اینستاگرام · یوتیوب |
-| 10:30 | `tool` | 🛠 «ابزار/ریپوی روز»: one open-source tool or repo, tried in your head step by step | photo card (`tg_card.py`, 1080×1350) + caption, then a text part: what it does, who it is for, install lines in `<pre><code class="language-bash">`, a first example; buttons: GitHub · مستندات |
-| 12:30 | `prompt` | 🧠 «پرامپت روز»: 3–5 ready prompts for one real task (Persian or English as fits), each in `<code>` (one tap copies) | text; **Wednesdays**: a PDF cheat sheet instead (`document`, made with `tg_card.py --pdf`) |
-| 14:30 | `poll` | 📊 a poll on the day's subject (which tool do you use, which model wins …) or a quiz (a real fact with its explanation) | poll, anonymous, 2–6 options |
-| 16:30 | `table` | ⚖️ «مقایسه»: two to four models/tools side by side (price, context, speed, best for), numbers from the official pages | photo of a rendered table (or an album of 2) + caption with the verdict and the sources |
-| 18:30 | `clip` / `longread` | 🔍 «عمیق‌تر»: on a day of a page reel (at most 3 a week) the reel's video re-cut for Telegram (`tg_media.sh clip`) with a caption that goes deeper than the reel; other days a 2–3 part thread (photo + texts) explaining one thing well. **Fridays**: 📚 «خواندنی آخر هفته», the week's long read (parts: photo + up to 3 texts) | video ≤ 48 MB / parts |
-| 20:30 | `voice` | 🎙 «یک دقیقه هوش مصنوعی»: one idea explained in 45–90 s by the page's narrator (Arlo) | voice (OGG/Opus) + caption: the 3 key points and the source |
-| 22:00 | `tip` | 💡 «نکته‌ی شب»: one practical tip, a myth vs fact, or a reader's question answered | text + buttons: اینستاگرام · یوتیوب |
-Breaking news (the hub's watcher, its own order): one `breaking` post at once, see «Breaking».
+| TOOL | 🛠 ابزار/ریپوی روز (`tool`) | one open-source tool, step by step | card (`tg_card.py`) + install `<pre>` + first example; GitHub button |
+| PROMPT | 🧠 پرامپت آماده (`prompt`) | 3–5 copyable prompts for one real task | text, each prompt in `<code>`; Wednesday: PDF cheat sheet (`document`) |
+| POLL | 📊 نظرسنجی (`poll`) | an opinion on the day's subject | poll 2–6 options |
+| QUIZ | 🧩 کوییز (`poll`, `quiz`) | a real fact; the explanation teaches | quiz with `explanation` |
+| GUESS | ❓ حدس بزن (`post`) | a zoomed logo/product/old device/screenshot card: «این چیه؟», the answer in `<tg-spoiler>` | photo card + caption |
+| MYTH | 🧪 افسانه یا واقعیت (`post`) | a popular tech belief; the verdict in a spoiler, then why, with the source | text or card |
+| CHALLENGE | 🎯 چالش امروز (`post`) | a 5-minute thing to try (a setting, a prompt, a shortcut); the result/solution in a spoiler | text |
+| TABLE | ⚖️ مقایسه (`table`) | 2–4 tools/phones/models side by side, official numbers | rendered table photo + verdict |
+| VOICE | 🎙 یک دقیقه تکنولوژی (`voice`) | one idea in 45–90 s by Arlo | voice + 3 key points |
+| PHONE | 📱 ترفند گوشی (`tip`) | one hidden Android or iPhone feature, steps | text (+ a card of the steps) |
+| SECURE | 🔐 امنیت ۵ دقیقه‌ای (`tip`) | one protective action today (2FA, passkeys, a scam pattern) | text + official help link |
+| SITE | 🌐 سایت روز (`post`) | one useful or wonderfully weird website | text with the link + preview on |
+| CODE | 🧑‍💻 یک خط جادویی (`post`) | a one-liner (Python/bash/JS/Excel) that saves an hour | `<pre><code>` + what it does |
+| WORD | 📖 واژه‌ی روز (`post`) | one tech/AI term in plain Persian with an everyday example | text or card |
+| NUMBER | 📈 عدد روز (`post`) | one surprising number with its official source | big-number card + 3 lines |
+| SPACE | 🔭 علم و فضا (`post`) | a real new science/space item with the agency's own picture | photo + caption + source |
+| HISTORY | 📜 روزی که… (`post`/`longread`) | a tech moment that happened ON this date (verified) | photo/card + story |
+| STORY | 💼 داستان یک شرکت (`longread`) | how a product/company was born or failed | 2–3 parts |
+| DEEP | 🔍 عمیق‌تر (`clip`/`longread`) | the page's reel re-cut with a deeper caption (≤ 3 a week) or one thing explained well | video / parts |
+| PICK | 🎬 پیشنهاد هفته (`post`) | a documentary, book, podcast or course about tech (real, available) | photo + why |
+| COURSE | 🎓 دوره‌ی کوتاه هفته (`longread`) | a 5-part mini-course Saturday→Wednesday, same hour, part N/5 («۵ روز تا اولین ایجنت»، «پایتون برای کارهای روزمره»، «حریم خصوصی گوشی»…), a new course each week | parts; the hook of the next part at the end |
+
+### Which formats which day (Tehran weekday; the 10 rotating slots in order between 09:30 and 21:45)
+| day | 09:30 | 10:45 | 12:00 | 13:15 | 14:30 | 15:45 | 17:00 | 18:30 | 20:00 | 21:45 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| شنبه | COURSE 1 | TOOL | MYTH | POLL | SPACE | PHONE | TABLE | VOICE | CODE | GUESS |
+| یکشنبه | COURSE 2 | SITE | PROMPT | QUIZ | SECURE | NUMBER | HISTORY | DEEP | CHALLENGE | WORD |
+| دوشنبه | COURSE 3 | PHONE | TOOL | GUESS | TABLE | MYTH | STORY | VOICE | POLL | CODE |
+| سه‌شنبه | COURSE 4 | WORD | SECURE | QUIZ | SITE | CHALLENGE | NUMBER | DEEP | PROMPT | SPACE |
+| چهارشنبه | COURSE 5 | CODE | PROMPT (PDF) | POLL | PHONE | GUESS | TABLE | VOICE | HISTORY | MYTH |
+| پنجشنبه | TOOL | NUMBER | CHALLENGE | QUIZ | STORY | SITE | SECURE | DEEP | WORD | GUESS |
+| جمعه | PICK | HISTORY | MYTH | POLL | longread «خواندنی آخر هفته» | PHONE | QUIZ | VOICE | SITE | CHALLENGE |
+A slot with no worthy, verified item that day → swap it with another format of the pool NOT used today or
+yesterday (say so in NOTES.md); never a weak filler. Real breaking news may replace a slot. Every topic new
+(the no-repeat list), every post with its own hook in the FIRST line (a question, a number, a surprise).
 
 Every post ends with the channel's signature line (its own line): `🆔 @behnamjalali_tech`. The links come only
 from COMMON/brand/config.json (`telegram`, `instagram`, `youtube`): never typed by hand.
@@ -94,10 +135,10 @@ it is about; the no-repeat list is made of these). File names: `tg_<NN>_<what>.<
 1. Read your order: the first hour, the channel's topics already used, the page's recent reels.
 2. Research: today's verified items (REELS/sources.md: the vendors' own news pages, changelogs, GitHub);
    NOTES.md keeps each item's official link and the numbers you will use.
-3. Plan the 8 posts in the rhythm above (Friday: the long read; Wednesday: the PDF). Each a different topic.
+3. Plan the day's 12 posts: the two anchors + the ten slots of today's row in the table (Friday: the long read; Wednesday: the PDF). Each a different topic; check yesterday's formats in your order.
 4. Write every text in Telegram's HTML; make the cards/tables (`tg_card.py`), the voice note, the clip.
 5. `tg_check.py out/` until OK; read every picture again at full size.
-6. Write `out/telegram.txt` last. `order.progress` done with the 8 topics.
+6. Write `out/telegram.txt` last. `order.progress` done with the 12 topics.
 
 ## Breaking (an order from the hub's breaking-news watcher)
 Check the news on the vendor's own page first: not real, not new or not important → only `out/skip.txt` with
