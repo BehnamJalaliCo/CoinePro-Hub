@@ -35,7 +35,7 @@ import long_shorts as LS  # noqa: E402
 import ytweb as Y  # noqa: E402
 
 STATE, LOCK = Y.HOME / "yt-growth.json", Y.HOME / "yt-growth.lock"
-RECENT_DAYS, PLAYLIST_DAY, TRIES = 14, 12, 3
+RECENT_DAYS, PLAYLIST_DAY, TRIES = 14, 8, 3
 POLL_DAYS, POLL_AT = (5, 0, 2), time(19, 30)  # Saturday, Monday, Wednesday (Python weekday), Tehran
 SERIES = {
     "dotcoin": [

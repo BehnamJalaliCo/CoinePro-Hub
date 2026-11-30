@@ -65,6 +65,9 @@ CHANNELS = {
         "slots": ["09:20", "11:40", "16:10", "18:20"],
         "tags": ["#هوش_مصنوعی", "#تکنولوژی"],
         "recipe": Path("/home/Hub/CoinePro-Hub/infra/egress/recipes/youtube-bj.yaml"),
+        # ⟨2026-11-30⟩ Studio refuses the Related-video picker to the Editor (dotcoin.me) on this channel
+        # («You're all set … try refreshing the page», with and without a reload): thumbnail only
+        "related": False,
     },
     "dotcoin": {
         "flow": "dotcoin_long", "account": "youtube-web", "channel_id": "UCOGlmvdGd3Yc2uOSyeX_Z0g",
@@ -73,6 +76,7 @@ CHANNELS = {
         "slots": ["09:50", "12:10", "16:40", "22:30"],
         "tags": ["#ارز_دیجیتال", "#کریپتو"],
         "recipe": Path("/home/Hub/CoinePro-Hub/infra/egress/recipes/youtube-web.yaml"),
+        "related": True,
     },
 }
 DUE_SQL = """
@@ -349,22 +353,41 @@ def set_thumb(state: dict, ch: str, sh: dict) -> None:
     Y.log(f"{ch}|{sh.get('video_id')}: thumbnail {'set' if ok else 'NOT set: ' + Y.why(ans)}")
 
 
-def set_related(state: dict, ch: str, sh: dict, long_: dict) -> None:
+def set_related(state: dict, ch: str, sh: dict, long_: dict, with_thumb: bool = False) -> None:
     """The Short's «Related video» = its long video (recipe task `related`: Studio's picker, the card of
-    that video's id, Save). The Short's viewers get a tap to the whole video."""
+    that video's id, Save); `with_thumb`: its cover as the custom thumbnail in the same Save (one job on
+    the shared profile instead of two)."""
     c = CHANNELS[ch]
     sh["related_tries"] = sh.get("related_tries", 0) + 1
+    if with_thumb:
+        sh["thumb_tries"] = sh.get("thumb_tries", 0) + 1
     save(state)
-    ans = Y.call({"account": c["account"], "task": "related", "prompt": "related", "video_id": sh["video_id"],
-                  "style": long_["id"], "timeout_s": 180})
+    name = f"ls-{sh['video_id']}-cover.jpg"
+    job = {"account": c["account"], "task": "related", "prompt": "related", "video_id": sh["video_id"],
+           "style": long_["id"], "timeout_s": 180}
+    try:
+        if with_thumb:
+            Y.spool_put(c["account"], Path(sh["cover"]), name)
+            job["spooled"] = [name]
+        ans = Y.call(job)
+    finally:
+        if with_thumb:
+            Y.spool_drop(c["account"], [name])
     if ans.get("error") in ("busy", "expired", "refused") or str(ans.get("error") or "").startswith("http_"):
         sh["related_tries"] -= 1
+        if with_thumb:
+            sh["thumb_tries"] -= 1
         return
     seen = " ".join(str(ans.get("text_md") or "").split())
     want = " ".join(str(long_.get("title") or "").split())[:25]
     ok = bool(ans.get("ok")) and (not want or want in seen)
     sh.update(related="yes" if ok else "no", related_at=Y.iso(), related_to=long_["id"])
-    Y.log(f"{ch}|{sh.get('video_id')}: related video {'set to ' + long_['id'] if ok else 'NOT set: ' + Y.why(ans) + ' ' + seen[:80]}")
+    if with_thumb:
+        area = str((ans.get("notes") or {}).get("thumbnail") or "")
+        tok = bool(ans.get("ok")) and not re.search(r"verify|verification|not eligible|تأیید|تایید", area, re.I)
+        sh.update(thumb_set="yes" if tok else "no", thumb_at=Y.iso())
+    Y.log(f"{ch}|{sh.get('video_id')}: related video {'set to ' + long_['id'] if ok else 'NOT set: ' + Y.why(ans) + ' ' + seen[:80]}"
+          + (f"; thumbnail {sh.get('thumb_set')}" if with_thumb else ""))
 
 
 def verify_thumb(sh: dict) -> None:
@@ -403,7 +426,7 @@ def upload_pass(state: dict, dry: bool) -> None:
         shorts = v.get("shorts") or []
         if not any(s.get("status") == "ready" for s in shorts) and not any(
                 s.get("status") == "done" and (s.get("thumb_set") != "yes" or s.get("thumb_verified") != "yes"
-                                               or s.get("related") != "yes") for s in shorts):
+                                               or (CHANNELS[ch]["related"] and s.get("related") != "yes")) for s in shorts):
             continue
         long_ = long_video(ch, v["ref"])
         if not long_:
@@ -449,7 +472,8 @@ def upload_pass(state: dict, dry: bool) -> None:
                         except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
                             Y.log(f"{ch}|{s.get('video_id')}: thumbnail: {str(e)[:200]}")
                         save(state)
-            if s.get("related") != "yes" and s.get("related_tries", 0) < THUMB_TRIES and v.get("long"):
+            if (CHANNELS[ch]["related"] and s.get("related") != "yes" and s.get("related_tries", 0) < THUMB_TRIES
+                    and v.get("long")):
                 with channel_lock(ch) as ok:
                     if ok:
                         try:
@@ -477,16 +501,14 @@ def upload_pass(state: dict, dry: bool) -> None:
         except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
             Y.log(f"{ch}|{v['ref']}|{s['n']}: {str(e)[:200]} (next pass)")
         save(state)
-        if s.get("status") == "done":
+        if s.get("status") == "done":  # its related video and its cover, one Studio job
             try:
-                set_thumb(state, ch, s)
+                if CHANNELS[ch]["related"]:
+                    set_related(state, ch, s, long_, with_thumb=True)
+                else:
+                    set_thumb(state, ch, s)
             except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
-                Y.log(f"{ch}|{s.get('video_id')}: thumbnail: {str(e)[:200]}")
-            save(state)
-            try:
-                set_related(state, ch, s, long_)
-            except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
-                Y.log(f"{ch}|{s.get('video_id')}: related video: {str(e)[:200]}")
+                Y.log(f"{ch}|{s.get('video_id')}: related video / thumbnail: {str(e)[:200]}")
             save(state)
 
 
