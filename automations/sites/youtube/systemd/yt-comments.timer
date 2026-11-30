@@ -1,0 +1,11 @@
+[Unit]
+Description=YouTube growth: comment answers every 30 minutes
+
+[Timer]
+OnBootSec=17min
+OnUnitActiveSec=30min
+RandomizedDelaySec=120
+Unit=yt-comments.service
+
+[Install]
+WantedBy=timers.target

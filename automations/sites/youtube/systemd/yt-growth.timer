@@ -1,0 +1,11 @@
+[Unit]
+Description=YouTube growth: playlists, poll, pinned question every 20 minutes
+
+[Timer]
+OnBootSec=19min
+OnUnitActiveSec=20min
+AccuracySec=30s
+Unit=yt-growth.service
+
+[Install]
+WantedBy=timers.target

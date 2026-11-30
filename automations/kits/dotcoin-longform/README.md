@@ -143,7 +143,10 @@ a full-bleed picture or a kinetic-type beat.
     nothing dated («امروز / فردا / این هفته»: the Shorts go out the next days). `start`/`end` = the times of
     subtitles.fa.srt (the cutter snaps them to its sentences). `hook` ≤ 7 words, the card over its first 1.5 s;
     `title` ≤ 70 characters, Persian with the words people search (the topic's keyword, the product's name).
-    Figures by the fa-type rules. `python3 -c "import json;json.load(open('out/shorts.json'))"`.
+    Also in it: `"pin"` = one short, real question to the viewers about this video (the channel pins it
+    under the video) and `"poll"` = `{"question": "…", "options": ["…", "…", "…"]}` (exactly 3 options,
+    each ≤ 65 characters; the community tab's poll of the week). Figures by the fa-type rules.
+    `python3 -c "import json;json.load(open('out/shorts.json'))"`.
 12. **Deliver:** out/ holds ONLY thumbnail.jpg, meta.json, subtitles.fa.srt, chapters.txt, caption.txt,
     article.md, shorts.json, topic.txt (line 1 the title, line 2 «سبک: <the look>»), and **video.mp4 copied in LAST**: a
     video and caption.txt make the day's package; the hub closes the session and queues it for the hour.

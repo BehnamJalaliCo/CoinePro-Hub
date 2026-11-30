@@ -372,6 +372,12 @@ def auth_code(ch: str, given: str) -> int:
 def one_pass() -> int:
     state = load()
     vids = our_videos()
+    today = Y.now().astimezone(Y.TEHRAN).date().isoformat()
+    if state.get("full_scan_day") == today:  # (every video once a day; the last 14 days each pass)
+        recent = Y.now() - timedelta(days=14)
+        vids = [v for v in vids if (Y.parse(v.get("at")) or Y.now()) >= recent]
+    else:
+        state["full_scan_day"] = today
     by_ch: dict[str, int] = {}
     for v in vids:
         try:

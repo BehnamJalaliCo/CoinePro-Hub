@@ -1,0 +1,13 @@
+[Unit]
+Description=YouTube growth (owner 2026-11-30): read both channels' comments (public), plan answers (a reel's keyword -> its rule's reply), send at most one reply a pass through the Data API with the channel's own token (never at night)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=Hub
+Group=Hub
+WorkingDirectory=/home/Hub/sites
+ExecStart=/usr/bin/python3 -I /home/Hub/CoinePro-Hub/automations/sites/youtube/yt_comments.py
+TimeoutStartSec=900
+Nice=10

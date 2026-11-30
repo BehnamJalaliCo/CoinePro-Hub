@@ -132,6 +132,15 @@ def cut(state: dict, row: dict, dry: bool) -> bool:
         v["long_title"] = str(meta.get("title") or "")[:200]
     except ValueError:
         pass
+    try:  # ⟨2026-11-30⟩ the session's poll and pinned question for this video (yt_growth.py posts them)
+        extra = json.loads(sudo(["cat", str(out / "shorts.json")]).stdout.decode() or "{}")
+        if isinstance(extra, dict):
+            if isinstance(extra.get("poll"), dict):
+                v["poll"] = extra["poll"]
+            if str(extra.get("pin") or "").strip():
+                v["pin"] = str(extra["pin"]).strip()[:500]
+    except ValueError:
+        pass
     v["cut_tries"] = v.get("cut_tries", 0) + 1
     v.update(status="cutting", at=Y.iso())
     save(state)

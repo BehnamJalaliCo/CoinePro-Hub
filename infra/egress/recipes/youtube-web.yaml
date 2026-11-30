@@ -44,7 +44,7 @@
 # Driven by automations/sites/dotcoin/youtube.py, youtube_long.py and seo.py (host timers), never
 # by an agent.
 key: youtube-web
-version: "2026-11-30.1"
+version: "2026-11-30.4"
 site: studio.youtube.com
 # ⟨2026-11-21⟩ every Studio route names the channel by its id: this profile's account (dotcoin.me) is also an
 # EDITOR of @behnamjalali-tech, whose jobs (youtube-bj) now run in this same profile
@@ -409,18 +409,18 @@ tasks:
       - {do: pause, ms: 4000}
       - {do: read, selector: "ytcp-playlist-section-content, ytcp-video-list, ytcp-table"}
   playlist_add:
-    # a video (video_id) into the channel's playlist named by the job's `style` (the playlist dialog's
-    # own search, then its row's checkbox), Done, Save; the answer is the video's playlists as saved
+    # a video (video_id) into the channel's playlist named by the job's `style` (its row's checkbox in
+    # the playlist dialog, only while unchecked: never taken out of one), Done, Save; the answer is the
+    # video's playlists as saved
     timeout_s: 180
     steps:
       - {do: goto, url: "https://studio.youtube.com/video/{video_id}/edit?hl=en"}
       - {do: wait, selector: "#title-textarea #textbox", timeout_s: 60}
       - {do: pause, ms: 2500}
       - {do: click, selector: "ytcp-video-metadata-playlists ytcp-text-dropdown-trigger", timeout_s: 20}
-      - {do: wait, selector: "ytcp-playlist-dialog #search-input", timeout_s: 20}
-      - {do: fill, selector: "ytcp-playlist-dialog #search-input", text: "{style}"}
-      - {do: pause, ms: 2500}
-      - {do: click, selector: "ytcp-playlist-dialog ytcp-checkbox-group ytcp-checkbox-lit:has-text('{style}'), ytcp-playlist-dialog #items ytcp-checkbox-lit:has-text('{style}')", timeout_s: 15}
+      - {do: wait, selector: "ytcp-playlist-dialog label.ytcp-checkbox-label", timeout_s: 20}
+      - {do: pause, ms: 1500}
+      - {do: click, selector: "ytcp-playlist-dialog label.ytcp-checkbox-label:has-text('{style}'):has(#checkbox[aria-checked='false']) ytcp-checkbox-lit", timeout_s: 15}
       - {do: pause, ms: 1000}
       - {do: click, selector: "ytcp-playlist-dialog ytcp-button:has-text('Done'):visible", timeout_s: 15}
       - {do: pause, ms: 1500}
