@@ -1,0 +1,10 @@
+[Unit]
+Description=YouTube growth: daily snapshot at 09:00 Tehran (05:30 UTC); the weekly report on Mondays
+
+[Timer]
+OnCalendar=*-*-* 05:30:00 UTC
+Persistent=true
+Unit=yt-report.service
+
+[Install]
+WantedBy=timers.target
