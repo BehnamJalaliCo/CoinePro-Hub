@@ -45,10 +45,77 @@ import fatype  # noqa: E402
 
 FFMPEG, FFPROBE = shutil.which("ffmpeg") or "ffmpeg", shutil.which("ffprobe") or "ffprobe"
 W, H, FPS = 1080, 1920, 30
-FRAME_X, FRAME_Y, FRAME_W, FRAME_H = 24, 560, 1032, 580  # the 16:9 picture
+# ⟨2026-11-30, review⟩ the picture is ZOOMED: a 1032-wide window of the 16:9 source's full height (its centre
+# 71-84 % of the width), 1.2-1.4x a full-width 16:9, so the long video's own text reads on a phone; each moment
+# gets the largest zoom whose cut-off side margins hold no text or graphics (zoom_for). The captions end by
+# y 1506: YouTube's own title and buttons cover the bottom of a Short.
+FRAME_X, FRAME_Y, FRAME_W = 24, 490, 1032
+ZOOMS = (820, 580)  # the window's height: at most 820, at least 580 (the whole 16:9); any height between
+FRAME_H = ZOOMS[0]
+CAP_Y, CAP_H = 1356, 150  # the captions' zone
 BAR_Y = FRAME_Y + FRAME_H + 14
-CAP_Y, CAP_H = 1190, 300  # the captions' zone (above YouTube's own title overlay)
 HOOK_Y, HOOK_H = FRAME_Y - 40, FRAME_H + 80  # the hook card's canvas, over the picture
+EDGE_ROWS, EDGE_BLOCK, PHOTO_FLAT = 0.04, 0.22, 0.25  # see zoom_for
+
+
+def geometry(fh: int) -> None:
+    """The layout for a window of height `fh` (module globals: one Short at a time)."""
+    global FRAME_H, BAR_Y, HOOK_Y, HOOK_H
+    FRAME_H, BAR_Y = fh, FRAME_Y + fh + 14
+    HOOK_Y, HOOK_H = FRAME_Y - 40, fh + 80
+
+
+def crop_of(fh: int, sw: int, sh: int, left: float = 0.5) -> str:
+    """The source's crop for a FRAME_W x fh window: its full height; `left`: the window's left edge (a
+    fraction of the width)."""
+    cw = min(sw, int(round(sh * FRAME_W / fh / 2)) * 2)
+    x = int(round(min(max(left * sw, 0), sw - cw) / 2)) * 2
+    return f"crop={cw}:{sh}:{x}:0," if cw < sw else ""
+
+
+def zoom_for(src: Path, start: float, dur: float, sw: int, sh: int) -> tuple[int, float, list]:
+    """The largest zoom (and its window's left edge, a fraction of the width) that keeps every text and
+    graphic of the moment whole: on 12 frames (640x360 grey, 5x5 blurred: no grain; between the long
+    video's own header row and its bottom bar) the columns where strong edges cover more than EDGE_ROWS of
+    the rows are content; the window must hold the span of all of them with a margin (one fixed window for
+    the whole moment: the picture never pans). A photograph (its commonest grey under PHOTO_FLAT of the
+    frame) may lose its sides and is not counted."""
+    import numpy as np
+    k = np.ones(5, dtype=np.float32) / 5
+    lo, hi = 640, -1
+    for i in range(12):
+        t = start + 0.6 + (dur - 1.2) * i / 11
+        r = run([FFMPEG, "-v", "error", "-ss", f"{t:.2f}", "-i", str(src), "-frames:v", "1", "-vf",
+                 "scale=640:360,format=gray", "-f", "rawvideo", "-"], timeout=60)
+        if r.returncode or len(r.stdout) != 640 * 360:
+            continue
+        raw = np.frombuffer(r.stdout, dtype=np.uint8).reshape(360, 640)[43:342]
+        q = raw // 8
+        if float(np.bincount(q.ravel()).max()) / q.size < PHOTO_FLAT:
+            continue  # (a photograph)
+        g = raw.astype(np.float32)
+        g = np.apply_along_axis(lambda x: np.convolve(x, k, mode="same"), 1, g)
+        g = np.apply_along_axis(lambda x: np.convolve(x, k, mode="same"), 0, g)
+        e = (np.abs(np.diff(g, axis=1))[:-1] > 12) | (np.abs(np.diff(g, axis=0))[:, :-1] > 12)
+        cov = e[4:-4, :].mean(axis=0)
+        cols = [c for c in range(4, 635) if cov[c] > EDGE_ROWS]
+        if cols:
+            lo, hi = min(lo, cols[0]), max(hi, cols[-1])
+    seen = [(lo, hi)]
+    full = 640.0 * sh * FRAME_W / ZOOMS[-1] / sw  # (the whole width at the smallest window)
+    if hi < 0:
+        fh = ZOOMS[0]
+    else:
+        need = hi - lo + 2 * 640 * 0.02  # the content's span and a margin each side
+        fh = int(min(ZOOMS[0], max(ZOOMS[-1], 640.0 * sh * FRAME_W / sw / max(need, 1.0)))) // 2 * 2
+    win = min(640.0, 640.0 * sh * FRAME_W / fh / sw)
+    if win >= min(full, 639.0):
+        return fh, 0.0, seen
+    centre = (lo + hi) / 2 if hi >= 0 else 320.0
+    left = min(max(centre - win / 2, 0.0), 640.0 - win)
+    return fh, left / 640.0, seen
+
+
 MIN_S, MAX_S = 20.0, 40.0
 LUFS, TP = -14.0, -1.5
 KITS = Path("/home/studio/kits")
@@ -316,8 +383,8 @@ def chrome_html(theme: dict, title: str, logo_uri: str) -> str:
     <span>از ویدیوی کامل</span>
   </div>
 </div>
-<div style="position:absolute;top:292px;right:56px;left:56px;height:220px;display:flex;flex-direction:column;justify-content:center">
-  <div style="width:120px;height:8px;border-radius:4px;background:{edge};margin-bottom:22px"></div>
+<div style="position:absolute;top:268px;right:56px;left:56px;height:200px;display:flex;flex-direction:column;justify-content:center">
+  <div style="width:120px;height:8px;border-radius:4px;background:{edge};margin-bottom:16px"></div>
   <div id="title" style="font-weight:900;font-size:{title_px(title)}px;line-height:1.42;text-wrap:balance">{esc_line(title)}</div>
 </div>
 <div style="position:absolute;left:{FRAME_X - 4}px;top:{FRAME_Y - 4}px;width:{FRAME_W + 8}px;height:{FRAME_H + 8}px;
@@ -327,7 +394,7 @@ def chrome_html(theme: dict, title: str, logo_uri: str) -> str:
 
 def title_px(t: str) -> int:
     n = len(t)
-    return 66 if n <= 30 else 60 if n <= 44 else 54 if n <= 62 else 46
+    return 62 if n <= 30 else 56 if n <= 44 else 50 if n <= 62 else 44
 
 
 def hook_html(theme: dict, hook: str, scale: float, opacity: float) -> str:
@@ -357,7 +424,7 @@ def caption_html(theme: dict, group: list[str], lit: int | None) -> str:
     shadow = ",".join(f"{x}px {y}px 0 #000" for x, y in ((3, 3), (-3, 3), (3, -3), (-3, -3), (0, 4), (4, 0), (0, -4), (-4, 0)))
     return f"""
 <div style="position:absolute;left:0;top:0;width:{W}px;height:{CAP_H}px;display:flex;align-items:center;justify-content:center">
-  <div style="max-width:900px;text-align:center;font-weight:900;font-size:82px;line-height:1.5;word-spacing:6px;
+  <div style="max-width:900px;text-align:center;font-weight:900;font-size:78px;line-height:1.45;word-spacing:6px;
     text-shadow:{shadow},0 10px 30px rgba(0,0,0,.6)">{' '.join(spans)}</div>
 </div>"""
 
@@ -462,6 +529,13 @@ def make_short(n: int, m: dict, words: list[dict], src: Path, theme: dict, paint
           for k in range(m["wa"], m["wb"] + 1)]
     d = work / f"s{n}"
     d.mkdir(parents=True, exist_ok=True)
+    info0 = probe(src)
+    vs = next((x for x in info0.get("streams", []) if x.get("codec_type") == "video"), {})
+    sw, sh = int(vs.get("width") or 1920), int(vs.get("height") or 1080)
+    fh, left, seen = zoom_for(src, start, dur, sw, sh)
+    geometry(fh)
+    crop = crop_of(fh, sw, sh, left)
+    log(f"short {n}: window {FRAME_W}x{fh} from {left:.3f} of the width (content span {seen})")
     # 1. the still layer
     chrome = d / "chrome.png"
     if not painter.shot(chrome_html(theme, m["title"], logo_uri(theme)), chrome):
@@ -530,7 +604,7 @@ def make_short(n: int, m: dict, words: list[dict], src: Path, theme: dict, paint
         f"[0:v]fps={FPS},setsar=1,split=2[a][b];"
         f"[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=10:3,"
         f"scale={W}:{H}:flags=bicubic,{theme['bg_eq']}[bg];"
-        f"[b]scale={FRAME_W}:{FRAME_H}:flags=lanczos,format=rgba[fg0];[4:v]fps={FPS},format=gray[mk];"
+        f"[b]{crop}scale={FRAME_W}:{FRAME_H}:flags=lanczos,format=rgba[fg0];[4:v]fps={FPS},format=gray[mk];"
         f"[fg0][mk]alphamerge=shortest=1[fg];"
         f"[bg][fg]overlay={FRAME_X}:{FRAME_Y}:shortest=1[v1];"
         f"[v1][1:v]overlay=0:0[v2];"
@@ -584,7 +658,7 @@ def make_short(n: int, m: dict, words: list[dict], src: Path, theme: dict, paint
     hold = d / f"hook{len(steps) - 1}.png"
     cfc = (f"[0:v]setsar=1,split=2[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,"
            f"boxblur=10:3,scale={W}:{H}:flags=bicubic,{theme['bg_eq']}[bg];"
-           f"[b]scale={FRAME_W}:{FRAME_H}:flags=lanczos,format=rgba[fg0];[3:v]format=gray[mk];[fg0][mk]alphamerge[fg];"
+           f"[b]{crop}scale={FRAME_W}:{FRAME_H}:flags=lanczos,format=rgba[fg0];[3:v]format=gray[mk];[fg0][mk]alphamerge[fg];"
            f"[bg][fg]overlay={FRAME_X}:{FRAME_Y}[v1];[v1][1:v]overlay=0:0[v2];[v2][2:v]overlay=0:{HOOK_Y},format=rgb24[vout]")
     r = run([FFMPEG, "-v", "error", "-y", "-ss", f"{start + 0.9:.3f}", "-i", str(src), "-i", str(chrome), "-i", str(hold),
              "-i", str(mask_c), "-filter_complex", cfc, "-map", "[vout]", "-frames:v", "1", str(still)], timeout=180)
@@ -601,7 +675,8 @@ def make_short(n: int, m: dict, words: list[dict], src: Path, theme: dict, paint
     return {"n": n, "file": str(short), "cover": str(cover), "start": start, "end": end, "duration": round(got_dur, 2),
             "hook": m["hook"], "title": m["title"], "source": m.get("source", "spec"),
             "text": " ".join(w["w"] for w in ws), "lufs": meas["lufs"], "true_peak": meas["true_peak"],
-            "size": size, "captions": k, "problems": problems, "ok": not problems}
+            "size": size, "captions": k, "window": [FRAME_W, fh], "margins": seen, "problems": problems,
+            "ok": not problems}
 
 
 def load_moments(spec: dict) -> list[dict]:
