@@ -170,6 +170,16 @@ def rm(p: Path) -> None:
         p.unlink(missing_ok=True)
 
 
+LONG_SHORTS = SITES / "long-shorts.json"
+SHORTS_CUT_H = 48
+
+
+def shorts_cut(ref: str) -> bool:
+    """⟨2026-11-30⟩ long_shorts.py has cut (or given up on) the Shorts of this long video."""
+    vids = load(LONG_SHORTS).get("videos") or {}
+    return any(v.get("ref") == ref and v.get("status") in ("cut", "failed") for v in vids.values())
+
+
 def long_done(ref: str) -> str | None:
     """The long video of `ref` is uploaded: its URL, else None."""
     for path, key in LONG_STATES:
@@ -418,6 +428,10 @@ def workshop() -> None:
                     rm(d / sub)
             continue
         if not pubs and not url and not quiet_for(d, NOPUB_QUIET_H * 60):
+            continue
+        # ⟨2026-11-30⟩ the Shorts of a long video are cut from its out/video.mp4 (long_shorts.py): the folder
+        # stays until that cut is over (cut or given up), at most SHORTS_CUT_H quiet hours
+        if url and big_out and long_kind and not shorts_cut(ref) and not quiet_for(d, SHORTS_CUT_H * 60):
             continue
         note(
             "workshop folder",

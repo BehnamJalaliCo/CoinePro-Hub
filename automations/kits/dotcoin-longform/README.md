@@ -135,8 +135,17 @@ a full-bleed picture or a kinetic-type beat.
     1,300–1,800 words, answer box 40–60 words, 4–7 H2, a real table where two things are compared, 3–6 FAQ from
     Google suggest, 1–3 primary sources, 3–8 links to live lessons; front matter as the brief's §3 plus
     `youtube:` (empty) and `duration: PT<m>M<s>S`. `python3 -I REELS/site/sync.py --check out/article.md` → `ok`.
+11b. **The Shorts of this video** (owner 2026-11-30; the hub cuts them, kit `yt-shorts`): `out/shorts.json` =
+    `{"shorts": [{"start": s, "end": s, "hook": "…", "title": "…"}, …]}` with 3–4 moments of THIS video, chosen by you
+    who wrote it: each 20–40 s (≈30 best), self-contained (no «همون‌طور که گفتم», no name or thing the viewer
+    has not met in it), a hook in its first second (a question, a surprising figure, a myth), ending on a
+    full sentence that pays it off; from different chapters; never the intro's promise or the outro's CTA;
+    nothing dated («امروز / فردا / این هفته»: the Shorts go out the next days). `start`/`end` = the times of
+    subtitles.fa.srt (the cutter snaps them to its sentences). `hook` ≤ 7 words, the card over its first 1.5 s;
+    `title` ≤ 70 characters, Persian with the words people search (the topic's keyword, the product's name).
+    Figures by the fa-type rules. `python3 -c "import json;json.load(open('out/shorts.json'))"`.
 12. **Deliver:** out/ holds ONLY thumbnail.jpg, meta.json, subtitles.fa.srt, chapters.txt, caption.txt,
-    article.md, topic.txt (line 1 the title, line 2 «سبک: <the look>»), and **video.mp4 copied in LAST**: a
+    article.md, shorts.json, topic.txt (line 1 the title, line 2 «سبک: <the look>»), and **video.mp4 copied in LAST**: a
     video and caption.txt make the day's package; the hub closes the session and queues it for the hour.
     `order.progress` done: the topic, the length, the score, one short Persian line.
 

@@ -111,7 +111,16 @@ video (the chapters back to back).
     `out/thumbnail.jpg` (1280×720, ≤ 2 MB).
 13. `python3 -I KIT/tools/long.py meta` → out/meta.json, caption.txt (the description: chapters, Telegram,
     Instagram, 3 hashtags), chapters.txt, subtitles.fa.srt. Read the srt's first and last cues against the video.
-14. **Deliver:** out/ holds ONLY thumbnail.jpg, meta.json, caption.txt, chapters.txt, subtitles.fa.srt, topic.txt
+13b. **The Shorts of this video** (owner 2026-11-30; the hub cuts them, kit `yt-shorts`): `out/shorts.json` =
+    `{"shorts": [{"start": s, "end": s, "hook": "…", "title": "…"}, …]}` with 3–4 moments of THIS video, chosen by you
+    who wrote it: each 20–40 s (≈30 best), self-contained (no «همون‌طور که گفتم», no name or thing the viewer
+    has not met in it), a hook in its first second (a question, a surprising figure, a myth), ending on a
+    full sentence that pays it off; from different chapters; never the intro's promise or the outro's CTA;
+    nothing dated («امروز / فردا / این هفته»: the Shorts go out the next days). `start`/`end` = the times of
+    subtitles.fa.srt (the cutter snaps them to its sentences). `hook` ≤ 7 words, the card over its first 1.5 s;
+    `title` ≤ 70 characters, Persian with the words people search (the topic's keyword, the product's name).
+    Figures by the fa-type rules. `python3 -c "import json;json.load(open('out/shorts.json'))"`.
+14. **Deliver:** out/ holds ONLY thumbnail.jpg, meta.json, caption.txt, chapters.txt, subtitles.fa.srt, topic.txt, shorts.json
     and **video.mp4 copied in LAST** (a video and caption.txt make the package; the hub closes the session).
     `order.progress` done: the title, the length, the score, «پایان: …». Then `rm -rf ch/*/build/seg`.
 

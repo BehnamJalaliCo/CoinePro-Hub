@@ -1,0 +1,11 @@
+[Unit]
+Description=YouTube growth: the long videos' Shorts (cut, plan, one upload) every 10 minutes
+
+[Timer]
+OnBootSec=13min
+OnUnitActiveSec=10min
+AccuracySec=30s
+Unit=yt-long-shorts.service
+
+[Install]
+WantedBy=timers.target

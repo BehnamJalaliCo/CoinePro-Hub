@@ -1,0 +1,16 @@
+[Unit]
+Description=YouTube growth (owner 2026-11-30): 3-4 Shorts cut from each long video of bjtech_long and dotcoin_long, uploaded one at a time at each channel's fixed hours (browser profile youtube-web; never 00:00-08:10 Tehran)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=Hub
+Group=Hub
+WorkingDirectory=/home/Hub/sites
+ExecStart=/usr/bin/python3 -I /home/Hub/CoinePro-Hub/automations/sites/youtube/long_shorts.py
+TimeoutStartSec=5400
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
