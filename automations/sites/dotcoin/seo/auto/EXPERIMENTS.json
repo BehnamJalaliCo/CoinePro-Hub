@@ -371,5 +371,70 @@
   "opened": "2026-11-29",
   "judge_on": "2026-12-13",
   "verdict": null
+ },
+ {
+  "id": "exp-2026-11-30-01",
+  "page": "/learn/price-action/",
+  "query": "پرایس اکشن چیست",
+  "change": "new page (TOPIC_MAP #4)",
+  "baseline": {
+   "index": "new",
+   "impressions": 0
+  },
+  "opened": "2026-11-30",
+  "judge_on": "2026-12-14",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-11-30-02",
+  "page": "/learn/price-action/",
+  "query": "(index state)",
+  "change": "content links in from crypto-signal, pump-and-dump, margin-trading",
+  "baseline": {
+   "index": "new",
+   "impressions": 0
+  },
+  "opened": "2026-11-30",
+  "judge_on": "2026-12-14",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-11-30-03",
+  "page": "/learn/wallet-security-mistakes/",
+  "query": "(index state)",
+  "change": "first content link in, from /learn/crypto-wallet/ («اشتباه‌های رایج در امنیت کیف پول»)",
+  "baseline": {
+   "index": "not on Google (inspected 2026-11-29)",
+   "impressions": 0
+  },
+  "opened": "2026-11-30",
+  "judge_on": "2026-12-14",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-11-30-04",
+  "page": "/learn/toncoin/",
+  "query": "(index state)",
+  "change": "first content link in, from /learn/usdt-networks/ («تون (TON)»)",
+  "baseline": {
+   "index": "not on Google (inspected 2026-11-29)",
+   "impressions": 0
+  },
+  "opened": "2026-11-30",
+  "judge_on": "2026-12-14",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-11-30-05",
+  "page": "/learn/bitcoin-history/",
+  "query": "(index state)",
+  "change": "second content link in, from /learn/bitcoin/ («تاریخچه‌ی بیت‌کوین»)",
+  "baseline": {
+   "index": "not on Google (inspected 2026-11-29)",
+   "impressions": 0
+  },
+  "opened": "2026-11-30",
+  "judge_on": "2026-12-14",
+  "verdict": null
  }
 ]

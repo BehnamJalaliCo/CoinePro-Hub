@@ -215,3 +215,39 @@ the next day's input pack (applied.json); the session copies the outcome here th
 - **Index requests first:** /learn/margin-trading/, /, /learn/spot-vs-futures/.
 - **Measure (2026-12-13):** exp-2026-11-29-01…04: margin-trading indexed and its queries; spot-vs-futures inspection.
   First earlier judgements fall due 2026-12-06 (exp-2026-11-22-*).
+
+## 2026-11-30 — the daily session (F-0310)
+- **Yesterday (applied.json):** 2026-11-29 (W-001322) done: /learn/margin-trading/ live, nothing left out, IndexNow 200,
+  sitemap submitted; «Request indexing»: margin-trading refused (Google's cap); / and spot-vs-futures not reached.
+- **Data (Search Console, 28 days to the 2026-11-29 export):** unchanged (35 impressions, 1 click, CTR 2.9%, position 42.7).
+  Daily rows 2026-11-22…27 all 0: six days, longer than the usual 2–3 day lag (watch; if 0 persists, check the property).
+  7-day queries all 0 now (کد رفرال lbank 7→0, کد رفرال اوربیت 6→0, ال بانک ثبت نام 4→0). Pages 28d: lbank 14 (59.3),
+  usdt-networks 7, 1 click (6.4), ourbit 6 (46.3), weex 3, halving 2 (26), glossary 2, /exchanges/ 2, hash 1 (2). No striking-
+  distance or CTR row. Experiments due: 0. Index: 31 of 49 seen. Not on Google: /, wallet-security-mistakes, margin-trading,
+  brazil-b3-stablecoin, pump-and-dump, bitcoin-whales-accumulate, toncoin, binance-withdrawals-restored, spot-vs-futures,
+  fear-greed-…, trust-wallet-guide, proof-of-stake, bitcoin-history, south-korea-…, coin-vs-token, smart-contract,
+  bitcoin-mining, ethereum. pages.txt (23 Nov): indexed 26; not indexed 18 (robots 9 = /go/, crawled-not-indexed 8,
+  discovered 1). Content links in = 0: toncoin, wallet-security-mistakes (+ 4 news lessons). Indexing phase.
+- **Health:** build + audit 0 errors / 0 warnings (49 pages, 50 with today's); live_check all ok (pages, /vip/ dated ۶ آذر,
+  /go/vip-*, robots); Lighthouse mobile /exchanges/lbank/, /learn/margin-trading/, /vip/: performance 99/98/99, accessibility
+  100, best practices 100, SEO 92 (robots Content-Signal, known §8).
+- **New page:** /learn/price-action/ «پرایس اکشن چیست؟ آموزش پرایس اکشن به زبان ساده در ارز دیجیتال» (TOPIC_MAP #4, P1).
+  Evidence: suggest «پرایس اکشن» --deep (چیست، یعنی چه/چی، در ارز دیجیتال، کلاسیک، ict چیست، rtm، چند سبک دارد، فرق با تحلیل
+  تکنیکال/ict/اسمارت مانی، به زبان ساده، صفر تا صد). Dropped: teachers' names, pdf/book, «بورس ایران». Covers: meaning + market-
+  stall example, what it reads (candles, swings, support/resistance, volume), market structure (table HH/HL, LH/LL, range;
+  break of structure; role reversal), pin bar / engulfing / inside bar / doji, styles table classic vs RTM vs ICT/smart money,
+  price action vs indicators table, a 5-step worked example with no price, mistakes, 6 FAQ. Kept off the reserved longform
+  topics (technical-analysis, chart-patterns, fibonacci, moving-average, rsi-indicator): no H2 on them. Sources: CME Group
+  «Chart Types: candlestick, line, bar», CME Group «Support and Resistance». Glossary: + price-action, market-structure, pin-bar.
+- **Changes (link additions; no `updated:`):**
+  - /learn/crypto-signal/ «تحلیل تکنیکال» bullet: +1 sentence → /learn/price-action/ (exp-02).
+  - /learn/pump-and-dump/ «اندیکاتوری نیست…» paragraph: +1 sentence → /learn/price-action/ (exp-02).
+  - /learn/margin-trading/ worked example: +1 sentence (where a stop goes on the chart) → /learn/price-action/ (exp-02).
+  - /learn/crypto-wallet/ after the two habits: +1 sentence → /learn/wallet-security-mistakes/ (0 links in; exp-03).
+  - /learn/usdt-networks/ memo sentence: «تون» → «[تون (TON)](/learn/toncoin/)» (0 links in; exp-04).
+  - /learn/bitcoin/ «بیت‌کوین چیست؟» section: +1 sentence → /learn/bitcoin-history/ (exp-05).
+  - Not touched: the exchange pages (open exps 2026-11-27-02/03 until 2026-12-11); usdt-networks only got a link (its 1 click).
+- **New cluster found:** #43 smart-money (suggest evidence above), candidate.
+- **Index requests first:** /learn/price-action/, /learn/toncoin/, /.
+- **Measure (2026-12-14):** exp-2026-11-30-01…05: price-action indexed and its queries; wallet-security-mistakes, toncoin,
+  bitcoin-history inspections. First earlier judgements fall due 2026-12-06 (exp-2026-11-22-*).

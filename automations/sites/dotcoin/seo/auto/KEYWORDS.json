@@ -476,6 +476,69 @@
    "suggest": "suggest «مارجین» --deep (رابطه مارجین و لوریج) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
    "gsc": null,
    "updated": "2026-11-29"
+  },
+  "پرایس اکشن چیست": {
+   "page": "/learn/price-action/",
+   "cluster": "price-action",
+   "suggest": "suggest «پرایس اکشن» #1 (2026-11-30)",
+   "gsc": null,
+   "updated": "2026-11-30"
+  },
+  "پرایس اکشن یعنی چه": {
+   "page": "/learn/price-action/",
+   "cluster": "price-action",
+   "suggest": "suggest «پرایس اکشن» --deep (یعنی چه / یعنی چی / در ترید یعنی چه)",
+   "gsc": null,
+   "updated": "2026-11-30"
+  },
+  "آموزش پرایس اکشن": {
+   "page": "/learn/price-action/",
+   "cluster": "price-action",
+   "suggest": "TOPIC_MAP #4 secondary; suggest «پرایس اکشن» --deep (صفر تا صد، به زبان ساده)",
+   "gsc": null,
+   "updated": "2026-11-30"
+  },
+  "پرایس اکشن در ارز دیجیتال": {
+   "page": "/learn/price-action/",
+   "cluster": "price-action",
+   "suggest": "suggest «پرایس اکشن چیست» → «پرایس اکشن چیست در ارز دیجیتال»",
+   "gsc": null,
+   "updated": "2026-11-30"
+  },
+  "پرایس اکشن کلاسیک": {
+   "page": "/learn/price-action/",
+   "cluster": "price-action",
+   "suggest": "suggest «پرایس اکشن» #8; «پرایس اکشن کلاسیک چیست»",
+   "gsc": null,
+   "updated": "2026-11-30"
+  },
+  "پرایس اکشن ict چیست": {
+   "page": "/learn/price-action/",
+   "cluster": "price-action",
+   "suggest": "suggest «پرایس اکشن» #4; «فرق پرایس اکشن با ict»",
+   "gsc": null,
+   "updated": "2026-11-30"
+  },
+  "پرایس اکشن rtm چیست": {
+   "page": "/learn/price-action/",
+   "cluster": "price-action",
+   "suggest": "suggest «پرایس اکشن» rtm، «به سبک rtm»",
+   "gsc": null,
+   "updated": "2026-11-30"
+  },
+  "فرق پرایس اکشن با تحلیل تکنیکال": {
+   "page": "/learn/price-action/",
+   "cluster": "price-action",
+   "suggest": "suggest «پرایس اکشن فرق» (FAQ on the page)",
+   "gsc": null,
+   "updated": "2026-11-30"
+  },
+  "پرایس اکشن چند سبک دارد": {
+   "page": "/learn/price-action/",
+   "cluster": "price-action",
+   "suggest": "suggest «پرایس اکشن چ» (H2 سبک‌ها)",
+   "gsc": null,
+   "updated": "2026-11-30"
   }
  }
 }
