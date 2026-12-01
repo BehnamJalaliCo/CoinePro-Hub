@@ -64,6 +64,8 @@ class Fakes:
                 400, "FAILED_PRECONDITION", "Please enable billing on your project"
             ),
             "gemini-quota": google_error(429, "RESOURCE_EXHAUSTED", "You exceeded your quota"),
+            # ⟨2026-12-01⟩ a billed key's daily cap names «billing details» but is a quota
+            "gemini-daycap": google_error(429, "RESOURCE_EXHAUSTED", "You exceeded your current quota, please check your plan and billing details."),
             "gemini-malformed": google_error(400, "INVALID_ARGUMENT", "bad voice config"),
             "gemini-boom": httpx.Response(503, text="<html>down</html>"),
             "gemini-noaudio": httpx.Response(200, json={"candidates": [{"finishReason": "OTHER"}]}),
@@ -190,6 +192,7 @@ async def test_speech_is_reduced_to_the_audio_and_the_providers_own_counts(
         ("gemini-nobill", "billing_off"),
         ("gemini-billing", "billing_off"),
         ("gemini-quota", "quota"),
+        ("gemini-daycap", "quota"),
         ("gemini-malformed", "bad_request"),
         ("gemini-boom", "upstream_error"),
         ("gemini-noaudio", "no_audio"),

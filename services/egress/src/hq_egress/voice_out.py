@@ -143,13 +143,15 @@ def classify(http_status: int, parsed: Any) -> str:
         return "bad_key"
     if http_status == 401 or status == "unauthenticated":
         return "bad_key"
-    if "billing" in message or "billing" in reason:
-        return "billing_off"
     if http_status == 429 or status == "resource_exhausted":
         # a free-tier key has no quota at all for the speech models: `limit: 0`
         if "limit: 0" in message or "free tier" in message or "free_tier" in message:
             return "billing_off"
+        # ⟨2026-12-01⟩ a billed key's daily request cap: Google's 429 says «please check your plan and
+        # billing details», which read as billing_off; the owner: «به محدودیت روزانه خوردیم»
         return "quota"
+    if "billing" in message or "billing" in reason:
+        return "billing_off"
     if http_status in (403, 404) or status in ("permission_denied", "not_found"):
         return "no_model_access"
     if http_status == 400 and status == "failed_precondition":
