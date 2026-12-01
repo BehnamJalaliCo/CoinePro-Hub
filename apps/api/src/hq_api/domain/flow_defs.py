@@ -638,8 +638,12 @@ async def errors_of(tx: Tx, flow: FL.Flow, body: dict[str, Any]) -> list[dict[st
         bad("schedule.stories", STORIES_MIN_FA)
     if len(stories) > STORIES_MAX:
         bad("schedule.stories", STORIES_MAX_FA)
-    # ⟨2026-11-26⟩ the owner: nothing goes out between 00:00 and 08:00 Tehran (making is fine)
-    for field, hs in (("schedule.hours", hours), ("schedule.stories", stories)):
+    # ⟨2026-11-26⟩ the owner: nothing goes out between 00:00 and 08:00 Tehran (making is fine);
+    # ⟨2026-12-01⟩ except a page for an audience abroad (quiet_hours.NIGHT_FREE)
+    from hq_api.domain import quiet_hours as QH
+
+    night_free = str(flow.account or "").lstrip("@").lower() in QH.NIGHT_FREE
+    for field, hs in (() if night_free else (("schedule.hours", hours), ("schedule.stories", stories))):
         if any(h is not None and _hm_ok(h) and _min(h) < QUIET_END_MIN for h in hs):
             bad(field, NIGHT_FA)
     seen: set[str] = set()
