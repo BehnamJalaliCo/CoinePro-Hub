@@ -436,5 +436,48 @@
   "opened": "2026-11-30",
   "judge_on": "2026-12-14",
   "verdict": null
+ },
+ {
+  "id": "exp-2026-12-01-01",
+  "page": "/learn/crypto-for-beginners/",
+  "query": "آموزش ارز دیجیتال از صفر تا صد",
+  "change": "new page (TOPIC_MAP #3) + links in from cryptocurrency, how-to-buy-crypto, bitcoin",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "ctr": null,
+   "position": null,
+   "window": "28d to 2026-11-30",
+   "note": "page did not exist"
+  },
+  "opened": "2026-12-01",
+  "judge_on": "2026-12-15",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-01-02",
+  "page": "/learn/mt-gox/",
+  "query": "(index state)",
+  "change": "first content link in, from /learn/cold-wallet/ FAQ («ماجرای مت گاکس»)",
+  "baseline": {
+   "index": "not on Google (inspected 2026-11-30)",
+   "impressions": 0
+  },
+  "opened": "2026-12-01",
+  "judge_on": "2026-12-15",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-01-03",
+  "page": "/learn/trust-wallet-guide/",
+  "query": "(index state)",
+  "change": "contextual link in, from /learn/crypto-wallet/ FAQ («آموزش تراست ولت»)",
+  "baseline": {
+   "index": "not on Google (inspected 2026-11-30)",
+   "impressions": 0
+  },
+  "opened": "2026-12-01",
+  "judge_on": "2026-12-15",
+  "verdict": null
  }
 ]

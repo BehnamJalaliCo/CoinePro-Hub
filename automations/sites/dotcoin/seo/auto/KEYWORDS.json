@@ -539,6 +539,48 @@
    "suggest": "suggest «پرایس اکشن چ» (H2 سبک‌ها)",
    "gsc": null,
    "updated": "2026-11-30"
+  },
+  "آموزش ارز دیجیتال از صفر": {
+   "page": "/learn/crypto-for-beginners/",
+   "cluster": "crypto-for-beginners",
+   "suggest": "suggest «آموزش ارز دیجیتال از صفر» --deep #1",
+   "gsc": null,
+   "updated": "2026-12-01"
+  },
+  "آموزش ارز دیجیتال از صفر تا صد": {
+   "page": "/learn/crypto-for-beginners/",
+   "cluster": "crypto-for-beginners",
+   "suggest": "suggest «آموزش ارز دیجیتال از صفر» #1",
+   "gsc": null,
+   "updated": "2026-12-01"
+  },
+  "شروع ارز دیجیتال": {
+   "page": "/learn/crypto-for-beginners/",
+   "cluster": "crypto-for-beginners",
+   "suggest": "suggest «شروع ارز دیجیتال» 9 completions",
+   "gsc": null,
+   "updated": "2026-12-01"
+  },
+  "آموزش ترید ارز دیجیتال از صفر تا صد": {
+   "page": "/learn/crypto-for-beginners/",
+   "cluster": "crypto-for-beginners",
+   "suggest": "suggest «آموزش ارز دیجیتال از صفر» #3-4",
+   "gsc": null,
+   "updated": "2026-12-01"
+  },
+  "برای شروع ارز دیجیتال چقدر سرمایه لازم است": {
+   "page": "/learn/crypto-for-beginners/",
+   "cluster": "crypto-for-beginners",
+   "suggest": "suggest «شروع ارز دیجیتال» FAQ",
+   "gsc": null,
+   "updated": "2026-12-01"
+  },
+  "ساعت شروع بازار ارز دیجیتال به وقت ایران": {
+   "page": "/learn/crypto-for-beginners/",
+   "cluster": "crypto-for-beginners",
+   "suggest": "suggest «شروع ارز دیجیتال» FAQ",
+   "gsc": null,
+   "updated": "2026-12-01"
   }
  }
 }

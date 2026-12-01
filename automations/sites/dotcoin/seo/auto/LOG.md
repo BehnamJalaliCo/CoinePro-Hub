@@ -251,3 +251,28 @@ the next day's input pack (applied.json); the session copies the outcome here th
 - **Index requests first:** /learn/price-action/, /learn/toncoin/, /.
 - **Measure (2026-12-14):** exp-2026-11-30-01…05: price-action indexed and its queries; wallet-security-mistakes, toncoin,
   bitcoin-history inspections. First earlier judgements fall due 2026-12-06 (exp-2026-11-22-*).
+
+## 2026-12-01 — the daily session (F-0337)
+- **Yesterday (applied.json):** 2026-11-30 (W-001372) done: /learn/price-action/ live, nothing left out, IndexNow 200,
+  sitemap submitted; «Request indexing»: all 5 requested (price-action, bitcoin, crypto-wallet, margin-trading, usdt-networks).
+- **Data (Search Console, 28 days to the 2026-11-30 export):** unchanged (35 impressions, 1 click, CTR 2.9%, position 42.7).
+  Daily rows 2026-11-22…28 all 0 (GSC lag). Pages 28d: /exchanges/lbank/ 14 (59.3), usdt-networks 7, 1 click (6.4), ourbit 6
+  (46.3), weex 3, halving 2 (26), glossary 2, /exchanges/ 2, hash 1 (2). No striking-distance or CTR row. Experiments due: 0
+  (first due 2026-12-06). Index: 31 of 51 seen on Google (pages.txt 27 Nov: 31 indexed, 19 not indexed: 9 robots /go/, 6
+  crawled-not-indexed, 4 discovered). Content links in = 0: mt-gox (+ 5 news lessons). Indexing phase.
+- **Health:** build + audit 0 errors / 0 warnings (51 pages, 52 with today's); live_check all ok (pages, /vip/ dated ۶ آذر ۱۴۰۵,
+  /go/vip-*, robots); Lighthouse mobile /exchanges/lbank/, /learn/price-action/, /vip/: performance 100/97/98, accessibility
+  100, best practices 100, SEO 92 (robots Content-Signal, known §8).
+- **New page:** /learn/crypto-for-beginners/ «آموزش ارز دیجیتال از صفر تا صد؛ نقشه راه شروع برای مبتدی‌ها» (TOPIC_MAP #3, P1).
+  Evidence: suggest «آموزش ارز دیجیتال از صفر» --deep 15 completions (از صفر تا صد، رایگان، ترید، با گوشی، خرید و فروش) +
+  «شروع ارز دیجیتال» 9 (چقدر سرمایه لازم است، ساعت شروع بازار به وقت ایران، برای شروع چه باید کرد) + «ارز دیجیتال را از کجا
+  شروع کنم». Covers: 4-stage learning roadmap table, 5 safe mobile-first steps, Spot vs Futures/trading table, worked 10 USDT
+  beginner cycle (no fiat prices), common week-1 mistakes, 6 FAQ (capital/satoshis, 24/7 + 03:30 Tehran daily close, free
+  learning, wallet vs exchange first, mobile-only, crypto vs stock market). Sources: bitcoin.org/fa/getting-started,
+  ethereum.org/learn/. Links out to cornerstones + unindexed (trust-wallet-guide, wallet-security-mistakes, spot-vs-futures).
+- **Changes (link additions; no `updated:`):**
+  - /learn/cold-wallet/ FAQ «کیف‌پول سرد با حساب صرافی چه فرقی دارد؟»: +1 sentence → /learn/mt-gox/ (0 links in, not on Google; exp-02).
+  - /learn/crypto-wallet/ FAQ «تراست ولت کیف‌پول سرد است یا گرم؟»: +1 sentence → /learn/trust-wallet-guide/ (not on Google; exp-03).
+  - /learn/cryptocurrency/ «از کجا ادامه بدهم؟», /learn/how-to-buy-crypto/ intro, /learn/bitcoin/ FAQ: +1 link each → /learn/crypto-for-beginners/ (exp-01).
+- **Index requests first:** /learn/crypto-for-beginners/, /learn/mt-gox/, /.
+- **Measure (2026-12-15):** exp-2026-12-01-01…03: crypto-for-beginners indexed and its queries; mt-gox and trust-wallet-guide inspections.
