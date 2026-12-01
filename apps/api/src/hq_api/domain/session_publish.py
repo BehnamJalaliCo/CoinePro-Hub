@@ -464,6 +464,50 @@ PUBLIC_POOL = (
     "جوابت رفت توی دایرکت 📬 ممنون که همراهمونی",
     "دایرکتت رو باز کن، یه چیز خوب برات فرستادیم ✨",
 )
+# ⟨2026-12-01⟩ an Arabic or English page's replies are filled in its own language: the Persian pool
+# under an Arabic reel made IG-Hub refuse it (`persian_on_arabic_page`, bitcalls P-000812)
+PUBLIC_POOL_AR = (
+    "أرسلت لك التفاصيل في الخاص 📩",
+    "تفقّد رسائلك الخاصة، أرسلتها لك ✅",
+    "وصلتك الرسالة في الخاص 🙌",
+    "راجع الخاص، كل شيء هناك 💌",
+    "تم الإرسال! بالتوفيق في تداولك 🚀",
+    "أرسلنا لك الخطة، افتح الخاص 🎁",
+    "الرابط بانتظارك في الخاص 🔗",
+    "تم ✅ تحقّق من رسائلك",
+    "ردّنا وصلك في الخاص 📬 شكراً لمتابعتك",
+    "افتح رسائلك، أرسلنا لك شيئاً مفيداً ✨",
+)
+PUBLIC_POOL_EN = (
+    "Sent it to your DMs 📩",
+    "Check your DMs, it's there ✅",
+    "Just sent it over 🙌",
+    "Look in your inbox, everything's there 💌",
+    "Done! Good luck with your trades 🚀",
+    "It's waiting in your DMs 🎁",
+    "The link is in your DMs 🔗",
+    "Sent ✅ check your messages",
+    "Reply's in your DMs 📬 thanks for following",
+    "Open your DMs, we sent you something useful ✨",
+)
+PERSIAN_ONLY = re.compile(r"[\u067e\u0686\u0698\u06af\u06a9\u06cc]")  # پ چ ژ گ ک ی
+ARABIC_SCRIPT = re.compile(r"[\u0600-\u06ff]")
+LATIN = re.compile(r"[A-Za-z]")
+
+
+def pool_for(*texts: Any) -> tuple[str, ...]:
+    """The warm pool in the language of the rule's own words (its reply, its public lines):
+    Persian letters → Persian; Arabic script without them → Arabic; Latin only → English."""
+    text = " ".join(str(t) for t in texts if t)
+    if PERSIAN_ONLY.search(text):
+        return PUBLIC_POOL
+    if ARABIC_SCRIPT.search(text):
+        return PUBLIC_POOL_AR
+    if LATIN.search(text):
+        return PUBLIC_POOL_EN
+    return PUBLIC_POOL
+
+
 PUBLIC_MIN = 10
 # ⟨1.37⟩ §59.6 a comment.txt (a flow's package) may carry up to 30, in the order they go out
 PUBLIC_MAX = 30
@@ -472,7 +516,8 @@ PUBLIC_MAX = 30
 def with_public(rule: dict[str, Any]) -> dict[str, Any]:
     """The comment rule with its public replies filled up to ten from the pool."""
     own = [str(x) for x in rule.get("public_replies") or [] if str(x).strip()]
-    pool = [x for x in PUBLIC_POOL if x not in own]
+    lang = pool_for(*own) if own else pool_for(rule.get("reply"))
+    pool = [x for x in lang if x not in own]
     return {**rule, "public_replies": (own + pool)[: max(PUBLIC_MIN, len(own))][:10]}
 
 

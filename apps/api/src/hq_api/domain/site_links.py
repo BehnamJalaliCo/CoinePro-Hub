@@ -213,7 +213,7 @@ def fill_pool(own: list[str], first: list[str] | None = None) -> list[str]:
         text = str(line).strip()[:POOL_LINE_MAX]
         if text and text not in out:
             out.append(text)
-    for text in SPB.PUBLIC_POOL:
+    for text in SPB.pool_for(*out) if out else SPB.PUBLIC_POOL:
         if len(out) >= PUBLIC_MIN:
             break
         if text not in out:
