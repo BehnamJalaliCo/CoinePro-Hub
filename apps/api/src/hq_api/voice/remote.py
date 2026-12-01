@@ -94,18 +94,23 @@ async def keys_of(hub: Any, provider: str) -> list[str]:
     path = catalog.load().providers[provider].kv_path
     bao = getattr(hub, "bao", None)
     if path and bao is not None:
-        try:
-            more = (await bao.read_kv(f"{path}-more")).get("secrets") or []
-        except SecretNotFound:
-            more = []
-        except OpenBaoError:
-            log.warning("openbao could not be read for the spare voice keys")
-            more = []
-        for k in more if isinstance(more, list) else []:
-            k = str(k or "").strip()
-            if k and k not in out:
-                out.append(k)
+        # ⟨2026-12-01⟩ `-pool`: the owner's further keys (3 given 12-01), beside the 11-18 spares
+        for suffix in ("-more", "-pool"):
+            try:
+                more = (await bao.read_kv(f"{path}{suffix}")).get("secrets") or []
+            except SecretNotFound:
+                more = []
+            except OpenBaoError:
+                log.warning("openbao could not be read for the spare voice keys", extra={"list": suffix})
+                more = []
+            for k in more if isinstance(more, list) else []:
+                k = str(k or "").strip()
+                if k and k not in out:
+                    out.append(k)
     return out
+
+
+TURN = [0]  # ⟨2026-12-01⟩ the owner: every key in turn («همشون به نوبت استفاده بشوند»)
 
 
 def _mark(key: str) -> str:
@@ -140,6 +145,10 @@ async def run(hub: Any, op: str, args: dict[str, Any]) -> dict[str, Any]:
     now = time.time()
     # a spent key waits for its day to turn; when all are spent, all are asked (a day may turn early)
     fresh = [k for k in keys if SPENT.get(_mark(k), 0.0) <= now] or keys
+    # each call starts at the next key, so the day's requests spread over all of them
+    start = TURN[0] % len(fresh)
+    TURN[0] += 1
+    fresh = fresh[start:] + fresh[:start]
     out: dict[str, Any] = {"outcome": "error", "code": "no_key", "data": None}
     for n, key in enumerate(fresh, 1):
         body: dict[str, Any] = {

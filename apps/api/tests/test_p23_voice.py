@@ -1383,6 +1383,7 @@ async def test_a_spent_key_hands_the_call_to_the_next_spare_key(
 
     monkeypatch.setattr(voice.bao, "read_kv", read_kv)
     monkeypatch.setattr(remote, "SPENT", {})
+    monkeypatch.setattr(remote, "TURN", [0])
     assert await remote.keys_of(hub, "google") == [KEY, spare1, spare2]
 
     spent = {KEY, spare1}
@@ -1429,3 +1430,40 @@ async def test_a_spent_key_hands_the_call_to_the_next_spare_key(
     # Google's day turns at midnight Pacific (08:00Z in November)
     t = datetime(2026, 11, 18, 3, 20, tzinfo=UTC).timestamp()
     assert remote.next_turn(t) == datetime(2026, 11, 18, 8, 0, tzinfo=UTC).timestamp()
+
+
+async def test_every_key_takes_its_turn_and_the_pool_joins_the_spares(
+    hub: Hub, voice: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """⟨2026-12-01⟩ the owner: «همشون به نوبت استفاده بشوند»: `<kv_path>-pool` joins the keys, and
+    each call starts at the next key, so a day's requests spread over all of them."""
+    spare, p1, p2 = "AIza" + "T" * 35, "AQ.Ab8" + "P" * 40, "AQ.Ab8" + "Q" * 40
+    voice.bao.data[PATH] = KEY
+    real_read = voice.bao.read_kv
+
+    async def read_kv(path: str) -> dict[str, Any]:
+        if path == f"{PATH}-more":
+            return {"secrets": [spare]}
+        if path == f"{PATH}-pool":
+            return {"secrets": [p1, spare, p2]}
+        return dict(await real_read(path))
+
+    monkeypatch.setattr(voice.bao, "read_kv", read_kv)
+    monkeypatch.setattr(remote, "SPENT", {})
+    monkeypatch.setattr(remote, "TURN", [0])
+    assert await remote.keys_of(hub, "google") == [KEY, spare, p1, p2]
+
+    class Seen:
+        def __init__(self) -> None:
+            self.keys: list[str] = []
+
+        async def call(self, hub: Any, body: dict[str, Any]) -> dict[str, Any]:
+            self.keys.append(body["key"])
+            return await voice.egress.call(hub, body)
+
+    seen = Seen()
+    remote.OVERRIDE = seen  # type: ignore[assignment]
+    args = {"provider": "google", "model": FLASH, "voice": "Kore", "text": "سلام"}
+    for _ in range(5):
+        assert (await remote.run(hub, "speak", args))["outcome"] == "ok"
+    assert seen.keys == [KEY, spare, p1, p2, KEY]
