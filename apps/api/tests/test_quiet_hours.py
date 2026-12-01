@@ -37,3 +37,11 @@ def test_a_breaking_reel_never_goes_out_in_the_night() -> None:
     got = EV.publish_at(flow, at(23, 0, 25), 100)  # 00:40 Tehran
     assert got.astimezone(T).hour == 8 and got.astimezone(T).minute == 30
     assert EV.publish_at(flow, at(10, 0), 100) == at(11, 40)
+
+
+def test_pages_for_audiences_abroad_are_free_of_the_tehran_night() -> None:
+    """⟨2026-12-01⟩ oneoxxo, bitcalls and makethecalls publish at their audience's hours."""
+    night = at(1, 30)  # 01:30 Tehran
+    assert QH.is_quiet(night) and QH.is_quiet(night, "zarib100x")
+    for page in ("oneoxxo", "@bitcalls", "MakeTheCalls"):
+        assert not QH.is_quiet(night, page)

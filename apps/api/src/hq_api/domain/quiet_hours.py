@@ -13,10 +13,15 @@ TEHRAN = ZoneInfo("Asia/Tehran")
 QUIET_FROM = time(0, 0)  # the night starts at midnight …
 QUIET_TO = time(8, 0)  # … and ends at 08:00 Tehran
 OPEN_AT = time(8, 10)  # the first moment anything may go out (IG-Hub's ±6 min stays after 08:00)
+# ⟨2026-12-01⟩ the owner: «به تایمی که برای تهران قفل کردیم توجه نکن برای این سه پیج». Pages for audiences
+# abroad publish at their audience's best hours (US Eastern, Riyadh), the Tehran night included.
+NIGHT_FREE = frozenset({"oneoxxo", "bitcalls", "makethecalls"})
 
 
-def is_quiet(at: datetime) -> bool:
-    """`at` falls in the night (Tehran)."""
+def is_quiet(at: datetime, account: str | None = None) -> bool:
+    """`at` falls in the night (Tehran); never for a page on NIGHT_FREE."""
+    if account and account.lstrip("@").lower() in NIGHT_FREE:
+        return False
     local = at.astimezone(TEHRAN).time()
     return QUIET_FROM <= local < OPEN_AT
 

@@ -795,7 +795,7 @@ async def _send(
     from hq_api.domain import quiet_hours as QH
 
     asked = scheduled_at or datetime.now(UTC)
-    if QH.is_quiet(asked):
+    if QH.is_quiet(asked, account):
         scheduled_at = QH.out_of_night(asked)
 
     def item(x: dict[str, Any], role: str | None = None) -> dict[str, Any]:
@@ -2288,11 +2288,11 @@ async def _resend(tx: Tx, j: dict[str, Any], now: datetime) -> bool:
     if when is None or when <= now + SOON:
         meta.pop("scheduled_at", None)
         when = now
-    if QH.is_quiet(when):
+    account = str(args.get("account") or "")
+    if QH.is_quiet(when, account):
         meta["scheduled_at"] = QH.out_of_night(when).isoformat()
     s = args.get("session") or {}
     kind = KIND_FA.get(str(args.get("kind")), "پست")
-    account = str(args.get("account") or "")
     try:
         async with tx.conn.begin_nested():
             # a tap, a flow or another follow-up sending the same publication meanwhile: one
