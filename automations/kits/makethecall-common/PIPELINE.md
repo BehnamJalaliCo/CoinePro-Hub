@@ -11,7 +11,7 @@
    (placement `banner` = 16:9, `instagram_story` = 9:16). `tools/fetch_loop.sh <queued.txt> <dir>` fetches each
    picture when its call is done (`NN.png`, or `NN.failed`). Measured: ~2 min a picture, one lane.
 4. **Voices**: `tools/voice_make.py` (inside the api container, items via ITEMS env) → one ogg per line,
-   narrator Orus + the cast voices (CHARACTERS.md). Free-tier keys: ~100 lines/day in all.
+   narrator Orus + the cast voices (CHARACTERS.md). Five billed keys in turn (OpenBao hq/voice/google, -more, -pool): no daily cap reached (113 lines on 12-02).
 5. **Assembly** (Hydrogen): a brief like season1/ep01/brief.md in a workshop folder
    (`/home/studio/mtc-<ep>/` with pics/ and voice/), then
    `sudo -u studio bash -lc 'AGY_ALLOW_HIGH=1 /home/studio/bin/agy-build --detach --model gemini-4-hydrogen-high
@@ -20,5 +20,5 @@
 6. **Review** (Claude): the contact sheet + spot frames; no blur, no cropped faces, captions in sync, HUD
    readable, sound levels. Then the owner sees the video.
 7. **Publish**: IG reel (by hand until IG-Hub is connected), YT short + long via a separate browser profile
-   for the channel (makethecall.tv@gmail.com). Times: New York prime — reels/shorts ~12:15 pm or 7:30 pm ET,
-   longs Thu–Sun ~2 pm ET. Flow hours are stored in Tehran time (+8:30 ET in US winter, +7:30 in US summer).
+   for the channel (makethecall.tv@gmail.com). Times (owner 2026-12-02): EVERYTHING at **21:00 New York** — Shorts/reels daily,
+   long videos too (1–4 a week) = 05:30 Tehran in US winter, 04:30 from US DST (2027-03-14). Flow hours are stored in Tehran time (+8:30 ET in US winter, +7:30 in US summer).
