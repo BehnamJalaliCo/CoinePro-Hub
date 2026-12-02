@@ -62,7 +62,8 @@ def test_the_reviewed_recipes_load_and_keep_to_their_own_hosts() -> None:
     # ⟨2026-12-02⟩ Make The Call (@MakeTheCalls, English): youtube-bj's tasks and hosts on its own
     # Google account and profile, every channel route pinned to its own id, English, never Persian
     mtc, bj = got["youtube-mtc"], got["youtube-bj"]
-    assert set(mtc.tasks) == set(bj.tasks)
+    # (⟨2026-12-02.2⟩ plus the pinned vote question: this account owns its channel, as youtube-web owns DotCoin's)
+    assert set(mtc.tasks) == set(bj.tasks) | {"comment_pin"}
     assert (mtc.hosts, mtc.login_hosts) == (bj.hosts, bj.login_hosts)
     text = (recipes_dir() / "youtube-mtc.yaml").read_text()
     assert "UCx5pvetBrJ9lrs0Z_7_F-kg" in mtc.start_url

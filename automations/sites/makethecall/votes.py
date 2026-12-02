@@ -17,6 +17,9 @@ minutes, user Hub):
      a temporary file then a rename: atomic), keyed by the story key (topic.txt line 1 up to « — »):
        {"<story> · Part n": {"A": "OPEN", "B": "COPS", "a": 12, "b": 7, "video_id": "...", "read_at": "..."}}
      An episode whose comments could not be read keeps its last entry; other keys in the file are kept.
+  ⟨2026-12-02⟩ the LONG stories (youtube.py's uploads of kind `long`, and the hand-made Long 01 of
+     /home/Hub/makethecall/publish/long01/state.json: DEAL / WIRE) are counted the same way into the long kit's
+     /home/studio/kits/makethecall-long/series/votes.json (its Part 2 follows the winning vote).
 
     votes.py             one pass (the timer)
     votes.py --dry-run   read and count, print the file it would write; nothing written
@@ -40,6 +43,10 @@ LOCK = HOME / "makethecall-votes.lock"
 EP01 = Path("/home/Hub/makethecall/publish/ep01_state.json")
 EP01_STORY, EP01_VOTE = "The Wrong Number · Part 1", {"A": "OPEN", "B": "COPS"}
 VOTES = Path("/home/studio/kits/makethecall-episodes/series/votes.json")
+LONG_VOTES = Path("/home/studio/kits/makethecall-long/series/votes.json")
+LONG01 = Path("/home/Hub/makethecall/publish/long01/state.json")
+LONG01_STORY = "LONG 01 «You Bought a $500 Storage Unit. There Was $2 Million Inside.»"
+LONG01_VOTE = {"A": "DEAL", "B": "WIRE"}
 OWN_CHANNEL = "UCx5pvetBrJ9lrs0Z_7_F-kg"
 MAX_PAGES, MAX_AGE_DAYS = 60, 14
 YT_ID = re.compile(r"[A-Za-z0-9_-]{11}")
@@ -75,11 +82,16 @@ def episodes() -> list[dict]:
             continue
         seen.add(vid)
         out.append({"story": str(up["story"]), "A": str(vote["A"]).upper(), "B": str(vote["B"]).upper(),
-                    "video_id": vid, "at": up.get("at")})
+                    "video_id": vid, "at": up.get("at"), "file": LONG_VOTES if up.get("kind") == "long" else VOTES})
     ep1 = load_json(EP01)
     vid = str(ep1.get("video_id") or "")
     if YT_ID.fullmatch(vid) and vid not in seen:
-        out.append({"story": EP01_STORY, **EP01_VOTE, "video_id": vid, "at": ep1.get("at")})
+        out.append({"story": EP01_STORY, **EP01_VOTE, "video_id": vid, "at": ep1.get("at"), "file": VOTES})
+        seen.add(vid)
+    l1 = load_json(LONG01)
+    vid = str(l1.get("video_id") or "")
+    if YT_ID.fullmatch(vid) and vid not in seen:
+        out.append({"story": LONG01_STORY, **LONG01_VOTE, "video_id": vid, "at": l1.get("at"), "file": LONG_VOTES})
     return out
 
 
@@ -184,8 +196,8 @@ def count(comments: list[dict], a: str, b: str) -> dict:
 
 
 # ------------------------------------------------------------------ the kit's file
-def read_votes() -> dict:
-    r = subprocess.run(["sudo", "-n", "cat", str(VOTES)], capture_output=True, timeout=30, check=False)
+def read_votes(path: Path = VOTES) -> dict:
+    r = subprocess.run(["sudo", "-n", "cat", str(path)], capture_output=True, timeout=30, check=False)
     try:
         d = json.loads(r.stdout.decode("utf-8") or "{}") if not r.returncode else {}
     except ValueError:
@@ -193,15 +205,15 @@ def read_votes() -> dict:
     return d if isinstance(d, dict) else {}
 
 
-def write_votes(data: dict) -> None:
+def write_votes(data: dict, path: Path = VOTES) -> None:
     """As the studio user: a temporary file beside it, then a rename (a reader never sees half a file)."""
-    tmp = VOTES.with_name(".votes.json.tmp")
+    tmp = path.with_name(".votes.json.tmp")
     body = (json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n").encode()
     r = subprocess.run(["sudo", "-n", "-u", "studio", "tee", str(tmp)], input=body, stdout=subprocess.DEVNULL,
                        stderr=subprocess.PIPE, timeout=30, check=False)
     if r.returncode:
         raise RuntimeError(f"tee: {r.stderr.decode()[:200]}")
-    r = subprocess.run(["sudo", "-n", "-u", "studio", "mv", "-f", str(tmp), str(VOTES)], capture_output=True,
+    r = subprocess.run(["sudo", "-n", "-u", "studio", "mv", "-f", str(tmp), str(path)], capture_output=True,
                        timeout=30, check=False)
     if r.returncode:
         raise RuntimeError(f"mv: {r.stderr.decode()[:200]}")
@@ -213,7 +225,15 @@ def one_pass(dry: bool) -> int:
         if dry:
             log("no episode with a video id yet: nothing to count")
         return 0
-    data = read_votes()
+    for path in (VOTES, LONG_VOTES):
+        mine = [ep for ep in eps if ep["file"] == path]
+        if mine:
+            count_into(path, mine, dry)
+    return 0
+
+
+def count_into(path: Path, eps: list[dict], dry: bool) -> None:
+    data = read_votes(path)
     before = json.dumps(data, sort_keys=True)
     for ep in eps:
         if too_old(ep.get("at")) and ep["story"] in data:
@@ -230,11 +250,11 @@ def one_pass(dry: bool) -> int:
             log(f"{ep['story']} ({ep['video_id']}): {len(comments)} comments, "
                 f"{ep['A']} {n['a']} / {ep['B']} {n['b']}")
     if dry:
+        print(path)
         print(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True))
-        return 0
+        return
     if json.dumps(data, sort_keys=True) != before:  # (read_at moves on every read: the file says how fresh it is)
-        write_votes(data)
-    return 0
+        write_votes(data, path)
 
 
 def main() -> int:

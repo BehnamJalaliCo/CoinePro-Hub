@@ -1,14 +1,19 @@
 [Unit]
-Description=Make The Call: each queued daily episode (flows makethecall_*), once, at its hour, as a public YouTube Short on @MakeTheCalls with cover.jpg as its thumbnail (browser profile youtube-mtc)
+Description=Make The Call: each queued day of its flows (the daily episode's Short and the long stories, flows makethecall_*), once, at its hour (21:00 New York), on @MakeTheCalls with its thumbnail, then the growth steps (pinned vote question, series playlists, the Shorts' related long video); browser profile youtube-mtc
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
 
 [Service]
-# a user unit (systemctl --user): docker and the network are the system's units, never named here; it runs only
-# while Hub's user manager runs (loginctl Linger=no on 2026-12-02: a Hub session must be open)
+# a SYSTEM unit run as Hub (user units never run here: Hub has no linger)
+User=Hub
+Group=Hub
 Type=oneshot
-# state, lock and the package's working copy in /home/Hub/sites; the reel package in /home/Hub/makethecall/publish
+# state, lock and the package's working copy in /home/Hub/sites; the packages kept in /home/Hub/makethecall/publish
 WorkingDirectory=/home/Hub/sites
 ExecStart=/usr/bin/python3 -I /home/Hub/CoinePro-Hub/automations/sites/makethecall/youtube.py
-TimeoutStartSec=3600
+# (a long story: a 1 GB copy, its loudness check and a 25-minute upload)
+TimeoutStartSec=5400
 Nice=10
 IOSchedulingClass=best-effort
 IOSchedulingPriority=7

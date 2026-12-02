@@ -18,10 +18,12 @@
 #   details      an uploaded video's tags and language (English); `subtitles` its English .srt
 #   thumbnail    its custom thumbnail (a Short gets its reel cover; the channel must be phone-verified)
 #   related / playlist_new / playlist_add: the YouTube growth tasks (automations/sites/youtube)
+#   comment_pin  (2026-12-02.2) the channel's own comment on a video, pinned: the vote question under every upload
+#                (this account owns the channel, so it has the composer; youtube-web's steps)
 # Every task runs behind browser_web.ProxyRelay (intercept: false), as youtube-bj's since 2026-11-21:
 # egress still allows only the hosts below and its byte budget. Driven by host scripts, never by an agent.
 key: youtube-mtc
-version: "2026-12-02.1"
+version: "2026-12-02.2"
 site: studio.youtube.com
 start_url: "https://studio.youtube.com/channel/UCx5pvetBrJ9lrs0Z_7_F-kg"
 hosts:
@@ -365,3 +367,30 @@ tasks:
       - {do: click, selector: "ytcp-button#save:visible, #save:visible", timeout_s: 20}
       - {do: wait, selector: "text=/Changes saved/i", timeout_s: 30}
       - {do: read, selector: "ytcp-video-metadata-playlists"}
+  comment_pin:
+    # ⟨2026-12-02.2⟩ youtube-web's steps (2026-11-30.5): the job's prompt as the channel's own comment under the
+    # video (video_id; the watch page, also for a Short: watch?v= keeps the long player's comment panel), then the
+    # comment's menu -> Pin -> confirm; the job's `style` is the comment's first words, so the menu opened is our
+    # new comment's even under an older pinned one. The answer is that thread.
+    timeout_s: 180
+    intercept: false  # (this profile's rule since 2026-11-21: the relay)
+    steps:
+      - {do: goto, url: "https://www.youtube.com/watch?v={video_id}&hl=en"}
+      - {do: wait, selector: "#below", state: attached, timeout_s: 60}
+      - {do: pause, ms: 4000}
+      - {do: press, selector: "body", key: "End"}
+      - {do: pause, ms: 3000}
+      - {do: wait, selector: "#simplebox-placeholder", timeout_s: 45}
+      - {do: click, selector: "#simplebox-placeholder", timeout_s: 15}
+      - {do: wait, selector: "ytd-commentbox #contenteditable-root", timeout_s: 15}
+      - {do: fill, selector: "ytd-commentbox #contenteditable-root", text: "{prompt}"}
+      - {do: pause, ms: 1000}
+      - {do: click, selector: "ytd-commentbox #submit-button button, ytd-commentbox #submit-button", timeout_s: 15}
+      - {do: pause, ms: 5000}
+      - {do: click, selector: "ytd-comment-thread-renderer:has-text('{style}') #action-menu button", timeout_s: 20}
+      - {do: pause, ms: 1500}
+      - {do: click, selector: "tp-yt-iron-dropdown:visible :is(ytd-menu-navigation-item-renderer, ytd-menu-service-item-renderer, tp-yt-paper-item):has-text('Pin')", timeout_s: 15}
+      - {do: wait, selector: "yt-confirm-dialog-renderer #confirm-button button", timeout_s: 15}
+      - {do: click, selector: "yt-confirm-dialog-renderer #confirm-button button", timeout_s: 15}
+      - {do: pause, ms: 3000}
+      - {do: read, selector: "ytd-comment-thread-renderer:has-text('{style}')", alt: ["ytd-comment-thread-renderer"]}

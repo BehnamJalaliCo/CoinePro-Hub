@@ -1,7 +1,13 @@
 [Unit]
-Description=Make The Call: count the A/B votes in each episode Short's public comments into the kit's series/votes.json
+Description=Make The Call: count the A/B votes in the public comments of each episode Short and each long story into the kits' series/votes.json
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
 
 [Service]
+# a SYSTEM unit run as Hub (user units never run here: Hub has no linger)
+User=Hub
+Group=Hub
 Type=oneshot
 WorkingDirectory=/home/Hub/sites
 ExecStart=/usr/bin/python3 -I /home/Hub/CoinePro-Hub/automations/sites/makethecall/votes.py
