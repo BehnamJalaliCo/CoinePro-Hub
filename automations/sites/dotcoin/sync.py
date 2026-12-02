@@ -44,7 +44,7 @@ import sys
 import tempfile
 import urllib.error
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 WT = Path(os.environ.get("DOTCOIN_CONTENT_WT", "/home/Hub/sites/dotcoin-content"))
@@ -501,12 +501,17 @@ def deploy(state: dict) -> None:
     fp = fingerprint()
     if state.get("deployed") == fp:
         return
+    now = datetime.now(timezone.utc)
+    if str(state.get("deploy_hold_until") or "") > now.isoformat(timespec="seconds"):
+        return  # ⟨2026-12-02⟩ after a failed deploy: a pause, so Cloudflare's auth lockout is never prolonged
     log("deploy …")
     r = run(["bash", str(SITE / "deploy.sh")], cwd=SITE, env=dict(os.environ, DOTCOIN_MEDIA=str(MEDIA)), timeout=1500)
     out = (r.stdout or b"") + (r.stderr or b"")
     if r.returncode:
-        log(f"deploy failed (retry next run): {tail(out, 2)}")
+        state["deploy_hold_until"] = (now + timedelta(minutes=30)).isoformat(timespec="seconds")
+        log(f"deploy failed (retry in 30 min): {tail(out, 2)}")
         return
+    state.pop("deploy_hold_until", None)
     url = re.findall(rb"https://[0-9a-f]{8}\.dotcoin\.pages\.dev", out)
     state["deployed"] = fp
     log(f"deployed {fp[:8]}" + (f" ({url[-1].decode()})" if url else ""))
