@@ -28,6 +28,8 @@ The owner's English animated interactive-story channel. Started 2026-12-01. If a
 | `season1/ep01/` | S1E1 «The Wrong Number» (reel/short): image prompts, Hydrogen brief, voice lines |
 | `long/long01/` | Long 01 «The $500 Storage Unit» (YouTube long, 16:9): script with 113 shots |
 | `tools/` | the hub scripts used (queue ChatGPT pictures, fetch them, voices, refs) |
+| `../makethecall-long/` | the LONG story kit (flow `makethecall_long`, 4 a week): README, engine (direction.json), series/LONGS.md |
+| `../makethecall-episodes/` | the daily Short kit (flow `makethecall_ep`) |
 
 Working folders with the made pictures/voices/renders: `/home/Hub/makethecall/` (hub) and
 `/home/studio/mtc-ep01/`, `/home/studio/mtc-long01/` (workshop). Images/audio/video are gitignored here.
@@ -37,7 +39,9 @@ Working folders with the made pictures/voices/renders: `/home/Hub/makethecall/` 
 - Pictures: ChatGPT (the hub's `gpt` player, the owner's account) first, at its emptiest hours; Gemini Pro
   accounts 4 and 5 coming (owner, by 2026-12-02). Building/assembly: Hydrogen (agy-build). Story, storyboard
   and final review: Claude.
-- Cadence (owner left it to Claude): IG 1 reel/day + YT 1 short/day for the first 2 weeks (new-page rule
+- Cadence (owner 2026-12-02 ~21:30Z): the daily Short + **4 long videos a week** (flow makethecall_long: Sunday,
+  Tuesday, Thursday and Saturday at 21:00 New York = 05:30 Tehran Mon/Wed/Fri/Sun in US winter), all automated.
+- Earlier cadence (owner left it to Claude, superseded): IG 1 reel/day + YT 1 short/day for the first 2 weeks (new-page rule
   after the 11-29 suspensions), long videos 1/week at first, 2/week once the extra picture lanes work; decide
   more from measured numbers.
 - Instagram is not on IG-Hub yet: the owner's Facebook account is locked (checkpoint since 11-29), so the

@@ -49,3 +49,10 @@ font = fail), text out of its box / chip / over other text = fail. Born from Dot
 ChatGPT/Gemini or any step fails, nothing is drawn in its place: the real path is retried, the error reported
 and fixed, then the day is made (late is fine). deliver_check.py refuses a set the gate did not pass or that
 is not ChatGPT's own; the hub refuses a stories day without its ChatGPT pictures (flows.ART_FROM).
+
+makethecall-common + makethecall-episodes + makethecall-long (2026-12-01/02): the owner's English channel Make The Call
+(@MakeTheCalls; «سبک سیوو» motion comics, second person, the comments vote). makethecall-episodes = the daily Short
+(flow makethecall_ep); makethecall-long = four long stories a week (flow makethecall_long, 10–13 min, 16:9, ordered
+~47 h ahead so its ~120 ChatGPT pictures spread over two Tehran days, ≤ 80 a day; engine = Long 01's Hydrogen engine
+made data-driven by direction.json). Everything goes out at 21:00 New York (automations/sites/makethecall/youtube.py).
+Their series/ folders are kept by sync.sh (the sessions write them).

@@ -1,0 +1,60 @@
+# MAKE THE CALL — the LONG engine (16:9 motion comic, 1920×1080 30 fps, delivered 2560×1440)
+
+Built by Hydrogen for Long 01 (2026-12-02, approved look: the daily episode's engine in 16:9) and made data-driven
+on 2026-12-02: every story-specific value lives in `direction.json` (the model: `direction.example.json` = Long 01,
+which reproduces Long 01's `episode_long.json`, music bed and SFX exactly). The code holds no story.
+
+## Inputs (the build folder)
+| file | who makes it |
+|---|---|
+| `script.md` | the director: `### CHAPTER n — TITLE` headings, shots `NNN \| X: line \| PICTURE` (X = the speaker's letter) |
+| `direction.json` | the director: title card, HUD ranges, case files, decisions, vote, FX/shot lists, audio cues |
+| `voice/sNNN_X.ogg` + `voice/items.json` | one voice line per shot, `[{"name": "s001_N", "voice": "Orus", "text": "…"}]` (exact words) |
+| `pics/NNN.png` | one 1672×941 ChatGPT (or, for a whole long, Gemini) still per shot — never a substitute, never missing |
+
+## One-command build (in the build folder; ONE render at a time, nice, frames streamed, the render lock)
+```bash
+PY=/home/studio/kits/prochart-reels/venv-render/bin/python
+ASR=/home/studio/kits/prochart-reels/asr/venv/bin/python
+MODEL=/home/studio/kits/prochart-reels/asr/models/models--Systran--faster-whisper-large-v3/snapshots/edaa852ec7e145841d8ffdb056a99866b5f0a478
+nice -n 10 $ASR -I tools/run_asr.py $MODEL &&                 # build/asr_raw.json (word times of every line)
+nice -n 10 $PY -I prep_assets.py --check-cutouts &&           # assets/stills (≤1.15× Lanczos + unsharp), qc/cut_check
+nice -n 10 $PY -I build_episode.py &&                         # episode_long.json (timeline, captions, cards, HUD, FX)
+nice -n 10 $PY -I build_audio.py &&                           # build/mix.wav (-14 LUFS, TP ≤ -1 dBTP)
+nice -n 10 $ASR -I tools/check_mix_asr.py $MODEL &&           # every line heard in the final mix, in order
+nice -n 10 $PY -I engine.py --render-full --clean             # out/long.mp4, out/long_1440.mp4, out/chapters.txt,
+                                                              # out/thumbnail.jpg, qc/sheet.jpg, qc/scores.json
+```
+A test before the full render: `build_audio.py --max-shot=24` then `engine.py --test=24` → out/test_001_024.mp4 +
+qc/test_sheet.jpg. `engine.py --thumbnail` / `--qc` redo just those.
+
+Long 01 (113 shots, 11.1 min): build_episode under a minute; the render ~180 ms a frame with ONE Playwright worker
+(the S1E1 measure: ≈ 1 hour for 11 minutes of film), then the 1440p encode. Plan 2–3 hours for a full build.
+The host has ~7.6 GB RAM shared with production: never two renders, never more than one worker.
+
+## direction.json (see direction.example.json; shot numbers are the script's NNN)
+- `episode_code`, `title`, `subtitle`, `cold_open_last` (shots 1..n are the flash-forward, HUD hidden; the title card
+  and Chapter 1's card come right after), `title_card {eyebrow, title, subtitle}`, `yt_title_chapter`, `yt_vote_chapter`.
+- `hud`: ranges in order `{"to": n, "cash", "trust", "heat", "clock", "loc"}` (+ `cash_roll_from` on the shot where the
+  counter rolls, `heat_step` to climb per shot, `{"to": n, "visible": false}` for the cold open).
+- `case_files`: `{"after": n, "header": "CASE FILE · …", "body": "<exact true wording>", "dur": 2.7}` (3–5).
+- `decisions`: `{"from", "to", "left_title", "left_sub", "right_title", "right_sub"}` (the red phone rings at `from`);
+  `pause_after`: shots after which a held 1.9 s beat lets the viewer choose.
+- `vote`: `{"from", "left_label", "left_sub", "right_label", "right_sub", "headline", "cta", "sub_tease"}`.
+- Picture life: `shock_shots` (punch-in; `punch_at` moves it: `["shot"|"voice", s]`), `shakes` (`[[from, at, dur,
+  amp]]`), `comic_words`, `parallax_shots` (ONLY clean mattes from qc/cut_check), `neon_shots`, `lamp_shots`,
+  `dust_shots`, `jitter_shots`, `flashback_shots`, `vignette_dark` ranges, `gaps` (seconds before a shot's voice).
+- Ambience: `rain` `{shot: {"rect", "gain"}}` — ONLY on shots whose picture shows rain or a rainy window.
+- `audio`: `speaker_pan` (letter → −1..1), `music` (one style per chapter, index 0 = the cold open: sparse_pulse,
+  groove, stealth, ominous, noir, climax), `ticks` (shot ranges with a clock tick), `footsteps`, `sfx` (`{"shot",
+  "fx", "args", "at", "gain", "pan"}`; fx = a `synth_<fx>` of build_audio.py: rotary_ring, rollup_door, bolt_clack,
+  heavy_door_creak, gavel_slam, paper, kaching, heavy_knock, phone_buzz, pickup_click, footstep, car_pass, whoosh,
+  riser, tick, sting). A sound with no synth: add a `synth_<name>` to the build folder's build_audio.py (never the kit).
+- `thumbnail {pic, title}` (title ≤ 3 words, huge), optional `caption_y` (`{"NNN": y}` to lift captions off a face).
+
+## Audio edit (owner 2026-12-02: «صدا هارو درست و دقیق تدوین بکن»)
+Each line trimmed to its first/last word + 60 ms (build_episode.compute_voice_trim); gaps 0.25–0.6 s, longer only on a
+beat that needs it; never two voices over each other; nothing clipped; ambience only where the picture shows its
+source with 0.6 s fades (no bed under the whole video); the score changes per chapter and is ducked −18 dB under the
+voice; risers into the title, each decision and the vote; an SFX on every on-screen event; the red-phone RING at the
+title, each decision and the end; −14 LUFS integrated, true peak ≤ −1 dBTP. `check_mix_asr.py` must pass.
