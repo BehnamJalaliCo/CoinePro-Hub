@@ -1,0 +1,11 @@
+[Unit]
+Description=Make The Call: upload the daily episode's Short at its hour (every 10 minutes)
+
+[Timer]
+OnBootSec=7min
+OnUnitActiveSec=10min
+AccuracySec=30s
+Unit=makethecall-youtube.service
+
+[Install]
+WantedBy=timers.target

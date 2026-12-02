@@ -1,0 +1,9 @@
+[Unit]
+Description=Make The Call: count the A/B votes in each episode Short's public comments into the kit's series/votes.json
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/Hub/sites
+ExecStart=/usr/bin/python3 -I /home/Hub/CoinePro-Hub/automations/sites/makethecall/votes.py
+TimeoutStartSec=1200
+Nice=10
