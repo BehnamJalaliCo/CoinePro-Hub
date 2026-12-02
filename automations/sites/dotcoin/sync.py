@@ -497,6 +497,16 @@ def fingerprint() -> str:
     return f"{git('rev-parse', 'HEAD')}:{media_print()}"
 
 
+def token_print() -> str:
+    """The Cloudflare token file's fingerprint (size + mtime; never its content)."""
+    f = Path(os.environ.get("DOTCOIN_SECRETS", "/home/Hub/.secrets/dotcoin")) / "cloudflare.token"
+    try:
+        st = f.stat()
+        return f"{st.st_size}:{int(st.st_mtime)}"
+    except OSError:
+        return "missing"
+
+
 def deploy(state: dict) -> None:
     fp = fingerprint()
     if state.get("deployed") == fp:
@@ -504,14 +514,20 @@ def deploy(state: dict) -> None:
     now = datetime.now(timezone.utc)
     if str(state.get("deploy_hold_until") or "") > now.isoformat(timespec="seconds"):
         return  # ⟨2026-12-02⟩ after a failed deploy: a pause, so Cloudflare's auth lockout is never prolonged
+    if state.get("token_refused") and state["token_refused"] == token_print():
+        return  # the Cloudflare token was refused: wait for a new one (the next pass after it changes deploys)
     log("deploy …")
     r = run(["bash", str(SITE / "deploy.sh")], cwd=SITE, env=dict(os.environ, DOTCOIN_MEDIA=str(MEDIA)), timeout=1500)
     out = (r.stdout or b"") + (r.stderr or b"")
     if r.returncode:
         state["deploy_hold_until"] = (now + timedelta(minutes=30)).isoformat(timespec="seconds")
+        if re.search(rb"Authentication error|code: 10000|Invalid API Token|Too many authentication failures", out):
+            state["token_refused"] = token_print()
+            log("Cloudflare refused the token: no deploy until the token file changes")
         log(f"deploy failed (retry in 30 min): {tail(out, 2)}")
         return
     state.pop("deploy_hold_until", None)
+    state.pop("token_refused", None)
     url = re.findall(rb"https://[0-9a-f]{8}\.dotcoin\.pages\.dev", out)
     state["deployed"] = fp
     log(f"deployed {fp[:8]}" + (f" ({url[-1].decode()})" if url else ""))
