@@ -244,6 +244,9 @@ def schedule_of(flow: FL.Flow) -> dict[str, Any]:
     }  # fmt: skip
     if getattr(flow, "rotate", ""):  # ⟨2026-11-26⟩ a new hour every day (FL.hour_index)
         out["rotate"] = flow.rotate
+    # ⟨2026-12-02⟩ placed that many days earlier (FL.build_offset)
+    if getattr(flow, "lead_days", 0):
+        out["lead_days"] = int(flow.lead_days)
     return out
 
 
@@ -914,7 +917,7 @@ async def run_ref_of(tx: Tx, hub: Any, order: str) -> FS.FlowRunRef | None:
 
 def default_day(flow: FL.Flow) -> date:
     """run-now without a day: the day the next post goes out (today for a same-day flow)."""
-    return datetime.now(TZ).date() + timedelta(days=0 if flow.same_day else 1)
+    return datetime.now(TZ).date() + timedelta(days=FL.build_offset(flow))
 
 
 # ================================================================== P2 (39.1) ==
@@ -1229,6 +1232,7 @@ async def create_by_hub(
         channel=channel, stories=tuple(str(h) for h in schedule.get("stories") or ()),
         story=bool(story), story_word=" ".join(story_word.split()), cycle=tuple(cycle),
         rotate=str(schedule.get("rotate") or ""),
+        lead_days=max(0, min(FL.LEAD_DAYS_MAX, int(schedule.get("lead_days") or 0))),
     )  # fmt: skip
     if getattr(draft, "kind", None) != kind:  # (FL.Flow without `kind`: a hub not yet deployed)
         object.__setattr__(draft, "kind", kind)

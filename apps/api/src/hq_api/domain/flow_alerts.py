@@ -284,7 +284,7 @@ async def _clock(
     for f in flows:
         if f.state != "on" or FL.on_event(f):  # (⟨2026-11-18⟩ an event's flow has no build hour)
             continue
-        for day in (today, today + timedelta(days=1)):
+        for day in [today + timedelta(days=k) for k in range(FL.build_offset(f) + 1)]:
             if quiet_since < FL.trigger_of(f, day) <= now:
                 got = await open_alert(tx, f, "clock_missed",
                                        CLOCK_MISSED_FA.format(minutes=fa(minutes)), day=day)  # fmt: skip

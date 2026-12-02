@@ -114,6 +114,19 @@ class Flow:
     # هم بدون ترتیب باشه»: `day_shuffle` = a new hour of `hours` EVERY day, each hour once in every round of
     # len(hours) days, the round's order shuffled (never the same hour two days running); "" = by week
     rotate: str = ""
+    # ⟨2026-12-02⟩ the days BEFORE the usual build day the order is placed (Make The Call's long videos: their
+    # pictures are spread over two Tehran days of the shared ChatGPT seat, so the order comes ~47 hours ahead)
+    lead_days: int = 0
+
+
+LEAD_DAYS_MAX = 3
+
+
+def build_offset(flow: Flow) -> int:
+    """How many days before its publish day a day's order is placed: 0 the same day, 1 the day before (the
+    default), more with `lead_days`."""
+    lead = max(0, min(LEAD_DAYS_MAX, int(getattr(flow, "lead_days", 0) or 0)))
+    return (0 if flow.same_day else 1) + lead
 
 
 # ⟨2026-11-18⟩ the kinds whose day never goes to IG-Hub (the hub's own host publisher takes it)
@@ -337,7 +350,7 @@ def from_row(r: Any) -> Flow:
         ref=str(r["ref"]), state=str(r["state"]), paused_until=r["paused_until"],
         skips=tuple(r["skips"] or ()), days=tuple(int(d) for d in s.get("days") or ALL_DAYS),
         channel=str(r["channel"]), version=int(r["version"]), kind=str(r["kind"] or "reel"),
-        rotate=str(s.get("rotate") or ""),
+        rotate=str(s.get("rotate") or ""), lead_days=int(s.get("lead_days") or 0),
     )  # fmt: skip
 
 
@@ -644,11 +657,34 @@ LONG_NO_SITE_FA = (
 )
 
 
+# ⟨2026-12-02⟩ Make The Call's long stories (4 a week, 21:00 New York)
+MTC_LONG = "makethecall_long"
+
+
 def video_brief(flow: Flow, day: date, at: datetime) -> str:
     """⟨2026-11-17⟩ A long-video day (DotCoin's YouTube): made over several workshop turns from the
     kit; the hub's host uploader (automations/sites/dotcoin/youtube_long.py --due) publishes it on
     YouTube at the hour, once, after its own checks, and puts the article on the site. ⟨2026-11-18⟩
     Another page's (no site): the video alone (LONG_NO_SITE_FA)."""
+    # ⟨2026-12-02⟩ Make The Call: a LONG story (16:9, 10-13 min), the kit says everything
+    if flow.key == MTC_LONG:
+        return (
+            f"{flow.title_fa}، {fa_day(day)} (انتشار خودکار ویدیوی بلند یوتیوب {at_fa(at)} به وقت تهران = "
+            "ساعت ۲۱ نیویورک)\n\n"
+            "این فرمان را اتوماسیون هاب داده است، به دستور مدیر کل. کار خودکار است: از کسی چیزی نپرس، "
+            "order.ask نزن و منتظر تأیید نمان.\n"
+            f"روند، قاعده‌ها و همه‌ی ابزارها در کیت ثابت است: {flow.kit}/README.md. اول همان را بخوان و "
+            "قدم‌به‌قدم انجام بده؛ ساخت دو روز و چند ده نوبت طول میکشد و NOTES.md در هر نوبت جای کار را نگه میدارد. "
+            "در کیت فقط پوشه‌ی series/ را به‌روز کن.\n"
+            "سهم تصویر: این فرمان حدود ۴۷ ساعت پیش از انتشار میرسد تا تصویرها در دو روز تهران پخش شوند؛ "
+            "هر روز تهران حداکثر ۸۰ درخواست تصویر برای این ویدیو و هم‌زمان حداکثر ۲۰ در صف (ابزار pics.py کیت). "
+            "همه‌ی تصویرهای یک ویدیو با یک بازیکن؛ هیچ تصویر جایگزین یا نمای جاافتاده.\n"
+            "تحویل: فقط فایل‌هایی که بند ۱۰ کیت میگوید در out/ (video.mp4 افقی ۱۰ تا ۱۳ دقیقه، آخر از همه)، "
+            "حداکثر تا ساعت ۰۳:۳۰ تهران روز انتشار. ستاد ویدیو را در ساعتش روی کانال یوتیوب Make The Call منتشر "
+            "میکند و این جلسه را میبندد.\n"
+            + NEVER_SILENT_FA
+            + (f"\n\n{flow.note_fa}" if flow.note_fa else "")
+        )
     if flow.account == "makethecalls":  # ⟨2026-12-02⟩ Make The Call: a daily SHORT (9:16), the kit says everything
         return (
             f"{flow.title_fa}، {fa_day(day)} (انتشار خودکار شورت یوتیوب {at_fa(at)} به وقت تهران)\n\n"
@@ -991,10 +1027,10 @@ async def n8n_guard(tx: Tx, key: str, day: date | None, now: datetime | None = N
 
 def trigger_of(flow: Flow, day: date) -> datetime:
     """When the order of the day `day` (the day it goes out) is placed (UTC): its `trigger_at`
-    (Tehran) that day when `same_day`, else the day before."""
+    (Tehran) that day when `same_day`, else the day before (⟨2026-12-02⟩ `lead_days` more before)."""
     tz = ZoneInfo(TEHRAN)
     hh, mm = (int(x) for x in flow.trigger_at.split(":"))
-    on = day if flow.same_day else day - timedelta(days=1)
+    on = day - timedelta(days=build_offset(flow))
     return datetime.combine(on, time(hh, mm), tz).astimezone(UTC)
 
 
@@ -1020,7 +1056,7 @@ async def due_days(tx: Tx, now: datetime) -> list[tuple[Flow, date]]:
         if not flow.ref or flow.state == "off":
             continue
         co = await tx.scalar("SELECT id FROM core.companies WHERE code = :c", c=flow.company)
-        first = today + timedelta(days=0 if flow.same_day else 1)
+        first = today + timedelta(days=build_offset(flow))
         for day in (first - timedelta(days=1), first):
             if trigger_of(flow, day) > now or held_why(flow, day) is not None:
                 continue
@@ -1768,6 +1804,10 @@ VIDEO_READY_OTHER_FA = (
     "ویدیوی بلند امروز ساخته شد و {at} به وقت تهران روی یوتیوب @{account} منتشر میشود. "
     "موضوع: {topic}"
 )
+# ⟨2026-12-02⟩ Make The Call's daily episode is a Short, not a long video
+SHORT_READY_FA = (
+    "شورت امروز ساخته شد و {at} به وقت تهران روی یوتیوب @{account} منتشر میشود. موضوع: {topic}"
+)
 
 
 async def _queue_video(
@@ -1807,7 +1847,11 @@ async def _queue_video(
         level="report",
         title_fa=READY_TITLE_FA.format(title=title)[:300],
         body_fa=(
-            VIDEO_READY_BODY_FA if meta.get("account") == "dotcoin.me" else VIDEO_READY_OTHER_FA
+            VIDEO_READY_BODY_FA
+            if meta.get("account") == "dotcoin.me"
+            else SHORT_READY_FA
+            if meta.get("key") == "makethecall_ep"
+            else VIDEO_READY_OTHER_FA
         ).format(
             at=at_fa(at), topic=(topic[0] if topic else "—"), account=meta.get("account") or ""
         )[:1000],

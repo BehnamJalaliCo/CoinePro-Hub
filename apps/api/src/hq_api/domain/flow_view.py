@@ -157,7 +157,8 @@ LANE = {
 
 def _head(flow: FL.Flow) -> list[FS.FlowStep]:
     at = flow.trigger_at.translate(FA_DIGITS)
-    day = "همان روز" if flow.same_day else "روز بعد"
+    n = FL.build_offset(flow)
+    day = "همان روز" if n == 0 else ("روز بعد" if n == 1 else f"{n} روز بعد")
     if flow.stories:
         when = f"{len(flow.stories)} استوری، از {flow.stories[0]} تا {flow.stories[-1]}"
     else:
@@ -634,7 +635,8 @@ def when_fa(flow: FL.Flow, day: date | None = None) -> str:
         return (f"هر روز {flow.trigger_at} ساخت، {len(flow.stories)} استوری از {flow.stories[0]} "
                 f"تا {flow.stories[-1]}").translate(FA_DIGITS)  # fmt: skip
     hm = flow.hours[FL.hour_index(flow, day)] if day else None
-    when = "امروز" if flow.same_day else "فردا"
+    n = FL.build_offset(flow)
+    when = "امروز" if n == 0 else ("فردا" if n == 1 else f"{n} روز بعد")
     publish = f"، انتشار {when} {hm}" if hm else f"، انتشار {when}"
     return f"هر روز {flow.trigger_at} ساخت{publish}".translate(FA_DIGITS)
 
@@ -677,7 +679,7 @@ async def render(tx: Tx, hub: Any, ref: str) -> FS.FlowAutomation:
     upcoming = []
     for i in range(14):
         day = (trig.astimezone(_tz()) + timedelta(days=i)).date() + timedelta(
-            days=0 if flow.same_day else 1
+            days=FL.build_offset(flow)
         )
         if co["id"] is not None:
             at, _ = await FL.slot_of(tx, flow, day, co["id"])
@@ -686,7 +688,7 @@ async def render(tx: Tx, hub: Any, ref: str) -> FS.FlowAutomation:
     made = await tx.scalar(
         "SELECT min(created_at) FROM work.work WHERE run_meta -> 'flow' ->> 'key' = :k", k=flow.key
     )
-    tomorrow = (trig.astimezone(_tz())).date() + timedelta(days=0 if flow.same_day else 1)
+    tomorrow = (trig.astimezone(_tz())).date() + timedelta(days=FL.build_offset(flow))
     return FS.FlowAutomation(
         ref=ref, kind="flow", company=flow.company, company_fa=co["name_fa"] or "",
         playbook=None, version=None, line=None, title_fa=flow.title_fa,
@@ -716,7 +718,7 @@ async def board_items(tx: Tx, hub: Any, company: str | None) -> list[FS.BoardIte
         day = await day_run(tx, hub, last.ref, with_files=False) if last else None
         _, usd = await _today_cost(tx, flow)
         trig = next_trigger(flow)
-        tomorrow = trig.astimezone(_tz()).date() + timedelta(days=0 if flow.same_day else 1)
+        tomorrow = trig.astimezone(_tz()).date() + timedelta(days=FL.build_offset(flow))
         out.append(FS.BoardItem(
             ref=ref_of(key), kind="n8n", title_fa=flow.title_fa, company=flow.company,
             company_fa=co["name_fa"] or None, when_fa=when_fa(flow, tomorrow),
