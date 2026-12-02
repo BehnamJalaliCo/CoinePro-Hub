@@ -15,7 +15,10 @@ if [[ -f "$src/topics.md" && -f "$src/tools/topic.py" ]] && sudo -n -u studio te
   bank="$(mktemp)"
   sudo -n -u studio cat "$dst/topics.md" > "$bank"
 fi
-tar -C "$src" --exclude=./topics.md.lock ${bank:+--exclude=./topics.md} -cf - . | sudo -n -u studio tar -C "$dst" -xf -
+# ⟨2026-12-02⟩ a kit's series/ folder (makethecall-episodes) is written by the daily sessions: kept once it exists
+keep_series=""
+if [[ -d "$src/series" ]] && sudo -n -u studio test -d "$dst/series"; then keep_series=1; fi
+tar -C "$src" --exclude=./topics.md.lock ${bank:+--exclude=./topics.md} ${keep_series:+--exclude=./series} -cf - . | sudo -n -u studio tar -C "$dst" -xf -
 if [[ -n "$bank" ]]; then
   python3 -I "$src/tools/topic.py" merge "$bank" --file "$src/topics.md" | sudo -n -u studio tee "$dst/topics.md.new" >/dev/null
   sudo -n -u studio mv "$dst/topics.md.new" "$dst/topics.md"

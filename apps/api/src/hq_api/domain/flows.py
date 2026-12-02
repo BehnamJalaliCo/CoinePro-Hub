@@ -649,6 +649,19 @@ def video_brief(flow: Flow, day: date, at: datetime) -> str:
     kit; the hub's host uploader (automations/sites/dotcoin/youtube_long.py --due) publishes it on
     YouTube at the hour, once, after its own checks, and puts the article on the site. ⟨2026-11-18⟩
     Another page's (no site): the video alone (LONG_NO_SITE_FA)."""
+    if flow.account == "makethecalls":  # ⟨2026-12-02⟩ Make The Call: a daily SHORT (9:16), the kit says everything
+        return (
+            f"{flow.title_fa}، {fa_day(day)} (انتشار خودکار شورت یوتیوب {at_fa(at)} به وقت تهران)\n\n"
+            "این فرمان را اتوماسیون هاب داده است، به دستور مدیر کل. کار خودکار است: از کسی چیزی نپرس، "
+            "order.ask نزن و منتظر تأیید نمان.\n"
+            f"روند، قاعده‌ها و همه‌ی ابزارها در کیت ثابت است: {flow.kit}/README.md. اول همان را بخوان و "
+            "قدم‌به‌قدم انجام بده؛ ساخت چند نوبت طول میکشد و NOTES.md در هر نوبت جای کار را نگه میدارد. "
+            "در کیت فقط پوشه‌ی series/ را به‌روز کن.\n"
+            "تحویل: فقط فایل‌هایی که بند ۹ کیت میگوید در out/ (video.mp4 عمودی ۱۰۸۰×۱۹۲۰، ۶۰ تا ۹۰ ثانیه، "
+            "آخر از همه). ستاد شورت را در ساعتش روی کانال یوتیوب Make The Call منتشر میکند و این جلسه را میبندد.\n"
+            + NEVER_SILENT_FA
+            + (f"\n\n{flow.note_fa}" if flow.note_fa else "")
+        )
     if flow.account != "dotcoin.me":
         return (
             f"{flow.title_fa}، {fa_day(day)} (انتشار خودکار روی یوتیوب {at_fa(at)} به وقت تهران)\n\n"

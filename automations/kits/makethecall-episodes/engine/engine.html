@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face {
+  font-family: 'Anton';
+  src: url('file:///home/studio/kits/fonts-pro/Anton-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'BebasNeue';
+  src: url('file:///home/studio/kits/fonts-pro/BebasNeue-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'CaptionRounded';
+  src: url('file:///home/studio/kits/fonts-bj/Estedad-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'CaptionRounded';
+  src: url('file:///home/studio/kits/fonts-bj/Estedad-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'CaptionRounded';
+  src: url('file:///home/studio/kits/fonts-bj/Estedad-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'MonoHUD';
+  src: url('file:///home/studio/kits/fonts-en/JetBrainsMono.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'BodyUI';
+  src: url('file:///home/studio/kits/fonts-en/Inter.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #05070B;
+  font-family: 'BodyUI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+}
+#cv {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+  display: block;
+}
+
+/* ---------- Top Game HUD (safe area y=150, x=60..1020) ---------- */
+#hud-wrap {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  top: 150px;
+  z-index: 34;
+  pointer-events: none;
+  display: none;
+}
+.hud-panel {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr 0.95fr;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 22px;
+  background: rgba(10, 13, 20, 0.82);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.hud-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.hud-lbl {
+  font-family: 'BodyUI', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 1.8px;
+  color: rgba(255, 255, 255, 0.58);
+  text-transform: uppercase;
+}
+.hud-val {
+  font-family: 'MonoHUD', monospace;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  color: #FFFFFF;
+}
+.hud-val.cash-gold {
+  color: #FFC400;
+  text-shadow: 0 0 18px rgba(255, 196, 0, 0.45);
+}
+.hud-val.clock-red {
+  color: #E0262B;
+  text-shadow: 0 0 16px rgba(224, 38, 43, 0.55);
+}
+.hud-bar-bg {
+  width: 100%;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.hud-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+.hud-tag-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+.hud-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #E0262B;
+  color: #FFFFFF;
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 2.2px;
+  padding: 4px 14px 3px 14px;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(224, 38, 43, 0.45);
+}
+.hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+/* ---------- Title Card over Shot 02 ---------- */
+#title-card {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  top: 215px;
+  z-index: 25;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+.tc-eyebrow {
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 6px;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+  margin-bottom: 4px;
+}
+.tc-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 98px;
+  line-height: 0.96;
+  letter-spacing: 2px;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  -webkit-text-stroke: 12px #090B10;
+  paint-order: stroke fill;
+  text-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+}
+.tc-part {
+  margin-top: 10px;
+  font-family: 'Anton', sans-serif;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: 4px;
+  color: #FFC400;
+  -webkit-text-stroke: 9px #090B10;
+  paint-order: stroke fill;
+  text-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Comic Sound Words ---------- */
+#sfx-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+  z-index: 24;
+  pointer-events: none;
+  display: none;
+}
+.comic-sfx {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: 'Anton', sans-serif;
+  font-size: 122px;
+  line-height: 0.95;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: 16px #090B10;
+  paint-order: stroke fill;
+  filter: drop-shadow(8px 10px 0px #090B10) drop-shadow(0 12px 24px rgba(0,0,0,0.6));
+}
+
+/* ---------- Case-File Card (after line 11, 2.2s) ---------- */
+#case-file {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 8, 13, 0.62);
+  pointer-events: none;
+}
+.cf-frame {
+  position: relative;
+  width: 840px;
+  padding: 18px;
+  background: #14171F;
+  border: 2.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.78);
+}
+.cf-paper {
+  position: relative;
+  background:
+    repeating-linear-gradient(0deg, rgba(110, 88, 52, 0.04) 0px, rgba(110, 88, 52, 0.04) 2px, transparent 2px, transparent 34px),
+    radial-gradient(circle at 20% 15%, #FAF3E3 0%, #EFE3C6 65%, #E3D2AE 100%);
+  border: 2px solid #2A241C;
+  border-radius: 6px;
+  padding: 58px 52px 50px 52px;
+  color: #161412;
+}
+.cf-clip {
+  position: absolute;
+  top: -36px;
+  left: 72px;
+  width: 58px;
+  height: 92px;
+  filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.45));
+}
+.cf-stamp {
+  display: inline-block;
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 3px;
+  color: #E0262B;
+  border: 4px solid #E0262B;
+  padding: 4px 18px 2px 18px;
+  border-radius: 4px;
+  transform: rotate(-1.5deg);
+  margin-bottom: 24px;
+}
+.cf-body {
+  font-family: 'MonoHUD', monospace;
+  font-weight: 700;
+  font-size: 38px;
+  line-height: 1.42;
+  color: #1A1816;
+  letter-spacing: -0.4px;
+}
+
+/* ---------- Captions (~y=1320) ---------- */
+#subs {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  top: 1210px;
+  height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  z-index: 22;
+}
+.cap-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: 950px;
+  flex-wrap: wrap;
+}
+.cap-pill.caller {
+  transform: skewX(-9deg);
+}
+.cap-phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #FFC400;
+  border: 4px solid #0A0C10;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55);
+  flex-shrink: 0;
+  transform: skewX(9deg);
+}
+.cap-word {
+  display: inline-block;
+  font-family: 'CaptionRounded', sans-serif;
+  font-weight: 900;
+  font-size: 62px;
+  line-height: 1.22;
+  color: #FFFFFF;
+  -webkit-text-stroke: 10px #0A0C10;
+  paint-order: stroke fill;
+  text-shadow: 0 7px 16px rgba(0, 0, 0, 0.72);
+  transform-origin: center bottom;
+}
+.cap-word.active {
+  color: #FFC400;
+}
+
+/* ---------- Vote Card Overlay (19-21, inside x 60..1020, y 150..1650) ---------- */
+#vote-ui {
+  position: absolute;
+  left: 60px;
+  top: 150px;
+  width: 960px;
+  height: 1500px;
+  z-index: 26;
+  display: none;
+  pointer-events: none;
+}
+.vote-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Anton', sans-serif;
+  font-size: 68px;
+  line-height: 1;
+  letter-spacing: 2.5px;
+  padding: 12px 34px;
+  border-radius: 14px;
+  border: 5px solid #0A0C10;
+  box-shadow: 0 9px 0 #0A0C10, 0 16px 30px rgba(0,0,0,0.72);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.vote-label.top {
+  top: 485px;
+  background: #FFC400;
+  color: #0A0C10;
+}
+.vote-label.bottom {
+  top: 1375px;
+  background: #E0262B;
+  color: #FFFFFF;
+}
+.vote-cta-box {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 620px;
+  background: rgba(10, 12, 18, 0.95);
+  border: 3px solid #FFC400;
+  border-radius: 18px;
+  padding: 16px 26px;
+  text-align: center;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.88);
+}
+.vote-headline {
+  font-family: 'Anton', sans-serif;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: 2px;
+  color: #FFFFFF;
+}
+.vote-cta-pill {
+  display: inline-block;
+  margin-top: 10px;
+  background: #FFC400;
+  color: #0A0C10;
+  font-family: 'CaptionRounded', sans-serif;
+  font-weight: 900;
+  font-size: 32px;
+  padding: 6px 28px;
+  border-radius: 999px;
+}
+.vote-sub {
+  margin-top: 8px;
+  font-family: 'BodyUI', sans-serif;
+  font-weight: 700;
+  font-size: 23px;
+  color: rgba(255, 255, 255, 0.86);
+  letter-spacing: 0.4px;
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+
+  <div id="hud-wrap">
+    <div class="hud-panel" id="hud-panel">
+      <div class="hud-cell">
+        <div class="hud-lbl">CASH</div>
+        <div class="hud-val" id="hud-cash">$0</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-lbl">TRUST</div>
+        <div class="hud-bar-bg"><div class="hud-bar-fill" id="hud-trust-bar" style="width:25%;background:#FFC400;"></div></div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-lbl">HEAT</div>
+        <div class="hud-bar-bg"><div class="hud-bar-fill" id="hud-heat-bar" style="width:0%;background:#E0262B;"></div></div>
+      </div>
+      <div class="hud-cell" style="align-items:flex-end;text-align:right;">
+        <div class="hud-lbl">TIME</div>
+        <div class="hud-val" id="hud-clock">2:13 AM</div>
+      </div>
+    </div>
+    <div class="hud-tag-row">
+      <div class="hud-tag"><span class="hud-dot"></span>APT 4B · NIGHT 1</div>
+    </div>
+  </div>
+
+  <div id="title-card">
+    <div class="tc-eyebrow">MAKE THE CALL</div>
+    <div class="tc-title" id="tc-title">THE WRONG NUMBER</div>
+    <div class="tc-part" id="tc-part">PART 1</div>
+  </div>
+
+  <div id="sfx-word"></div>
+
+  <div id="case-file">
+    <div class="cf-frame" id="cf-frame">
+      <div class="cf-paper">
+        <svg class="cf-clip" viewBox="0 0 60 96" fill="none">
+          <path d="M18 76V22C18 11 26 4 36 4C46 4 54 11 54 22V68C54 78 46 86 36 86C26 86 18 78 18 68V28C18 21 23 16 30 16C37 16 42 21 42 28V66" stroke="#C5CBD6" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M18 76V22C18 11 26 4 36 4C46 4 54 11 54 22V68C54 78 46 86 36 86C26 86 18 78 18 68V28C18 21 23 16 30 16C37 16 42 21 42 28V66" stroke="#5E6673" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="cf-stamp" id="cf-header">CASE FILE · THE HOOK</div>
+        <div class="cf-body" id="cf-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="vote-ui"></div>
+  <div id="subs"></div>
+</div>
+
+<script>
+const EP = {"series": "MAKE THE CALL", "season": 1, "episode": 1, "title": "The Wrong Number", "part": "PART 1", "fps": 30, "width": 1080, "height": 1920, "duration_s": 76.446, "safe_area": {"x0": 60, "x1": 1020, "y0": 150, "y1": 1650}, "colors": {"yellow": "#FFC400", "red": "#E0262B", "white": "#FFFFFF", "ink": "#0A0C10"}, "case_file": {"start": 36.395, "end": 38.595, "header": "CASE FILE · THE HOOK", "body": "A stranger pays you a little first… so you'll trust him with a lot."}, "vote_card": {"start": 65.181, "shot19_start": 65.181, "shot20_start": 67.066, "shot21_start": 68.671, "end": 76.446, "top_pic": "assets/stills/19.jpg", "top_label": "OPEN THE DOOR", "bottom_pic": "assets/stills/20.jpg", "bottom_label": "CALL THE COPS", "headline": "YOU MAKE THE CALL", "cta": "Comment OPEN or COPS", "sub": "Part 2 follows the winning vote"}, "cover": {"pic": "pics/21.png", "eyebrow": "MAKE THE CALL", "title": "THE WRONG NUMBER", "part": "PART 1", "hook": "A phone that isn't plugged in just rang."}, "shots": [{"id": 1, "pic": "01.png", "voice_file": "voice/s01_N.ogg", "speaker": "N", "text": "It's two thirteen A.M. You can't sleep.", "start": 0.0, "end": 4.865, "voice_start": 1.0, "voice_end": 4.665, "camera": {"mode": "push_in", "zoom_from": 1.02, "zoom_to": 1.07, "pan_x": -14, "pan_y": -10, "punch_at": null, "punch_zoom": null, "shakes": [{"at": 0.08, "dur": 0.14, "amp": 10}, {"at": 0.5, "dur": 0.14, "amp": 10}]}, "fx": {"rain": true, "rain_rect": [0, 0, 340, 740], "neon_flicker": true, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.34, "grain": 0.025}, "parallax": false, "hud": {"visible": false}, "comic_words": [], "title_card": null, "words": [{"w": "It's", "s": 1.0, "e": 1.3}, {"w": "two", "s": 1.3, "e": 1.5}, {"w": "thirteen", "s": 1.5, "e": 1.92}, {"w": "A.M.", "s": 1.92, "e": 2.72}, {"w": "You", "s": 2.86, "e": 3.46}, {"w": "can't", "s": 3.46, "e": 3.74}, {"w": "sleep.", "s": 3.74, "e": 4.02}]}, {"id": 2, "pic": "02.png", "voice_file": "voice/s02_N.ogg", "speaker": "N", "text": "Then... the phone rings.", "start": 4.865, "end": 7.235, "voice_start": 4.865, "voice_end": 7.035, "camera": {"mode": "pull_out", "zoom_from": 1.07, "zoom_to": 1.02, "pan_x": 6, "pan_y": 10, "punch_at": null, "punch_zoom": null, "shakes": [{"at": 4.905, "dur": 0.14, "amp": 14}, {"at": 5.305, "dur": 0.14, "amp": 12}]}, "fx": {"rain": true, "rain_rect": [490, 0, 1080, 730], "neon_flicker": false, "dust_motes": false, "phone_jitter": true, "lamp_flicker": false, "flashback": false, "vignette": 0.34, "grain": 0.025}, "parallax": true, "hud": {"visible": false}, "comic_words": [{"text": "RRRING!", "start": 4.905, "end": 5.715, "x": 540, "y": 540, "rot": -9, "color": "#FFFFFF", "accent": "#FFC400"}], "title_card": {"start": 5.445, "end": 7.045, "title": "THE WRONG NUMBER", "part": "PART 1"}, "words": [{"w": "Then...", "s": 4.865, "e": 5.165}, {"w": "the", "s": 5.325, "e": 5.845}, {"w": "phone", "s": 5.845, "e": 6.105}, {"w": "rings.", "s": 6.105, "e": 6.365}]}, {"id": 3, "pic": "03.png", "voice_file": "voice/s03_N.ogg", "speaker": "N", "text": "The red phone you bought at a flea market for five bucks.", "start": 7.235, "end": 10.825, "voice_start": 7.235, "voice_end": 10.625, "camera": {"mode": "push_in", "zoom_from": 1.02, "zoom_to": 1.07, "pan_x": 14, "pan_y": -10, "punch_at": null, "punch_zoom": null, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": true, "phone_jitter": false, "lamp_flicker": false, "flashback": true, "vignette": 0.34, "grain": 0.025}, "parallax": false, "hud": {"visible": false}, "comic_words": [], "title_card": null, "words": [{"w": "The", "s": 7.235, "e": 7.455}, {"w": "red", "s": 7.455, "e": 7.655}, {"w": "phone", "s": 7.655, "e": 7.955}, {"w": "you", "s": 7.955, "e": 8.195}, {"w": "bought", "s": 8.195, "e": 8.395}, {"w": "at", "s": 8.395, "e": 8.535}, {"w": "a", "s": 8.535, "e": 8.655}, {"w": "flea", "s": 8.655, "e": 8.975}, {"w": "market", "s": 8.975, "e": 9.155}, {"w": "for", "s": 9.155, "e": 9.415}, {"w": "five", "s": 9.415, "e": 9.875}, {"w": "bucks.", "s": 9.875, "e": 9.955}]}, {"id": 4, "pic": "04.png", "voice_file": "voice/s04_N.ogg", "speaker": "N", "text": "The one that isn't plugged into anything.", "start": 10.825, "end": 13.23, "voice_start": 10.825, "voice_end": 13.03, "camera": {"mode": "pull_out", "zoom_from": 1.07, "zoom_to": 1.02, "pan_x": -14, "pan_y": 10, "punch_at": null, "punch_zoom": null, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.34, "grain": 0.025}, "parallax": false, "hud": {"visible": false}, "comic_words": [], "title_card": null, "words": [{"w": "The", "s": 10.825, "e": 11.005}, {"w": "one", "s": 11.005, "e": 11.205}, {"w": "that", "s": 11.205, "e": 11.345}, {"w": "isn't", "s": 11.345, "e": 11.645}, {"w": "plugged", "s": 11.645, "e": 11.825}, {"w": "into", "s": 11.825, "e": 12.105}, {"w": "anything.", "s": 12.105, "e": 12.345}]}, {"id": 5, "pic": "05.png", "voice_file": "voice/s05_N.ogg", "speaker": "N", "text": "You pick up.", "start": 13.23, "end": 15.165, "voice_start": 13.23, "voice_end": 14.565, "camera": {"mode": "push_in", "zoom_from": 1.02, "zoom_to": 1.07, "pan_x": 6, "pan_y": -10, "punch_at": null, "punch_zoom": null, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.34, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 0, "trust": 25, "heat": 0, "clock": "2:13 AM"}, "comic_words": [], "title_card": null, "words": [{"w": "You", "s": 13.23, "e": 13.51}, {"w": "pick", "s": 13.51, "e": 13.75}, {"w": "up.", "s": 13.75, "e": 14.11}]}, {"id": 6, "pic": "06.png", "voice_file": "voice/s06_C.ogg", "speaker": "C", "text": "Mister Hale is dead. You have his phone now.", "start": 15.165, "end": 19.04, "voice_start": 15.165, "voice_end": 18.84, "camera": {"mode": "punch_drift", "zoom_from": 1.02, "zoom_to": 1.05, "pan_x": 10, "pan_y": -8, "punch_at": 15.165, "punch_zoom": 1.12, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.34, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 0, "trust": 35, "heat": 0, "clock": "2:13 AM"}, "comic_words": [], "title_card": null, "words": [{"w": "Mister", "s": 15.165, "e": 15.485}, {"w": "Hale", "s": 15.585, "e": 15.925}, {"w": "is", "s": 15.925, "e": 16.165}, {"w": "dead.", "s": 16.165, "e": 16.485}, {"w": "You", "s": 16.965, "e": 17.445}, {"w": "have", "s": 17.445, "e": 17.685}, {"w": "his", "s": 17.685, "e": 17.845}, {"w": "phone", "s": 17.845, "e": 18.065}, {"w": "now.", "s": 18.065, "e": 18.305}]}, {"id": 7, "pic": "07.png", "voice_file": "voice/s07_C.ogg", "speaker": "C", "text": "Under your floor, there's an envelope. Don't open it.", "start": 19.04, "end": 23.185, "voice_start": 19.04, "voice_end": 22.985, "camera": {"mode": "push_in", "zoom_from": 1.02, "zoom_to": 1.07, "pan_x": -14, "pan_y": -10, "punch_at": null, "punch_zoom": null, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.34, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 0, "trust": 48, "heat": 0, "clock": "2:13 AM"}, "comic_words": [], "title_card": null, "words": [{"w": "Under", "s": 19.04, "e": 19.58}, {"w": "your", "s": 19.58, "e": 19.72}, {"w": "floor,", "s": 19.72, "e": 20.08}, {"w": "there's", "s": 20.24, "e": 20.76}, {"w": "an", "s": 20.76, "e": 20.84}, {"w": "envelope.", "s": 20.84, "e": 21.1}, {"w": "Don't", "s": 21.72, "e": 22.16}, {"w": "open", "s": 22.16, "e": 22.26}, {"w": "it.", "s": 22.26, "e": 22.38}]}, {"id": 8, "pic": "08.png", "voice_file": "voice/s08_N.ogg", "speaker": "N", "text": "A thick envelope. And next to it...", "start": 23.185, "end": 26.105, "voice_start": 23.185, "voice_end": 25.905, "camera": {"mode": "pull_out", "zoom_from": 1.07, "zoom_to": 1.02, "pan_x": 6, "pan_y": 10, "punch_at": null, "punch_zoom": null, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": true, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.34, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 0, "trust": 58, "heat": 18, "clock": "2:13 AM"}, "comic_words": [], "title_card": null, "words": [{"w": "A", "s": 23.185, "e": 23.325}, {"w": "thick", "s": 23.325, "e": 23.625}, {"w": "envelope.", "s": 23.625, "e": 24.065}, {"w": "And", "s": 24.405, "e": 24.765}, {"w": "next", "s": 24.765, "e": 25.065}, {"w": "to", "s": 25.065, "e": 25.265}, {"w": "it...", "s": 25.265, "e": 25.465}]}, {"id": 9, "pic": "09.png", "voice_file": "voice/s09_N.ogg", "speaker": "N", "text": "ten thousand dollars. Cash.", "start": 26.105, "end": 28.955, "voice_start": 26.105, "voice_end": 28.755, "camera": {"mode": "punch_drift", "zoom_from": 1.02, "zoom_to": 1.05, "pan_x": -10, "pan_y": -8, "punch_at": 26.105, "punch_zoom": 1.12, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.34, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 10000, "trust": 74, "heat": 30, "clock": "2:13 AM", "cash_roll_from": 0}, "comic_words": [{"text": "KA-CHING!", "start": 26.105, "end": 27.055, "x": 240, "y": 840, "rot": -8, "color": "#FFC400", "accent": "#FFFFFF"}], "title_card": null, "words": [{"w": "ten", "s": 26.105, "e": 26.285}, {"w": "thousand", "s": 26.285, "e": 27.145}, {"w": "dollars.", "s": 27.145, "e": 27.225}, {"w": "Cash.", "s": 27.225, "e": 28.005}]}, {"id": 10, "pic": "10.png", "voice_file": "voice/s10_C.ogg", "speaker": "C", "text": "That's your advance. In ten minutes, a man will knock.", "start": 28.955, "end": 32.915, "voice_start": 28.955, "voice_end": 32.715, "camera": {"mode": "pull_out", "zoom_from": 1.07, "zoom_to": 1.02, "pan_x": -14, "pan_y": 10, "punch_at": null, "punch_zoom": null, "shakes": []}, "fx": {"rain": true, "rain_rect": [0, 0, 750, 640], "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.34, "grain": 0.025}, "parallax": true, "hud": {"visible": true, "cash": 10000, "trust": 80, "heat": 42, "clock": "2:13 AM"}, "comic_words": [], "title_card": null, "words": [{"w": "That's", "s": 28.955, "e": 29.195}, {"w": "your", "s": 29.195, "e": 29.275}, {"w": "advance.", "s": 29.275, "e": 29.575}, {"w": "In", "s": 30.175, "e": 30.575}, {"w": "ten", "s": 30.575, "e": 30.775}, {"w": "minutes,", "s": 30.775, "e": 31.035}, {"w": "a", "s": 31.195, "e": 31.575}, {"w": "man", "s": 31.575, "e": 31.755}, {"w": "will", "s": 31.755, "e": 31.895}, {"w": "knock.", "s": 31.895, "e": 32.095}]}, {"id": 11, "pic": "11.png", "voice_file": "voice/s11_C.ogg", "speaker": "C", "text": "Give him the envelope... and you get a million more.", "start": 32.915, "end": 38.595, "voice_start": 32.915, "voice_end": 36.395, "camera": {"mode": "push_in", "zoom_from": 1.02, "zoom_to": 1.07, "pan_x": 6, "pan_y": -10, "punch_at": null, "punch_zoom": null, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.34, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 10000, "trust": 84, "heat": 52, "clock": "2:13 AM"}, "comic_words": [], "title_card": null, "words": [{"w": "Give", "s": 32.915, "e": 33.115}, {"w": "him", "s": 33.115, "e": 33.275}, {"w": "the", "s": 33.275, "e": 33.355}, {"w": "envelope...", "s": 33.355, "e": 33.695}, {"w": "and", "s": 33.915, "e": 34.555}, {"w": "you", "s": 34.555, "e": 34.715}, {"w": "get", "s": 34.715, "e": 34.935}, {"w": "a", "s": 34.935, "e": 35.075}, {"w": "million", "s": 35.075, "e": 35.475}, {"w": "more.", "s": 35.475, "e": 35.835}]}, {"id": 12, "pic": "12.png", "voice_file": "voice/s12_N.ogg", "speaker": "N", "text": "Ten minutes. A million dollars. Too easy?", "start": 38.595, "end": 41.74, "voice_start": 38.595, "voice_end": 41.74, "camera": {"mode": "pull_out", "zoom_from": 1.07, "zoom_to": 1.02, "pan_x": 14, "pan_y": 10, "punch_at": null, "punch_zoom": null, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": true, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.34, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 10000, "trust": 66, "heat": 62, "clock": "2:13 AM"}, "comic_words": [], "title_card": null, "words": [{"w": "Ten", "s": 38.595, "e": 38.775}, {"w": "minutes.", "s": 38.775, "e": 38.975}, {"w": "A", "s": 39.155, "e": 39.495}, {"w": "million", "s": 39.495, "e": 39.815}, {"w": "dollars.", "s": 39.815, "e": 40.195}, {"w": "Too", "s": 40.515, "e": 41.035}, {"w": "easy?", "s": 41.035, "e": 41.255}]}, {"id": 13, "pic": "13.png", "voice_file": "voice/s13_N.ogg", "speaker": "N", "text": "Two twenty-three.", "start": 41.74, "end": 45.13, "voice_start": 42.94, "voice_end": 44.93, "camera": {"mode": "punch_drift", "zoom_from": 1.02, "zoom_to": 1.05, "pan_x": -10, "pan_y": -8, "punch_at": 42.94, "punch_zoom": 1.12, "shakes": [{"at": 41.82, "dur": 0.14, "amp": 18}, {"at": 42.18, "dur": 0.14, "amp": 18}]}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.48, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 10000, "trust": 45, "heat": 74, "clock": "2:23 AM"}, "comic_words": [{"text": "KNOCK KNOCK", "start": 41.8, "end": 42.89, "x": 540, "y": 720, "rot": -6, "color": "#FFFFFF", "accent": "#E0262B"}], "title_card": null, "words": [{"w": "Two", "s": 42.94, "e": 43.32}, {"w": "twenty-three.", "s": 43.32, "e": 44.04}]}, {"id": 14, "pic": "14.png", "voice_file": "voice/s14_N.ogg", "speaker": "N", "text": "You check the peephole.", "start": 45.13, "end": 47.121, "voice_start": 45.13, "voice_end": 46.921, "camera": {"mode": "pull_out", "zoom_from": 1.07, "zoom_to": 1.02, "pan_x": 6, "pan_y": 10, "punch_at": null, "punch_zoom": null, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.48, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 10000, "trust": 36, "heat": 80, "clock": "2:23 AM"}, "comic_words": [], "title_card": null, "words": [{"w": "You", "s": 45.13, "e": 45.29}, {"w": "check", "s": 45.29, "e": 45.53}, {"w": "the", "s": 45.53, "e": 45.69}, {"w": "peephole.", "s": 45.69, "e": 46.09}]}, {"id": 15, "pic": "15.png", "voice_file": "voice/s15_N.ogg", "speaker": "N", "text": "A man in a soaking wet coat. You can't see his face.", "start": 47.121, "end": 51.181, "voice_start": 47.121, "voice_end": 50.981, "camera": {"mode": "push_in", "zoom_from": 1.02, "zoom_to": 1.07, "pan_x": 14, "pan_y": -10, "punch_at": null, "punch_zoom": null, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": true, "flashback": false, "vignette": 0.48, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 10000, "trust": 28, "heat": 86, "clock": "2:23 AM"}, "comic_words": [], "title_card": null, "words": [{"w": "A", "s": 47.121, "e": 47.261}, {"w": "man", "s": 47.261, "e": 47.481}, {"w": "in", "s": 47.481, "e": 47.641}, {"w": "a", "s": 47.641, "e": 47.721}, {"w": "soaking", "s": 47.721, "e": 48.101}, {"w": "wet", "s": 48.101, "e": 48.401}, {"w": "coat.", "s": 48.401, "e": 48.721}, {"w": "You", "s": 49.181, "e": 49.601}, {"w": "can't", "s": 49.601, "e": 49.841}, {"w": "see", "s": 49.841, "e": 49.981}, {"w": "his", "s": 49.981, "e": 50.121}, {"w": "face.", "s": 50.121, "e": 50.401}]}, {"id": 16, "pic": "16.png", "voice_file": "voice/s16_N.ogg", "speaker": "N", "text": "Then your other phone buzzes.", "start": 51.181, "end": 53.751, "voice_start": 51.181, "voice_end": 53.551, "camera": {"mode": "pull_out", "zoom_from": 1.07, "zoom_to": 1.02, "pan_x": -14, "pan_y": 10, "punch_at": null, "punch_zoom": null, "shakes": [{"at": 52.501, "dur": 0.14, "amp": 13}, {"at": 52.821, "dur": 0.14, "amp": 13}]}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": false, "phone_jitter": true, "lamp_flicker": false, "flashback": false, "vignette": 0.48, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 10000, "trust": 20, "heat": 90, "clock": "2:23 AM"}, "comic_words": [{"text": "BZZT!", "start": 52.501, "end": 53.351, "x": 760, "y": 1000, "rot": 9, "color": "#FFC400", "accent": "#FFFFFF"}], "title_card": null, "words": [{"w": "Then", "s": 51.181, "e": 51.401}, {"w": "your", "s": 51.561, "e": 51.961}, {"w": "other", "s": 51.961, "e": 52.221}, {"w": "phone", "s": 52.221, "e": 52.501}, {"w": "buzzes.", "s": 52.501, "e": 53.081}]}, {"id": 17, "pic": "17.png", "voice_file": "voice/s17_N.ogg", "speaker": "N", "text": "Unknown number. Four words. Don't open the door. Signed... H.", "start": 53.751, "end": 61.311, "voice_start": 53.751, "voice_end": 61.111, "camera": {"mode": "punch_drift", "zoom_from": 1.02, "zoom_to": 1.05, "pan_x": -10, "pan_y": -8, "punch_at": 56.711, "punch_zoom": 1.12, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.48, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 10000, "trust": 12, "heat": 94, "clock": "2:23 AM"}, "comic_words": [], "title_card": null, "words": [{"w": "Unknown", "s": 53.751, "e": 54.171}, {"w": "number.", "s": 54.171, "e": 54.691}, {"w": "Four", "s": 55.131, "e": 55.971}, {"w": "words.", "s": 55.971, "e": 56.571}, {"w": "Don't", "s": 56.711, "e": 57.471}, {"w": "open", "s": 57.471, "e": 57.751}, {"w": "the", "s": 57.751, "e": 57.971}, {"w": "door.", "s": 57.971, "e": 58.391}, {"w": "Signed...", "s": 58.851, "e": 59.691}, {"w": "H.", "s": 59.691, "e": 60.391}]}, {"id": 18, "pic": "18.png", "voice_file": "voice/s18_N.ogg", "speaker": "N", "text": "H. As in... Hale?", "start": 61.311, "end": 65.181, "voice_start": 61.311, "voice_end": 64.381, "camera": {"mode": "punch_drift", "zoom_from": 1.02, "zoom_to": 1.05, "pan_x": 10, "pan_y": -8, "punch_at": 62.611, "punch_zoom": 1.12, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.48, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 10000, "trust": 8, "heat": 96, "clock": "2:23 AM"}, "comic_words": [], "title_card": null, "words": [{"w": "H.", "s": 61.311, "e": 61.631}, {"w": "As", "s": 61.631, "e": 62.251}, {"w": "in...", "s": 62.251, "e": 62.611}, {"w": "Hale?", "s": 62.611, "e": 63.771}]}, {"id": 19, "pic": "19.png", "voice_file": "voice/s19_N.ogg", "speaker": "N", "text": "Open the door...", "start": 65.181, "end": 67.066, "voice_start": 65.181, "voice_end": 66.866, "camera": {"mode": "push_in", "zoom_from": 1.02, "zoom_to": 1.07, "pan_x": -14, "pan_y": -10, "punch_at": null, "punch_zoom": null, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.34, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 10000, "trust": 8, "heat": 96, "clock": "2:23 AM"}, "comic_words": [], "title_card": null, "words": [{"w": "Open", "s": 65.181, "e": 65.581}, {"w": "the", "s": 65.581, "e": 65.801}, {"w": "door...", "s": 65.801, "e": 66.101}]}, {"id": 20, "pic": "20.png", "voice_file": "voice/s20_N.ogg", "speaker": "N", "text": "or call the cops?", "start": 67.066, "end": 68.671, "voice_start": 67.066, "voice_end": 68.471, "camera": {"mode": "pull_out", "zoom_from": 1.07, "zoom_to": 1.02, "pan_x": 6, "pan_y": 10, "punch_at": null, "punch_zoom": null, "shakes": []}, "fx": {"rain": false, "rain_rect": null, "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.34, "grain": 0.025}, "parallax": false, "hud": {"visible": true, "cash": 10000, "trust": 8, "heat": 96, "clock": "2:23 AM"}, "comic_words": [], "title_card": null, "words": [{"w": "or", "s": 67.066, "e": 67.226}, {"w": "call", "s": 67.226, "e": 67.366}, {"w": "the", "s": 67.366, "e": 67.526}, {"w": "cops?", "s": 67.526, "e": 67.826}]}, {"id": 21, "pic": "21.png", "voice_file": "voice/s21_N.ogg", "speaker": "N", "text": "You make the call. Comment OPEN, or COPS. Part two follows the winning vote.", "start": 68.671, "end": 76.446, "voice_start": 68.671, "voice_end": 73.946, "camera": {"mode": "push_in", "zoom_from": 1.02, "zoom_to": 1.07, "pan_x": 14, "pan_y": -10, "punch_at": null, "punch_zoom": null, "shakes": []}, "fx": {"rain": true, "rain_rect": [90, 480, 820, 960], "neon_flicker": false, "dust_motes": false, "phone_jitter": false, "lamp_flicker": false, "flashback": false, "vignette": 0.34, "grain": 0.025}, "parallax": false, "hud": {"visible": false, "cash": 10000, "trust": 8, "heat": 96, "clock": "2:23 AM"}, "comic_words": [], "title_card": null, "words": [{"w": "You", "s": 68.671, "e": 68.891}, {"w": "make", "s": 68.891, "e": 69.111}, {"w": "the", "s": 69.111, "e": 69.251}, {"w": "call.", "s": 69.251, "e": 69.531}, {"w": "Comment", "s": 69.671, "e": 70.151}, {"w": "OPEN,", "s": 70.151, "e": 70.591}, {"w": "or", "s": 70.591, "e": 71.091}, {"w": "COPS.", "s": 71.091, "e": 71.431}, {"w": "Part", "s": 71.631, "e": 72.111}, {"w": "two", "s": 72.111, "e": 72.351}, {"w": "follows", "s": 72.351, "e": 72.711}, {"w": "the", "s": 72.711, "e": 72.951}, {"w": "winning", "s": 72.951, "e": 73.131}, {"w": "vote.", "s": 73.131, "e": 73.391}]}], "caption_chunks": [{"speaker": "N", "start": 0.94, "end": 1.845, "words": [{"w": "It's", "s": 1.0, "e": 1.3}, {"w": "two", "s": 1.3, "e": 1.5}, {"w": "thirteen", "s": 1.5, "e": 1.92}]}, {"speaker": "N", "start": 1.86, "end": 3.385, "words": [{"w": "A.M.", "s": 1.92, "e": 2.72}, {"w": "You", "s": 2.86, "e": 3.46}]}, {"speaker": "N", "start": 3.4, "end": 4.24, "words": [{"w": "can't", "s": 3.46, "e": 3.74}, {"w": "sleep.", "s": 3.74, "e": 4.02}]}, {"speaker": "N", "start": 4.805, "end": 5.77, "words": [{"w": "Then...", "s": 4.865, "e": 5.165}, {"w": "the", "s": 5.325, "e": 5.845}]}, {"speaker": "N", "start": 5.785, "end": 6.585, "words": [{"w": "phone", "s": 5.845, "e": 6.105}, {"w": "rings.", "s": 6.105, "e": 6.365}]}, {"speaker": "N", "start": 7.175, "end": 7.88, "words": [{"w": "The", "s": 7.235, "e": 7.455}, {"w": "red", "s": 7.455, "e": 7.655}, {"w": "phone", "s": 7.655, "e": 7.955}]}, {"speaker": "N", "start": 7.895, "end": 8.46, "words": [{"w": "you", "s": 7.955, "e": 8.195}, {"w": "bought", "s": 8.195, "e": 8.395}, {"w": "at", "s": 8.395, "e": 8.535}]}, {"speaker": "N", "start": 8.475, "end": 9.08, "words": [{"w": "a", "s": 8.535, "e": 8.655}, {"w": "flea", "s": 8.655, "e": 8.975}, {"w": "market", "s": 8.975, "e": 9.155}]}, {"speaker": "N", "start": 9.095, "end": 10.175, "words": [{"w": "for", "s": 9.155, "e": 9.415}, {"w": "five", "s": 9.415, "e": 9.875}, {"w": "bucks.", "s": 9.875, "e": 9.955}]}, {"speaker": "N", "start": 10.765, "end": 11.27, "words": [{"w": "The", "s": 10.825, "e": 11.005}, {"w": "one", "s": 11.005, "e": 11.205}, {"w": "that", "s": 11.205, "e": 11.345}]}, {"speaker": "N", "start": 11.285, "end": 11.75, "words": [{"w": "isn't", "s": 11.345, "e": 11.645}, {"w": "plugged", "s": 11.645, "e": 11.825}]}, {"speaker": "N", "start": 11.765, "end": 12.565, "words": [{"w": "into", "s": 11.825, "e": 12.105}, {"w": "anything.", "s": 12.105, "e": 12.345}]}, {"speaker": "N", "start": 13.17, "end": 14.33, "words": [{"w": "You", "s": 13.23, "e": 13.51}, {"w": "pick", "s": 13.51, "e": 13.75}, {"w": "up.", "s": 13.75, "e": 14.11}]}, {"speaker": "C", "start": 15.105, "end": 16.09, "words": [{"w": "Mister", "s": 15.165, "e": 15.485}, {"w": "Hale", "s": 15.585, "e": 15.925}, {"w": "is", "s": 15.925, "e": 16.165}]}, {"speaker": "C", "start": 16.105, "end": 16.705, "words": [{"w": "dead.", "s": 16.165, "e": 16.485}]}, {"speaker": "C", "start": 16.905, "end": 17.77, "words": [{"w": "You", "s": 16.965, "e": 17.445}, {"w": "have", "s": 17.445, "e": 17.685}, {"w": "his", "s": 17.685, "e": 17.845}]}, {"speaker": "C", "start": 17.785, "end": 18.525, "words": [{"w": "phone", "s": 17.845, "e": 18.065}, {"w": "now.", "s": 18.065, "e": 18.305}]}, {"speaker": "C", "start": 18.98, "end": 20.165, "words": [{"w": "Under", "s": 19.04, "e": 19.58}, {"w": "your", "s": 19.58, "e": 19.72}, {"w": "floor,", "s": 19.72, "e": 20.08}]}, {"speaker": "C", "start": 20.18, "end": 21.32, "words": [{"w": "there's", "s": 20.24, "e": 20.76}, {"w": "an", "s": 20.76, "e": 20.84}, {"w": "envelope.", "s": 20.84, "e": 21.1}]}, {"speaker": "C", "start": 21.66, "end": 22.6, "words": [{"w": "Don't", "s": 21.72, "e": 22.16}, {"w": "open", "s": 22.16, "e": 22.26}, {"w": "it.", "s": 22.26, "e": 22.38}]}, {"speaker": "N", "start": 23.125, "end": 24.285, "words": [{"w": "A", "s": 23.185, "e": 23.325}, {"w": "thick", "s": 23.325, "e": 23.625}, {"w": "envelope.", "s": 23.625, "e": 24.065}]}, {"speaker": "N", "start": 24.345, "end": 24.99, "words": [{"w": "And", "s": 24.405, "e": 24.765}, {"w": "next", "s": 24.765, "e": 25.065}]}, {"speaker": "N", "start": 25.005, "end": 25.685, "words": [{"w": "to", "s": 25.065, "e": 25.265}, {"w": "it...", "s": 25.265, "e": 25.465}]}, {"speaker": "N", "start": 26.045, "end": 27.07, "words": [{"w": "ten", "s": 26.105, "e": 26.285}, {"w": "thousand", "s": 26.285, "e": 27.145}]}, {"speaker": "N", "start": 27.085, "end": 28.225, "words": [{"w": "dollars.", "s": 27.145, "e": 27.225}, {"w": "Cash.", "s": 27.225, "e": 28.005}]}, {"speaker": "C", "start": 28.895, "end": 29.795, "words": [{"w": "That's", "s": 28.955, "e": 29.195}, {"w": "your", "s": 29.195, "e": 29.275}, {"w": "advance.", "s": 29.275, "e": 29.575}]}, {"speaker": "C", "start": 30.115, "end": 31.12, "words": [{"w": "In", "s": 30.175, "e": 30.575}, {"w": "ten", "s": 30.575, "e": 30.775}, {"w": "minutes,", "s": 30.775, "e": 31.035}]}, {"speaker": "C", "start": 31.135, "end": 31.68, "words": [{"w": "a", "s": 31.195, "e": 31.575}, {"w": "man", "s": 31.575, "e": 31.755}]}, {"speaker": "C", "start": 31.695, "end": 32.315, "words": [{"w": "will", "s": 31.755, "e": 31.895}, {"w": "knock.", "s": 31.895, "e": 32.095}]}, {"speaker": "C", "start": 32.855, "end": 33.28, "words": [{"w": "Give", "s": 32.915, "e": 33.115}, {"w": "him", "s": 33.115, "e": 33.275}, {"w": "the", "s": 33.275, "e": 33.355}]}, {"speaker": "C", "start": 33.295, "end": 33.84, "words": [{"w": "envelope...", "s": 33.355, "e": 33.695}]}, {"speaker": "C", "start": 33.855, "end": 34.86, "words": [{"w": "and", "s": 33.915, "e": 34.555}, {"w": "you", "s": 34.555, "e": 34.715}, {"w": "get", "s": 34.715, "e": 34.935}]}, {"speaker": "C", "start": 34.875, "end": 36.055, "words": [{"w": "a", "s": 34.935, "e": 35.075}, {"w": "million", "s": 35.075, "e": 35.475}, {"w": "more.", "s": 35.475, "e": 35.835}]}, {"speaker": "N", "start": 38.535, "end": 39.08, "words": [{"w": "Ten", "s": 38.595, "e": 38.775}, {"w": "minutes.", "s": 38.775, "e": 38.975}]}, {"speaker": "N", "start": 39.095, "end": 40.415, "words": [{"w": "A", "s": 39.155, "e": 39.495}, {"w": "million", "s": 39.495, "e": 39.815}, {"w": "dollars.", "s": 39.815, "e": 40.195}]}, {"speaker": "N", "start": 40.455, "end": 41.475, "words": [{"w": "Too", "s": 40.515, "e": 41.035}, {"w": "easy?", "s": 41.035, "e": 41.255}]}, {"speaker": "N", "start": 42.88, "end": 44.26, "words": [{"w": "Two", "s": 42.94, "e": 43.32}, {"w": "twenty-three.", "s": 43.32, "e": 44.04}]}, {"speaker": "N", "start": 45.07, "end": 45.455, "words": [{"w": "You", "s": 45.13, "e": 45.29}, {"w": "check", "s": 45.29, "e": 45.53}]}, {"speaker": "N", "start": 45.47, "end": 46.31, "words": [{"w": "the", "s": 45.53, "e": 45.69}, {"w": "peephole.", "s": 45.69, "e": 46.09}]}, {"speaker": "N", "start": 47.061, "end": 47.566, "words": [{"w": "A", "s": 47.121, "e": 47.261}, {"w": "man", "s": 47.261, "e": 47.481}, {"w": "in", "s": 47.481, "e": 47.641}]}, {"speaker": "N", "start": 47.581, "end": 48.326, "words": [{"w": "a", "s": 47.641, "e": 47.721}, {"w": "soaking", "s": 47.721, "e": 48.101}, {"w": "wet", "s": 48.101, "e": 48.401}]}, {"speaker": "N", "start": 48.341, "end": 48.941, "words": [{"w": "coat.", "s": 48.401, "e": 48.721}]}, {"speaker": "N", "start": 49.121, "end": 49.906, "words": [{"w": "You", "s": 49.181, "e": 49.601}, {"w": "can't", "s": 49.601, "e": 49.841}, {"w": "see", "s": 49.841, "e": 49.981}]}, {"speaker": "N", "start": 49.921, "end": 50.621, "words": [{"w": "his", "s": 49.981, "e": 50.121}, {"w": "face.", "s": 50.121, "e": 50.401}]}, {"speaker": "N", "start": 51.121, "end": 52.146, "words": [{"w": "Then", "s": 51.181, "e": 51.401}, {"w": "your", "s": 51.561, "e": 51.961}, {"w": "other", "s": 51.961, "e": 52.221}]}, {"speaker": "N", "start": 52.161, "end": 53.301, "words": [{"w": "phone", "s": 52.221, "e": 52.501}, {"w": "buzzes.", "s": 52.501, "e": 53.081}]}, {"speaker": "N", "start": 53.691, "end": 54.911, "words": [{"w": "Unknown", "s": 53.751, "e": 54.171}, {"w": "number.", "s": 54.171, "e": 54.691}]}, {"speaker": "N", "start": 55.071, "end": 56.636, "words": [{"w": "Four", "s": 55.131, "e": 55.971}, {"w": "words.", "s": 55.971, "e": 56.571}]}, {"speaker": "N", "start": 56.651, "end": 57.896, "words": [{"w": "Don't", "s": 56.711, "e": 57.471}, {"w": "open", "s": 57.471, "e": 57.751}, {"w": "the", "s": 57.751, "e": 57.971}]}, {"speaker": "N", "start": 57.911, "end": 60.611, "words": [{"w": "door.", "s": 57.971, "e": 58.391}, {"w": "Signed...", "s": 58.851, "e": 59.691}, {"w": "H.", "s": 59.691, "e": 60.391}]}, {"speaker": "N", "start": 61.251, "end": 62.176, "words": [{"w": "H.", "s": 61.311, "e": 61.631}, {"w": "As", "s": 61.631, "e": 62.251}]}, {"speaker": "N", "start": 62.191, "end": 63.991, "words": [{"w": "in...", "s": 62.251, "e": 62.611}, {"w": "Hale?", "s": 62.611, "e": 63.771}]}, {"speaker": "N", "start": 65.121, "end": 66.321, "words": [{"w": "Open", "s": 65.181, "e": 65.581}, {"w": "the", "s": 65.581, "e": 65.801}, {"w": "door...", "s": 65.801, "e": 66.101}]}, {"speaker": "N", "start": 67.006, "end": 67.291, "words": [{"w": "or", "s": 67.066, "e": 67.226}, {"w": "call", "s": 67.226, "e": 67.366}]}, {"speaker": "N", "start": 67.306, "end": 68.046, "words": [{"w": "the", "s": 67.366, "e": 67.526}, {"w": "cops?", "s": 67.526, "e": 67.826}]}]};
+const INIT_T = null;
+
+const W = 1080, H = 1920;
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+
+const hudWrap = document.getElementById('hud-wrap');
+const hudCashEl = document.getElementById('hud-cash');
+const hudTrustBar = document.getElementById('hud-trust-bar');
+const hudHeatBar = document.getElementById('hud-heat-bar');
+const hudClockEl = document.getElementById('hud-clock');
+const titleCardEl = document.getElementById('title-card');
+const tcTitleEl = document.getElementById('tc-title');
+const tcPartEl = document.getElementById('tc-part');
+const sfxWordEl = document.getElementById('sfx-word');
+const caseFileEl = document.getElementById('case-file');
+const cfFrameEl = document.getElementById('cf-frame');
+const cfHeaderEl = document.getElementById('cf-header');
+const cfBodyEl = document.getElementById('cf-body');
+const voteUiEl = document.getElementById('vote-ui');
+const subsEl = document.getElementById('subs');
+
+const STILLS = {};
+const BGS = {};
+const FGS = {};
+
+function loadImage(src) {
+  return new Promise((res) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => { console.warn('Missing image:', src); res(null); };
+    im.src = src;
+  });
+}
+
+// Pre-render deterministic 256x256 subtle film grain tile
+const grainCv = document.createElement('canvas');
+grainCv.width = 256;
+grainCv.height = 256;
+(() => {
+  const gctx = grainCv.getContext('2d');
+  const imgData = gctx.createImageData(256, 256);
+  let seed = 1337;
+  for (let i = 0; i < imgData.data.length; i += 4) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const v = (seed >>> 24) & 0xFF;
+    imgData.data[i] = v;
+    imgData.data[i + 1] = v;
+    imgData.data[i + 2] = v;
+    imgData.data[i + 3] = 255;
+  }
+  gctx.putImageData(imgData, 0, 0);
+})();
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
+const easeOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+const easeInOut = (t) => { t = clamp(t, 0, 1); return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2; };
+const springOut = (t) => {
+  t = clamp(t, 0, 1);
+  if (t === 0 || t === 1) return t;
+  return Math.pow(2, -9 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI / 3)) + 1;
+};
+
+function clampCam(zoom, dx, dy, rot = 0) {
+  // Never exceed 1.21x canvas scale (1.21 * 1.1483 = 1.389x < 1.40x native)
+  const z = clamp(zoom, 1.00, 1.21);
+  const maxShiftX = Math.max(0, (z - 1.0) * (W * 0.49));
+  const maxShiftY = Math.max(0, (z - 1.0) * (H * 0.49));
+  return {
+    zoom: z,
+    dx: clamp(dx, -maxShiftX, maxShiftX),
+    dy: clamp(dy, -maxShiftY, maxShiftY),
+    rot,
+  };
+}
+
+function drawStillCover(im, cam, filterStr = 'none') {
+  ctx.save();
+  if (filterStr !== 'none') ctx.filter = filterStr;
+  ctx.translate(W / 2 + cam.dx, H / 2 + cam.dy);
+  if (cam.rot) ctx.rotate(cam.rot);
+  ctx.scale(cam.zoom, cam.zoom);
+  ctx.drawImage(im, -W / 2, -H / 2, W, H);
+  ctx.restore();
+}
+
+function computeShotCamera(sh, t) {
+  const dur = Math.max(0.1, sh.end - sh.start);
+  const p = clamp((t - sh.start) / dur, 0, 1);
+  const ep = easeInOut(p);
+  const camCfg = sh.camera || {};
+  let zoom = lerp(camCfg.zoom_from ?? 1.02, camCfg.zoom_to ?? 1.07, ep);
+  let dx = lerp(-(camCfg.pan_x ?? 0) * 0.5, (camCfg.pan_x ?? 0) * 0.5, ep);
+  let dy = lerp(-(camCfg.pan_y ?? 0) * 0.5, (camCfg.pan_y ?? 0) * 0.5, ep);
+  let rot = 0;
+
+  // Hard 4-frame (0.133s) shock punch-in: 1.00 -> 1.12
+  if (camCfg.punch_at !== null && camCfg.punch_at !== undefined && t >= camCfg.punch_at) {
+    const pp = clamp((t - camCfg.punch_at) / 0.133, 0, 1);
+    const pz = easeOut(pp) * ((camCfg.punch_zoom ?? 1.12) - 1.0);
+    zoom = Math.max(zoom, 1.02) + pz * 0.85;
+  }
+
+  // Micro-shakes (2-4 frames)
+  for (const sk of (camCfg.shakes || [])) {
+    if (t >= sk.at && t < sk.at + sk.dur) {
+      const sp = (t - sk.at) / sk.dur;
+      const env = 1 - sp;
+      dx += Math.sin(sp * 58.0) * sk.amp * env;
+      dy += Math.cos(sp * 47.0) * sk.amp * 0.75 * env;
+      rot += Math.sin(sp * 52.0) * 0.006 * env;
+    }
+  }
+  return clampCam(zoom, dx, dy, rot);
+}
+
+// ---------- Living Code-Drawn FX Layers ----------
+
+function drawRain(t, rect) {
+  const [rx, ry, rw, rh] = rect ? [rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1]] : [0, 0, W, H * 0.55];
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(rx, ry, rw, rh);
+  ctx.clip();
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 42; i++) {
+    const seed = i * 97.31;
+    const speed = 780 + (i % 5) * 140;
+    const len = 36 + (i % 4) * 18;
+    const px = rx + ((seed * 17) % Math.max(10, rw));
+    const py = ry + (((t * speed + seed * 13) % (rh + 120)) - 60);
+    ctx.strokeStyle = i % 3 === 0 ? 'rgba(130, 230, 255, 0.24)' : 'rgba(235, 248, 255, 0.18)';
+    ctx.lineWidth = i % 4 === 0 ? 2.2 : 1.4;
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(px - len * 0.16, py + len);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawNeonFlicker(t) {
+  const f1 = Math.sin(t * 23.0) * Math.sin(t * 7.3);
+  const pulse = f1 > 0.45 ? 0.10 : (0.04 + 0.025 * Math.sin(t * 4.2));
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  const g1 = ctx.createRadialGradient(140, 380, 40, 140, 380, 620);
+  g1.addColorStop(0, `rgba(255, 45, 165, ${pulse.toFixed(3)})`);
+  g1.addColorStop(0.55, `rgba(35, 210, 255, ${(pulse * 0.7).toFixed(3)})`);
+  g1.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g1;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+function drawLampFlicker(t) {
+  const flk = 0.05 + 0.055 * Math.max(0, Math.sin(t * 17.5) * Math.cos(t * 29.0));
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  const g = ctx.createRadialGradient(540, 410, 35, 540, 410, 650);
+  g.addColorStop(0, `rgba(255, 200, 100, ${flk.toFixed(3)})`);
+  g.addColorStop(1, 'rgba(255, 160, 50, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+function drawDustMotes(t) {
+  ctx.save();
+  for (let i = 0; i < 24; i++) {
+    const s = i * 53.7;
+    const x = ((s * 29 + Math.sin(t * 0.6 + s) * 38 + t * (8 + (i % 5))) % (W - 80)) + 40;
+    const y = ((s * 41 + Math.cos(t * 0.5 + s) * 28 - t * (10 + (i % 4))) % (H * 0.65) + H * 0.65) % (H * 0.65) + 120;
+    const r = 2.0 + (i % 3) * 1.4;
+    const a = 0.18 + 0.22 * (0.5 + 0.5 * Math.sin(t * 2.4 + s));
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 232, 175, ${a.toFixed(3)})`;
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawPhoneJitterArcs(t, sh) {
+  // Subtle vibrating comic arcs during ring / buzz moments
+  const lt = t - sh.start;
+  let active = false;
+  if (sh.id === 2 && lt < 0.90) active = true;
+  if (sh.id === 16) {
+    for (const sk of (sh.camera?.shakes || [])) {
+      if (t >= sk.at - 0.03 && t <= sk.at + 0.28) active = true;
+    }
+  }
+  if (!active) return;
+  const cx = sh.id === 2 ? 540 : 560;
+  const cy = sh.id === 2 ? 820 : 1260;
+  const rad = sh.id === 2 ? 210 : 280;
+  const pulse = (Math.sin(t * 48) + 1) * 0.5;
+  ctx.save();
+  ctx.strokeStyle = sh.id === 16
+    ? `rgba(110, 230, 255, ${(0.55 + 0.35 * pulse).toFixed(2)})`
+    : `rgba(255, 255, 255, ${(0.45 + 0.35 * pulse).toFixed(2)})`;
+  ctx.lineWidth = 6;
+  ctx.lineCap = 'round';
+  for (const side of [-1, 1]) {
+    for (let k = 0; k < 2; k++) {
+      const r = rad + k * 34 + pulse * 10;
+      const a0 = side > 0 ? -0.42 : Math.PI - 0.42;
+      const a1 = side > 0 ? 0.42 : Math.PI + 0.42;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, a0, a1);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function drawVignetteAndGrain(strength, t) {
+  const vig = ctx.createRadialGradient(W / 2, H * 0.46, 260, W / 2, H * 0.46, 1080);
+  vig.addColorStop(0, 'rgba(0,0,0,0)');
+  vig.addColorStop(1, `rgba(4, 6, 11, ${strength.toFixed(2)})`);
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle 2.5% film grain
+  const f = Math.floor(t * 30);
+  const ox = (f * 73) % 256;
+  const oy = (f * 137) % 256;
+  ctx.save();
+  ctx.globalAlpha = 0.026;
+  ctx.globalCompositeOperation = 'overlay';
+  for (let x = -ox; x < W; x += 256) {
+    for (let y = -oy; y < H; y += 256) {
+      ctx.drawImage(grainCv, x, y);
+    }
+  }
+  ctx.restore();
+}
+
+function drawSplitVoteCanvas(t) {
+  const vc = EP.vote_card;
+  const sh19 = EP.shots[18];
+  const sh20 = EP.shots[19];
+  const topIm = STILLS['19.png'];
+  const botIm = STILLS['20.png'];
+  const splitY = 890;
+
+  // Top half: 19.png ("OPEN THE DOOR") framed so hair/eyes sit cleanly below HUD and above label
+  if (topIm) {
+    const cam19 = computeShotCamera(sh19, Math.min(t, sh19.end));
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, splitY - 4);
+    ctx.clip();
+    ctx.translate(W / 2 + cam19.dx, 440 + cam19.dy);
+    ctx.scale(cam19.zoom, cam19.zoom);
+    ctx.drawImage(topIm, -W / 2, -555, W, H);
+    ctx.restore();
+  }
+
+  // Bottom half: 20.png ("CALL THE COPS") framed so full face sits cleanly above CALL THE COPS badge
+  const showBot = t >= vc.shot20_start;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, splitY + 4, W, H - splitY - 4);
+  ctx.clip();
+  if (showBot && botIm) {
+    const cam20 = computeShotCamera(sh20, Math.min(t, sh20.end));
+    const slide = t < vc.shot20_start + 0.25 ? lerp(320, 0, easeOut((t - vc.shot20_start) / 0.25)) : 0;
+    ctx.translate(W / 2 + cam20.dx, 1380 + cam20.dy + slide);
+    ctx.scale(cam20.zoom, cam20.zoom);
+    ctx.drawImage(botIm, -W / 2, -790, W, H);
+  } else {
+    ctx.fillStyle = '#090C12';
+    ctx.fillRect(0, splitY, W, H - splitY);
+  }
+  ctx.restore();
+
+  // Crisp divider line
+  ctx.fillStyle = '#05070B';
+  ctx.fillRect(0, splitY - 5, W, 10);
+  ctx.fillStyle = '#FFC400';
+  ctx.fillRect(0, splitY - 1.5, W, 3);
+
+  drawVignetteAndGrain(0.32, t);
+}
+
+// ---------- DOM Overlays ----------
+
+function renderHUD(t, sh) {
+  const hud = sh.hud;
+  if (!hud || !hud.visible || t >= EP.vote_card.shot21_start) {
+    hudWrap.style.display = 'none';
+    return;
+  }
+  hudWrap.style.display = 'block';
+  const enterP = sh.id === 5 ? easeOut(clamp((t - sh.start) / 0.28, 0, 1)) : 1;
+  hudWrap.style.opacity = enterP.toFixed(3);
+  hudWrap.style.transform = `translateY(${lerp(-18, 0, enterP).toFixed(1)}px)`;
+
+  // Cash roll-up on line 09
+  let cashVal = hud.cash ?? 0;
+  if (sh.id === 9) {
+    const kaStart = sh.comic_words?.[0]?.start ?? sh.voice_start;
+    const p = clamp((t - kaStart) / 0.75, 0, 1);
+    cashVal = Math.round(easeOut(p) * 10000);
+  }
+  hudCashEl.textContent = '$' + cashVal.toLocaleString('en-US');
+  hudCashEl.className = 'hud-val' + (cashVal > 0 ? ' cash-gold' : '');
+
+  const trust = clamp(hud.trust ?? 0, 0, 100);
+  const heat = clamp(hud.heat ?? 0, 0, 100);
+  hudTrustBar.style.width = trust + '%';
+  hudTrustBar.style.background = trust >= 45 ? '#FFC400' : (trust >= 25 ? '#F59E0B' : '#E0262B');
+
+  hudHeatBar.style.width = heat + '%';
+  const heatPulse = heat >= 75 ? (0.85 + 0.15 * Math.sin(t * 9)) : 1;
+  hudHeatBar.style.opacity = heatPulse.toFixed(2);
+
+  hudClockEl.textContent = hud.clock || '2:13 AM';
+  hudClockEl.className = 'hud-val' + (sh.id >= 13 ? ' clock-red' : '');
+}
+
+function renderTitleCard(t, sh) {
+  const tc = sh.title_card;
+  if (!tc || t < tc.start || t > tc.end) {
+    titleCardEl.style.display = 'none';
+    return;
+  }
+  titleCardEl.style.display = 'flex';
+  const lt = t - tc.start;
+  const dur = tc.end - tc.start;
+  const inP = springOut(clamp(lt / 0.30, 0, 1));
+  const outP = clamp((tc.end - t) / 0.22, 0, 1);
+  tcTitleEl.textContent = tc.title;
+  tcPartEl.textContent = tc.part;
+  titleCardEl.style.opacity = outP.toFixed(3);
+  titleCardEl.style.transform = `scale(${lerp(0.84, 1.0, inP).toFixed(3)})`;
+}
+
+function renderComicWords(t, sh) {
+  const cws = (sh.comic_words || []).filter(c => t >= c.start && t <= c.end);
+  if (!cws.length) {
+    sfxWordEl.style.display = 'none';
+    return;
+  }
+  sfxWordEl.style.display = 'block';
+  sfxWordEl.innerHTML = cws.map(c => {
+    const lt = t - c.start;
+    const pop = springOut(clamp(lt / 0.22, 0, 1));
+    const outA = clamp((c.end - t) / 0.14, 0, 1);
+    const shk = lt < 0.28 ? Math.sin(lt * 75) * 9 * (1 - lt / 0.28) : 0;
+    const sc = lerp(0.55, 1.0, pop);
+    return `<div class="comic-sfx" style="left:${c.x + shk}px;top:${c.y - shk * 0.6}px;color:${c.color};opacity:${outA.toFixed(3)};transform:translate(-50%,-50%) rotate(${c.rot}deg) scale(${sc.toFixed(3)})">${c.text}</div>`;
+  }).join('');
+}
+
+function renderCaseFile(t) {
+  const cf = EP.case_file;
+  if (!cf || t < cf.start || t > cf.end) {
+    caseFileEl.style.display = 'none';
+    return;
+  }
+  caseFileEl.style.display = 'flex';
+  const lt = t - cf.start;
+  const inP = springOut(clamp(lt / 0.30, 0, 1));
+  const outP = clamp((cf.end - t) / 0.20, 0, 1);
+  cfHeaderEl.textContent = cf.header;
+  cfBodyEl.textContent = cf.body;
+  caseFileEl.style.opacity = outP.toFixed(3);
+  cfFrameEl.style.transform = `translateY(${lerp(42, 0, inP).toFixed(1)}px) scale(${lerp(0.92, 1.0, inP).toFixed(3)})`;
+}
+
+function renderVoteOverlay(t) {
+  const vc = EP.vote_card;
+  if (t < vc.start) {
+    voteUiEl.style.display = 'none';
+    return;
+  }
+  voteUiEl.style.display = 'block';
+  let html = '';
+  const p19 = springOut(clamp((t - vc.shot19_start) / 0.28, 0, 1));
+  html += `<div class="vote-label top" style="transform:translateX(-50%) scale(${lerp(0.75, 1, p19).toFixed(3)})">${vc.top_label}</div>`;
+  if (t >= vc.shot20_start) {
+    const p20 = springOut(clamp((t - vc.shot20_start) / 0.28, 0, 1));
+    html += `<div class="vote-label bottom" style="transform:translateX(-50%) scale(${lerp(0.75, 1, p20).toFixed(3)})">${vc.bottom_label}</div>`;
+  }
+  if (t >= vc.shot21_start) {
+    const p21 = springOut(clamp((t - vc.shot21_start) / 0.32, 0, 1));
+    const pulse = 1 + 0.035 * Math.sin((t - vc.shot21_start) * 6.5);
+    html += `
+      <div class="vote-cta-box" style="transform:scale(${lerp(0.86, 1, p21).toFixed(3)})">
+        <div class="vote-headline">${vc.headline}</div>
+        <div class="vote-cta-pill" style="transform:scale(${pulse.toFixed(3)})">${vc.cta}</div>
+        <div class="vote-sub">${vc.sub}</div>
+      </div>`;
+  }
+  voteUiEl.innerHTML = html;
+}
+
+function renderSubs(t) {
+  // Suppress captions during Case-File card & Vote CTA 21
+  if (EP.case_file && t >= EP.case_file.start && t <= EP.case_file.end) {
+    subsEl.innerHTML = '';
+    return;
+  }
+  if (t >= EP.vote_card.shot21_start) {
+    subsEl.innerHTML = '';
+    return;
+  }
+  const ch = EP.caption_chunks.find(c => t >= c.start && t <= c.end);
+  if (!ch) {
+    subsEl.innerHTML = '';
+    return;
+  }
+  // On shot 20 (bottom vote panel), position caption cleanly in the empty band above the split line (y=745..875)
+  if (t >= EP.vote_card.shot20_start) {
+    subsEl.style.top = '745px';
+    subsEl.style.height = '130px';
+  } else {
+    subsEl.style.top = '1210px';
+    subsEl.style.height = '230px';
+  }
+  const phoneSvg = `
+    <span class="cap-phone">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#0A0C10">
+        <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+      </svg>
+    </span>`;
+  const wordsHtml = ch.words.map(w => {
+    const act = t >= w.s && t <= w.e;
+    let sc = 1;
+    if (act) {
+      const p = clamp((t - w.s) / Math.max(0.08, w.e - w.s), 0, 1);
+      sc = lerp(1.12, 1.0, easeOut(p));
+    }
+    return `<span class="cap-word${act ? ' active' : ''}" style="transform:scale(${sc.toFixed(3)})">${w.w}</span>`;
+  }).join('');
+
+  const cls = ch.speaker === 'C' ? 'cap-pill caller' : 'cap-pill';
+  subsEl.innerHTML = `<div class="${cls}">${ch.speaker === 'C' ? phoneSvg : ''}${wordsHtml}</div>`;
+}
+
+function drawFrame(t) {
+  ctx.clearRect(0, 0, W, H);
+  const sh = EP.shots.find(s => t >= s.start && t < s.end) || EP.shots[EP.shots.length - 1];
+
+  if (t >= EP.vote_card.start) {
+    drawSplitVoteCanvas(t);
+  } else {
+    const cam = computeShotCamera(sh, t);
+    const fx = sh.fx || {};
+    const grade = fx.flashback ? 'sepia(0.28) saturate(0.78) contrast(1.05)' : 'none';
+
+    if (sh.parallax && BGS[sh.pic] && FGS[sh.pic]) {
+      drawStillCover(BGS[sh.pic], cam, grade);
+      const pShift = lerp(-8, 8, easeInOut(clamp((t - sh.start) / Math.max(0.1, sh.end - sh.start), 0, 1)));
+      const fgCam = clampCam(cam.zoom + 0.012, cam.dx + pShift, cam.dy - pShift * 0.4, cam.rot);
+      drawStillCover(FGS[sh.pic], fgCam, grade);
+    } else if (STILLS[sh.pic]) {
+      drawStillCover(STILLS[sh.pic], cam, grade);
+    }
+
+    if (fx.rain) drawRain(t, fx.rain_rect);
+    if (fx.neon_flicker) drawNeonFlicker(t);
+    if (fx.lamp_flicker) drawLampFlicker(t);
+    if (fx.dust_motes) drawDustMotes(t);
+    if (fx.phone_jitter) drawPhoneJitterArcs(t, sh);
+
+    // Flashback soft white flash in and out + gentle paper texture
+    if (fx.flashback) {
+      ctx.save();
+      ctx.globalAlpha = 0.08;
+      ctx.fillStyle = '#E8D9B5';
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 0.06;
+      ctx.strokeStyle = 'rgba(120, 95, 55, 0.35)';
+      ctx.lineWidth = 1.5;
+      for (let y = 24; y < H; y += 36) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+      const lt = t - sh.start;
+      const rem = sh.end - t;
+      let wa = 0;
+      if (lt < 0.28) wa = (1 - lt / 0.28) * 0.85;
+      else if (rem < 0.22) wa = (1 - rem / 0.22) * 0.75;
+      if (wa > 0.005) {
+        ctx.fillStyle = `rgba(255, 248, 232, ${wa.toFixed(3)})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+    }
+
+    drawVignetteAndGrain(fx.vignette ?? 0.34, t);
+  }
+
+  renderHUD(t, sh);
+  renderTitleCard(t, sh);
+  renderComicWords(t, sh);
+  renderCaseFile(t);
+  renderVoteOverlay(t);
+  renderSubs(t);
+}
+
+window.frame = function(t) {
+  drawFrame(t);
+};
+
+async function init() {
+  const jobs = [];
+  for (const sh of EP.shots) {
+    const stem = sh.pic.replace(/\.[^.]+$/, '');
+    jobs.push(loadImage(`assets/stills/${stem}.jpg`).then(im => { STILLS[sh.pic] = im; }));
+    if (sh.parallax) {
+      jobs.push(loadImage(`assets/bg/${stem}.jpg`).then(im => { BGS[sh.pic] = im; }));
+      jobs.push(loadImage(`assets/fg/${stem}.png`).then(im => { FGS[sh.pic] = im; }));
+    }
+  }
+  await Promise.all(jobs);
+  await document.fonts.ready;
+  drawFrame(INIT_T ?? 0);
+  window.READY = true;
+}
+init();
+</script>
+</body>
+</html>
