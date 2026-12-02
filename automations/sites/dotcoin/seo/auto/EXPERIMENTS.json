@@ -479,5 +479,46 @@
   "opened": "2026-12-01",
   "judge_on": "2026-12-15",
   "verdict": null
+ },
+ {
+  "id": "exp-2026-12-02-01",
+  "page": "/learn/open-interest/",
+  "query": "اوپن اینترست چیست",
+  "change": "new page (TOPIC_MAP #10) + contextual links in from /learn/margin-trading/, /learn/price-action/, /learn/crypto-signal/",
+  "baseline": {
+   "index": "new",
+   "impressions": 0,
+   "clicks": 0,
+   "position": null
+  },
+  "opened": "2026-12-02",
+  "judge_on": "2026-12-16",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-02-02",
+  "page": "/learn/market-cap/",
+  "query": "(index state)",
+  "change": "contextual links in: /learn/tether/ «ارزش بازار» (was /glossary/#market-cap), /learn/pump-and-dump/ «ارزش بازار کوچک»; 0 content links in before",
+  "baseline": {
+   "index": "not on Google (inspected 2026-12-01)",
+   "impressions": 0
+  },
+  "opened": "2026-12-02",
+  "judge_on": "2026-12-16",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-02-03",
+  "page": "/learn/block-explorer-guide/",
+  "query": "(index state)",
+  "change": "contextual link in, from /learn/usdt-networks/ FAQ «اگر تتر را با شبکه‌ی اشتباه بفرستم» (TxID sentence); 0 content links in before",
+  "baseline": {
+   "index": "not on Google (inspected 2026-12-01)",
+   "impressions": 0
+  },
+  "opened": "2026-12-02",
+  "judge_on": "2026-12-16",
+  "verdict": null
  }
 ]

@@ -276,3 +276,37 @@ the next day's input pack (applied.json); the session copies the outcome here th
   - /learn/cryptocurrency/ «از کجا ادامه بدهم؟», /learn/how-to-buy-crypto/ intro, /learn/bitcoin/ FAQ: +1 link each → /learn/crypto-for-beginners/ (exp-01).
 - **Index requests first:** /learn/crypto-for-beginners/, /learn/mt-gox/, /.
 - **Measure (2026-12-15):** exp-2026-12-01-01…03: crypto-for-beginners indexed and its queries; mt-gox and trust-wallet-guide inspections.
+
+## 2026-12-02 — the daily session (F-0360)
+- **Yesterday (applied.json):** 2026-12-01 (W-001415) done: /learn/crypto-for-beginners/ live, nothing left out, IndexNow 200,
+  sitemap submitted; «Request indexing»: all 4 requested (crypto-for-beginners, cold-wallet, cryptocurrency, how-to-buy-crypto).
+- **Read errors today:** gsc_pages and gsc_inspect /learn/kyc/ timed out (pages.txt not refreshed; kyc inspection stale).
+- **Data (Search Console, 28 days to the 2026-12-01 export):** 36 impressions, 1 click, CTR 2.8%, position 41.8. Daily rows
+  2026-11-22…28 all 0; 2026-11-29: 1 impression (position 10). 7-day queries: only «lbank site:play.google.com» 1 (pos 10).
+  Pages 28d: /exchanges/lbank/ 15 (56.0), usdt-networks 7, 1 click (6.4), ourbit 6 (46.3), weex 3, halving 2 (26), glossary 2,
+  /exchanges/ 2, hash 1 (2). No striking-distance or CTR row; no new queries. Experiments due: 0 (first 2026-12-06).
+  Index: 31 of 54 seen on Google; not on Google includes /, market-cap, crypto-for-beginners, price-action, block-explorer-guide,
+  margin-trading, pump-and-dump, spot-vs-futures. Content links in = 0: market-cap, block-explorer-guide (+ 5 news lessons).
+  Indexing phase.
+- **Health:** build + audit 0 errors / 0 warnings (54 pages, 55 with today's); live_check all ok (pages, /vip/ dated ۹ آذر ۱۴۰۵,
+  /go/vip-*, robots); Lighthouse mobile /exchanges/lbank/, /learn/crypto-for-beginners/, /vip/: performance 96/98/99,
+  accessibility 100, best practices 100, SEO 92 (robots Content-Signal, known §8).
+- **New page:** /learn/open-interest/ «اوپن اینترست چیست؟ معنی Open Interest در ارز دیجیتال و روش خواندن نمودار آن» (TOPIC_MAP #10,
+  P1). Evidence: suggest «اوپن اینترست» --deep 7 (چیه، به چه معناست، به چه چیزی اشاره دارد، اندیکاتور، نمودار، اپن اینترست) +
+  «open interest» 9 (چیست، crypto، chart، btc، indicator). Rejected today: altseason (#8: 0 completions), bitcoin-etf (#9: 3
+  completions, kept for a later day). Top Persian results (wallex, bit24, ramzarz) are 2024 posts framing OI as a price-prediction
+  tool. Ours: CFTC definition, the 4-case open/close table, a worked 4-trade count (volume 25 vs OI 9), OI vs volume vs market cap
+  table, price × OI reading table (as common readings, not rules), TradingView path + aggregated/single and the unit trap (USD OI
+  moves with price), leverage and liquidation cascades, mistakes, 6 FAQ. Funding rate and long/short stay one sentence each
+  (longform #53, #78 reserved). Sources: CFTC Glossary, TradingView Help «Understanding crypto open interest» (CME blocks fetches).
+  Glossary: + open-interest.
+- **Changes (link additions; no `updated:`):**
+  - /learn/margin-trading/ «سطح مارجین و کال مارجین» paragraph: +1 sentence (liquidations drop OI) → /learn/open-interest/ (exp-01).
+  - /learn/price-action/ «حجم معامله‌ها»: +1 sentence → /learn/open-interest/ (exp-01).
+  - /learn/crypto-signal/ «تحلیل تکنیکال» bullet: +1 sentence → /learn/open-interest/ (exp-01).
+  - /learn/tether/ «دامیننس تتر» FAQ: «ارزش بازار» /glossary/#market-cap → /learn/market-cap/ (0 links in, not on Google; exp-02).
+  - /learn/pump-and-dump/ warning-signs list: «ارزش بازار کوچک» → /learn/market-cap/ (exp-02).
+  - /learn/usdt-networks/ FAQ «اگر تتر را با شبکه‌ی اشتباه بفرستم»: +1 sentence (TxID) → /learn/block-explorer-guide/ (0 in; exp-03).
+- **Index requests first:** /learn/open-interest/, /learn/market-cap/, /learn/block-explorer-guide/.
+- **Measure (2026-12-16):** exp-2026-12-02-01…03: open-interest indexed and its queries; market-cap and block-explorer-guide
+  inspections. First judgements fall due 2026-12-06 (exp-2026-11-22-*).

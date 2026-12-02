@@ -581,6 +581,62 @@
    "suggest": "suggest «شروع ارز دیجیتال» FAQ",
    "gsc": null,
    "updated": "2026-12-01"
+  },
+  "اوپن اینترست چیست": {
+   "page": "/learn/open-interest/",
+   "cluster": "open-interest",
+   "suggest": "suggest «اوپن اینترست» --deep (چیه، به چه معناست، به چه چیزی اشاره دارد)",
+   "gsc": null,
+   "updated": "2026-12-02"
+  },
+  "اوپن اینترست به چه معناست": {
+   "page": "/learn/open-interest/",
+   "cluster": "open-interest",
+   "suggest": "suggest «اوپن اینترست» --deep",
+   "gsc": null,
+   "updated": "2026-12-02"
+  },
+  "اوپن اینترست به چه چیزی اشاره دارد": {
+   "page": "/learn/open-interest/",
+   "cluster": "open-interest",
+   "suggest": "suggest «اوپن اینترست» --deep",
+   "gsc": null,
+   "updated": "2026-12-02"
+  },
+  "اندیکاتور اوپن اینترست": {
+   "page": "/learn/open-interest/",
+   "cluster": "open-interest",
+   "suggest": "suggest «اوپن اینترست» --deep",
+   "gsc": null,
+   "updated": "2026-12-02"
+  },
+  "نمودار اوپن اینترست": {
+   "page": "/learn/open-interest/",
+   "cluster": "open-interest",
+   "suggest": "suggest «اوپن اینترست» --deep",
+   "gsc": null,
+   "updated": "2026-12-02"
+  },
+  "اپن اینترست": {
+   "page": "/learn/open-interest/",
+   "cluster": "open-interest",
+   "suggest": "suggest «اوپن اینترست» (spelling variant)",
+   "gsc": null,
+   "updated": "2026-12-02"
+  },
+  "open interest چیست": {
+   "page": "/learn/open-interest/",
+   "cluster": "open-interest",
+   "suggest": "suggest «open interest» (9: چیست، crypto، chart، btc، indicator، (oi))",
+   "gsc": null,
+   "updated": "2026-12-02"
+  },
+  "open interest crypto چیست": {
+   "page": "/learn/open-interest/",
+   "cluster": "open-interest",
+   "suggest": "suggest «open interest چیست»",
+   "gsc": null,
+   "updated": "2026-12-02"
   }
  }
 }
