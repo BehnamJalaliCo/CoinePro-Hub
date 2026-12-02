@@ -87,6 +87,19 @@ Exchange pages: `title` (→ `<title>`), `h1`, `description`, `lead` in content/
   WebSite (`#website`) and Person (`/about/#behnam`) on the home page; CollectionPage + ItemList on
   /learn/ and /exchanges/; Article + FAQPage + BreadcrumbList on lessons; DefinedTermSet on
   /glossary/; WebPage + FAQPage on exchange pages; AboutPage on /about/; none on the 404.
+- **Topic pages (2026-12-02):** `/topics/<pillar>/` exists once the pillar has 3 lessons AND its own
+  intro `content/pages/topic-<pillar>.md` (title, seo_title, description, lead, a short body with links):
+  never a thin list. CollectionPage + ItemList; the lessons' breadcrumb and pillar chip go through it, the
+  home page's path rows and /learn/'s «آموزش‌ها بر اساس موضوع» link to it. The SEO day may edit the intros.
+- **Related lessons:** scored (a link either way, the same pillar, shared query words; news only with a
+  link or shared words), not just the newest of the pillar.
+- **Videos:** the Article points at its VideoObject (`video`), and the sitemap carries a Google video
+  entry per lesson video (the reel's own copy: `content_loc`; a long video's lesson: YouTube `player_loc`).
+- **Pings:** after every deploy sync.py sends IndexNow the pages whose own content changed (`<main>`
+  without the related cards and the newer/older links) and refreshes the reels kit's copies of the
+  brief, plan, glossary and its own `--check` (kit dotcoin-reels `site/`). seo.py gives the day's spare
+  «Request indexing» (after 14:00 Tehran) to pages Google has not indexed: the home page and topic pages
+  first; a URL is asked again only after 14 days.
 - **Also generated:** `sitemap.xml` (indexable pages), `robots.txt` (Disallow /go/), `feed.xml`,
   `site.webmanifest`, `_headers` (security headers, long cache for /assets/, `X-Robots-Tag:
   noindex` on *.pages.dev), `_redirects` (`/go/<exchange>/` → the referral link, 302).
@@ -96,8 +109,8 @@ Exchange pages: `title` (→ `<title>`), `h1`, `description`, `lead` in content/
 ## Hosts
 
 dotcoin.me and www.dotcoin.me are custom domains of the Pages project (proxied CNAMEs to
-dotcoin.pages.dev). www → apex is a Cloudflare Redirect Rule when the token may write zone
-rulesets; until then the page head sends www visitors to the apex (canonical points there too).
+dotcoin.pages.dev). www → apex is a 301 at Cloudflare (checked 2026-12-02); the page head also sends
+www visitors to the apex (canonical points there too).
 
 ## TradeYar's VIP (owner, 2026-11-18: «تبلیغات کانال سیگنال vip»)
 

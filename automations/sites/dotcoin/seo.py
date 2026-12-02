@@ -79,6 +79,8 @@ PREP_BEFORE, PREP_AFTER = timedelta(minutes=150), timedelta(hours=8)
 KEEP_DAYS = 120  # the history the pack carries (the raw data stays on the host)
 INSPECT_MAX = 12  # URL inspections a day (each about 30 s in the browser)
 REQUEST_MAX = 8  # «Request indexing» a day (Google's own cap is about ten)
+REREQUEST_DAYS = 14  # a URL still not indexed may be asked for again after this many days
+BACKLOG_FROM = time(14, 0)  # Tehran: the day's spare requests go to pages Google has not indexed
 OUT_FILES = ("package.zip", "summary.fa.txt", "report.md", "topic.txt", "week.fa.txt")
 TY_API = "https://tradeyar.trade-future.ir/api/v1/public/performance/summary"
 INDEXNOW = "https://api.indexnow.org/indexnow"
@@ -641,12 +643,14 @@ def request_indexing(urls: list[str], state: dict) -> list[dict]:
     """«Request indexing» for the day's first URLs, within the day's cap; stops at the first refusal
     (Google's quota or its «problem submitting»: the rest wait for tomorrow's package)."""
     today = now_utc().date().isoformat()
+    since = (now_utc().date() - timedelta(days=REREQUEST_DAYS)).isoformat()
     done = state["requests"].setdefault(today, [])
     out = []
     for u in urls:
         if len(done) >= REQUEST_MAX:
             break
-        if any(x.get("url") == URL + u and x.get("result") == "requested" for v in state["requests"].values() for x in v):
+        if any(x.get("url") == URL + u and x.get("result") == "requested"
+               for k, v in state["requests"].items() if k > since for x in v):
             continue
         ans = gsc("gsc_request", URL + u, 240)
         text = str(ans.get("text_md") or ans.get("detail") or "")
@@ -660,6 +664,39 @@ def request_indexing(urls: list[str], state: dict) -> list[dict]:
     for k in sorted(state["requests"])[:-30]:
         state["requests"].pop(k, None)
     return out
+
+
+def unindexed_backlog(state: dict) -> list[str]:
+    """⟨2026-12-02⟩ Pages Google has not indexed yet (the newest URL inspection says so, or a topic page
+    never inspected): the home page first, then /learn/ and the topic pages, then the lessons, the
+    ones never asked for first. The day's spare «Request indexing» goes to them."""
+    try:
+        local = re.findall(r"<loc>(https://dotcoin\.me/[^<]*)</loc>", (SITE / "dist" / "sitemap.xml").read_text("utf-8"))
+    except OSError:
+        local = []
+    seen = state["inspected"]
+    asked = {x.get("url"): k for k, v in state["requests"].items() for x in v if x.get("result") == "requested"}
+    urls = [u for u in local if seen.get(u, {}).get("indexed") is False
+            or (u not in seen and (u == URL + "/" or u.startswith(URL + "/topics/")))]
+
+    def rank(u: str) -> tuple:
+        path = u[len(URL):]
+        return (0 if path == "/" else 1 if path == "/learn/" or path.startswith("/topics/") else 2, asked.get(u, ""), path)
+
+    return [u[len(URL):] for u in sorted(urls, key=rank)]
+
+
+def request_backlog(state: dict) -> None:
+    """Once a day, after the day's package had its turn: the requests left go to the backlog."""
+    today = now_utc().date().isoformat()
+    if state.get("backlog_day") == today or datetime.now(TZ).time() < BACKLOG_FROM:
+        return
+    state["backlog_day"] = today
+    if len(state["requests"].get(today, [])) >= REQUEST_MAX:
+        return
+    rows = request_indexing(unindexed_backlog(state), state)
+    if rows:
+        log("backlog requests: " + ", ".join(f"{x['url'][len(URL):]} {x['result']}" for x in rows))
 
 
 def apply_run(ref: str, row: dict, state: dict) -> None:
@@ -731,7 +768,15 @@ def apply_run(ref: str, row: dict, state: dict) -> None:
     changed = [u for u in urls_of(applied) if u not in new_urls]
     live = {u: live_ok(u) for u in new_urls}
     run_s.update(live=live, deployed=all(live.values()) if live else r.returncode == 0)
-    run_s["indexnow"] = indexnow(new_urls + changed + ["/vip/"] if vip_changed else new_urls + changed)
+    # ⟨2026-12-02⟩ the site sync pings IndexNow after its deploy (sync.py ping_changed): only what it did not send
+    ping = new_urls + changed + (["/vip/"] if vip_changed else [])
+    try:
+        sent = json.loads(Y.SYNC_STATE.read_text("utf-8")).get("indexnow") or {}
+    except (OSError, ValueError, AttributeError):
+        sent = {}
+    fresh = str(sent.get("at") or "") >= (now_utc() - timedelta(hours=1)).isoformat(timespec="seconds")
+    left = [u for u in ping if not (fresh and (URL + u) in {URL + x for x in sent.get("urls") or []})]
+    run_s["indexnow"] = indexnow(left) if left else "sent by the site sync"
     sm = gsc("gsc_sitemap", "sitemap.xml", 120)
     run_s["sitemap"] = "submitted" if sm.get("ok") else Y.why(sm)[:200]
     first = [u for u in (man.get("index_first") or []) if u in new_urls + changed]
@@ -753,7 +798,8 @@ def due_pass(force_day: date | None = None) -> int:
         except BlockingIOError:
             return 0
         state = load_state()
-        for flow in flows():
+        fl = flows()
+        for flow in fl:
             if str(flow.get("state")) == "off":
                 continue
             day = force_day or next_day(flow, now_utc())
@@ -775,6 +821,12 @@ def due_pass(force_day: date | None = None) -> int:
             except (RuntimeError, OSError, subprocess.TimeoutExpired, ValueError) as e:
                 state["runs"].setdefault(ref, {})["why"] = f"error: {str(e)[:300]}"
                 log(f"{ref}: error {str(e)[:300]}")
+            save_state(state)
+        if any(str(f.get("state")) != "off" for f in fl):
+            try:
+                request_backlog(state)
+            except (RuntimeError, OSError, subprocess.TimeoutExpired, ValueError) as e:
+                log(f"backlog requests: error {str(e)[:200]}")
             save_state(state)
     return 0
 

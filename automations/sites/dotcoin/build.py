@@ -281,6 +281,7 @@ def load_articles() -> list[dict]:
         )
         m["minutes"] = read_minutes(m["words"])
         m["url"] = f"/learn/{m['slug']}/"
+        m["links_out"] = set(re.findall(r'href="/learn/([a-z0-9-]+)/', body_html))
         m["media"] = load_media(m["slug"])
         if not m.get("reel") and m["media"].get("reel"):
             m["reel"] = m["media"]["reel"]
@@ -602,7 +603,8 @@ def render(path: str, meta: dict, main: str, *, kind: str, ld: list[dict], og: d
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(isolate_html(page), "utf-8")
     if meta.get("noindex") != "true":
-        PAGES.append({"loc": canonical, "lastmod": meta.get("lastmod") or meta.get("updated") or LATEST})
+        PAGES.append({"loc": canonical, "lastmod": meta.get("lastmod") or meta.get("updated") or LATEST,
+                      "videos": meta.get("videos") or []})
 
 
 # ---------------------------------------------------------------- shared pieces
@@ -789,6 +791,106 @@ def vip_cta(slug: str) -> str:
 
 
 # ---------------------------------------------------------------- pages
+# ---------------------------------------------------------------- topics and related lessons
+# ⟨2026-12-02⟩ SEO: one indexable hub page per pillar (/topics/<pillar>/) once the pillar has
+# TOPIC_MIN lessons AND its own hand-written intro (content/pages/topic-<pillar>.md): never a thin
+# list page. Lessons, /learn/ and the home page link to it; the lesson's breadcrumb goes through it.
+TOPIC_MIN = 3
+TOPICS: dict[str, list[dict]] = {}  # set in main(): pillar -> its lessons, newest first
+
+
+def topic_url(p: str) -> str:
+    return f"/topics/{p}/"
+
+
+def find_topics(arts: list[dict]) -> dict[str, list[dict]]:
+    out = {}
+    for p in PILLARS:
+        lessons = [a for a in arts if a["pillar"] == p]
+        if len(lessons) >= TOPIC_MIN and (CONTENT / "pages" / f"topic-{p}.md").is_file():
+            out[p] = lessons
+    return out
+
+
+def topic_link(p: str, cls: str = "chip") -> str:
+    """The pillar's chip: a link to its topic page when that page exists."""
+    if p in TOPICS:
+        return f'<a class="{cls}" href="{topic_url(p)}">{esc(PILLARS.get(p, p))}</a>'
+    return f'<span class="{cls}">{esc(PILLARS.get(p, p))}</span>'
+
+
+_STOP = set("""چیست چه چی چطور چگونه یعنی در و از به با را که این آن یک برای تا یا هم فرق تفاوت آموزش ارز دیجیتال
+کریپتو رمزارز کامل ساده زبان معنی های ها می است بین کار روش راهنمای صفر what is the of""".split())
+
+
+def _tokens(a: dict) -> set[str]:
+    text = " ".join([str(a.get("keyword") or ""), " ".join(a.get("keywords") or []) if isinstance(a.get("keywords"), list)
+                     else str(a.get("keywords") or ""), a["title"], str(a.get("en") or "")])
+    words = re.findall(r"[\w\u200c]+", text.lower().replace("\u200c", ""))
+    return {w for w in words if len(w) > 1 and w not in _STOP}
+
+
+def related_of(a: dict, arts: list[dict], n: int = 3) -> list[dict]:
+    """The lessons closest to `a`: linked either way, the same pillar, shared query words; a news
+    article joins a lesson only on a real link or shared words. Ties: the newer first."""
+    mine = _tokens(a)
+    scored = []
+    for b in arts:
+        if b["slug"] == a["slug"]:
+            continue
+        linked = b["slug"] in a["links_out"] or a["slug"] in b["links_out"]
+        shared = len(mine & _tokens(b))
+        score = 4 * linked + 2 * (b["pillar"] == a["pillar"]) + min(shared, 3)
+        if (b["pillar"] == "news") != (a["pillar"] == "news") and not (linked or shared):
+            score -= 3
+        scored.append((-score, -b["date_obj"].toordinal(), b["slug"], b))
+    return [x[3] for x in sorted(scored, key=lambda x: x[:3])[:n]]
+
+
+def topics_nav(current: str = "") -> str:
+    if not TOPICS:
+        return ""
+    return "".join(
+        f'<a class="fchip{" is-on" if p == current else ""}" href="{topic_url(p)}"{" aria-current=page" if p == current else ""}>'
+        f'{esc(PILLARS.get(p, p))} <i>{fa(len(ls))}</i></a>' for p, ls in TOPICS.items())
+
+
+def page_topic(p: str, lessons: list[dict], arts: list[dict]) -> None:
+    meta, body = load_page(f"topic-{p}")
+    name = PILLARS.get(p, p)
+    crumbs = [("/", "خانه"), ("/learn/", "آموزش‌ها"), (topic_url(p), name)]
+    body_html, _ = markdown(body, h2_numbers=False)
+    cards = "".join(lesson_card(a, i) for i, a in enumerate(lessons))
+    en = SITE["pillars_en"].get(p, p.upper())
+    nav = (f'<nav class="filters ld" style="--d:4" aria-label="موضوع‌های آموزش">'
+           f'<a class="fchip" href="/learn/">همه <i>{fa(len(arts))}</i></a>{topics_nav(p)}</nav>')
+    main = page_hero(meta, en, crumbs, nav) + f"""
+<section class="sec sec-tight" aria-label="درباره‌ی این موضوع"><div class="wrap"><div class="prose topic-intro">{body_html}</div></div></section>
+<section class="sec sec-tight" aria-labelledby="all-t"><div class="wrap">
+  {sec_head("—", en, f'<span id="all-t">همه‌ی درس‌های {esc(name)}</span>', f'<a class="lnk sec-more" href="/learn/">همه‌ی درس‌ها {ARROW}</a>')}
+  <div class="cards cards-learn">{cards}</div>
+</div></section>
+{follow_block("topic-" + p)}"""
+    newest = max((a.get("updated") or a["date_obj"].isoformat()) for a in lessons)
+    meta = {**meta, "lastmod": meta.get("updated") or newest}
+    ld = [org_ld(), crumbs_ld(crumbs), {"@type": "CollectionPage", "@id": URL + topic_url(p) + "#page", "url": URL + topic_url(p),
+          "name": meta["title"], "description": meta["description"], "inLanguage": "fa", "isPartOf": {"@id": SITE_ID},
+          "about": {"@type": "Thing", "name": name},
+          "mainEntity": {"@type": "ItemList", "itemListElement": [
+              {"@type": "ListItem", "position": i + 1, "url": URL + a["url"], "name": a["title"]} for i, a in enumerate(lessons)]}}]
+    render(topic_url(p), meta, main, kind="topic", ld=ld, og={"key": f"topic-{p}", "en": en, "kicker": name},
+           body_class="p-learn p-topic", lessons=arts)
+
+
+def pillar_rows_html(arts: list[dict]) -> str:
+    """The paths as rows: each a link to its topic page (or its filter on /learn/ before it has one)."""
+    return "".join(
+        f'<a class="pl-row rv" style="--i:{k}" href="{topic_url(p) if p in TOPICS else "/learn/#" + p}"><span class="pl-n">{two(k + 1)}</span><span class="pl-fa">{esc(name)}</span>'
+        f'<span class="pl-en" dir="ltr">{esc(SITE["pillars_en"].get(p, p.upper()))}</span><span class="pl-c">'
+        + (f"{fa(c)} درس" if (c := sum(1 for a in arts if a["pillar"] == p)) else "به‌زودی")
+        + f"</span>{ARROW}</a>" for k, (p, name) in enumerate(PILLARS.items()))
+
+
 def page_home(arts, xs, terms):
     meta, _ = load_page("home")
     today = next((a for a in arts if a["slug"] == SITE.get("today")), arts[0])
@@ -802,11 +904,7 @@ def page_home(arts, xs, terms):
         + f'</h3><p class="st-p">{esc(s.strip())}</p></div></div>'
         for i, (t, s) in enumerate(today["steps"]))
     bars = "".join(f'<button class="st-bar{" is-on" if i == 0 else ""}" type="button" aria-label="گام {fa(i + 1)}" data-go="{i}"><i></i></button>' for i in range(n_steps))
-    pillar_rows = "".join(
-        f'<a class="pl-row rv" style="--i:{k}" href="/learn/#{p}"><span class="pl-n">{two(k + 1)}</span><span class="pl-fa">{esc(name)}</span>'
-        f'<span class="pl-en" dir="ltr">{esc(SITE["pillars_en"].get(p, p.upper()))}</span><span class="pl-c">'
-        + (f"{fa(c)} درس" if (c := sum(1 for a in arts if a["pillar"] == p)) else "به‌زودی")
-        + f"</span>{ARROW}</a>" for k, (p, name) in enumerate(PILLARS.items()))
+    pillar_rows = pillar_rows_html(arts)
     pick = ["blockchain", "hash", "seed-phrase", "stablecoin", "halving", "gas-fee", "cold-wallet", "defi"]
     teaser = ([t for s in pick for t in terms if t["slug"] == s] + terms)[:8]
     marquee_words = " · ".join(t["en"].upper() for t in terms[:16])
@@ -943,12 +1041,17 @@ def page_learn(arts):
   {sec_head("—", "START HERE", '<span id="path-t">مسیر یادگیری از صفر</span>', "", "اگر تازه شروع کرده‌ای، درس‌ها را به همین ترتیب بخوان.")}
   <ol class="path prose">{path_li}</ol>
 </div></section>""" if path_li else "")
+    paths_sec = (f"""<section class="sec sec-pillars" aria-labelledby="pl-t"><div class="wrap">
+  {sec_head("—", "TOPICS", '<span id="pl-t">آموزش‌ها بر اساس موضوع</span>', "", "هر موضوع صفحه‌ی خودش را دارد: معرفی کوتاه و همه‌ی درس‌هایش، به ترتیب.")}
+  <div class="pl-list">{pillar_rows_html(arts)}</div>
+</div></section>""" if TOPICS else "")
     main = page_hero(meta, "LEARN", crumbs, f'<div class="filters ld" style="--d:4" role="group" aria-label="دسته‌بندی درس‌ها">{chips}</div>') + f"""
 <section class="sec sec-tight" aria-labelledby="all-t"><div class="wrap">
   <h2 id="all-t" class="sr">همه‌ی درس‌ها</h2>
   <div class="cards cards-learn" data-filter-scope>{cards}</div>
   <p class="empty" hidden>درس این مسیر به‌زودی می‌آید؛ موضوع‌هایش را پایین‌تر ببین.</p>
 </div></section>
+{paths_sec}
 {path_sec}
 <section class="sec sec-up" aria-labelledby="up-t"><div class="wrap">
   {sec_head("—", "COMING NEXT", '<span id="up-t">درس‌های در راه</span>', "", "موضوع‌هایی که به‌زودی هم ویدیو و هم درس نوشتاری‌شان منتشر می‌شود.")}
@@ -963,13 +1066,12 @@ def page_learn(arts):
 
 
 def page_article(a, arts):
-    crumbs = [("/", "خانه"), ("/learn/", "آموزش‌ها"), (a["url"], a["title"])]
+    crumbs = ([("/", "خانه"), ("/learn/", "آموزش‌ها")] + ([(topic_url(a["pillar"]), PILLARS.get(a["pillar"], ""))]
+              if a["pillar"] in TOPICS else []) + [(a["url"], a["title"])])
     toc_items = a["toc"] + ([{"level": 2, "text": "پرسش‌های پرتکرار", "id": "faq"}] if a["faqs"] else [])
     toc = "".join(f'<li><a href="#{t["id"]}"><i>{two(k + 1)}</i><span>{esc(t["text"])}</span></a></li>' for k, t in enumerate(toc_items))
     summary = "".join(f"<li>{inline(s)}</li>" for s in a["summary"])
-    same = [b for b in arts if b["slug"] != a["slug"] and b["pillar"] == a["pillar"]]
-    other = [b for b in arts if b["slug"] != a["slug"] and b["pillar"] != a["pillar"]]
-    related = (same + other)[:3]
+    related = related_of(a, arts)
     rel_html = "".join(lesson_card(b, i) for i, b in enumerate(related))
     idx = arts.index(a)
     answer = (f'<section class="sum ans" aria-labelledby="ans-t"><h2 id="ans-t">پاسخ کوتاه</h2><p>{inline(a["answer"])}</p></section>'
@@ -1013,7 +1115,7 @@ def page_article(a, arts):
   <div class="wrap hero-art-grid">
     <div class="hero-art-copy">
       {crumbs_html(crumbs)}
-      <div class="art-meta ld" style="--d:1">{pillar_chip(a['pillar'])}<span>{fa(a['minutes'])} دقیقه مطالعه</span></div>
+      <div class="art-meta ld" style="--d:1">{topic_link(a['pillar'])}<span>{fa(a['minutes'])} دقیقه مطالعه</span></div>
       <h1 id="h1" class="h-art" itemprop="headline"><span class="ln"><span style="--d:2">{esc(a['title'])}</span></span></h1>
       <p class="hero-lead ld" style="--d:4">{esc(a.get('lead', ''))}</p>
       <div class="byline ld" style="--d:5"><img src="/assets/img/logo-96.webp{V}" width="44" height="44" alt="">
@@ -1039,7 +1141,7 @@ def page_article(a, arts):
 </div>
 </article>
 <section class="sec sec-rel" aria-labelledby="rel-t"><div class="wrap">
-  {sec_head("—", "RELATED", '<span id="rel-t">درس‌های مرتبط</span>', f'<a class="lnk sec-more" href="/learn/">همه‌ی درس‌ها {ARROW}</a>')}
+  {sec_head("—", "RELATED", '<span id="rel-t">درس‌های مرتبط</span>', (f'<a class="lnk sec-more" href="{topic_url(a["pillar"])}">همه‌ی درس‌های {esc(PILLARS.get(a["pillar"], ""))} {ARROW}</a>' if a["pillar"] in TOPICS else f'<a class="lnk sec-more" href="/learn/">همه‌ی درس‌ها {ARROW}</a>'))}
   <div class="cards cards-3">{rel_html}</div>
 </div></section>
 {follow_block(a['slug'])}"""
@@ -1059,18 +1161,26 @@ def page_article(a, arts):
         "wordCount": a["words"], "isPartOf": {"@id": SITE_ID}}]
     if a["faqs"]:
         ld.append(faq_ld(a["faqs"]))
+    videos = []
     if md.get("video"):
+        videos.append({"thumb": URL + md["poster"], "content": URL + md["video"], "dur": md.get("duration"),
+                       "date": md.get("upload") or a["date_obj"].isoformat()})
+        ld[3]["video"] = {"@id": URL + a["url"] + "#video"}
         ld.append({k: v for k, v in {
             "@type": "VideoObject", "@id": URL + a["url"] + "#video", "name": a["title"], "description": a["description"],
             "thumbnailUrl": [URL + md["poster"]], "uploadDate": md.get("upload") or a["date_obj"].isoformat(),
             "contentUrl": URL + md["video"], "duration": md.get("duration"), "inLanguage": "fa"}.items() if v})
     if yt_id and not md.get("video"):  # a long video's own lesson: its YouTube video (a reel lesson has its own copy)
+        videos.append({"thumb": f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg", "player": f"https://www.youtube.com/embed/{yt_id}",
+                       "dur": a.get("duration"), "date": a["date_obj"].isoformat()})
+        ld[3]["video"] = {"@id": URL + a["url"] + "#youtube"}
         ld.append({k: v for k, v in {
             "@type": "VideoObject", "@id": URL + a["url"] + "#youtube", "name": a["title"], "description": a["description"],
             "thumbnailUrl": [f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg"], "uploadDate": a["date_obj"].isoformat(),
             "embedUrl": f"https://www.youtube.com/embed/{yt_id}", "url": f"https://www.youtube.com/watch?v={yt_id}",
             "duration": a.get("duration") if re.fullmatch(r"PT(\d+H)?(\d+M)?(\d+S)?", str(a.get("duration") or "")) else None,
             "inLanguage": "fa"}.items() if v})
+    meta["videos"] = [{**v, "title": a["title"], "desc": a["description"]} for v in videos]
     og_extra = (f'<meta property="article:published_time" content="{a["date_obj"].isoformat()}">\n'
                 f'<meta property="article:modified_time" content="{a.get("updated") or a["date_obj"].isoformat()}">\n'
                 f'<meta property="article:author" content="{esc(SITE["author"])}">\n'
@@ -1291,10 +1401,27 @@ def page_404(arts):
 
 
 # ---------------------------------------------------------------- files around the pages
+def iso_seconds(d) -> int:
+    """'PT1M46S' -> 106 (0 when not an ISO 8601 duration)."""
+    m = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", str(d or ""))
+    return (int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)) if m else 0
+
+
 def write_meta_files(arts):
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+          'xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">']
     for p in PAGES:
-        sm.append(f"<url><loc>{p['loc']}</loc><lastmod>{p['lastmod']}</lastmod></url>")
+        # ⟨2026-12-02⟩ a lesson's video (the reel's own copy, or the long video's YouTube player): Google's video sitemap
+        vids = "".join(
+            "<video:video>" f"<video:thumbnail_loc>{esc(v['thumb'])}</video:thumbnail_loc>"
+            f"<video:title>{esc(v['title'])}</video:title><video:description>{esc(v['desc'])}</video:description>"
+            + (f"<video:content_loc>{esc(v['content'])}</video:content_loc>" if v.get("content") else
+               f"<video:player_loc>{esc(v['player'])}</video:player_loc>")
+            + (f"<video:duration>{secs}</video:duration>" if (secs := iso_seconds(v.get("dur"))) else "")
+            + (f"<video:publication_date>{esc(v['date'])}</video:publication_date>" if v.get("date") else "")
+            + "<video:family_friendly>yes</video:family_friendly></video:video>"
+            for v in p.get("videos") or [])
+        sm.append(f"<url><loc>{p['loc']}</loc><lastmod>{p['lastmod']}</lastmod>{vids}</url>")
     sm.append("</urlset>")
     (DIST / "sitemap.xml").write_text("\n".join(sm) + "\n", "utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /go/\n\nSitemap: {URL}/sitemap.xml\n", "utf-8")
@@ -1388,10 +1515,13 @@ def main() -> int:
                 shutil.copy2(MEDIA / f"{a['slug']}.{ext}", DIST / "media" / f"{a['slug']}.{ext}")
     global LATEST
     LATEST = max((a.get("updated") or a["date_obj"].isoformat()) for a in arts) if arts else TODAY.isoformat()
+    TOPICS.update(find_topics(arts))
     page_home(arts, xs, terms)
     page_learn(arts)
     for a in arts:
         page_article(a, arts)
+    for p, lessons in TOPICS.items():
+        page_topic(p, lessons, arts)
     page_glossary(terms, arts)
     page_exchanges(xs, arts)
     for x in xs:
@@ -1408,7 +1538,7 @@ def main() -> int:
         for line in problems:
             print("  " + line, file=sys.stderr)
         return 1
-    print(f"built {len(PAGES) + 1} pages ({len(arts)} lessons, {len(xs)} exchanges, {len(terms)} terms) -> {DIST}")
+    print(f"built {len(PAGES) + 1} pages ({len(arts)} lessons, {len(TOPICS)} topics, {len(xs)} exchanges, {len(terms)} terms) -> {DIST}")
     for a in arts:
         print(f"  {a['slug']}: {a['words']} words, {len(a['faqs'])} FAQ")
     return 0

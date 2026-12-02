@@ -42,6 +42,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -509,6 +510,108 @@ def deploy(state: dict) -> None:
     url = re.findall(rb"https://[0-9a-f]{8}\.dotcoin\.pages\.dev", out)
     state["deployed"] = fp
     log(f"deployed {fp[:8]}" + (f" ({url[-1].decode()})" if url else ""))
+    ping_changed(state)
+    refresh_reel_kit()
+
+
+# ------------------------------------------------------------------ after a deploy: IndexNow, the reels' copies
+# ⟨2026-12-02⟩ Every deploy (a reel's lesson, a long video's lesson, the SEO day, a site change) tells
+# IndexNow (Bing, Yandex, Seznam, Naver…) which pages changed: a page counts as changed when its own
+# content (<main> without the related cards and the newer/older links, the asset tokens left out)
+# differs from the last deploy's. Google has no IndexNow: it reads the sitemap (seo.py submits it).
+INDEXNOW = "https://api.indexnow.org/indexnow"
+_NOISE = [re.compile(r'<section class="sec sec-rel".*?</section>', re.S), re.compile(r'<nav class="pns".*?</nav>', re.S),
+          re.compile(r"\?v=[0-9a-f]{10}")]
+
+
+def page_prints(dist: Path) -> dict[str, str]:
+    try:
+        sm = (dist / "sitemap.xml").read_text("utf-8")
+    except OSError:
+        return {}
+    out = {}
+    for path in re.findall(r"<loc>https://dotcoin\.me(/[^<]*)</loc>", sm):
+        f = dist / path.lstrip("/") / "index.html" if path.endswith("/") else dist / path.lstrip("/")
+        try:
+            html = f.read_text("utf-8")
+        except OSError:
+            continue
+        main = html[html.find("<main"):html.rfind("</main>")] or html
+        for rx in _NOISE:
+            main = rx.sub("", main)
+        out[path] = hashlib.sha256(main.encode()).hexdigest()[:16]
+    return out
+
+
+def indexnow(paths: list[str]) -> str:
+    try:
+        key = str(json.loads((SITE / "content" / "site.json").read_text("utf-8")).get("indexnow") or "")
+    except (OSError, ValueError):
+        key = ""
+    if not key or not paths:
+        return "skipped"
+    body = json.dumps({"host": "dotcoin.me", "key": key, "keyLocation": f"https://dotcoin.me/{key}.txt",
+                       "urlList": ["https://dotcoin.me" + u for u in paths][:10000]}).encode()
+    orig = socket.getaddrinfo
+
+    def v4(host, *a, **k):
+        return [r for r in orig(host, *a, **k) if r[0] == socket.AF_INET]
+
+    socket.getaddrinfo = v4
+    try:
+        req = urllib.request.Request(INDEXNOW, data=body, headers={"Content-Type": "application/json; charset=utf-8",
+                                                                     "User-Agent": "dotcoin-sync/1"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return str(r.status)
+    except urllib.error.HTTPError as e:
+        return f"{e.code}"
+    except OSError as e:
+        return f"failed ({type(e).__name__})"
+    finally:
+        socket.getaddrinfo = orig
+
+
+def ping_changed(state: dict) -> None:
+    prints = page_prints(SITE / "dist")
+    if not prints:
+        return
+    old = state.get("pages") or {}
+    changed = sorted(u for u, h in prints.items() if old.get(u) != h)
+    if not changed:
+        state["pages"] = prints
+        return
+    res = indexnow(changed)
+    log(f"IndexNow {res}: {len(changed)} page(s)" + (f" ({', '.join(changed[:6])}{' …' if len(changed) > 6 else ''})"))
+    if res in ("200", "202"):  # else the same pages are sent again after the next deploy
+        state["pages"] = prints
+        state["indexnow"] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "urls": changed[:50],
+                             "count": len(changed)}
+
+
+# The reel sessions write their lesson from the kit's copies of the site's rules (kit dotcoin-reels,
+# site/): kept equal to the live site's after every deploy, so their self-check, the glossary anchors
+# and the slugs/queries plan are never stale (the workshop-2 copy follows through kits-sync-ws2).
+REEL_KIT_SITE = Path("/home/studio/kits/dotcoin-reels/site")
+REEL_KIT_FILES = {"ARTICLE_BRIEF.md": "seo/ARTICLE_BRIEF.md", "PAGE_PLAN.md": "seo/PAGE_PLAN.md",
+                  "glossary.txt": "content/glossary.txt", "sync.py": "sync.py"}
+
+
+def refresh_reel_kit() -> None:
+    done = []
+    for name, rel in REEL_KIT_FILES.items():
+        try:
+            new = (SITE / rel).read_bytes()
+        except OSError:
+            continue
+        cur = run(["sudo", "-n", "-u", "studio", "cat", str(REEL_KIT_SITE / name)], timeout=30)
+        if cur.returncode == 0 and cur.stdout == new:
+            continue
+        r = subprocess.run(["sudo", "-n", "-u", "studio", "sh", "-c", 'cat > "$1.new" && mv "$1.new" "$1"', "sh",
+                            str(REEL_KIT_SITE / name)], input=new, capture_output=True, timeout=30)
+        if r.returncode == 0:
+            done.append(name)
+    if done:
+        log(f"reels kit: {', '.join(done)} refreshed from the site")
 
 
 # ------------------------------------------------------------------ one pass

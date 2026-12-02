@@ -422,6 +422,10 @@ svg path,svg rect,svg circle{vector-effect:non-scaling-stroke}
 .fchip:hover{background:color-mix(in srgb,var(--on-hero) 12%,transparent)}
 .fchip.is-on{background:var(--em-bg);color:var(--em-fg);box-shadow:none}
 .up{columns:3 280px;column-gap:40px}
+/* ⟨2026-12-02⟩ topic pages (/topics/<pillar>/) and their links on /learn/ */
+.topic-intro{max-width:46em}
+.art-meta a.chip{text-decoration:none}
+
 .up li{break-inside:avoid;display:flex;flex-direction:column;padding:14px 0;border-bottom:1px solid var(--line)}
 .up li[hidden]{display:none}
 .up-p{font-size:12px;font-weight:600;color:var(--mute)}
