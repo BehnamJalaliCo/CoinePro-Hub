@@ -65,7 +65,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "youtube"))
@@ -657,6 +657,10 @@ HAND_MADE = (
                     "pin": "DEAL or WIRE? Reply with one word. Part 2 follows the winning vote."}),
 )
 RECENT = timedelta(days=14)
+# ⟨2026-12-02⟩ the hand-made Long 01 and S1E1 go up by their own one-off units (mtc-long01-up from 01:35Z, waiting
+# for the render until 04:00Z; mtc-short-ep01 at 01:57Z) on the same profile, and a second job on it answers
+# «busy» at once: this pass leaves the profile alone in that window
+HANDS_OFF = (datetime(2026, 12, 3, 1, 25, tzinfo=timezone.utc), datetime(2026, 12, 3, 4, 15, tzinfo=timezone.utc))
 
 
 def uploads(state: dict) -> list[dict]:
@@ -803,6 +807,8 @@ def one_pass(args) -> int:
     if out and not args.dry_run and Y.now() - (Y.parse(out) or Y.now()) < SIGNED_OUT_WAIT:
         return 0
     state.pop("signed_out_at", None)
+    if HANDS_OFF[0] <= Y.now() < HANDS_OFF[1] and not args.dry_run:
+        return 0
     rows = [r for r in Y.sql(DUE_SQL) if REF_RE.fullmatch(str(r.get("ref") or ""))
             and (not args.only or r["ref"] == args.only)]
     rows.sort(key=lambda r: r.get("key") == LONG_KEY)  # (the quick Short first; the long's 1 GB after it)
