@@ -22,7 +22,7 @@ nice -n 10 $PY -I prep_assets.py --check-cutouts &&           # assets/stills (�
 nice -n 10 $PY -I build_episode.py &&                         # episode_long.json (timeline, captions, cards, HUD, FX)
 nice -n 10 $PY -I build_audio.py &&                           # build/mix.wav (-14 LUFS, TP ≤ -1 dBTP)
 nice -n 10 $ASR -I tools/check_mix_asr.py $MODEL &&           # every line heard in the final mix, in order
-nice -n 10 $PY -I engine.py --render-full --clean             # out/long.mp4, out/long_1440.mp4, out/chapters.txt,
+nice -n 10 $PY -I engine.py --render-full --clean             # out/long.mp4, out/long_1440.mp4 (≤ ~950 MB), out/chapters.txt,
                                                               # out/thumbnail.jpg, qc/sheet.jpg, qc/scores.json
 ```
 A test before the full render: `build_audio.py --max-shot=24` then `engine.py --test=24` → out/test_001_024.mp4 +

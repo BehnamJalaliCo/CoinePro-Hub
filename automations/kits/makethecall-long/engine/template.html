@@ -1186,22 +1186,44 @@ function drawFrame(t) {
   renderSubs(t, safeSh);
 }
 
-window.frame = function(t) {
+window.frame = async function(t) {
+  await ensureAssetsForTime(t);
   drawFrame(t);
 };
 
-async function init() {
+async function ensureShotLoaded(sh) {
+  if (!sh) return;
+  const stem = sh.pic.replace(/\.[^.]+$/, '');
   const jobs = [];
-  for (const sh of EP.shots) {
-    if (MAX_LOAD_SHOT && sh.id > MAX_LOAD_SHOT) continue;
-    const stem = sh.pic.replace(/\.[^.]+$/, '');
+  if (!(sh.pic in STILLS)) {
     jobs.push(loadImage(`assets/stills/${stem}.jpg`).then(im => { STILLS[sh.pic] = im; }));
-    if (sh.parallax) {
-      jobs.push(loadImage(`assets/bg/${stem}.jpg`).then(im => { BGS[sh.pic] = im; }));
-      jobs.push(loadImage(`assets/fg/${stem}.png`).then(im => { FGS[sh.pic] = im; }));
+  }
+  if (sh.parallax) {
+    if (!(sh.pic in BGS)) jobs.push(loadImage(`assets/bg/${stem}.jpg`).then(im => { BGS[sh.pic] = im; }));
+    if (!(sh.pic in FGS)) jobs.push(loadImage(`assets/fg/${stem}.png`).then(im => { FGS[sh.pic] = im; }));
+  }
+  if (jobs.length) await Promise.all(jobs);
+}
+
+async function ensureAssetsForTime(t) {
+  const sh = EP.shots.find(s => t >= s.start && t < s.end) || EP.shots[EP.shots.length - 1];
+  const curId = sh ? sh.id : 1;
+  const minId = curId - 2;
+  const maxId = curId + 4;
+  // Evict distant shots so Chromium RAM stays under ~120 MB
+  for (const s of EP.shots) {
+    if (s.id < minId || s.id > maxId) {
+      delete STILLS[s.pic];
+      delete BGS[s.pic];
+      delete FGS[s.pic];
     }
   }
-  await Promise.all(jobs);
+  const toLoad = EP.shots.filter(s => s.id >= curId - 1 && s.id <= curId + 2 && (!MAX_LOAD_SHOT || s.id <= MAX_LOAD_SHOT));
+  await Promise.all(toLoad.map(ensureShotLoaded));
+}
+
+async function init() {
+  await ensureAssetsForTime(INIT_T ?? 0);
   await document.fonts.ready;
   drawFrame(INIT_T ?? 0);
   window.READY = true;

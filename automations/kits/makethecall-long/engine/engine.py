@@ -147,6 +147,7 @@ def stream_render(page: Path, dur: float, out_mp4: Path, mix_wav: Path, clean: b
                                     b.close()
                                 except Exception:
                                     pass
+                                kill_chrome()
                                 time.sleep(0.4)
                                 b, pg, errs = open_page(p, page)
                         else:
@@ -235,6 +236,9 @@ def run_full(clean: bool = False):
             "ffmpeg", "-v", "error", "-y", "-i", str(out_mp4),
             "-vf", "scale=2560:1440:flags=lanczos",
             "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p",
+            # (YouTube's upload task takes at most 1 GiB: a rate cap keeps a 10-13 min film under ~950 MB)
+            "-maxrate", f"{min(16000, int(950e6 * 8 / dur / 1000) - 200)}k",
+            "-bufsize", f"{2 * min(16000, int(950e6 * 8 / dur / 1000) - 200)}k",
             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
             "-c:a", "copy", "-movflags", "+faststart", str(out_1440),
         ],
