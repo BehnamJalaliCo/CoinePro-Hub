@@ -789,13 +789,10 @@ def one_pass(args) -> int:
 
 
 def quiet_now() -> bool:
-    """⟨2026-11-26⟩ The owner: nothing goes out between 00:00 and 08:00 Tehran (any channel); the
-    morning opens at 08:10, like the hub's quiet_hours. Making things in the night is fine."""
-    from datetime import datetime as _dt
-    from datetime import time as _time
-    from zoneinfo import ZoneInfo as _Z
-
-    return _dt.now(_Z("Asia/Tehran")).time() < _time(8, 10)
+    """⟨2026-12-02⟩ The owner: «در رابطه با سئو و سایت ها زمان انتشار محدودیت ساعتی ندارند» — the site
+    (its deploys, IndexNow, Search Console requests) runs at any hour. The night rule (00:00–08:00
+    Tehran) stays for the social channels only (youtube.py, youtube_long.py, IG-Hub, Telegram)."""
+    return False
 
 
 def main() -> int:
