@@ -105,6 +105,15 @@ mark each step done with `order.progress`.
     puts the reel itself (its video, the cover as poster) at the top of the article. The rules are
     KIT/site/ARTICLE_BRIEF.md (read it whole); the model is KIT/site/example.md; the idea's slug and
     queries: KIT/site/PAGE_PLAN.md §4–§5; the glossary anchors: KIT/site/glossary.txt.
+    - **Search intent first (brief §2; 2026-12-02):** run the keyword step with the SEO kit's tool,
+      `python3 -I /home/studio/kits/dotcoin-seo/tools/suggest.py "<the topic's Persian term>" --deep`
+      (≈ 40 s; what people really type, never a volume): `keyword:` = the most specific «… چیست»
+      (or how-to) form it shows, in the first words of `seo_title` (≤ 49 characters before the
+      suffix) and in `description` (110–160 characters) once; `keywords:` 2–5 completions with the
+      same intent; the FAQ = 3–6 of its question completions the lesson truly answers (never
+      invented). A news article: the query people type about the event (name + what happened).
+      The topic already on the site under another slug (the sitemap; the pillar's page
+      https://dotcoin.me/topics/<pillar>/ lists its lessons) → `attach:` that lesson instead.
     - **«آموزشی»:** the lesson, true, checkable, beginner friendly (brief §2–§9).
     - **«اطلاع‌رسانی»:** the news article (brief §10, `pillar: news`): what happened, why it matters,
       what it means for a learner; facts ONLY from your `qc/news.json`, its links as `sources`.

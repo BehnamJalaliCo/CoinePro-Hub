@@ -89,5 +89,8 @@ in a conflicting way is left out and reported in tomorrow's applied.json), refre
 builds the whole site, reviews every touched page at 390 px light and dark, commits, deploys through
 the site sync, checks the new page live, pings IndexNow (Bing, Yandex) for every new or changed URL,
 submits the sitemap again and asks Search Console to index the URLs you put first (Google's own daily
-cap). Any failure of its checks means NOTHING of the day is published: the reason is in tomorrow's
+cap). After 14:00 Tehran the day's spare requests go to the pages Google has not indexed (the newest URL
+inspection says so): the home page and the topic pages first; a URL is asked again only after 14 days.
+Every site deploy (yours, a reel's lesson, a long video's lesson) pings IndexNow with the pages whose own
+content changed, and the sitemap carries each lesson's video (Google video sitemap). Any failure of its checks means NOTHING of the day is published: the reason is in tomorrow's
 applied.json, and fixing it is tomorrow's first task.

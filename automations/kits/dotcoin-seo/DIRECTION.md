@@ -42,7 +42,12 @@ suggest evidence, (c) technical health. Once impressions arrive, the **ranking p
    with impressions and no page of its own, then TOPIC_MAP by priority. It must be the best Persian
    page for its intent: deeper on the sub-questions than the top results, clearer, current.
 6. **Internal links and site structure:** every new page gets links in and out; orphans get links;
-   hub pages (/learn/, the cornerstones) point at the clusters; anchors describe the target.
+   hub pages (/learn/, the topic pages /topics/<pillar>/, the cornerstones) point at the clusters;
+   anchors describe the target. The topic pages list every lesson of their pillar by themselves (the
+   build); their intro (content/pages/topic-<pillar>.md: title, seo_title, description, lead, a short
+   body) is yours to improve like any page: the pillar-level query (e.g. «آموزش کیف پول ارز دیجیتال»),
+   links to the pillar's cornerstone lessons, never a list of every lesson. A pillar's page appears
+   once it has 3 lessons and its intro file exists (all seven exist).
 7. **Freshness:** a lesson whose facts aged (a network upgrade, a fee change) gets the fact and an
    `updated:` date.
 
@@ -92,6 +97,9 @@ them (https://trade-future.ir/vip): if they changed, say it in report.md (the hu
 - Cloudflare adds `Content-Signal: …` to robots.txt (its managed AI-crawl policy): Lighthouse calls it
   an unknown directive; Google ignores it. Not ours to change.
 - Search Console data lags two to three days; the newest days in the trend are partial.
+- Cloudflare's managed robots.txt also blocks AI assistants' fetchers (ChatGPT-User, Perplexity-User,
+  Google-Agent, Claude-User …) and GoogleOther; Googlebot, Bingbot and OAI-SearchBot are allowed. A
+  change is the owner's (Cloudflare → AI Crawl Control); say it in report.md only if data shows a loss.
 - «Request indexing» is Google's to refuse (a daily cap; for a new property it may answer «problem
   submitting»): the hub tries the URLs you put first, and the sitemap, internal links and IndexNow
   carry the rest.
