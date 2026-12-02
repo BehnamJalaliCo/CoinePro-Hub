@@ -958,6 +958,7 @@ async def inventory(tx: Tx, host_text: str) -> dict[str, Any]:
     rows.append(_row("sign_ins", "pinterest-web", "unknown", "the hub keeps no state of it"))
     rows.append(_row("sign_ins", "youtube-web", "unknown", "DotCoin.me Shorts (host timer)"))
     rows.append(_row("sign_ins", "youtube-bj", "unknown", "@behnamjalali-tech videos (host timer)"))
+    rows.append(_row("sign_ins", "youtube-mtc", "unknown", "Make The Call (@MakeTheCalls) videos"))
     voice = await _safe(tx, _voice) or {}
     key = {"yes": "connected", "no": "not_connected"}.get(voice.get("google_key", ""), "unknown")
     rows.append(_row("voice", "google key (kv/hq/voice/google)", key))

@@ -62,6 +62,7 @@ ACCOUNTS = (
     "pinterest-web",
     "youtube-web",
     "youtube-bj",
+    "youtube-mtc",
 )
 SANDBOX = os.environ.get("BROWSER_SANDBOX", "1") != "0"
 # 2026-10-29 (the owner): jobs in a real window on the image's Xvfb, as the
@@ -123,6 +124,9 @@ LOGIN_PAGES = {
     "youtube-web": "https://studio.youtube.com/",
     # ⟨2026-11-18⟩ @behnamjalali-tech's Studio (its own Google account, never youtube-web's)
     "youtube-bj": "https://studio.youtube.com/",
+    # ⟨2026-12-02⟩ Make The Call's Studio (@MakeTheCalls; its own Google account makethecall.tv,
+    # its own profile and lock: no PROFILE_OF entry)
+    "youtube-mtc": "https://studio.youtube.com/",
 }
 Account = Literal[
     "chatgpt-web",
@@ -132,6 +136,7 @@ Account = Literal[
     "pinterest-web",
     "youtube-web",
     "youtube-bj",
+    "youtube-mtc",
 ]
 B64_JS = """async (u) => {
   const r = await fetch(u);

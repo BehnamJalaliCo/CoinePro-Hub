@@ -807,3 +807,16 @@ async def test_an_account_sharing_a_profile_shares_its_lock_and_never_wipes_it(
     async with d.locks["youtube-web"]:
         j_busy = d.locks["youtube-bj"].locked()
     assert j_busy
+
+
+# ⟨2026-12-02⟩ youtube-mtc (Make The Call, its own Google account makethecall.tv) is NOT a shared
+# profile: its own directory and its own lock, apart from youtube-web's and youtube-bj's.
+def test_youtube_mtc_has_its_own_profile_and_lock(tmp_path: Path) -> None:
+    from hq_egress.browser_web import ACCOUNTS, LOGIN_PAGES, PROFILE_OF, Webd
+
+    assert "youtube-mtc" in ACCOUNTS and "youtube-mtc" not in PROFILE_OF
+    assert LOGIN_PAGES["youtube-mtc"] == "https://studio.youtube.com/"
+    d = Webd(profiles=tmp_path)
+    assert d.profile_dir("youtube-mtc") == tmp_path / "youtube-mtc"
+    assert d.locks["youtube-mtc"] is not d.locks["youtube-web"]
+    assert d.locks["youtube-mtc"] is not d.locks["youtube-bj"]

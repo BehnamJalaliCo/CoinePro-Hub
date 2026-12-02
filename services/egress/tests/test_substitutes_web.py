@@ -43,7 +43,7 @@ def test_the_reviewed_recipes_load_and_keep_to_their_own_hosts() -> None:
     got = RC.load(recipes_dir())
     assert sorted(got) == [
         "aistudio-web", "chatgpt-web", "deepseek-web", "gemini-web", "pinterest-web", "youtube-bj",
-        "youtube-web",
+        "youtube-mtc", "youtube-web",
     ]  # fmt: skip
     # ⟨2026-11-18⟩ @behnamjalali-tech's Studio is youtube-web's steps on its own account and profile
     # (⟨2026-11-18⟩ youtube-web also holds dotcoin.me's Search Console: its gsc_* tasks, and
@@ -59,6 +59,19 @@ def test_the_reviewed_recipes_load_and_keep_to_their_own_hosts() -> None:
     assert set(got["youtube-bj"].login_hosts) - {"search.google.com"} == set(
         got["youtube-web"].login_hosts
     )
+    # ⟨2026-12-02⟩ Make The Call (@MakeTheCalls, English): youtube-bj's tasks and hosts on its own
+    # Google account and profile, every channel route pinned to its own id, English, never Persian
+    mtc, bj = got["youtube-mtc"], got["youtube-bj"]
+    assert set(mtc.tasks) == set(bj.tasks)
+    assert (mtc.hosts, mtc.login_hosts) == (bj.hosts, bj.login_hosts)
+    text = (recipes_dir() / "youtube-mtc.yaml").read_text()
+    assert "UCx5pvetBrJ9lrs0Z_7_F-kg" in mtc.start_url
+    assert "UCM6vlhPvok-WkZnTMmqQbRg" not in text and "@behnamjalali-tech" not in text
+    assert "@MakeTheCalls/shorts" in text and "'Persian'" not in text and "فارسی" not in text
+    for task in mtc.tasks.values():
+        for st in task.steps:
+            if st.do == "goto" and "/channel/" in (st.url or ""):
+                assert "/channel/UCx5pvetBrJ9lrs0Z_7_F-kg" in st.url
     assert "search.google.com" in got["youtube-web"].hosts
     for key, r in got.items():
         assert r.key == key and r.site in r.hosts
@@ -155,11 +168,16 @@ def test_only_a_videos_upload_runs_without_interception() -> None:
     keeps it, and a capture step (which needs it) refuses `intercept: false`."""
     got = RC.load(recipes_dir())
     uploads = ("upload", "upload_long")
-    for account in ("youtube-bj", "youtube-web"):
+    for account in ("youtube-bj", "youtube-mtc", "youtube-web"):
         yt = got[account]
         assert all(yt.for_job(t)["intercept"] is False for t in uploads), account
-        assert all(yt.for_job(t)["intercept"] for t in yt.tasks if t not in uploads), account
-    others = [r for k, r in got.items() if k not in ("youtube-bj", "youtube-web")]
+    yt = got["youtube-web"]
+    assert all(yt.for_job(t)["intercept"] for t in yt.tasks if t not in uploads)
+    # (⟨2026-11-21⟩ youtube-bj runs EVERY task behind the relay: its Chrome stopped answering the
+    # proxy's 407; youtube-mtc, its clone, the same)
+    for account in ("youtube-bj", "youtube-mtc"):
+        assert all(got[account].for_job(t)["intercept"] is False for t in got[account].tasks)
+    others = [r for k, r in got.items() if k not in ("youtube-bj", "youtube-mtc", "youtube-web")]
     assert all(r.for_job(t)["intercept"] for r in others for t in r.tasks)
     r = RC.Recipe.model_validate(_recipe())
     assert r.for_job("text")["intercept"] is True

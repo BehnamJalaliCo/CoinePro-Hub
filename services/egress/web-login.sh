@@ -10,7 +10,7 @@
 # Playwright, no CDP, no --remote-debugging-*, no --enable-automation - so
 # navigator.webdriver is false and Google lets the owner sign in. The same
 # sandbox (Chromium's own, under the container's seccomp) as before.
-# Usage (only through `make <x>-web-login`): web-login.sh chatgpt-web|gemini-web|deepseek-web|aistudio-web|pinterest-web|youtube-web|youtube-bj
+# Usage (only through `make <x>-web-login`): web-login.sh chatgpt-web|gemini-web|deepseek-web|aistudio-web|pinterest-web|youtube-web|youtube-bj|youtube-mtc
 # `web-login.sh --flags <account>` prints the command line (the bench and tests).
 set -euo pipefail
 print_only=false
@@ -24,7 +24,8 @@ case "$account" in
   pinterest-web) url="https://www.pinterest.com/" ;;
   youtube-web) url="https://studio.youtube.com/" ;;
   youtube-bj) url="https://studio.youtube.com/" ;;
-  *) echo "usage: $0 chatgpt-web|gemini-web|deepseek-web|aistudio-web|pinterest-web|youtube-web|youtube-bj" >&2; exit 2 ;;
+  youtube-mtc) url="https://studio.youtube.com/" ;;
+  *) echo "usage: $0 chatgpt-web|gemini-web|deepseek-web|aistudio-web|pinterest-web|youtube-web|youtube-bj|youtube-mtc" >&2; exit 2 ;;
 esac
 chrome=""
 for c in /ms-playwright/chromium-*/chrome-linux*/chrome; do
@@ -93,7 +94,7 @@ unset pass
 # browser_web login on 11-27 14:25Z held and drew. Google's accounts only (ChatGPT/DeepSeek/Pinterest
 # keep the plain window of 14.1 §1); HQ_WEB_LOGIN_RAW=1 keeps the plain window for any account.
 google=false
-case "$account" in gemini-web | aistudio-web | youtube-web | youtube-bj) google=true ;; esac
+case "$account" in gemini-web | aistudio-web | youtube-web | youtube-bj | youtube-mtc) google=true ;; esac
 if [[ "${HQ_WEB_LOGIN_RAW:-0}" == "1" ]] || ! $google; then
   timeout "$seconds" "$chrome" "${flags[@]}" "$url" >/dev/null 2>&1 || true
 else
