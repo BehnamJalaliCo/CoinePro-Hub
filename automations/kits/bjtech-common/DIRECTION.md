@@ -122,6 +122,32 @@ an end-loop promised by 30 s, a cliffhanger at every chapter's end, re-hooks at 
 - The Telegram channel (brand/config.json `telegram`) is named in the caption and the DM, and on the end card;
   never as a voice ad.
 
+## 7.1 Words on a STORY card (the owner, 2026-12-03; HARD: «خیلی بی‌سروته و بی‌محتوا… کاربر نمی‌دونه چی به چیه، خیلی انسانی‌تر»)
+Our cards of 12-02 read like telegram headlines: «کمک، قبل از اینکه بخوای» (who? what?), «جعبه‌ابزار شخصی‌اش،
+رایگان» (whose?), «ارزون و بینا», «ChatGPT dots» with no word of what it is. A follower who never heard the name
+must understand the card in one look. Write each card as if you tell ONE friend about it over tea.
+- **The title is a whole, plain sentence with its subject and verb** (6–12 words): «گوگل جمنای حالا بدون مکث
+  باهات حرف می‌زنه», never a slogan, a riddle or a fragment. The product's name is in the title or the line right
+  under it.
+- **Body = 2–3 full sentences in this order:** (1) WHAT it is and WHO made it, in everyday words; (2) what it CHANGES
+  for you, concretely (a real use: «یعنی وسط سفر می‌تونی …»); (3) optional: price / where / one checked number.
+  Each sentence ≤ 14 words, with a verb, no «:» lists of nouns, no «؛».
+- **No jargon left bare:** توکن، کانتکست، تأخیر، API، مدل باز، ریپو، Plus … either replaced by everyday words
+  («حافظه‌ی گفتگو»، «سرعت جواب»، «نسخه‌ی پولی ۲۰ دلاری») or explained in the same sentence. A number always says
+  what it means for the reader («۱۵ سنت برای حدود ۷۵۰ هزار کلمه»، not «۰/۱۵ دلار هر ۱ میلیون توکن»).
+- **Latin names get a Persian hint** the first time: «Napkin AI، یه سایت که از متنت نمودار می‌سازه».
+- **Lists (trick, model, summary) are sentences too:** «اول ۳ نمونه از جوابی که می‌خوای بهش نشون بده», not
+  «۳ تا ۵ نمونه … بذار» without the why; the last line says the result you get.
+- **One idea per card, a thread through the day:** card N may point to the next («فردا ظهر توی ریل کاملش رو
+  می‌بینی»), the summary card recalls the day in three human sentences.
+- **The friend test before rendering (write it in NOTES.md for every card):** read title + body aloud; could a
+  friend who knows nothing about AI answer «این چیه؟ به چه درد من می‌خوره؟» Both answers on the card, or rewrite.
+  The tone: warm, spoken «تو», never cold headlines, never hype.
+Before / after (12-02 card 5):
+  ✗ «کمک، قبل از اینکه بخوای» · «حالا برای Plus در همه دنیا» · «کارهای جاری رو خودش پیگیری می‌کنه»
+  ✓ «چت‌جی‌پی‌تی حالا خودش یادت می‌ندازه کارهات کجا مونده» · «اسم این قابلیت dots هست و تازه برای همه‌ی
+     کاربرهای پولی باز شده» · «مثلاً اگه دیروز دنبال بلیت بودی، امروز خودش خبر قیمت‌ها رو می‌ده»
+
 ## 8. QC (every reel; under 8 = redo; at least 2 still rounds)
 Score each shot /10: the idea, the type, the clarity, the motion, the retention. Check letter by letter: no glued
 words, nothing clipped, nothing under the top 250 px or in the bottom 380 px, nothing behind the right rail

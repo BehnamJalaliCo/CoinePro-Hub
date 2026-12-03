@@ -18,7 +18,11 @@ KIT = /home/studio/kits/bjtech-stories. COMMON = /home/studio/kits/bjtech-common
 (/home/studio/kits/prochart-reels/venv-render/bin/python); export
 PLAYWRIGHT_BROWSERS_PATH=/home/studio/kits/prochart-reels/ms-playwright.
 
-## FIRST read COMMON/DIRECTION.md (§2 colour, §3 type, §5 pictures, §7 words)
+## FIRST read COMMON/DIRECTION.md (§2 colour, §3 type, §5 pictures, §7 words, **§7.1 words on a story card: HARD**)
+⟨2026-12-03⟩ The owner watched our stories for days: the words were «بی‌سروته و بی‌محتوا», the follower did not
+understand what was what. Every card: a whole plain sentence as the title (subject + verb, the name in it), then
+WHAT it is + WHO made it, then what it CHANGES for the reader; no bare jargon; the friend test of §7.1 in NOTES.md
+for every card BEFORE rendering. Fewer pictures, more meaning: lower `image_h` so 2–3 real sentences fit.
 
 ## The day's plan (12 cards, in the order of the hours in your order)
 | # | what | from |
@@ -71,7 +75,7 @@ an improvised renderer named a font it never loaded. From now on COMMON/tools/ca
    1, 4, 8 and 12 with a `cta` line). `PY -I COMMON/tools/card.py --many direction/cards.json cards` (every line
    must say `ok`; `overflow` = shorten) → `PY -I COMMON/tools/card.py --sheet cards qc/sheet.jpg` → read the sheet
    AND each card at full size: every letter, no word under the top 250 px or the bottom 340 px, no two cards that
-   look alike in a row. Under 8/10 = redo. Then `cp cards/story_N.jpg out/story_N.jpg`.
+   look alike in a row. Under 8/10 = redo (the words count: a card a stranger cannot follow is a 4/10, however it looks). Then `cp cards/story_N.jpg out/story_N.jpg`.
 4. **The reply word:** a fresh Persian word for today (your order lists the words already taken; never one of
    them), short and tied to the day («ابزار»، «ترفند»، «لینکها» …). `out/comment.txt`:
    ```

@@ -28,6 +28,8 @@ essay, a partnership, an event, a minor SDK patch, a price-only footnote). Not r
 Already covered (your order's no-repeat list holds this release): skip the same way.
 
 ## A. The flash story (flow bjtech_flash)
+⟨2026-12-03⟩ The words follow COMMON/DIRECTION.md §7.1 (HARD, the owner: our story words were «بی‌سروته»): the
+title a whole plain sentence with who did what; the body says what it is and what it changes for the reader, no bare jargon.
 1. The official image: the announcement page's `og:image` (or `twitter:image`, else the first large image of the
    article) → `assets/official.<ext>`. Read it: a generic logo card is fine; a picture with a person's private
    data is not. No official image at all: the vendor's logo page image, or a clean card with no image.
