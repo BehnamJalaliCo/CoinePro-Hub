@@ -5,14 +5,17 @@ Voices: N = narrator (Orus), D = Dex (Puck), K = Mrs. Kovac (Gacrux), V = Victor
 R = Agent Rios (Kore), T = bank teller (Leda). Format per shot:  NN | VOICE: line | PICTURE.
 
 ## CAST (each has a reference sheet; YOU = the existing character sheet)
+> 2026-12-03: looks are face, hair and clothes only. «always eating something» (Dex), «a clipboard and a ring of keys»
+> (Kovac) and «a coffee cup» (Rios) were here and went into every shot of theirs (Dex: a burger in 18 of 21);
+> a prop is named only in the PICTURE line of the shot that needs it (COMMON/STYLE.md «Props»).
 - DEX: your best friend, white round head, curly black hair under a red beanie, red-and-black flannel over a
-  yellow tee, ripped jeans, a big gap-toothed grin, always eating something.
+  yellow tee, ripped jeans, a big gap-toothed grin.
 - MRS. KOVAC: the storage facility manager, white round head, grey hair in a tight bun, cat-eye glasses on a
-  chain, a mustard cardigan, a clipboard and a ring of keys.
+  chain, a mustard cardigan.
 - VICTOR LANE: the unit's real owner, tall, white round head, slicked-back silver hair, a thin scar across one
   eyebrow, a charcoal three-piece suit, a gold signet ring, calm and polite and scary.
 - AGENT RIOS: a federal agent, white round head, dark hair in a low ponytail, navy windbreaker with no
-  readable letters, a badge on her belt, tired sharp eyes, a coffee cup.
+  readable letters, a badge on her belt, tired sharp eyes.
 
 ## LOCATIONS
 - STORAGE YARD: rows of orange roll-up doors, a dusty sunny afternoon, a crowd of bidders.
@@ -41,12 +44,12 @@ R = Agent Rios (Kore), T = bank teller (Leda). Format per shot:  NN | VOICE: lin
 014 | N: Two hundred. Three hundred. Four. | Close-up of YOU raising a numbered paddle (no readable numbers), jaw tight.
 015 | N: Then a big guy in a cowboy hat goes four-fifty, and looks right at you. | A rival bidder, a big man with a white round head and a cowboy hat, smirking, paddle up, staring at YOU.
 016 | N: You have exactly five hundred and twelve dollars in your bank account. Rent is due on the first. | YOU looking at a tiny glowing phone screen showing a sad banking app shape (no readable numbers), worried face.
-017 | N: You go five hundred. | YOU holding the paddle high, sweat on your forehead, Dex grabbing your arm.
+017 | N: You go five hundred. | YOU holding the paddle high, sweat on your forehead, DEX grabbing your arm.
 018 | K: Five hundred going once… going twice… sold! To the kid in the green jacket! | MRS. KOVAC slamming her clipboard like a gavel, pointing at you.
 019 | N: Congratulations. You now own a couch, some tarps, a lamp with no shade… and a locked fridge. | YOU and DEX standing inside UNIT 47 with the door rolled up, sunlight behind, looking at the junk.
 020 | N: Dex brings bolt cutters. Of course Dex brings bolt cutters. | DEX proudly lifting giant red bolt cutters like a trophy, grinning.
 021 | N: Clack. | Extreme close-up: bolt cutters biting through the fridge padlock, sparks of metal.
-022 | N: The door is heavy. Heavier than a fridge door should ever be. | YOU pulling the fridge door open with both hands, straining, Dex behind holding a flashlight.
+022 | N: The door is heavy. Heavier than a fridge door should ever be. | YOU pulling the fridge door open with both hands, straining, DEX behind holding a flashlight.
 023 | N: Inside… | Dark fridge interior, a flashlight beam cutting in, plastic-wrapped blocks stacked inside.
 024 | N: …bricks. Wrapped in plastic. Green. Stacked from the bottom shelf to the top. | Close-up of vacuum-sealed bricks of green dollar bills stacked tightly, the flashlight reflecting on plastic.
 025 | D: No. Way. No way. No way! | DEX's face lit by the flashlight, jaw on the floor, hot dog falling from his hand.
@@ -63,7 +66,7 @@ R = Agent Rios (Kore), T = bank teller (Leda). Format per shot:  NN | VOICE: lin
 034 | N: When you win a unit, you own what's inside. Mostly. The furniture, the tools, the junk. | A neat display of the unit's contents laid out: couch, lamp, boxes, tools, under warm light.
 035 | N: But a lot of auction contracts say personal papers, family photos and cash have to be handed back to the facility. | MRS. KOVAC's office: a desk with a stack of contracts, a pile of old family photos, a small cash box.
 036 | N: And the rules change from state to state. Sometimes, a huge pile of found cash has to be reported. | Infographic-style shot: a map shape of the U.S. with states in different colours, each with a tiny question mark.
-037 | N: You signed that contract on Saturday. You did not read it. Nobody reads it. | YOU crumpling a long contract into a ball and tossing it over your shoulder, Dex laughing.
+037 | N: You signed that contract on Saturday. You did not read it. Nobody reads it. | YOU crumpling a long contract into a ball and tossing it over your shoulder, DEX laughing.
 038 | N: Monday morning. Dex has a plan. Dex has drawn the plan. | YOUR GARAGE in morning light, DEX drawing a plan on a whiteboard with arrows and stick figures (no readable words).
 039 | D: Okay. Money goes in banks. We put it in the bank. But not all at once. A little at a time. Nobody notices. | DEX pointing at the whiteboard with a marker, confident, wearing sunglasses indoors.
 040 | N: It sounds smart. It is the dumbest thing you could possibly do. | Close-up of YOU looking at the whiteboard, one eyebrow slowly rising.
@@ -94,7 +97,7 @@ R = Agent Rios (Kore), T = bank teller (Leda). Format per shot:  NN | VOICE: lin
 063 | K: Funny thing, though. He got out last week. Came by and asked about his unit. I told him it went to auction. | MRS. KOVAC leaning in, whispering, one eyebrow up, a mug of tea in her hand.
 064 | K: He asked who bought it. | Close-up of MRS. KOVAC's guilty face, glancing away.
 065 | N: You don't ask what she told him. You already know. | YOU standing frozen in the office doorway, the morning light behind you.
-066 | N: Then Dex calls. | YOUR phone buzzing on the counter of Mrs. Kovac's office, a red caller photo shape on the screen.
+066 | N: Then Dex calls. | YOUR phone buzzing on the counter of Mrs. KOVAC's office, a red caller photo shape on the screen.
 067 | D: Dude. Dude. The bank froze my account. All of it. Even my own money. Even my birthday money from my grandma! | DEX in his car, phone to his ear, panicking, hair messy, beanie askew.
 068 | N: Here's the second thing nobody tells you about banks. They don't just report big deposits. | Infographic-style shot: a bank computer screen with a glowing red alert shape and a printer printing a form.
 069 | N: When something looks off, they file something called a Suspicious Activity Report. And by law, they are not allowed to tell you they did it. | A bank compliance officer with a white round head in a grey office stamping a thick folder, then sliding it into a pneumatic tube.
@@ -144,5 +147,5 @@ R = Agent Rios (Kore), T = bank teller (Leda). Format per shot:  NN | VOICE: lin
 109 | N: You go home. You sit in the garage with the money one last time. | YOUR GARAGE at night, YOU sitting on the bucket in front of the cash pile, the single bulb, rain on the small window.
 110 | N: And then your phone rings. Not your phone. The red one. | The old red rotary phone on the workbench ringing, glowing, the cash pile behind it.
 111 | N: You make the call. | YOU in the garage reaching for the ringing red phone, half your face lit red, half blue, the cash behind you.
-112 | N: Deal… or wire? Comment DEAL, or WIRE. The next episode follows the choice that wins. | Hero shot: YOU in the center holding the red handset, Victor's silhouette on the left, Agent Rios's silhouette on the right, the cash between them.
+112 | N: Deal… or wire? Comment DEAL, or WIRE. The next episode follows the choice that wins. | Hero shot: YOU in the center holding the red handset, Victor's silhouette on the left, Agent RIOS's silhouette on the right, the cash between them.
 113 | N: And if you want to know what happened to Dex… make sure you're subscribed. You're going to want to see this. | DEX's red beanie lying on the seat of his empty car at night, the door open, the engine running.

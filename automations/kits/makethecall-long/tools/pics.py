@@ -15,6 +15,10 @@ between). This ledger (build/pics.json) is the only count: record every call the
     pics.py skipped NNN limited   ChatGPT itself is limited (see KIT/README.md «The half rule»)
     pics.py player gemini         the WHOLE long moves to Gemini (only by the half rule): every shot again
     pics.py status                the day's count, waiting, done, missing, the half point
+    pics.py prompt NNN            THE prompt + file_ids for shot NNN (JSON): PROMPT_STYLE (with its PROPS sentence)
+                                  + each NAMED character's look (case-insensitive, props stripped out of looks) + the
+                                  place carried from the last named LOCATION + the SHOT. Use it for every call.
+    pics.py lint                  every look that carries a prop/habit, every shot naming a cast member in lower case
 """
 from __future__ import annotations
 
@@ -144,6 +148,119 @@ def status() -> None:
         print("ALL DONE: every picture is in and looked at")
 
 
+# ⟨2026-12-03⟩ props (owner: Dex held a burger in 18 of 21 Long 01 shots): a look is face, hair and clothes only;
+# a prop appears only where the PICTURE line names it. These words in a look are cut out of it (with their clause).
+PROP_WORDS = re.compile(r"\b(always|usually|eating|eats|chewing|holding|holds|carries|carrying|cup|coffee|burger|"
+                        r"hot ?dog|chips|snack|food|sandwich|gum|cigarette|clipboard|keys?|phone|bag|briefcase|"
+                        r"drink|bottle|can)\b", re.I)
+KIT = Path(__file__).resolve().parent.parent
+MAIN_SHEET = "720d78c9-0ae9-43c1-aa7c-df657cb39b2e"
+
+
+def blocks(md: str, head: str) -> dict[str, str]:
+    """`## CAST` / `## LOCATIONS` entries «- NAME: text» (continuation lines indented) -> {NAME: text}."""
+    m = re.search(rf"^## {head}\b.*?$(.*?)(?=^## |\Z)", md, re.M | re.S)
+    out: dict[str, str] = {}
+    if not m:
+        return out
+    cur = None
+    for ln in m.group(1).splitlines():
+        e = re.match(r"^- ([A-Z0-9][A-Z0-9 .'&-]*?):\s*(.*)$", ln)
+        if e:
+            cur = e.group(1).strip()
+            out[cur] = e.group(2).strip()
+        elif cur and ln.startswith("  ") and ln.strip():
+            out[cur] += " " + ln.strip()
+    return out
+
+
+def clean_look(look: str) -> tuple[str, list[str]]:
+    keep, cut = [], []
+    for part in re.split(r"(?<=[,;.])\s+|\s+\(", look):
+        (cut if PROP_WORDS.search(part) else keep).append(part.strip(" ,;.()"))
+    return ", ".join(p for p in keep if p), [c for c in cut if c]
+
+
+def cast_ids() -> dict[str, str]:
+    """SERIES/CAST.md (+ KIT_EP's) rows «| NAME (…) | <uuid> … |» -> {NAME: uuid}."""
+    ids: dict[str, str] = {}
+    for f in (KIT / "series" / "CAST.md", KIT.parent / "makethecall-episodes" / "series" / "CAST.md"):
+        if not f.exists():
+            continue
+        for ln in f.read_text().splitlines():
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            if len(cells) >= 2:
+                u = re.search(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", cells[1])
+                name = re.sub(r"\s*\(.*", "", cells[0]).strip().upper()
+                if u and name and name not in ids:
+                    ids[name] = u.group(0)
+    return ids
+
+
+def named(name: str, pic: str) -> bool:
+    words = [name] + [w for w in name.replace(".", "").split() if len(w) > 2 and w not in ("MRS", "MR", "THE", "AGENT", "DR")]
+    return any(re.search(rf"\b{re.escape(w)}\b", pic, re.I) for w in words)
+
+
+def prompt(n: str) -> None:
+    md = Path("script.md").read_text()
+    cast, locs, ids = blocks(md, "CAST"), blocks(md, "LOCATIONS"), cast_ids()
+    style = (KIT / "PROMPT_STYLE.txt").read_text().strip()
+    last_loc, pic, warn = None, None, []
+    for ln in md.splitlines():
+        m = SHOT.match(ln.strip())
+        if not m:
+            continue
+        for k in locs:
+            if re.search(rf"\b{re.escape(k)}\b", m.group(4)):
+                last_loc = k
+        if m.group(1) == n:
+            pic = m.group(4)
+            break
+    if pic is None:
+        sys.exit(f"no shot {n} in script.md")
+    refs, lines = [MAIN_SHEET], []
+    for name, look in cast.items():
+        if name in ("YOU",) or not named(name, pic):
+            continue
+        look2, cut = clean_look(look)
+        if cut:
+            warn.append(f"{name}: left out of the look (props only where the shot names them): {'; '.join(cut)}")
+        key = next((k for k in ids if k == name or k in name or name in k), None)
+        if key and ids[key] not in refs:
+            refs.append(ids[key])
+        elif not key:
+            warn.append(f"{name}: no sheet id in SERIES/CAST.md (make the sheet first)")
+        lines.append(f"{name} is exactly the character of the attached {name} sheet: {look2}.")
+    if len(refs) > 4:
+        warn.append(f"{len(refs) - 1} cast sheets named: at most 3 attach; keep the shot to 3 named characters")
+    if last_loc:
+        lines.append(f"The place (unless the shot says otherwise), {last_loc}: {locs[last_loc]}")
+    text = style + "\n\n" + "\n".join(lines) + f"\n\nSHOT: {pic}\n\nWide horizontal 16:9 landscape picture."
+    print(json.dumps({"shot": n, "file_ids": refs[:4], "prompt": text, "warnings": warn}, indent=1, ensure_ascii=False))
+
+
+def lint() -> None:
+    md = Path("script.md").read_text()
+    cast, bad = blocks(md, "CAST"), 0
+    for name, look in cast.items():
+        _, cut = clean_look(look)
+        if cut:
+            bad += 1
+            print(f"LOOK {name}: a prop/habit in the look (it would be in EVERY shot): {'; '.join(cut)}")
+    for ln in md.splitlines():
+        m = SHOT.match(ln.strip())
+        if not m:
+            continue
+        for name in cast:
+            first = name.replace(".", "").split()[-1]
+            for w in re.findall(rf"\b{re.escape(first)}\b", m.group(4), re.I):
+                if w != w.upper():
+                    bad += 1
+                    print(f"SHOT {m.group(1)}: «{w}» — write cast names in CAPITALS in PICTURE lines")
+    print("lint clean" if not bad else f"{bad} to fix in script.md")
+
+
 def main() -> None:
     a = sys.argv[1:]
     if not a:
@@ -165,6 +282,10 @@ def main() -> None:
         player(a[1])
     elif cmd == "status":
         status()
+    elif cmd == "prompt" and len(a) >= 2:
+        prompt(a[1])
+    elif cmd == "lint":
+        lint()
     else:
         sys.exit(__doc__)
 

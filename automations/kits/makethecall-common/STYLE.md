@@ -29,5 +29,21 @@ happens». Their episode (brand/saveo_reference.mp4, 2:54, 720×1280) analysed:
 
 ## Picture prompt rules (ChatGPT)
 Always send the STYLE block + the place + the shot; attach brand/character_sheet_main.png (+ cast sheets).
+**Props (owner 2026-12-03: Dex held a burger in 18 of his 21 Long 01 shots — «fine in one scene, not everywhere»):**
+- A prop appears ONLY in a shot whose PICTURE line names it (and only in the named hand/place). A character's look
+  (CAST block, CAST.md) is face, hair and clothes ONLY: never a habit or a prop in it («always eating», «holding a
+  coffee», «carries keys»): every look line is pasted into every shot of that character, so a prop in it is a prop
+  in every picture. A signature prop (the red phone, Kovac's clipboard) is named in the shots that need it.
+- The PROPS sentence of PROMPT_STYLE.txt is in every picture prompt (hands empty unless the shot names an object;
+  never copy an object from a sheet).
+- **Character sheets are made with EMPTY HANDS** (turnaround + expressions; any signature prop only as a separate
+  small object on the side, never in a hand). The cause in Long 01: the DEX sheet (`characters/c1.png`, file
+  438a5f28…) has a half-eaten burger in all four turnaround poses + his look said «always eating something»; the
+  RIOS sheet holds a coffee cup and the KOVAC sheet a clipboard + keys in the turnaround. Until those sheets are
+  remade (characters/SHEETS.md), every prompt that attaches them carries the PROPS sentence.
+- Names in PICTURE lines in CAPITALS (DEX, not Dex): the prompt builder attaches a sheet only for a named
+  character; Long 01 shot 017 wrote «Dex grabbing your arm» and got an off-model Dex without his beanie.
+- The editor checks props and continuity shot by shot (the CONTINUITY pass in README «Crew»): who is in the shot,
+  wardrobe as the sheet, what each hand holds vs the PICTURE line, the place and its light vs the last shot.
 «No text, no letters, no numbers, no logos, no watermark». Vertical 9:16 for reels/shorts, wide 16:9 for
 YouTube long. Lighting: cinematic but always readable on a phone, a strong warm key light, never murky.
