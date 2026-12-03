@@ -31,7 +31,7 @@
 # turns on Gemini's «ساختن تصویر» tool with 9:16 and the «تصویر» format, and takes the FULL-SIZE
 # file (1536x2752) through `capture` instead of the shown 768x1376 picture. Details at the task.
 key: gemini-web
-version: "2026-12-01.1"
+version: "2026-12-03.1"
 site: gemini.google.com
 start_url: "https://gemini.google.com/app"
 hosts:
@@ -172,8 +172,9 @@ tasks:
       # ⟨2026-12-01⟩ Gemini sometimes answers «I seem to be encountering an error. Can I try something
       # else for you?» instead of a picture (seen on the 12-01 evening failure screenshot); the wait
       # then sat its full 390 s. Its error answer now ends the wait at once: the picture download
-      # below finds no picture and the call fails in seconds, not 6.5 minutes.
-      - {do: wait, selector: "generated-image img, single-image img.image, model-response:has-text('encountering an error'), model-response:has-text('try something else'), message-content:has-text('encountering an error')", timeout_s: 390}
+      # below finds no picture and the call fails in seconds, not 6.5 minutes. ⟨2026-12-03⟩ also its newer
+      # «I encountered an error doing what you asked. Could you try again?» (12-03 covers with the owner's photos).
+      - {do: wait, selector: "generated-image img, single-image img.image, model-response:has-text('encountering an error'), model-response:has-text('encountered an error'), model-response:has-text('try something else'), model-response:has-text('Could you try again'), message-content:has-text('encountering an error'), message-content:has-text('encountered an error')", timeout_s: 390}
       - {do: pause, ms: 3000}
       # 2026-11-15.4/.7: the shown picture (from its own pixels; Gemini revokes the blob) is the
       # answer when nothing better comes: 768x1376 at 9:16 (seen 2026-11-28)

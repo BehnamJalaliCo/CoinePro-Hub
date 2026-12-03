@@ -707,7 +707,10 @@ def growth_jobs(state: dict) -> list[tuple[str, dict]]:
     jobs: list[tuple[str, dict]] = []
     for u in reversed(ups):
         rec = g.get(u["video_id"]) or {}
-        if pin_text(u) and rec.get("pin") not in ("done", "check") and rec.get("pin_tries", 0) < GROWTH_TRIES:
+        # ⟨2026-12-03⟩ OFF: since youtube-mtc runs as dotcoin.me (Editor) in youtube-web, the comment is written as
+        # @DotCoin-me, and the 12-03 20:53Z try wrote it under a STRANGER's video (the Short's watch page played on).
+        # Never again until the recipe is pinned to the video id AND the channel identity is checked.
+        if False and pin_text(u) and rec.get("pin") not in ("done", "check") and rec.get("pin_tries", 0) < GROWTH_TRIES:
             jobs.append(("pin", u))
     for u in reversed(ups):
         rec = g.get(u["video_id"]) or {}

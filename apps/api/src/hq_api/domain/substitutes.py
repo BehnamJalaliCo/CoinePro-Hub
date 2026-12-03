@@ -3130,6 +3130,11 @@ async def apply_web(hub: Any, c: dict[str, Any], account: str, answer: dict[str,
         shot = None
         if error == "recipe_failed":
             shot = await _store_screenshot(tx, hub, c, answer.get("screenshot"))
+        # ⟨2026-12-03⟩ the site ANSWERED but sent no picture (Gemini's «I encountered an error … try again»
+        # on covers with the owner's photos): that call's own refusal, not a broken recipe; no 6 h hold
+        # of the whole player (12-03: two refused covers held every Gemini picture for 12 h)
+        no_picture = str(answer.get("step") or "").split(":")[-1] in ("download_image", "download_images")
+        if error == "recipe_failed" and not no_picture:
             # out of the next councils until the recipe is looked at (§28.4)
             await tx.exec(
                 """UPDATE substitutes.players SET web_error_until = now() + :hold, updated_at = now()
