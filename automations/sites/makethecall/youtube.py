@@ -21,7 +21,9 @@ does not apply: makethecalls is in quiet_hours.NIGHT_FREE, an audience abroad):
      upload copy; ONE `upload` (Public), the file spooled into the profile browser. YouTube keeps a draft from the
      attach step on: only a failure before it is tried again (at most 3 times); any later failure is state
      `check` (a person looks in Studio), never retried by itself;
-  5. the Short's thumbnail = cover.jpg (task `thumbnail`, at most 3 tries; checked later on YouTube's public side);
+  5. the Short's thumbnail = cover.jpg (task `thumbnail`), checked on YouTube's public side (sardefault.jpg)
+     10-40 minutes after Studio's Save and set again until it is there: 3 tries 40 minutes apart, then one every
+     THUMB_SLOW up to THUMB_MAX, then a CHECK line (a person looks in Studio); the hand-made S1E1 Short too;
   6. the hub is told: the work's run_meta.flow gets youtube=published, youtube_video_id, youtube_url (one
      UPDATE of that row; nothing else is written in the hub);
   7. the package for the owner's Instagram reel: video.mp4, cover.jpg, caption.txt copied to
@@ -102,6 +104,10 @@ UPLOAD_CAP = 90 * 1024 * 1024  # under egress's upload cap (recipes.TASK_FILE_BY
 MAX_THUMB = 2 * 1024 * 1024  # YouTube's own cap for a custom thumbnail
 TRIES, THUMB_TRIES = 3, 3
 VERIFY_AFTER, VERIFY_GIVE_UP = timedelta(minutes=10), timedelta(minutes=40)
+# ⟨2026-12-03⟩ a Short's cover still not its public thumbnail after THUMB_TRIES: one more try every THUMB_SLOW, up
+# to THUMB_MAX tries in all (~1.5 days), then a CHECK line; Studio's own «verify» words count as not set
+THUMB_SLOW, THUMB_MAX = timedelta(hours=6), 8
+THUMB_REFUSED = re.compile(r"verify|verification|not eligible|phone number", re.I)
 SIGNED_OUT_WAIT = timedelta(minutes=30)
 TERMINAL = ("done", "exists", "check", "failed")
 REF_RE = re.compile(r"W-\d{3,9}")
@@ -595,17 +601,34 @@ def upload_long_one(state: dict, row: dict, work: Path, pkg: dict, sha: str, fir
 
 
 def thumb_due(up: dict) -> bool:
-    return (up.get("status") == "done" and bool(Y.YT_ID.fullmatch(str(up.get("video_id") or "")))
-            and up.get("thumb_set") != "yes" and up.get("thumb_tries", 0) < THUMB_TRIES)
+    if not (up.get("status") == "done" and bool(Y.YT_ID.fullmatch(str(up.get("video_id") or "")))
+            and up.get("thumb_set") != "yes"):
+        return False
+    tries = up.get("thumb_tries", 0)
+    if tries < THUMB_TRIES:
+        return True
+    last = Y.parse(up.get("thumb_tried_at") or up.get("thumb_at"))
+    return tries < THUMB_MAX and (last is None or Y.now() - last >= THUMB_SLOW)
+
+
+def thumb_check_line(up: dict) -> None:
+    """The last try is spent: one CHECK line (a person looks in Studio), never again for this Short."""
+    if up.get("thumb_tries", 0) >= THUMB_MAX and up.get("thumb_set") != "yes" and not up.get("thumb_alerted"):
+        up["thumb_alerted"] = now()
+        log(f"{up.get('work')}: CHECK Studio by hand, the cover is NOT the thumbnail of {up.get('url')} after "
+            f"{up.get('thumb_tries')} tries ({up.get('thumb_why') or 'no reason'})")
 
 
 def set_thumbnail(state: dict, up: dict) -> None:
-    cover = PUBLISH / str(up.get("work")) / ("thumbnail.jpg" if up.get("kind") == "long" else "cover.jpg")
+    cover = Path(up["cover"]) if up.get("cover") else (
+        PUBLISH / str(up.get("work")) / ("thumbnail.jpg" if up.get("kind") == "long" else "cover.jpg"))
     if not cover.is_file() or cover.stat().st_size > MAX_THUMB:
-        up.update(thumb_tries=THUMB_TRIES, thumb_set="no", thumb_why=f"no cover.jpg of at most 2 MB at {cover}")
+        up.update(thumb_tries=THUMB_MAX, thumb_set="no", thumb_why=f"no cover.jpg of at most 2 MB at {cover}")
         log(f"{up.get('work')}: {up['thumb_why']}")
+        thumb_check_line(up)
         return
     up["thumb_tries"] = up.get("thumb_tries", 0) + 1
+    up["thumb_tried_at"] = now()
     save_state(state)
     name = f"mtc-{up['video_id']}-cover.jpg"
     try:
@@ -620,13 +643,17 @@ def set_thumbnail(state: dict, up: dict) -> None:
             state["signed_out_at"] = now()
         log(f"{up.get('work')}: thumbnail not set yet, tried again next run ({Y.why(ans)})")
         return
-    up.update(thumb_set="yes" if ans.get("ok") else "no", thumb_at=now())
-    if ans.get("ok"):
+    seen = " ".join(f"{ans.get('text_md') or ''} {(ans.get('notes') or {}).get('thumbnail') or ''}".split())
+    ok = bool(ans.get("ok")) and not THUMB_REFUSED.search(seen)
+    up.update(thumb_set="yes" if ok else "no", thumb_at=now(), thumb_seen=seen[:300])
+    if ok:  # (Studio's Save only: thumb_verified once YouTube's public side shows it, verify_thumbnail)
         up.pop("thumb_why", None)
-        log(f"{up.get('work')}: thumbnail set (cover.jpg) on {up.get('url')}")
+        log(f"{up.get('work')}: thumbnail saved in Studio (cover.jpg) on {up.get('url')}, try {up['thumb_tries']}; "
+            "public check in 10-40 min")
     else:
-        up["thumb_why"] = Y.why(ans)
-        log(f"{up.get('work')}: thumbnail not set ({up['thumb_why']}; try {up['thumb_tries']} of {THUMB_TRIES})")
+        up["thumb_why"] = Y.why(ans) if not ans.get("ok") else f"Studio refused it: {seen[:200]}"
+        log(f"{up.get('work')}: thumbnail not set ({up['thumb_why']}; try {up['thumb_tries']} of {THUMB_MAX})")
+        thumb_check_line(up)
 
 
 def verify_thumbnail(up: dict) -> None:
@@ -641,9 +668,12 @@ def verify_thumbnail(up: dict) -> None:
     got = Y.public_thumb(str(up["video_id"]))
     if got:
         up.update(thumb_verified="yes", thumb_verified_at=now())
+        log(f"{up.get('work')}: the cover is the Short's public thumbnail, verified ({up.get('url')})")
     elif got is False and age >= VERIFY_GIVE_UP:
-        up.update(thumb_set="no", thumb_why="YouTube shows no custom thumbnail after Studio said saved: set again")
-        log(f"{up.get('work')}: {up['thumb_why']}")
+        up.update(thumb_set="no", thumb_why=f"YouTube shows no custom thumbnail {int(age.total_seconds() // 60)} min "
+                                            "after Studio said saved (sardefault.jpg 404)")
+        log(f"{up.get('work')}: {up['thumb_why']}: set again (try {up.get('thumb_tries', 0)} of {THUMB_MAX} done)")
+        thumb_check_line(up)
 
 
 # ------------------------------------------------------------------ growth (watch time and subscribers)
@@ -661,6 +691,24 @@ RECENT = timedelta(days=14)
 # for the render until 04:00Z; mtc-short-ep01 at 01:57Z) on the same profile, and a second job on it answers
 # «busy» at once: this pass leaves the profile alone in that window
 HANDS_OFF = (datetime(2026, 12, 3, 1, 25, tzinfo=timezone.utc), datetime(2026, 12, 3, 4, 15, tzinfo=timezone.utc))
+
+
+def adopt_hand_made_shorts(state: dict) -> None:
+    """⟨2026-12-03⟩ the hand-made S1E1 Short into the uploads (key hand:ep01), so its cover is set and checked like
+    the flow's Shorts (its thumbnail was set by hand 2026-12-03 ~20:35Z; the public side never showed it)."""
+    for path, meta in HAND_MADE:
+        st = Y.load_json(path)
+        vid = str(st.get("video_id") or "")
+        if meta["kind"] != "short" or not Y.YT_ID.fullmatch(vid) \
+                or any(u.get("video_id") == vid for u in state["uploads"].values()):
+            continue
+        name = path.name.split("_")[0]
+        state["uploads"][f"hand:{name}"] = {
+            "work": name, "status": "done", "video_id": vid, "url": f"https://youtube.com/shorts/{vid}",
+            "at": st.get("at") or now(), "kind": "short", "story": meta["story"], "vote": meta["vote"],
+            "title": meta["title"], "cover": str(path.with_name(f"{name}_cover.jpg")),
+            "thumb_set": "yes", "thumb_tries": 1, "thumb_at": "2026-12-03T20:35:49+00:00"}
+        log(f"{name}: the hand-made Short {vid} taken in: its thumbnail checked and set like the flow's")
 
 
 def uploads(state: dict) -> list[dict]:
@@ -884,6 +932,7 @@ def one_pass(args) -> int:
         log(f"dry run: {len(rows)} queued work(s) of the flows; {len(done)} upload(s) in the state; "
             f"growth would do: {[(j[0], j[1]['video_id']) for j in growth_jobs(state)][:6]}; nothing written")
         return 0
+    adopt_hand_made_shorts(state)
     for up in state["uploads"].values():
         verify_thumbnail(up)
     thumbs = [u for u in state["uploads"].values() if thumb_due(u)]

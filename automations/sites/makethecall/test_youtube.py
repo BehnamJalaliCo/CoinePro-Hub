@@ -114,10 +114,43 @@ class LongStories(unittest.TestCase):
             "growth": {"LONGAAAAAAA": {"pin": "done"}}, "playlists": {}}
         M.HAND_MADE = ()
         jobs = [(w, u["video_id"]) for w, u in M.growth_jobs(state)]
-        self.assertEqual(jobs, [("pin", "SHORTBBBBBB"), ("related", "SHORTBBBBBB"),
+        # (the pinned-comment step is OFF since 2026-12-03: it posted under a stranger's video)
+        self.assertEqual(jobs, [("related", "SHORTBBBBBB"),
                                 ("playlist", "LONGAAAAAAA"), ("playlist", "SHORTBBBBBB")])
         rel = next(u for w, u in M.growth_jobs(state) if w == "related")
         self.assertEqual(rel["long"]["video_id"], "LONGAAAAAAA")
+
+
+class Thumbnail(unittest.TestCase):
+    def test_a_missing_cover_is_tried_3_times_then_every_6_hours_up_to_8(self) -> None:
+        from datetime import timedelta
+        t = lambda h: M.Y.iso(M.Y.now() - timedelta(hours=h))
+        up = {"status": "done", "video_id": "SHORTBBBBBB", "thumb_set": "no"}
+        self.assertTrue(M.thumb_due({**up, "thumb_tries": 2, "thumb_tried_at": t(0)}))
+        self.assertFalse(M.thumb_due({**up, "thumb_tries": 3, "thumb_tried_at": t(1)}))
+        self.assertTrue(M.thumb_due({**up, "thumb_tries": 3, "thumb_tried_at": t(7)}))
+        self.assertFalse(M.thumb_due({**up, "thumb_tries": M.THUMB_MAX, "thumb_tried_at": t(30)}))
+        self.assertFalse(M.thumb_due({**up, "thumb_set": "yes", "thumb_tries": 1}))
+
+    def test_studios_verify_words_are_not_a_set_thumbnail(self) -> None:
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            cover = Path(d) / "cover.jpg"
+            cover.write_bytes(b"\xff\xd8\xff" + b"0" * 100)
+            calls = {"ok": True, "text_md": "Thumbnail To upload custom thumbnails, verify your phone number"}
+            saved = (M.Y.call, M.Y.spool_put, M.Y.spool_drop, M.save_state)
+            M.Y.call, M.Y.spool_put, M.Y.spool_drop = (lambda job: calls), (lambda *a: None), (lambda *a: None)
+            M.save_state = lambda s: None
+            try:
+                up = {"status": "done", "video_id": "SHORTBBBBBB", "work": "W-1", "cover": str(cover)}
+                M.set_thumbnail({}, up)
+                self.assertEqual((up["thumb_set"], up["thumb_tries"]), ("no", 1))
+                calls = {"ok": True, "text_md": "Thumbnail Upload file Auto-generated"}
+                M.set_thumbnail({}, up)
+                self.assertEqual((up["thumb_set"], up["thumb_tries"]), ("yes", 2))
+            finally:
+                M.Y.call, M.Y.spool_put, M.Y.spool_drop, M.save_state = saved
 
 
 class Votes(unittest.TestCase):
