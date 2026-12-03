@@ -63,6 +63,12 @@ there) + 60 ms, never into a burst; DC removed; 10 ms / 50 ms raised-cosine fade
 fix = make that line again), and if the FINAL mix has a burst within −0.8…+0.6 s of any line end. Check the voices
 before the build: `$PY -I voice_clean.py voice build/asr_raw.json` (CUT = a burst was cut away, fine; REMAKE = make
 the line again). Never edit voice_clean.py in a build folder to pass a gate.
+**No sound cut off mid-waveform (the second «crackle», found 12-03):** the score's notes were cut at their length
+while still sounding (a 0.25 s bass note ends at ~18 % of its level) and left digital silence after: a tick at every
+eighth note — 923 cuts in Long 01's bed, heard at line ends and as a steady crackle over the 20 s end screen (S1E1:
+21, S1E2: 10). `add_mono` now gives every placed sound a 20 ms raised-cosine release, and `build_audio.py` fails on
+any hard cut left in the music or the SFX (`voice_clean.hard_cuts`, `qc/hard_cuts.json`). A new `synth_<fx>` goes
+through add_mono, never straight into a buffer.
 Each line trimmed to its first word − 60 ms and its speech end + 60 ms (build_episode.compute_voice_trim); gaps 0.25–0.6 s, longer only on a
 beat that needs it; never two voices over each other; nothing clipped; ambience only where the picture shows its
 source with 0.6 s fades (no bed under the whole video); the score changes per chapter and is ducked −18 dB under the

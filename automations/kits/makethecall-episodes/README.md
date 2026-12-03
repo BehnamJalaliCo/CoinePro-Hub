@@ -48,7 +48,8 @@ SERIES = KIT/series (the ONLY kit folder you write in: SERIES.md, CAST.md, votes
    of words» = Gemini TTS's white-noise bursts after the last word; build_audio.py cuts every line where its speech
    ends + 60 ms, never at an ASR word end (often early: S1E2 round 1 clipped every last word) and never into a burst,
    10/50 ms fades, and FAILS the build on any burst left or found at a line end of the final mix:
-   qc/voice_clicks.json; REMAKE lines are made again); the head is never trimmed in the Short engine (captions keep
+   qc/voice_clicks.json; REMAKE lines are made again; and no music/SFX sound may end mid-waveform: add_mono fades every
+   placed sound out and the build fails on a hard cut, qc/hard_cuts.json — S1E1's bed had 21 such ticks); the head is never trimmed in the Short engine (captions keep
    the ASR times); gaps 0.25–0.6 s, longer only on a
    beat that needs it; never two voices over each other; nothing clipped; ambience ONLY where the picture shows its
    source (rain on rain shots, street on street shots), 0.6 s fades, under −30 dB relative; music ducked −18 dB under

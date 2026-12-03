@@ -163,6 +163,26 @@ def scan_mix(wav: Path | str, shots: list[dict], before: float = 0.80, after: fl
     return hits
 
 
+def hard_cuts(track: np.ndarray, sr: int = SR, floor: float = 0.003, hold_s: float = 0.001) -> list[float]:
+    """Times (s) where a track (the music bed, the SFX) drops from audible straight to digital silence — a note or
+    noise cut off mid-waveform with no release: the «tick» at every line end and the crackle over Long 01's end
+    screen (182 such cuts in its bed, one every eighth note: a 0.25 s bass note at ~18 % of its level, then nothing).
+    Must be [] (build_audio fades every placed sound out: add_mono)."""
+    x = np.abs(track if track.ndim == 1 else track.max(axis=1))
+    hold = max(1, int(hold_s * sr))
+    zero = x < 1e-6
+    # a run of `hold` zeros starting right after a sample above `floor`
+    z = np.convolve(zero.astype(np.int32), np.ones(hold, np.int32), "valid") >= hold
+    idx = np.where(z[1:] & (x[: len(z) - 1] > floor))[0] + 1
+    out, last = [], -10.0
+    for i in idx:
+        t = i / sr
+        if t - last > 0.02:
+            out.append(round(float(t), 3))
+            last = t
+    return out
+
+
 def main() -> int:
     vdir, asr_path = Path(sys.argv[1]), Path(sys.argv[2])
     asr = {a["name"]: a for a in json.loads(asr_path.read_text())}

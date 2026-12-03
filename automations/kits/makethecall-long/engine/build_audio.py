@@ -77,6 +77,14 @@ def add_mono(buf: np.ndarray, t: float, sig: np.ndarray, gain: float = 1.0, pan:
         return
     ang = (np.clip(pan, -1.0, 1.0) + 1.0) * 0.25 * np.pi
     seg = sig[s0:s0 + ln]
+    # ⟨2026-12-03⟩ never a sound cut off mid-waveform: a note/noise still sounding at its last sample (a 0.25 s bass
+    # note ends at ~18 % of its level) gets a 20 ms raised-cosine release. Without it Long 01's bed had a «tick» at
+    # every eighth note: heard at line ends and as a crackle over the whole end screen (voice_clean.hard_cuts).
+    tail = seg[-min(len(seg), int(0.001 * SR)):]
+    if len(seg) > 8 and float(np.abs(tail).max()) > 1e-4:
+        fo = min(int(0.020 * SR), len(seg) // 3)
+        seg = seg.copy()
+        seg[-fo:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fo))).astype(seg.dtype)
     buf[d0:d0 + ln, 0] += seg * (np.cos(ang) * gain)
     buf[d0:d0 + ln, 1] += seg * (np.sin(ang) * gain)
 
@@ -586,6 +594,13 @@ def main():
 
     bed = build_music_bed(ep, total_dur) * duck_gain[:, None]
     sfx = build_sfx(ep, total_dur)
+    # QC GATE: no hard cut to digital silence in the score or the SFX (the owner's «crackle», 2026-12-03)
+    cuts = {"music": VC.hard_cuts(bed), "sfx": VC.hard_cuts(sfx)}
+    if cuts["music"] or cuts["sfx"]:
+        (ROOT / "qc").mkdir(exist_ok=True)
+        json.dump(cuts, open(ROOT / "qc" / "hard_cuts.json", "w"))
+        sys.exit(f"audio QC failed: sounds cut off mid-waveform (music {cuts['music'][:8]}, sfx {cuts['sfx'][:8]} s): "
+                 "every placed sound must end faded (add_mono does it; a new synth must not bypass add_mono)")
 
     mix = v_track * 1.18 + bed * 0.34 + sfx * 0.46
 
