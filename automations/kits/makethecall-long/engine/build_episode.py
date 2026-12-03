@@ -188,28 +188,28 @@ def probe_ogg_dur(path: Path) -> float:
 
 
 def compute_voice_trim(ogg_path: Path, asr_words: list[dict], raw_dur: float) -> tuple[float, float, float]:
-    """Trim line to first/last word +60ms using acoustic speech envelope + ASR bounds (never clips speech)."""
+    """Trim a line to its first word - 60 ms and the END OF ITS SPEECH + 60 ms (voice_clean.speech_end: walks on
+    from the ASR last word through the word's own release, and stops BEFORE Gemini TTS's tail noise bursts — the
+    «crackle like lightning» the owner heard on 2026-12-03; never at the last loud sample, never mid-word)."""
+    import sys
+    if str(ROOT) not in sys.path:  # (-I leaves the script's folder out)
+        sys.path.insert(0, str(ROOT))
+    import voice_clean as VC
     sr = 48000
-    raw = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", str(ogg_path), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
-        capture_output=True, check=True,
-    ).stdout
-    pcm = np.frombuffer(raw, dtype=np.float32)
+    pcm = VC.load_pcm(ogg_path, sr)
     dur = len(pcm) / sr
     win = int(sr * 0.02)
     rms = np.sqrt(np.convolve(pcm ** 2, np.ones(win, dtype=np.float32) / win, mode="same") + 1e-12)
     db = 20.0 * np.log10(rms)
     active = np.where(db > -44.0)[0]
     s_ac = float(active[0] / sr) if len(active) else 0.0
-    e_ac = float(active[-1] / sr) if len(active) else dur
     w0 = float(asr_words[0]["s"]) if asr_words else s_ac
-    w1 = float(asr_words[-1]["e"]) if asr_words else e_ac
     t0 = max(0.0, round(min(s_ac, w0) - 0.060, 3))
-    t1 = min(round(dur, 3), round(max(e_ac, w1) + 0.060, 3))
+    s_end, limit, _junk = VC.speech_end(pcm, asr_words, sr)
+    t1 = round(min(s_end + VC.PAD, max(s_end, limit - 0.005), dur), 3)
     if t1 <= t0 + 0.15:
         return 0.0, round(raw_dur, 3), round(raw_dur, 3)
     return t0, t1, round(t1 - t0, 3)
-
 
 
 # ---------------------------------------------------------------- direction.json (the long's own data)

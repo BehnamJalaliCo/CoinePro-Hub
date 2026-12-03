@@ -15,6 +15,9 @@ from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # (-I leaves the script's folder out)
+import voice_clean as VC  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent
 SR = 48000
 
@@ -23,7 +26,8 @@ SPEAKER_PAN = {"N": 0.0}
 
 
 def load_voice_processed(ogg_path: Path, is_phone: bool, trim: list | None = None) -> np.ndarray:
-    """Load voice line, apply speaker EQ, and trim cleanly to first/last word +60ms with 15ms fades."""
+    """Load voice line, apply speaker EQ, trim to voice_trim (build_episode: speech only, never the TTS tail noise),
+    DC out, 10 ms / 50 ms raised-cosine fades."""
     if is_phone:
         af = "highpass=f=310,lowpass=f=3400,acompressor=threshold=-16dB:ratio=3:attack=5:release=60,aecho=0.85:0.85:22|44:0.14|0.07"
     else:
@@ -42,12 +46,13 @@ def load_voice_processed(ogg_path: Path, is_phone: bool, trim: list | None = Non
         if i1 > i0 + 100:
             sig = sig[i0:i1].copy()
 
-    # Smooth 15ms head/tail fades so trimming never clicks
-    f_n = min(int(0.015 * SR), len(sig) // 4)
-    if f_n > 1:
-        ramp = np.linspace(0.0, 1.0, f_n, dtype=np.float32)
-        sig[:f_n] *= ramp
-        sig[-f_n:] *= ramp[::-1]
+    # DC out + raised-cosine fades (10 ms in, 50 ms out): an edge never steps (voice_clean, owner 2026-12-03)
+    sig -= float(sig.mean())
+    fi, fo = min(int(VC.FADE_IN * SR), len(sig) // 4), min(int(VC.FADE_OUT * SR), len(sig) // 3)
+    if fi > 1:
+        sig[:fi] *= (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, fi))).astype(np.float32)
+    if fo > 1:
+        sig[-fo:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fo))).astype(np.float32)
 
     if is_phone:
         rng = np.random.default_rng(abs(hash(ogg_path.name)) % (2**31))
@@ -545,11 +550,25 @@ def main():
     n = int(round(SR * total_dur))
 
     v_track = np.zeros((n, 2), dtype=np.float32)
+    clicks: list[dict] = []
     for sh in shots_to_mix:
         ogg = ROOT / sh["voice_file"]
         sig = load_voice_processed(ogg, bool(sh.get("is_phone", False)), sh.get("voice_trim"))
         pan = {**SPEAKER_PAN, **((ep.get("audio") or {}).get("speaker_pan") or {})}.get(sh["speaker"], 0.0)
         add_mono(v_track, float(sh["voice_start"]), sig, gain=1.0, pan=pan)
+        left = VC.scan(sig)
+        if left or VC.edge_jump(sig) > 0.01:
+            clicks.append({"shot": sh["id"], "voice": sh["voice_file"], "bursts_s": left,
+                           "edge": round(VC.edge_jump(sig), 4)})
+
+    # QC GATE (owner 2026-12-03, «a crackle like lightning at the end of words»): no noise burst and no edge step in
+    # any line as mixed. A burst inside or glued to the words cannot be cut: make that line again, then rebuild.
+    (ROOT / "qc").mkdir(exist_ok=True)
+    json.dump({"lines_with_clicks": clicks}, open(ROOT / "qc" / "voice_clicks.json", "w"), indent=1)
+    if clicks:
+        for c in clicks:
+            print(f"CLICK {c['voice']} (shot {c['shot']}): noise burst at {c['bursts_s']} s, edge {c['edge']}")
+        sys.exit("voice QC failed: make the lines above again (speech.make), run the ASR + build_episode, then this")
 
     # Voice activity envelope for -18 dB music ducking (compute release at 1 kHz for 48x speedup)
     v_mono = np.sqrt(0.5 * (v_track[:, 0] ** 2 + v_track[:, 1] ** 2))
@@ -607,6 +626,15 @@ def main():
     for p in (tmp_wav, scaled_wav):
         if p.exists():
             p.unlink()
+
+    # FINAL MIX click gate: no noise burst at any line end of the mix as it will be heard
+    mix_hits = VC.scan_mix(final_wav, shots_to_mix)
+    json.dump({"lines_with_clicks": clicks, "mix_line_end_bursts": mix_hits}, open(ROOT / "qc" / "voice_clicks.json", "w"),
+              indent=1)
+    if mix_hits:
+        for h in mix_hits:
+            print(f"CLICK in the mix: shot {h['shot']} line end {h['voice_end']} s, burst at {h['burst_at']} s")
+        sys.exit("mix QC failed: a noise burst at a line end (voice_clean.scan_mix): find its source and fix it")
 
     qc_json = out_dir / f"audio_qc{tag}.json"
     json.dump({"lufs_i": m1["lufs_i"], "true_peak_dbtp": m1["true_peak_dbtp"]}, open(qc_json, "w"), indent=2)

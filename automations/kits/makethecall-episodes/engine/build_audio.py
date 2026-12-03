@@ -8,17 +8,23 @@
 """
 import json
 import subprocess
+import sys
 import wave
 from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # (-I leaves the script's folder out)
+import voice_clean as VC  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent
 SR = 48000
 
 
-def load_voice_processed(ogg_path: Path, speaker: str) -> np.ndarray:
-    """Load voice line untouched in timing/duration; apply speaker EQ without trimming."""
+def load_voice_processed(ogg_path: Path, speaker: str, asr_words: list | None = None) -> np.ndarray:
+    """Load a voice line with its speaker EQ. The HEAD stays untouched (captions keep their ASR times); the TAIL ends
+    where the speech ends + 60 ms (voice_clean.speech_end), BEFORE Gemini TTS's white-noise bursts (owner
+    2026-12-03: «a crackle like lightning at the end of words»); DC out; 10 ms / 50 ms raised-cosine fades."""
     if speaker == "C":
         # Telephone EQ: 300-3400 Hz bandpass + tiny room echo
         af = "highpass=f=310,lowpass=f=3400,acompressor=threshold=-16dB:ratio=3:attack=5:release=60,aecho=0.85:0.85:24|48:0.16|0.08"
@@ -32,6 +38,16 @@ def load_voice_processed(ogg_path: Path, speaker: str) -> np.ndarray:
         check=True,
     ).stdout
     sig = np.frombuffer(raw, dtype=np.float32).copy()
+
+    s_end, limit, _junk = VC.speech_end(VC.load_pcm(ogg_path, SR), asr_words or [], SR)
+    t1 = min(s_end + VC.PAD, max(s_end, limit - 0.005))
+    sig = sig[: max(1, min(len(sig), int(round(t1 * SR))))].copy()
+    sig -= float(sig.mean())
+    fi, fo = min(int(VC.FADE_IN * SR), len(sig) // 4), min(int(VC.FADE_OUT * SR), len(sig) // 3)
+    if fi > 1:
+        sig[:fi] *= (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, fi))).astype(np.float32)
+    if fo > 1:
+        sig[-fo:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fo))).astype(np.float32)
 
     if speaker == "C":
         # Light analog saturation + faint telephone line hiss during caller audio
@@ -530,10 +546,24 @@ def main():
     n = int(SR * total_dur)
 
     v_track = np.zeros((n, 2), dtype=np.float32)
+    asr_path = ROOT / "build" / "asr_raw.json"
+    asr = {a["name"]: a for a in json.load(open(asr_path))} if asr_path.exists() else {}
+    clicks: list[dict] = []
     for sh in ep["shots"]:
         ogg = ROOT / sh["voice_file"]
-        sig = load_voice_processed(ogg, sh["speaker"])
+        sig = load_voice_processed(ogg, sh["speaker"], (asr.get(Path(sh["voice_file"]).stem) or {}).get("asr_words"))
         add_mono(v_track, float(sh["voice_start"]), sig, gain=1.0, pan=0.0)
+        left = VC.scan(sig)
+        if left or VC.edge_jump(sig) > 0.01:
+            clicks.append({"shot": sh.get("id"), "voice": sh["voice_file"], "bursts_s": left,
+                           "edge": round(VC.edge_jump(sig), 4)})
+    # QC GATE (owner 2026-12-03): no noise burst, no edge step in any line as mixed; else remake that line
+    (ROOT / "qc").mkdir(exist_ok=True)
+    json.dump({"lines_with_clicks": clicks}, open(ROOT / "qc" / "voice_clicks.json", "w"), indent=1)
+    if clicks:
+        for c in clicks:
+            print(f"CLICK {c['voice']} (shot {c['shot']}): noise burst at {c['bursts_s']} s, edge {c['edge']}")
+        sys.exit("voice QC failed: make the lines above again (speech.make), run the ASR, then rebuild")
 
     # Voice activity envelope for -18 dB music ducking
     v_mono = np.abs(v_track[:, 0])
@@ -586,6 +616,15 @@ def main():
         )
         tmp_wav.replace(final_wav)
         m1 = measure_ffmpeg(final_wav)
+
+    # FINAL MIX click gate: no noise burst at any line end of the mix as it will be heard
+    mix_hits = VC.scan_mix(final_wav, ep["shots"])
+    json.dump({"lines_with_clicks": clicks, "mix_line_end_bursts": mix_hits}, open(ROOT / "qc" / "voice_clicks.json", "w"),
+              indent=1)
+    if mix_hits:
+        for h in mix_hits:
+            print(f"CLICK in the mix: shot {h['shot']} line end {h['voice_end']} s, burst at {h['burst_at']} s")
+        sys.exit("mix QC failed: a noise burst at a line end (voice_clean.scan_mix): find its source and fix it")
 
     # Read final wav back for min-1s-RMS verification
     with wave.open(str(final_wav), "rb") as wf:

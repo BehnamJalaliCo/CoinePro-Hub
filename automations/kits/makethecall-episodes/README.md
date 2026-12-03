@@ -44,12 +44,17 @@ SERIES = KIT/series (the ONLY kit folder you write in: SERIES.md, CAST.md, votes
    (`flock /home/studio/hq-workspace/.render.lock`), 1 render worker, nice, frames streamed (the host has little RAM).
    `BUILD build build/BRIEF.md --detach`, then `BUILD --wait build` until exit 0 (exit 3 = still running).
 7. **AUDIO EDIT (owner 2026-12-02: «صدا هارو درست و دقیق تدوین بکن» and the rain under the whole episode was
-   «اذیت کننده»)**: each line trimmed to its first/last word (ASR times) + 60 ms; gaps 0.25–0.6 s, longer only on a
+   «اذیت کننده»)**: line edges by KIT/engine/voice_clean.py ONLY (owner 2026-12-03: «a crackle like lightning at the end
+   of words» = Gemini TTS's white-noise bursts after the last word; build_audio.py cuts every line where its speech
+   ends + 60 ms, never at an ASR word end (often early: S1E2 round 1 clipped every last word) and never into a burst,
+   10/50 ms fades, and FAILS the build on any burst left or found at a line end of the final mix:
+   qc/voice_clicks.json; REMAKE lines are made again); the head is never trimmed in the Short engine (captions keep
+   the ASR times); gaps 0.25–0.6 s, longer only on a
    beat that needs it; never two voices over each other; nothing clipped; ambience ONLY where the picture shows its
    source (rain on rain shots, street on street shots), 0.6 s fades, under −30 dB relative; music ducked −18 dB under
    voice and changing with the beats (drops on shocks, a riser into the vote); an SFX on every on-screen event; the
    red-phone RING at the start and at the vote.
-8. **Review (you are the editor)**: qc/sheet.jpg + 8 frames you pull yourself at random times + ffprobe/ebur128 on the
+8. **Review (you are the editor)**: qc/sheet.jpg + 8 frames you pull yourself at random times + qc/voice_clicks.json empty (no TTS noise burst at a line end) + ffprobe/ebur128 on the
    audio + listen-check by ASR of the final mix (every line present, in order). Score hook, story, pictures,
    continuity, motion, captions, sound, pacing, vote card. Anything below 9/10 → build/notes.md (numbered: shot, time,
    wrong, must become) → `BUILD build build/notes.md --resume <AGY_CONVERSATION_ID> --detach` → wait → review (≤ 3

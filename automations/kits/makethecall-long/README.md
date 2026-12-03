@@ -82,7 +82,9 @@ the ONE thing it waits for with one command, write one line, end the turn. Never
    (narrator Orus), **NO style** (it is read aloud) → `build/voice/sNNN_X.ogg` + `build/voice/items.json`
    (`[{"name": "s001_N", "voice": "Orus", "text": "<the exact line>"}]`). Then copy KIT/engine/* into build/ and run
    the ASR (`cd build && nice $ASR -I tools/run_asr.py $MODEL`, ENGINE_README) and `python3 -I KIT/tools/voice_check.py`
-   (in build/): every BAD line is made again. A BAD that is only the ASR mishearing a name («Dex» → «deck») may stay
+   (in build/): every BAD line is made again. Then `$PY -I voice_clean.py voice build/asr_raw.json` (in build/; the
+   TTS tail-noise check, ENGINE_README «Audio edit»): CUT lines are fine (the burst is cut away), REMAKE lines are
+   made again. A BAD that is only the ASR mishearing a name («Dex» → «deck») may stay
    when the remade line is heard the same way: write it in NOTES.md.
 6. **Pictures — ONE player, the budget kept** (`cd build && python3 -I KIT/tools/pics.py plan` once):
    - `pics.py next` names the shots you may ask for now. One `substitute.call` per shot: seat **creative**, kind
@@ -125,7 +127,7 @@ the ONE thing it waits for with one command, write one line, end the turn. Never
    `BUILD --wait build` on later turns (exit 3 = still running: end the turn).
 9. **Review (you are the editor)**: qc/sheet.jpg + 10 frames you pull yourself at random times + every decision,
    case file and the vote card + ffprobe/ebur128 (−14 ±0.5 LUFS, TP ≤ −1) + the mix ASR check (every line, in
-   order) + the thumbnail at 160 px. Score hook, story, pictures, continuity, motion, captions, sound, pacing, end.
+   order) + qc/voice_clicks.json empty (no noise burst at any line end) + the thumbnail at 160 px. Score hook, story, pictures, continuity, motion, captions, sound, pacing, end.
    Anything below 9/10 → build/notes.md (numbered: shot, time, wrong, must become) → `BUILD build build/notes.md
    --resume <AGY_CONVERSATION_ID> --detach` → wait → review (≤ 3 rounds). Never deliver below the bar:
    `order.progress` why and end the turn.
