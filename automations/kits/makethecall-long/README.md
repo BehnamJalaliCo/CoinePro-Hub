@@ -69,7 +69,8 @@ OK|FIX — <line>` in NOTES.md; the next step starts only after the gate's sign-
    - **The end (last ~60 s):** the twist lands, the final VOTE (two one-word choices, «Comment A or B — Part 2
      follows the winning vote»; a Part 2 instead asks one closing question), the **teaser of the next long** («Next
      time on Make The Call: …» = the «Up next» you write into LONGS.md), the **subscribe beat** (a reason, never
-     begging), then the 20 s end screen (clean background, room for YouTube's end-screen cards).
+     begging), then a 10 s end screen (direction.json `end_screen_s`, default 10: room for YouTube's end-screen
+     cards; Long 01's 20 s static card was where the last viewers left).
    Every line: second person, spoken American English, numbers as words, ≤ 22 words, no style notes in it.
    PICTURE: one clear moment (who, doing what, where, the light), the cast by NAME in CAPITALS (DEX, never «Dex»: the
    sheet is attached only for a name the builder finds), never text. **Props:** a CAST look is face, hair and clothes

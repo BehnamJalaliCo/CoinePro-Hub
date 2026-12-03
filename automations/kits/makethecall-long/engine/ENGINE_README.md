@@ -2,7 +2,7 @@
 
 Built by Hydrogen for Long 01 (2026-12-02, approved look: the daily episode's engine in 16:9) and made data-driven
 on 2026-12-02: every story-specific value lives in `direction.json` (the model: `direction.example.json` = Long 01,
-which reproduces Long 01's `episode_long.json`, music bed and SFX exactly). The code holds no story.
+which reproduces Long 01's `episode_long.json`, music bed and SFX, except its end screen: 10 s since 12-03, was 20 s). The code holds no story.
 
 ## Inputs (the build folder)
 | file | who makes it |

@@ -456,7 +456,7 @@ def main():
     # End screen: the last END_SCREEN_S a clean background (room for YouTube's end-screen elements) + vote + subscribe
     end_screen_start = round(shots[-1]["voice_end"] + END_GAP, 3)
     shots[-1]["end"] = end_screen_start
-    total_dur = round(end_screen_start + float(d.get("end_screen_s", 20.0)), 3)
+    total_dur = round(end_screen_start + float(d.get("end_screen_s", 10.0)), 3)  # (12-03: 20 s static lost the viewers)
 
     sh_by_id = {s["id"]: s for s in shots}
     decisions = []

@@ -109,7 +109,7 @@
     {"label": "DECISION 2", "from": 76, "to": 78, "left_title": "CALL AGENT RIOS", "left_sub": "Hand over the unit and ask for cover", "right_title": "CALL VICTOR LANE", "right_sub": "Meet the real owner tonight"}
   ],
   "vote": {"from": 112, "left_label": "DEAL", "left_sub": "Keep $200,000 · No feds", "right_label": "WIRE", "right_sub": "Wear a wire · Walk away clean?", "headline": "DEAL OR WIRE?", "cta": "Comment below — Part 2 follows the winning vote", "sub_tease": "Subscribe to see what happened to Dex"},
-  "end_screen_s": 20.0,
+  "end_screen_s": 10.0,
   "thumbnail": {"pic": "pics/112.png", "title": "$2M STORAGE UNIT"},
   "audio": {
     "speaker_pan": {"N": 0.0, "D": 0.18, "K": -0.16, "V": -0.14, "R": 0.15, "T": 0.12},
