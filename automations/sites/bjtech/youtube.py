@@ -114,7 +114,9 @@ REELS_SQL = f"""
            cover.storage_key AS cover_key, cover.sha256 AS cover_sha, cover.size AS cover_size,
            cover.mime AS cover_mime
       FROM infra.server_jobs j
-      JOIN files.files f ON f.id::text = j.args -> 'session' ->> 'file_id'
+      -- ⟨2026-12-03⟩ by the uuid (the primary key), not f.id::text (DotCoin's twin query passed its 60 s limit)
+      JOIN files.files f ON f.id = CASE WHEN j.args -> 'session' ->> 'file_id' ~ '^[0-9a-f]{{8}}-[0-9a-f]{{4}}-[0-9a-f]{{4}}-[0-9a-f]{{4}}-[0-9a-f]{{12}}$'
+                                        THEN (j.args -> 'session' ->> 'file_id')::uuid END
       -- the reel's Instagram cover (the Short's thumbnail): its publication's thumbnail (media.publications,
       -- the chain that holds this job), else the chain's publish job's cover file
       LEFT JOIN LATERAL (
