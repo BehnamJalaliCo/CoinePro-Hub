@@ -46,12 +46,15 @@ for the picture cap» in NOTES.md and end the turn; ask again after 00:00 Tehran
 the ONE thing it waits for with one command, write one line, end the turn. Never redo work, never spend a turn.
 
 ## Steps (`order.ack` the plan; `order.progress` each step; NOTES.md keeps your place)
+**The crew signs every step** (COMMON/README.md «The CREW»: you play each role in turn; each writes `SIGN-OFF <ROLE>:
+OK|FIX — <line>` in NOTES.md; the next step starts only after the gate's sign-offs). Gates below: «⟶ SIGN-OFF …».
 1. **Which story** (SERIES/LONGS.md): an OPEN long whose Part 2 is due (≥ 6 days old, no Part 2 in the last 7 days)
    → its Part 2, following the winning vote in SERIES/votes.json (real counts only: «61% of you said WIRE»; no counts
    = «You chose to wear the wire.» — never an invented percentage). Else the «Up next» the last long promised. Else a
    NEW standalone story from COMMON/STORY_BIBLE.md «Topics», a world unlike every block in LONGS.md and your order's
    list. `topic.claim` "MAKE THE CALL LONG: <title>". Write `out/topic.txt` now (line 1 «LONG NN «<Title>» — <one-line
-   logline>», line 2 «style: <the look>») — the hub's never-twice list reads it.
+   logline>», line 2 «style: <the look>») — the hub's never-twice list reads it. ⟶ SIGN-OFF SHOWRUNNER (the story
+   and its one-line hook).
 2. **Script** `script.md` in the model's format (COMMON/long/long01/script.md): the CAST block (each character's look
    in one line), the LOCATIONS block (each place in one line: the pictures carry the last named place), then 4–6
    `### CHAPTER n — TITLE` chapters and **90–115 shots** `NNN | X: line | PICTURE` (X = the speaker's letter, one line
@@ -68,40 +71,59 @@ the ONE thing it waits for with one command, write one line, end the turn. Never
      time on Make The Call: …» = the «Up next» you write into LONGS.md), the **subscribe beat** (a reason, never
      begging), then the 20 s end screen (clean background, room for YouTube's end-screen cards).
    Every line: second person, spoken American English, numbers as words, ≤ 22 words, no style notes in it.
-   PICTURE: one clear moment (who, doing what, where, the light), the cast by NAME in capitals, never text.
+   PICTURE: one clear moment (who, doing what, where, the light), the cast by NAME in CAPITALS (DEX, never «Dex»: the
+   sheet is attached only for a name the builder finds), never text. **Props:** a CAST look is face, hair and clothes
+   only (never «always eating», «holding a coffee»: a look goes into EVERY shot of that character — Long 01's Dex had
+   a burger in 18 of 21 shots); a prop is named in the PICTURE line of the shot that needs it, and only there.
+   `cd build && python3 -I KIT/tools/pics.py lint` must say «lint clean». Also COMMON/STORY_BIBLE.md «Retention
+   rules». ⟶ SIGN-OFF HEAD WRITER, STORY EDITOR (read it aloud as a stranger: clear, no hole, no dead 20 s, facts true).
 3. **direction.json** (KIT/engine/ENGINE_README.md «direction.json», the model KIT/engine/direction.example.json):
    the title card, HUD ranges that follow the story (cash, heat, trust, clock, place), case files (exact wording),
    decisions, the vote, shock shots, comic words, the FX lists (rain/neon/lamp only where the picture shows them),
-   the music per chapter (it CHANGES with the story), an SFX cue on every on-screen event, the thumbnail.
+   the music per chapter (it CHANGES with the story), an SFX cue on every on-screen event, the thumbnail. In NOTES.md:
+   the PROPS table (prop → the only shots that name it) and the performance note of every character line (emotion,
+   for the voices, step 5). ⟶ SIGN-OFF DIRECTOR, CINEMATOGRAPHER (shot sizes vary, eyelines, light), PRODUCTION
+   DESIGNER (places, props table, wardrobe), COMPOSER (the score per chapter).
 4. **Cast**: YOU is always the main sheet. Returning characters: their ids in SERIES/CAST.md (and KIT_EP's). A new
    character = first ONE ChatGPT call for its sheet (seat creative, kind image, placement **banner**, player gpt,
    `file_ids` = the main sheet first; prompt: PROMPT_STYLE + «a character sheet: turnaround front/side/back, four
-   expressions» + the look) → look at it → its file id + look + a Gemini voice that fits → SERIES/CAST.md.
+   expressions, BOTH HANDS EMPTY, no object anywhere on the sheet» + the look, COMMON/characters/SHEETS.md) → look
+   at it (empty hands, no text) → its file id + look (no props) + a Gemini voice that fits → SERIES/CAST.md. A
+   returning character whose sheet holds a prop (SERIES/CAST.md says so): remake it first (SHEETS.md, one call).
    `python3 -I KIT/tools/pics.py sent sheet:<NAME> <CR-ref>` for each (sheets count in the day's budget).
+   ⟶ SIGN-OFF CHARACTER DESIGNER.
 5. **Voices** (before the pictures: a line may change): `speech.make` one line per call, the voice of CAST.md
-   (narrator Orus), **NO style** (it is read aloud) → `build/voice/sNNN_X.ogg` + `build/voice/items.json`
+   (narrator Orus, never a character), `style` always "" and the emotion of the director's performance note in the
+   FULL director form (COMMON/CHARACTERS.md «Voice acting»: `text_fa` = AUDIO PROFILE + SCENE + DIRECTOR'S NOTES + «#### TRANSCRIPT» + the exact
+   line, ≤ 470 characters; a style is read aloud) → `build/voice/sNNN_X.ogg` + `build/voice/items.json`
    (`[{"name": "s001_N", "voice": "Orus", "text": "<the exact line>"}]`). Then copy KIT/engine/* into build/ and run
    the ASR (`cd build && nice $ASR -I tools/run_asr.py $MODEL`, ENGINE_README) and `python3 -I KIT/tools/voice_check.py`
    (in build/): every BAD line is made again. Then `$PY -I voice_clean.py voice build/asr_raw.json` (in build/; the
    TTS tail-noise check, ENGINE_README «Audio edit»): CUT lines are fine (the burst is cut away), REMAKE lines are
    made again. A BAD that is only the ASR mishearing a name («Dex» → «deck») may stay
-   when the remade line is heard the same way: write it in NOTES.md.
+   when the remade line is heard the same way: write it in NOTES.md. LISTEN-check every character line: the emotion
+   of its note is heard, nothing of the notes is spoken (an added word = BAD). ⟶ SIGN-OFF VOICE DIRECTOR.
 6. **Pictures — ONE player, the budget kept** (`cd build && python3 -I KIT/tools/pics.py plan` once):
    - `pics.py next` names the shots you may ask for now. One `substitute.call` per shot: seat **creative**, kind
      **image**, placement **banner** (16:9, 1672×941), player **gpt**, `file_ids` = the main sheet
      `720d78c9-0ae9-43c1-aa7c-df657cb39b2e` first, then the sheets of the cast NAMED in that shot (at most 3 more).
-     Prompt = KIT/PROMPT_STYLE.txt + each named character's look («X is exactly the character of the attached X
-     sheet: …») + «The place (unless the shot says otherwise), <PLACE>: <its line>» + «SHOT: <the PICTURE line>»
-     (COMMON/tools/long_job.py builds exactly this for Long 01). `pics.py sent NNN <CR-ref>` right after each call.
+     Prompt and file_ids = EXACTLY what `python3 -I KIT/tools/pics.py prompt NNN` prints (PROMPT_STYLE.txt with its
+     PROPS sentence + each named character's look without props + the carried place + «SHOT: <the PICTURE line>»;
+     never typed by hand; fix its warnings first). `pics.py sent NNN <CR-ref>` right after each call.
    - When a picture comes back: save the creative's OWN file (1672×941, never the hub's composed copy) as
      `build/pics/NNN.png`, LOOK at it: the boy's face and clothes as the sheet, every named character as theirs,
      hands not broken, no letters/numbers/logos, faces not at an edge nor in the bottom fifth, the place and the
-     light as the story's. Good → `pics.py done NNN`; wrong → `pics.py redo NNN "<what>"` and ask again with the fix
+     light as the story's, and the CONTINUITY row in NOTES.md (COMMON/README.md «The CREW»: who, wardrobe, WHAT EACH
+     HAND HOLDS vs the PICTURE line — a prop the line does not name is a redo —, place + light vs the last shot).
+     Good → `pics.py done NNN`; wrong → `pics.py redo NNN "<what>"` and ask again with the fix
      (≤ 2 more tries; then rewrite the PICTURE line simpler and ask again).
    - **The half rule:** if ChatGPT ITSELF is limited (the call ends `limited`, not the hub's `per_day`) before half
      the shots are done → `pics.py player gemini`: the WHOLE long goes to player **gemini** (every shot again, the
      ChatGPT pictures moved aside, never one of them used). After half → wait for ChatGPT (it comes back within
      hours). Never a mix. Gemini's seat is smaller (60 a day for all pages): a Gemini long may deliver late.
+   - All in: lay every picture side by side (a contact sheet) and read them in order as the viewer will: the same
+     faces, clothes, props only where named, the light of each scene. ⟶ SIGN-OFF CINEMATOGRAPHER, PRODUCTION
+     DESIGNER, CHARACTER DESIGNER, COLORIST (one palette per scene).
 7. **YouTube text** (while pictures come): `out/title.txt` (≤ 70 characters, second person, the hook and the stakes,
    honest, no clickbait lie, no «#Shorts»; the model: «You Bought a $500 Storage Unit. There Was $2 Million
    Inside.»); `out/caption.txt` = the description: 2–3 hook lines, a blank line, the chapters (the hub puts
@@ -113,7 +135,7 @@ the ONE thing it waits for with one command, write one line, end the turn. Never
    people search: «storage unit», «found money», «what would you do», «interactive story», «animated story»…);
    `out/vote.txt` (`A: WORD` / `B: WORD`, the words viewers type; a Part 2: the same two words of its closing
    question); `out/pin.txt` (the pinned comment, ≤ 300 characters: the vote question in one line + «Reply with one
-   word.»).
+   word.»). ⟶ SIGN-OFF GROWTH/PACKAGING (the title and thumbnail promise exactly what the first 30 s deliver).
 8. **Build** (every picture `done`, every voice clean): build/ already holds KIT/engine/*; check it has
    `pics/NNN.png` for EVERY shot (`pics.py status` says ALL DONE), `voice/` + `items.json`, `script.md`,
    `direction.json`. Write `build/BRIEF.md` for Hydrogen: "FIRST read ENGINE_README.md (this folder) and
@@ -127,8 +149,12 @@ the ONE thing it waits for with one command, write one line, end the turn. Never
    `BUILD --wait build` on later turns (exit 3 = still running: end the turn).
 9. **Review (you are the editor)**: qc/sheet.jpg + 10 frames you pull yourself at random times + every decision,
    case file and the vote card + ffprobe/ebur128 (−14 ±0.5 LUFS, TP ≤ −1) + the mix ASR check (every line, in
-   order) + qc/voice_clicks.json empty (no noise burst at any line end) + the thumbnail at 160 px. Score hook, story, pictures, continuity, motion, captions, sound, pacing, end.
-   Anything below 9/10 → build/notes.md (numbered: shot, time, wrong, must become) → `BUILD build build/notes.md
+   order) + qc/voice_clicks.json empty (no noise burst at any line end) + the thumbnail at 160 px + LISTEN-analyse
+   every character line (the emotion its performance note asked for: energy/pitch moves, not a flat read) + watch
+   the first 60 s and every chapter boundary as a stranger (would you stay?). Score hook (first 5 s / 30 s), story,
+   clarity, pacing, characters, pictures, continuity (props!), motion, captions, sound, voice acting, music, end/vote,
+   title/thumbnail promise. ⟶ SIGN-OFF EDITOR, SOUND DESIGNER, COMPOSER, COLORIST, VOICE DIRECTOR, SCRIPT
+   SUPERVISOR/QC (each with its score). Anything below 9/10 → build/notes.md (numbered: shot, time, wrong, must become) → `BUILD build build/notes.md
    --resume <AGY_CONVERSATION_ID> --detach` → wait → review (≤ 3 rounds). Never deliver below the bar:
    `order.progress` why and end the turn.
 10. **Deliver** — out/ holds ONLY: `title.txt`, `caption.txt`, `chapters.txt` (copy of build/out/chapters.txt),
@@ -137,7 +163,8 @@ the ONE thing it waits for with one command, write one line, end the turn. Never
    video is over the hub's file limit and stays in out/; the hub's uploader reads it there at the hour. Then update
    SERIES/LONGS.md (this long's block: logline, world, twist, decisions, case files, vote words, the two branches of
    its Part 2, «Up next») and SERIES/CAST.md. Last `order.progress`: title, length, review rounds, scores, pictures
-   by Tehran day. The hub closes the session when video.mp4 and caption.txt are in out/.
+   by Tehran day. The hub closes the session when video.mp4 and caption.txt are in out/. Before video.mp4 goes in:
+   ⟶ SIGN-OFF GROWTH/PACKAGING and SHOWRUNNER (the last yes: «I would watch this to the last second»).
 
 ## What the hub does with it
 At the hour (05:30 Tehran = 21:00 New York), automations/sites/makethecall/youtube.py (browser profile `youtube-mtc`,
