@@ -225,7 +225,9 @@ def fail(error: str, detail: str, step: str | None = None) -> dict[str, Any]:
 # automated use (3 times on 11-21); dotcoin.me, signed in since 11-17 in youtube-web and never
 # signed out, is now an EDITOR of that channel (owner's choice, 11-21). Both recipes name their
 # channel by its id in every Studio route: one job can never reach the other channel.
-PROFILE_OF = {"youtube-bj": "youtube-web"}
+# ⟨2026-12-03⟩ youtube-mtc (@MakeTheCalls): Google put the makethecall.tv sign-in behind a captcha + an SMS
+# from the owner's phone; on the owner's word dotcoin.me is now an EDITOR of that channel too (accepted 12-03).
+PROFILE_OF = {"youtube-bj": "youtube-web", "youtube-mtc": "youtube-web"}
 
 STALE_LOCK_S = 20 * 60
 # ⟨2026-11-17⟩ until when the profile is open (epoch seconds), written by whoever opens it (a job
