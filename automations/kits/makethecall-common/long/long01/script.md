@@ -18,6 +18,8 @@ R = Agent Rios (Kore), T = bank teller (Leda). Format per shot:  NN | VOICE: lin
   readable letters, a badge on her belt, tired sharp eyes.
 
 ## LOCATIONS
+> 2026-12-03: this model names a place in only 9 of 113 PICTURE lines; the rest carried the last one (the «your
+> street» shots came out in the bank lobby). New scripts name the place in EVERY PICTURE line (`pics.py lint`).
 - STORAGE YARD: rows of orange roll-up doors, a dusty sunny afternoon, a crowd of bidders.
 - UNIT 47: inside a cramped storage unit: tarps, old furniture, boxes, an old padlocked fridge at the back.
 - YOUR GARAGE: a cluttered garage at night, a single bulb, a workbench, the cash on a tarp.

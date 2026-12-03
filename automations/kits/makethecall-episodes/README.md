@@ -23,7 +23,7 @@ OK|FIX — <line>` in NOTES.md; a step starts only after its gate). Gates: «⟶
    votes.json («61% of you said OPEN»); with no counts: «You chose to open the door.» — NEVER an invented percentage.
    Every line: second person, spoken American English, numbers as words, ≤ 14 words, no style notes in it.
    COMMON/STORY_BIBLE.md «Retention rules» (the first 2 s, holds, the case file in the scene, the end). PICTURE lines
-   name the cast in CAPITALS and every prop the shot needs — and only there (COMMON/STYLE.md «Props»); in NOTES.md
+   name their place (with its time of day) and the cast in CAPITALS, and every prop the shot needs — and only there (COMMON/STYLE.md «Props»); in NOTES.md
    the PROPS table and each character line's emotion (step 5). ⟶ SIGN-OFF HEAD WRITER, STORY EDITOR, DIRECTOR,
    CINEMATOGRAPHER (shot sizes vary), PRODUCTION DESIGNER (places, props, wardrobe).
 3. **Cast**: the boy (YOU) is always the main sheet. A new character = first a character sheet (one ChatGPT call:

@@ -18,7 +18,8 @@ between). This ledger (build/pics.json) is the only count: record every call the
     pics.py prompt NNN            THE prompt + file_ids for shot NNN (JSON): PROMPT_STYLE (with its PROPS sentence)
                                   + each NAMED character's look (case-insensitive, props stripped out of looks) + the
                                   place carried from the last named LOCATION + the SHOT. Use it for every call.
-    pics.py lint                  every look that carries a prop/habit, every shot naming a cast member in lower case
+    pics.py lint                  every look that carries a prop/habit, every shot naming a cast member in lower case,
+                                  every shot that names no place of the LOCATIONS block
 """
 from __future__ import annotations
 
@@ -258,6 +259,14 @@ def lint() -> None:
                 if w != w.upper():
                     bad += 1
                     print(f"SHOT {m.group(1)}: «{w}» — write cast names in CAPITALS in PICTURE lines")
+    # ⟨2026-12-03⟩ every PICTURE line names its place (a LOCATIONS name in CAPITALS): a carried place put Long 01's
+    # «your street / your driveway» shots (5:10, 5:25) in the BANK lobby and the «garage» decision in the yard
+    locs = blocks(md, "LOCATIONS")
+    for ln in md.splitlines():
+        m = SHOT.match(ln.strip())
+        if m and locs and not any(re.search(rf"\b{re.escape(k)}\b", m.group(4)) for k in locs):
+            bad += 1
+            print(f"SHOT {m.group(1)}: names no place of LOCATIONS (write it in CAPITALS; add the place to LOCATIONS)")
     print("lint clean" if not bad else f"{bad} to fix in script.md")
 
 

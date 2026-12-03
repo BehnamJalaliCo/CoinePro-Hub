@@ -76,7 +76,10 @@ OK|FIX — <line>` in NOTES.md; the next step starts only after the gate's sign-
    sheet is attached only for a name the builder finds), never text. **Props:** a CAST look is face, hair and clothes
    only (never «always eating», «holding a coffee»: a look goes into EVERY shot of that character — Long 01's Dex had
    a burger in 18 of 21 shots); a prop is named in the PICTURE line of the shot that needs it, and only there.
-   `cd build && python3 -I KIT/tools/pics.py lint` must say «lint clean». Also COMMON/STORY_BIBLE.md «Retention
+   Every PICTURE line names its place in CAPITALS from the LOCATIONS block (every place the story visits is in it,
+   with its time of day: «YOUR STREET: a quiet suburban street, night»), never left to the carried place (Long 01:
+   «your street» shots drawn in the bank lobby). `cd build && python3 -I KIT/tools/pics.py lint` must say «lint
+   clean». Also COMMON/STORY_BIBLE.md «Retention
    rules». ⟶ SIGN-OFF HEAD WRITER, STORY EDITOR (read it aloud as a stranger: clear, no hole, no dead 20 s, facts true).
 3. **direction.json** (KIT/engine/ENGINE_README.md «direction.json», the model KIT/engine/direction.example.json):
    the title card, HUD ranges that follow the story (cash, heat, trust, clock, place), case files (exact wording),
