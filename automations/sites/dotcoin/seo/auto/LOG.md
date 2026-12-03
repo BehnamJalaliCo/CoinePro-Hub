@@ -310,3 +310,34 @@ the next day's input pack (applied.json); the session copies the outcome here th
 - **Index requests first:** /learn/open-interest/, /learn/market-cap/, /learn/block-explorer-guide/.
 - **Measure (2026-12-16):** exp-2026-12-02-01…03: open-interest indexed and its queries; market-cap and block-explorer-guide
   inspections. First judgements fall due 2026-12-06 (exp-2026-11-22-*).
+
+## 2026-12-03 — the daily session (F-0389)
+- **Yesterday (applied.json):** 2026-12-02 (W-001452) done: /learn/open-interest/ live, nothing left out, IndexNow 200, sitemap
+  submitted; «Request indexing» open-interest = requested. Read errors today: none.
+- **Data (Search Console, 28 days to the 2026-12-02 export):** 36 impressions, 1 click, CTR 2.8%, position 41.8; daily rows
+  2026-11-22…28 and 11-30 = 0, 11-29 = 1 (pos 10). No striking-distance or CTR row, no new queries, experiments due 0 (first
+  2026-12-06). Index: 31 of 57 seen; not on Google incl. /, cex-vs-dex, open-interest, market-cap, crypto-for-beginners,
+  decentralized-finance, price-action. Content links in = 0: cex-vs-dex (+5 news). Indexing phase.
+- **Health:** build + audit 0 errors / 0 warnings (58 pages with today's); live_check 0 FAIL (/vip/, /go/vip-*, robots);
+  Lighthouse mobile /exchanges/lbank/, /learn/open-interest/, /vip/: performance 99/99/100, accessibility 100, best practices
+  100, SEO 92 (robots Content-Signal, known §8).
+- **New page:** /learn/risk-reward/ «ریسک به ریوارد چیست؟ محاسبه‌ی نسبت ریسک به ریوارد و جدول آن با وین ریت» (TOPIC_MAP #22).
+  Evidence: suggest «ریسک به ریوارد» 8, --deep ~60 (چیست، یعنی چه، محاسبه، ۱ به ۲ / ۱ به ۳، بهترین، جدول با وین ریت، در ارز
+  دیجیتال، ابزار تریدینگ ویو). Rejected: bitcoin-etf #9 (news lesson holds the keyword; «در ایران» = legal intent), divergence
+  #14 (rsi/macd are longform, not live), اسکالپ / قیمت لیکوئید (suggest = cosmetics). Top Persian results (faradars, tabdeal,
+  maktabkhooneh) say «۱ به ۳ بهترین است» and mix the formula's direction. Ours: long/short formulas (TradingView Help), a
+  1,000-USDT worked trade (1% risk, stop 4%, target 8%, size 250, fees 0.1%/side → real 1:1.86), break-even win-rate table
+  1/(1+R) with a 10-trade result column, «best ratio» answered with stop-from-structure, the TradingView reward÷risk trap,
+  leverage/fees/slippage in crypto, mistakes, 6 FAQ. Stop-loss, take-profit, risk-management, tradingview-guide stay one
+  sentence (reserved). Sources: TradingView Help (Long/Short Position tool), CFTC Glossary (Stop Order); CME blocks fetches.
+  Glossary: + risk-reward, win-rate.
+- **Changes (link additions; no `updated:`):**
+  - /learn/crypto-signal/ «کارنامه» win-rate table paragraph: +1 sentence → /learn/risk-reward/ (exp-01).
+  - /learn/margin-trading/ stop-loss paragraph (cross/isolated example): +1 sentence → /learn/risk-reward/ (exp-01).
+  - /learn/price-action/ pin-bar «برنامه» step: +1 sentence → /learn/risk-reward/ (exp-01).
+  - /learn/how-to-buy-crypto/ «صرافی متمرکز» paragraph: +1 sentence → /learn/cex-vs-dex/ (0 links in, not on Google; exp-02).
+  - /learn/ethereum/ «دیفای» bullet: +1 sentence → /learn/decentralized-finance/ (not on Google; exp-03).
+- **Index requests first:** /learn/risk-reward/, /learn/cex-vs-dex/, /learn/decentralized-finance/.
+- **Measure (2026-12-17):** exp-2026-12-03-01…03. First judgements due 2026-12-06 (exp-2026-11-22-*).
+- **For a later day:** bitcoin-etf needs the news lesson's `keyword` moved off «ای تی اف بیت کوین» (a content/auto file:
+  the hub's); divergence after rsi-indicator/macd go live.

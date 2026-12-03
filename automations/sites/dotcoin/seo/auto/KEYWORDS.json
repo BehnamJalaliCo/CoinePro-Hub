@@ -637,6 +637,76 @@
    "suggest": "suggest «open interest چیست»",
    "gsc": null,
    "updated": "2026-12-02"
+  },
+  "ریسک به ریوارد چیست": {
+   "page": "/learn/risk-reward/",
+   "cluster": "risk-reward",
+   "suggest": "suggest «ریسک به ریوارد» (8) + --deep (~60)",
+   "gsc": null,
+   "updated": "2026-12-03"
+  },
+  "نسبت ریسک به ریوارد": {
+   "page": "/learn/risk-reward/",
+   "cluster": "risk-reward",
+   "suggest": "suggest --deep «نسبت ریسک به ریوارد چیست»",
+   "gsc": null,
+   "updated": "2026-12-03"
+  },
+  "ریسک به ریوارد چگونه محاسبه میشود": {
+   "page": "/learn/risk-reward/",
+   "cluster": "risk-reward",
+   "suggest": "suggest --deep",
+   "gsc": null,
+   "updated": "2026-12-03"
+  },
+  "ریسک به ریوارد در ارز دیجیتال": {
+   "page": "/learn/risk-reward/",
+   "cluster": "risk-reward",
+   "suggest": "suggest --deep «… چیست»",
+   "gsc": null,
+   "updated": "2026-12-03"
+  },
+  "جدول ریسک به ریوارد و وین ریت": {
+   "page": "/learn/risk-reward/",
+   "cluster": "risk-reward",
+   "suggest": "suggest --deep",
+   "gsc": null,
+   "updated": "2026-12-03"
+  },
+  "ریسک به ریوارد ۱ به ۲": {
+   "page": "/learn/risk-reward/",
+   "cluster": "risk-reward",
+   "suggest": "suggest «ریسک به ریوارد 1 به 2»، «… یک به دو یعنی چه»",
+   "gsc": null,
+   "updated": "2026-12-03"
+  },
+  "بهترین ریسک به ریوارد": {
+   "page": "/learn/risk-reward/",
+   "cluster": "risk-reward",
+   "suggest": "suggest --deep",
+   "gsc": null,
+   "updated": "2026-12-03"
+  },
+  "ریسک به ریوارد در تریدینگ ویو": {
+   "page": "/learn/risk-reward/",
+   "cluster": "risk-reward",
+   "suggest": "suggest «ریسک به ریوارد در تریدینگ ویو»، «ابزار … تریدینگ ویو»",
+   "gsc": null,
+   "updated": "2026-12-03"
+  },
+  "واگرایی چیست": {
+   "page": null,
+   "cluster": "divergence",
+   "suggest": "suggest «واگرایی» 9 (rsi، مخفی، مثبت و منفی): candidate #14",
+   "gsc": null,
+   "updated": "2026-12-03"
+  },
+  "etf بیت کوین چیست": {
+   "page": null,
+   "cluster": "bitcoin-etf",
+   "suggest": "suggest «etf بیت کوین» 9 (incl. «در ایران»، «در بورس ایران»: legal intent) — #9 held: news lesson blackrock-ibit holds keyword «ای تی اف بیت کوین»",
+   "gsc": null,
+   "updated": "2026-12-03"
   }
  }
 }

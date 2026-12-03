@@ -520,5 +520,45 @@
   "opened": "2026-12-02",
   "judge_on": "2026-12-16",
   "verdict": null
+ },
+ {
+  "id": "exp-2026-12-03-01",
+  "page": "/learn/risk-reward/",
+  "query": "ریسک به ریوارد چیست",
+  "change": "new page (TOPIC_MAP #22) + contextual links in from /learn/crypto-signal/ (win-rate table paragraph), /learn/margin-trading/ (stop-loss paragraph), /learn/price-action/ (pin bar plan step)",
+  "baseline": {
+   "index": "new URL",
+   "impressions": 0,
+   "clicks": 0
+  },
+  "opened": "2026-12-03",
+  "judge_on": "2026-12-17",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-03-02",
+  "page": "/learn/cex-vs-dex/",
+  "query": "(index state)",
+  "change": "contextual link in from /learn/how-to-buy-crypto/ «صرافی متمرکز» paragraph; 0 content links in before",
+  "baseline": {
+   "index": "not on Google (inspected 2026-12-02)",
+   "impressions": 0
+  },
+  "opened": "2026-12-03",
+  "judge_on": "2026-12-17",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-03-03",
+  "page": "/learn/decentralized-finance/",
+  "query": "(index state)",
+  "change": "contextual link in from /learn/ethereum/ «دیفای» bullet; 0 lesson links in before",
+  "baseline": {
+   "index": "not on Google (inspected 2026-12-02)",
+   "impressions": 0
+  },
+  "opened": "2026-12-03",
+  "judge_on": "2026-12-17",
+  "verdict": null
  }
 ]
