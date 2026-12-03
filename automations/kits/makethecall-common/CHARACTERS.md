@@ -59,8 +59,9 @@ Style: <how the line is played>. Say ONLY the words of the transcript, exactly a
   (only ### DIRECTOR'S NOTES + #### TRANSCRIPT) read its notes aloud in 1 of 6 («Director's notes. Terrified…»);
   the tag «[whispering] <line>» was read aloud («Whispering. Someone is…»; «[angry]», «[crying]», «[laughing]» were
   not, but are unreliable); the hub's `style` (it becomes «Read the following Persian text aloud, in this manner: …»).
-- The voice quota: 34 test takes on 12-03 ~23:10Z ended in «quota» for the last 2 — keep tests few; a long's ~110
-  lines + remakes need the pool (5 billed keys in turn, each project's quota turns at midnight Pacific = 08:00 UTC).
+- The voice quota: 34 takes in ~15 minutes on 12-03 ended in «quota» for the last 2, and a call 10 minutes later went
+  through: a per-minute limit, not the day's. Space the calls (one line at a time, as the steps say); a «quota»
+  answer = wait a few minutes and ask again, never a substitute voice.
 - Write each character line's emotion in NOTES.md before the voices (the director's performance note): a scene's
   need in plain words — «terrified, a breathy whisper», «laughing with disbelief, words bubbling through the
   laughter», «icy calm menace, almost gentle», «holding back tears, voice cracking», «shouting in panic, out of
