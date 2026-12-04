@@ -46,6 +46,11 @@ SERIES = KIT/series (the ONLY kit folder you write in: LONGS.md, CAST.md; votes.
 | D−1 when built | The review of the long AND of the four cuts (≤ 3 rounds of fixes) |
 | **D 03:30 at the latest** | out/ complete (the hub publishes at 05:30; a package more than 90 min late waits for the next 21:00 New York) |
 Two longs overlap every day (yours at day 2, the next one at day 1): the caps below are shared, so ask early.
+**A PULLED order** (the last paragraph of its order says «پیش‌کشی»; owner 2026-12-04: the ChatGPT seat must never idle): the hub placed
+it up to 3 days BEFORE D−2 because the picture queue was empty. Nothing else changes: same D, same 05:30 publish, same
+crew, gates and caps. Do turns 1–3 and then ask the pictures at once (`pics.py next` as often as it gives room); the
+build may come any time before D 03:30. More longs are open at once then: claim your story in SERIES/LONGS.md in
+turn 1 so no other open long takes the same one.
 
 **The picture budget:** the ChatGPT seat makes 400 pictures a Tehran day for ALL the owner's pages (the others take
 ~30–60). `KIT/tools/pics.py` keeps three caps (numbers from fmt): this long's calls in a Tehran day (160), its calls
