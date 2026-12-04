@@ -1,12 +1,16 @@
 {
-  "_": "THE ONE LENGTH PARAMETER of the daily long (owner 2026-12-04: ~8 minutes now; ~14 once ChatGPT holds 400-500 pictures a day). Change target_minutes ONLY; everything else (shots, words, the uploader's duration check, the picture caps) is derived by tools/fmt.py. Days before from_day are the old 4-a-week 10-13 min longs (README_v1.md).",
-  "target_minutes": 14,
+  "_": "THE ONE LENGTH PARAMETER of the daily long (owner 2026-12-04: ~8 minutes now; ~14 once ChatGPT holds 400-500 pictures a day). A new length = a new minutes_by_day row (its publish day) + target_minutes; everything else (shots, words, the uploader's duration check, the picture caps) is derived by tools/fmt.py. Days before from_day are the old 4-a-week 10-13 min longs (README_v1.md).",
+  "target_minutes": 27,
   "from_day": "2026-12-06",
   "chatgpt_seat_per_day": 700,
   "others_reserve": 100,
   "minutes_by_day": {
     "2026-12-06": 8,
-    "2026-12-07": 14
+    "2026-12-07": 14,
+    "2026-12-08": 27
   },
-  "_by_day": "owner 2026-12-04 «افزایش محدودیت عکس رو به ۴۰۰ برسون و ازش استفاده کن»: 14 min from the 12-07 long; each publish day keeps the length its long was planned with (the uploader and fmt.py --day read this map; target_minutes = the newest)."
+  "_by_day": "owner 2026-12-04 «افزایش محدودیت عکس رو به ۴۰۰ برسون و ازش استفاده کن»: 14 min from the 12-07 long; each publish day keeps the length its long was planned with (the uploader and fmt.py --day read this map; target_minutes = the newest). Owner 2026-12-04 ~22:10Z: 25-30 minutes (target 27) from the 12-08 long, to keep the ChatGPT picture seat busy all day at top quality; ~22:30Z: a picture every 4 seconds from the same long (hold_by_day: the seconds a picture holds; days before keep 4-6 s).",
+  "hold_by_day": {
+    "2026-12-08": 4
+  }
 }
