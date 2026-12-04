@@ -55,7 +55,11 @@ QUIET_MIN = 60
 NOPUB_QUIET_H = 24
 HOME_QUIET_D = 7
 SHORTS_DAYS = 30  # the Shorts mirrors only look at reels of the last 30 days (REELS_SQL)
-SHORTS = {"behnamjalali.tech": SITES / "bjtech-shorts.json", "dotcoin.me": SITES / "dotcoin-youtube.json"}
+# ⟨2026-12-04⟩ every Instagram name of the DotCoin page (dotcoin.me -> dotcoinme -> dot.coin.me, see dotcoin
+# youtube.py ACCOUNTS_SQL): only «dotcoin.me» was here, so dot.coin.me reels lost their video before the Short
+# (W-001513, 12-02 reel, no Short)
+SHORTS = {"behnamjalali.tech": SITES / "bjtech-shorts.json",
+          **{a: SITES / "dotcoin-youtube.json" for a in ("dotcoin.me", "dotcoinme", "dot.coin.me")}}
 LONG_STATES = ((SITES / "bjtech-youtube.json", "runs"), (SITES / "dotcoin-youtube.json", "long_runs"))
 LONG_TMPS = (SITES / "bjtech-longform-tmp", SITES / "longform-tmp")
 ACTIVE_WORK = ("cancelled", "delivered", "done")  # the terminal ones; anything else is still running
