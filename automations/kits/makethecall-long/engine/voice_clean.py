@@ -30,6 +30,8 @@ SIL_DB = -50.0        # below = silence
 JOIN_GAP = 0.060      # a pause shorter than this is inside the word
 PAD = 0.060           # tail kept after the speech
 FADE_IN, FADE_OUT = 0.010, 0.050
+# ⟨2026-12-04⟩ a whole long (27 minutes, owner 2026-12-04) is read in steps: frames per step, samples per step
+STEP_FRAMES, STEP_SAMPLES = 8192, 1 << 22
 
 
 def load_pcm(path: Path | str, sr: int = SR) -> np.ndarray:
@@ -42,6 +44,9 @@ def frames(pcm: np.ndarray, sr: int = SR) -> dict:
     """Per 10 ms frame: level (dB), band shares 0-1 kHz / 8-12 kHz (dB of the frame's energy), peak."""
     n = int(FR * sr)
     nf = max(0, len(pcm) // n)
+    if nf > STEP_FRAMES:  # (a whole film: STEP_FRAMES frames at a time, each frame's numbers as alone)
+        parts = [frames(pcm[a * n:min(nf, a + STEP_FRAMES) * n], sr) for a in range(0, nf, STEP_FRAMES)]
+        return {"n": n, **{k: np.concatenate([q[k] for q in parts]) for k in ("rms", "lo", "mid", "hi", "peak")}}
     x = pcm[: nf * n].reshape(nf, n) if nf else np.zeros((0, n), np.float32)
     rms = 20 * np.log10(np.sqrt((x ** 2).mean(1)) + 1e-9) if nf else np.zeros(0)
     spec = np.abs(np.fft.rfft(x * np.hanning(n), axis=1)) ** 2 if nf else np.zeros((0, n // 2 + 1))
@@ -168,18 +173,23 @@ def hard_cuts(track: np.ndarray, sr: int = SR, floor: float = 0.003, hold_s: flo
     noise cut off mid-waveform with no release: the «tick» at every line end and the crackle over Long 01's end
     screen (182 such cuts in its bed, one every eighth note: a 0.25 s bass note at ~18 % of its level, then nothing).
     Must be [] (build_audio fades every placed sound out: add_mono)."""
-    x = np.abs(track if track.ndim == 1 else track.max(axis=1))
     hold = max(1, int(hold_s * sr))
-    zero = x < 1e-6
-    # a run of `hold` zeros starting right after a sample above `floor`
-    z = np.convolve(zero.astype(np.int32), np.ones(hold, np.int32), "valid") >= hold
-    idx = np.where(z[1:] & (x[: len(z) - 1] > floor))[0] + 1
     out, last = [], -10.0
-    for i in idx:
-        t = i / sr
-        if t - last > 0.02:
-            out.append(round(float(t), 3))
-            last = t
+    # (⟨2026-12-04⟩ STEP_SAMPLES at a time: step a holds the cuts at a+1 .. a+STEP_SAMPLES, its `hold` zeros after it)
+    for a in range(0, len(track), STEP_SAMPLES):
+        seg = track[a:a + STEP_SAMPLES + hold]
+        if len(seg) <= hold:
+            break
+        x = np.abs(seg if seg.ndim == 1 else seg.max(axis=1))
+        zero = x < 1e-6
+        # a run of `hold` zeros starting right after a sample above `floor`
+        z = np.convolve(zero.astype(np.int32), np.ones(hold, np.int32), "valid") >= hold
+        idx = np.where(z[1:] & (x[: len(z) - 1] > floor))[0] + 1 + a
+        for i in idx:
+            t = i / sr
+            if t - last > 0.02:
+                out.append(round(float(t), 3))
+                last = t
     return out
 
 

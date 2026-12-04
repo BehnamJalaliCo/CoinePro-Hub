@@ -23,6 +23,10 @@ SR = 48000
 
 # the narrator centred; each character slightly to one side (direction.json audio.speaker_pan overrides)
 SPEAKER_PAN = {"N": 0.0}
+# ⟨2026-12-04⟩ the long's whole-film buffers are worked in steps of this many samples (~87 s): a 27-minute long
+# (owner 2026-12-04) held ~6 GB in one go (every temporary a whole-film float64 copy) and the workshop's runner caps
+# at 4 GiB; stepped, the same numbers come out (the rain's level now summed in float64, see add_directed_rain).
+CHUNK = 1 << 22
 
 
 def load_voice_processed(ogg_path: Path, is_phone: bool, trim: list | None = None) -> np.ndarray:
@@ -303,18 +307,28 @@ def synth_sting(dur: float = 1.4) -> np.ndarray:
     return (sub + shimmer).astype(np.float32)
 
 
-def synth_directed_rain(dur: float, rain_windows: list) -> np.ndarray:
-    """Directed rain bed: ONLY active during rain/window shots, with 0.55 s fades; zero noise elsewhere."""
-    n = int(round(SR * dur))
+def _normal_f32(rng: np.random.Generator, n: int) -> np.ndarray:
+    """rng.standard_normal(n).astype(np.float32): the same numbers, without a whole-film float64 copy."""
+    out = np.empty(n, dtype=np.float32)
+    for a in range(0, n, CHUNK):
+        out[a:a + CHUNK] = rng.standard_normal(min(CHUNK, n - a))
+    return out
+
+
+def add_directed_rain(buf: np.ndarray, rain_windows: list) -> None:
+    """Directed rain bed, added into `buf` (stereo): ONLY active during rain/window shots, with 0.55 s fades; zero
+    noise elsewhere. ⟨2026-12-04⟩ in CHUNK steps (the same noise and filters as over the whole film: a 64-sample
+    margin covers the 36- and 10-tap boxes); the fade envelope's running sum is float64 — a float32 one stopped adding
+    the rain's level once ~2 min of rain had passed (spacing 0.5 at 2^22) and lost the rain after ~8 min."""
+    n = buf.shape[0]
     if not rain_windows:
-        return np.zeros((n, 2), dtype=np.float32)
+        return
     rng = np.random.default_rng(555)
-    w1 = rng.standard_normal(n).astype(np.float32)
-    w2 = rng.standard_normal(n).astype(np.float32)
+    w1 = _normal_f32(rng, n)
+    w2 = _normal_f32(rng, n)
     k1 = 36
-    rain_l = np.convolve(w1, np.ones(k1, dtype=np.float32) / k1, mode="same")
-    rain_r = np.convolve(w2, np.ones(k1, dtype=np.float32) / k1, mode="same")
-    patter = np.convolve(np.diff(w1, prepend=0.0), np.ones(10, dtype=np.float32) / 10.0, mode="same")
+    box36 = np.ones(k1, dtype=np.float32) / k1
+    box10 = np.ones(10, dtype=np.float32) / 10.0
 
     env = np.zeros(n, dtype=np.float32)
     for s_t, e_t, g in rain_windows:
@@ -324,13 +338,29 @@ def synth_directed_rain(dur: float, rain_windows: list) -> np.ndarray:
             env[i0:i1] = np.maximum(env[i0:i1], float(g))
     fade_n = max(1, int(SR * 0.60))
     pad = fade_n // 2
-    p_env = np.pad(env, (pad, fade_n - 1 - pad), mode="edge")
-    cs = np.cumsum(np.insert(p_env, 0, 0.0))
-    env = ((cs[fade_n:] - cs[:-fade_n]) / fade_n).astype(np.float32)
+    margin = 64
+    for a in range(0, n, CHUNK):
+        b = min(n, a + CHUNK)
+        # the fade: a fade_n box over the edge-padded envelope (np.pad mode="edge")
+        idx = np.clip(np.arange(a - pad, b + fade_n - 1 - pad), 0, n - 1)
+        cs = np.concatenate(([0.0], np.cumsum(env[idx], dtype=np.float64)))
+        e = ((cs[fade_n:] - cs[:-fade_n]) / fade_n).astype(np.float32)
+        if not e.any():
+            continue
+        lo, hi = max(0, a - margin), min(n, b + margin)
+        rain_l = np.convolve(w1[lo:hi], box36, mode="same")[a - lo:b - lo]
+        rain_r = np.convolve(w2[lo:hi], box36, mode="same")[a - lo:b - lo]
+        d = np.diff(w1[lo:hi], prepend=0.0) if lo == 0 else np.diff(w1[lo - 1:hi].astype(np.float64))
+        patter = np.convolve(d, box10, mode="same")[a - lo:b - lo]
+        buf[a:b, 0] += ((rain_l * 0.15 + patter * 0.014) * e).astype(np.float32)
+        buf[a:b, 1] += ((rain_r * 0.15 - patter * 0.014) * e).astype(np.float32)
 
-    L = (rain_l * 0.15 + patter * 0.014) * env
-    R = (rain_r * 0.15 - patter * 0.014) * env
-    return np.stack([L, R], axis=1).astype(np.float32)
+
+def synth_directed_rain(dur: float, rain_windows: list) -> np.ndarray:
+    """The rain bed alone (stereo, `dur` s): add_directed_rain over silence."""
+    out = np.zeros((int(round(SR * dur)), 2), dtype=np.float32)
+    add_directed_rain(out, rain_windows)
+    return out
 
 
 # ---------- Chapter-Changing Suspense Score ----------
@@ -472,7 +502,7 @@ def build_sfx(ep: dict, total_dur: float) -> np.ndarray:
         fx = s.get("fx", {})
         if fx.get("rain") and fx.get("rain_gain", 0) > 0 and s["start"] < total_dur:
             rain_windows.append((s["start"], min(s["end"], total_dur), fx["rain_gain"]))
-    sfx += synth_directed_rain(total_dur, rain_windows)
+    add_directed_rain(sfx, rain_windows)
 
     audio = ep.get("audio") or {}
     # Footsteps under a walking shot (direction.json audio.footsteps: {"shot", "n", "wet"})
@@ -537,13 +567,17 @@ def measure_ffmpeg(wav_path: Path) -> dict:
     return {"lufs_i": lufs, "true_peak_dbtp": tp}
 
 
-def write_wav(path: Path, arr: np.ndarray):
-    pcm = (np.clip(arr, -1.0, 1.0) * 32767.0).astype(np.int16)
+def write_wav(path: Path, arr: np.ndarray, gain: float | None = None):
+    """16-bit stereo WAV of `arr` (times `gain`), written in CHUNK steps (no whole-film copies)."""
     with wave.open(str(path), "wb") as wf:
         wf.setnchannels(2)
         wf.setsampwidth(2)
         wf.setframerate(SR)
-        wf.writeframes(pcm.tobytes())
+        for a in range(0, len(arr), CHUNK):
+            x = arr[a:a + CHUNK]
+            if gain is not None:
+                x = x * gain
+            wf.writeframes((np.clip(x, -1.0, 1.0) * 32767.0).astype(np.int16).tobytes())
 
 
 def main():
@@ -579,30 +613,53 @@ def main():
         sys.exit("voice QC failed: make the lines above again (speech.make), run the ASR + build_episode, then this")
 
     # Voice activity envelope for -18 dB music ducking (compute release at 1 kHz for 48x speedup)
-    v_mono = np.sqrt(0.5 * (v_track[:, 0] ** 2 + v_track[:, 1] ** 2))
+    # (⟨2026-12-04⟩ in CHUNK steps and in place: the same numbers, a 27-minute long's mix under ~2.5 GB)
+    v_mono = np.empty(n, dtype=np.float32)
+    for a in range(0, n, CHUNK):
+        v = v_track[a:a + CHUNK]
+        v_mono[a:a + CHUNK] = np.sqrt(0.5 * (v[:, 0] ** 2 + v[:, 1] ** 2))
     win = int(SR * 0.04)
     v_env = np.convolve(v_mono, np.ones(win, dtype=np.float32) / win, mode="same")
+    del v_mono
     ds = 48  # 1000 Hz control rate
     v_ds = v_env[::ds].copy()
+    del v_env
     rel = float(np.exp(-ds / (SR * 0.22)))
     for i in range(1, len(v_ds)):
         if v_ds[i] < v_ds[i - 1]:
             v_ds[i] = v_ds[i - 1] * rel + v_ds[i] * (1.0 - rel)
-    duck_sig = np.interp(np.arange(n, dtype=np.float32), np.arange(len(v_ds), dtype=np.float32) * ds, v_ds).astype(np.float32)
-    active = np.clip(duck_sig / 0.012, 0.0, 1.0)
-    duck_gain = 1.0 - active * (1.0 - 0.126)  # -18 dB under voice
+    xs, xp = np.arange(n, dtype=np.float32), np.arange(len(v_ds), dtype=np.float32) * ds
+    duck_gain = np.empty(n, dtype=np.float32)
+    for a in range(0, n, CHUNK):
+        duck_gain[a:a + CHUNK] = np.interp(xs[a:a + CHUNK], xp, v_ds)
+    del xs
+    np.divide(duck_gain, 0.012, out=duck_gain)
+    np.clip(duck_gain, 0.0, 1.0, out=duck_gain)  # (the voice's activity 0..1)
+    np.multiply(duck_gain, 1.0 - 0.126, out=duck_gain)
+    np.subtract(1.0, duck_gain, out=duck_gain)  # -18 dB under voice
 
-    bed = build_music_bed(ep, total_dur) * duck_gain[:, None]
-    sfx = build_sfx(ep, total_dur)
+    bed = build_music_bed(ep, total_dur)
+    bed *= duck_gain[:, None]
+    del duck_gain
     # QC GATE: no hard cut to digital silence in the score or the SFX (the owner's «crackle», 2026-12-03)
-    cuts = {"music": VC.hard_cuts(bed), "sfx": VC.hard_cuts(sfx)}
+    cuts = {"music": VC.hard_cuts(bed)}
+    # the mix, in place: v_track * 1.18 + bed * 0.34 + sfx * 0.46 (the same sums in the same order)
+    v_track *= 1.18
+    bed *= 0.34
+    v_track += bed
+    del bed
+    sfx = build_sfx(ep, total_dur)
+    cuts["sfx"] = VC.hard_cuts(sfx)
     if cuts["music"] or cuts["sfx"]:
         (ROOT / "qc").mkdir(exist_ok=True)
         json.dump(cuts, open(ROOT / "qc" / "hard_cuts.json", "w"))
         sys.exit(f"audio QC failed: sounds cut off mid-waveform (music {cuts['music'][:8]}, sfx {cuts['sfx'][:8]} s): "
                  "every placed sound must end faded (add_mono does it; a new synth must not bypass add_mono)")
 
-    mix = v_track * 1.18 + bed * 0.34 + sfx * 0.46
+    sfx *= 0.46
+    v_track += sfx
+    del sfx
+    mix = v_track
 
     out_dir = ROOT / "build"
     out_dir.mkdir(exist_ok=True)
@@ -614,7 +671,8 @@ def main():
     write_wav(tmp_wav, mix)
     m0 = measure_ffmpeg(tmp_wav)
     gain_db = -13.9 - m0["lufs_i"]
-    write_wav(scaled_wav, mix * (10.0 ** (gain_db / 20.0)))
+    write_wav(scaled_wav, mix, gain=10.0 ** (gain_db / 20.0))
+    del mix, v_track
     subprocess.run(
         [
             "ffmpeg", "-v", "error", "-y", "-i", str(scaled_wav),
