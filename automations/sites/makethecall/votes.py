@@ -21,6 +21,10 @@ minutes, user Hub):
      /home/Hub/makethecall/publish/long01/state.json: DEAL / WIRE) are counted the same way into the long kit's
      /home/studio/kits/makethecall-long/series/votes.json (its Part 2 follows the winning vote).
 
+  ⟨2026-12-04⟩ also copies the long kit's characters folder back to the hub (the owner's master copy):
+     /home/studio/kits/makethecall-long/series/characters/<NAME>/{sheet.png, card.md} + README.md ->
+     /home/Hub/makethecall/characters/ — only files that are new or changed, read as the studio user, never a link.
+
     votes.py             one pass (the timer)
     votes.py --dry-run   read and count, print the file it would write; nothing written
 """
@@ -29,6 +33,7 @@ from __future__ import annotations
 import argparse
 import fcntl
 import json
+import os
 import re
 import subprocess
 import sys
@@ -54,6 +59,10 @@ INNERTUBE = "https://www.youtube.com/youtubei/v1/next?prettyPrint=false"
 CTX = {"client": {"clientName": "WEB", "clientVersion": "2.20251120.01.00", "hl": "en", "gl": "US"}}
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)", "Content-Type": "application/json"}
 WORD = re.compile(r"[A-Za-z][A-Za-z'’-]*")
+CHARS_SRC = Path("/home/studio/kits/makethecall-long/series/characters")
+CHARS_DST = Path(os.environ.get("MTC_CHARACTERS", "/home/Hub/makethecall/characters"))
+CHAR_FILE = re.compile(r"README\.md|[A-Z0-9][A-Z0-9_]{0,40}/(?:sheet\.png|card\.md)")
+CHAR_MAX = 20 * 1024 * 1024
 
 
 def log(msg: str) -> None:
@@ -219,7 +228,53 @@ def write_votes(data: dict, path: Path = VOTES) -> None:
         raise RuntimeError(f"mv: {r.stderr.decode()[:200]}")
 
 
+def characters_back(dry: bool = False) -> list[str]:
+    """⟨2026-12-04⟩ The workshop's characters folder -> the hub's master copy: the files that are new or changed
+    (size, or newer there), each read as the studio user (a link there is never followed: `find -type f`, and the
+    names are only README.md and <NAME>/sheet.png|card.md). Returns the copied paths."""
+    r = subprocess.run(["sudo", "-n", "-u", "studio", "find", str(CHARS_SRC), "-type", "f", "-printf", "%P\t%s\t%T@\n"],
+                       capture_output=True, timeout=60, check=False)
+    if r.returncode:
+        return []
+    want: list[tuple[str, float]] = []
+    for ln in r.stdout.decode("utf-8", "replace").splitlines():
+        parts = ln.split("\t")
+        if len(parts) != 3 or not CHAR_FILE.fullmatch(parts[0]) or not parts[1].isdigit():
+            continue
+        rel, size, mtime = parts[0], int(parts[1]), float(parts[2])
+        if not 0 < size <= CHAR_MAX:
+            continue
+        try:
+            st = (CHARS_DST / rel).stat()
+            if st.st_size == size and st.st_mtime >= mtime - 1:
+                continue
+        except OSError:
+            pass
+        want.append((rel, mtime))
+    if dry:
+        for rel, _ in want:
+            log(f"characters: would copy {rel}")
+        return [rel for rel, _ in want]
+    done = []
+    for rel, mtime in want:
+        g = subprocess.run(["sudo", "-n", "-u", "studio", "cat", "--", str(CHARS_SRC / rel)], capture_output=True,
+                           timeout=60, check=False)
+        if g.returncode or not g.stdout or len(g.stdout) > CHAR_MAX:
+            continue
+        dest = CHARS_DST / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tmp = dest.with_name("." + dest.name + ".part")
+        tmp.write_bytes(g.stdout)
+        os.utime(tmp, (mtime, mtime))
+        tmp.replace(dest)
+        done.append(rel)
+    if done:
+        log(f"characters: copied back {', '.join(done)}")
+    return done
+
+
 def one_pass(dry: bool) -> int:
+    characters_back(dry)
     eps = episodes()
     if not eps:
         if dry:

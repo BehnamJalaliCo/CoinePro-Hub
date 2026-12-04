@@ -169,6 +169,34 @@ class DailyLong(unittest.TestCase):
         self.assertGreaterEqual(hi, n["target_minutes"] * 60 + 60)
         self.assertEqual(M.FMT.numbers(14)["duration_s"], (780.0, 990.0))  # (a 14-minute long: one edit)
 
+    def test_the_27_minute_long_from_12_08_with_a_picture_every_4_seconds(self) -> None:
+        # ⟨2026-12-04⟩ owner: 25-30 min (27) from the 12-08 long; a picture every 4 s; the days before keep theirs
+        self.assertEqual(M.long_window("2026-12-08"), (1560.0, 1770.0))
+        self.assertEqual(M.long_window("2026-12-30"), (1560.0, 1770.0))
+        n = M.FMT.for_day("2026-12-08")
+        self.assertEqual(n["shots"][1], 405)
+        self.assertEqual(n["every_s"], 4.0)
+        self.assertEqual(n["calls_per_long"], 527)
+        self.assertEqual(n["voice_lines"], n["shots"])  # (every shot carries one voice line)
+        self.assertEqual(n["chapters"], (6, 9))
+        # the 12-07 long (14 min) keeps 4-6 s pictures and its numbers
+        old = M.FMT.for_day("2026-12-07")
+        self.assertEqual((old["shots"], old["hold_s"], old["calls_per_long"]), ((160, 210), (4.0, 6.0), 273))
+        self.assertIsNone(old["every_s"])
+        # one long's pictures fit one Tehran day inside Make The Call's share of the seat (others keep 100)
+        self.assertLessEqual(n["per_long_day"], n["channel_day"])
+        self.assertEqual(n["channel_day"] + 100, n["seat_per_day"])
+
+    def test_the_long_upload_cap_fits_a_27_minute_1440p_film_under_egress(self) -> None:
+        # ⟨2026-12-04⟩ the engine's 1440p rate cap aims at ~2.9 GB; the uploader's own cap sits under egress's 3 GiB
+        egress = (Path(__file__).resolve().parents[3] / "services" / "egress" / "src" / "hq_egress" / "recipes.py")
+        self.assertIn('"upload_long": 3 * 1024 * 1024 * 1024', egress.read_text())
+        self.assertLess(2.9e9, M.LONG_CAP)
+        self.assertLess(M.LONG_CAP, 3 * 1024 ** 3)
+        kbps = min(16000, int(2.9e9 * 8 / 1770 / 1000) - 200)  # (engine.py's cap at the window's longest)
+        self.assertGreaterEqual(kbps, 12000)
+        self.assertLess((kbps + 192) * 1000 / 8 * 1770, M.LONG_CAP)
+
     def test_cuts_go_on_the_next_new_york_day_in_order_and_apart(self) -> None:
         from datetime import datetime, timedelta, timezone
         rec = {"shorts": [{"name": n, "status": "ready"} for n in M.CUT_NAMES]}
@@ -240,6 +268,12 @@ class Votes(unittest.TestCase):
     def test_a_long_storys_votes_go_to_the_long_kit(self) -> None:
         self.assertEqual(V.LONG_VOTES.parts[-3:], ("makethecall-long", "series", "votes.json"))
         self.assertNotEqual(V.LONG_VOTES, V.VOTES)
+
+    def test_the_characters_folder_comes_back_only_by_its_own_names(self) -> None:
+        for ok in ("README.md", "DEX/sheet.png", "MRS_KOVAC/card.md", "GRANDMA_JUNE/sheet.png"):
+            self.assertTrue(V.CHAR_FILE.fullmatch(ok), ok)
+        for bad in ("../x/sheet.png", "DEX/../../etc", "dex/sheet.png", ".hidden/card.md", "DEX/notes.txt", "a/b/c.md"):
+            self.assertFalse(V.CHAR_FILE.fullmatch(bad), bad)
 
     def test_one_vote_per_author_and_never_the_channel_itself(self) -> None:
         got = V.count([{"author_channel": "x", "text": "open"}, {"author_channel": "x", "text": "cops"},
