@@ -5,6 +5,7 @@ resume across executors, usage under the agy model, and agy-build (the builder c
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -330,3 +331,158 @@ def test_agy_build_a_resume_from_a_resting_account_starts_afresh_with_a_note(
     assert "on account pro2" in out and f"resume {CID}" not in out
     seen = rec.read_text()
     assert "--conversation" not in seen and "another Google account" in seen
+
+
+# ⟨0.4.1⟩ the runner's agy turn (the Hydrogen fallback) on the same Google accounts as agy-build
+def _accounts(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *names: str) -> Path:
+    accts = tmp_path / "accts"
+    for n in names:
+        _login(accts, n)
+        (accts / n / ".gemini/antigravity-cli/antigravity-oauth-token").write_text(
+            f'{{"who": "{n}"}}'
+        )
+    (accts / "order").write_text("".join(f"{n}\n" for n in names))
+    monkeypatch.setenv("AGY_ACCOUNTS", str(accts))
+    return accts
+
+
+def _turn(
+    fake_hub: FakeHub, cfg: Config, cfg_path: Path, job: str, brief: str, **extra: object
+) -> dict:
+    save(cfg, cfg_path)
+    fake_hub.jobs.append({"id": job, "kind": "claude", "args": {
+        "brief": brief, "workspace": "W-000902", "model": "gemini-4-hydrogen-high", **extra}})  # fmt: skip
+    runner = Runner(cfg, make_route(fake_hub), cfg_path=cfg_path, persist_state=False)
+    run(drive(runner, lambda: job in fake_hub.results, within=60))
+    return fake_hub.results[job]
+
+
+def test_a_turn_runs_on_the_first_account_that_is_not_resting(
+    fake_hub: FakeHub, cfg: Config, cfg_path: Path, tmp_path: Path, agy_home: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:  # fmt: skip
+    """pro2 rests (the reset Google gave), pro3 has quota: the turn takes pro3's login, never the
+    plain ~/.gemini one; an account left out of `order` (pro1, on standby) is never used."""
+    accts = _accounts(tmp_path, monkeypatch, "pro2", "pro3")
+    _login(accts, "pro1")
+    (accts / "pro2" / "limited_until").write_text(str(__import__("time").time() + 3600))
+    rec = tmp_path / "agy.json"
+    monkeypatch.setenv("FAKE_AGY_RECORD", str(rec))
+    monkeypatch.setenv("HQ_RUNNER_SANDBOX", "off")
+    got = _turn(fake_hub, cfg, cfg_path, "r1", "[[write:out/a.txt]] [[fake:quota:pro1,pro2]]")
+    assert got["exit_code"] == 0, got
+    assert got["data"]["account"] == "pro3" and "accounts_refused" not in got["data"]
+    home = Path(json.loads(rec.read_text())["home"])
+    token = (home / ".gemini/antigravity-cli/antigravity-oauth-token").read_text()
+    assert token == '{"who": "pro3"}' and agy_job.home_account(home) == "pro3"
+    booked = [json.loads(x) for x in (accts / "usage.log").read_text().splitlines()]
+    assert [(b["account"], b["status"], b["job"]) for b in booked] == [("pro3", "SUCCESS", "r1")]
+
+
+def test_a_quota_answer_rests_the_account_and_the_same_turn_runs_on_the_next(
+    fake_hub: FakeHub, cfg: Config, cfg_path: Path, tmp_path: Path, agy_home: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:  # fmt: skip
+    accts = _accounts(tmp_path, monkeypatch, "pro2", "pro3")
+    rec = tmp_path / "agy.json"
+    monkeypatch.setenv("FAKE_AGY_RECORD", str(rec))
+    monkeypatch.setenv("HQ_RUNNER_SANDBOX", "off")
+    brief = "[[write:out/a.txt]] [[fake:quota:pro2]]"
+    got = _turn(fake_hub, cfg, cfg_path, "q1", brief)
+    assert got["exit_code"] == 0, got
+    assert got["data"]["account"] == "pro3" and got["data"]["accounts_refused"] == ["pro2"]
+    rest_s = float((accts / "pro2" / "limited_until").read_text()) - __import__("time").time()
+    assert 4 * 3600 < rest_s < 4 * 3600 + 400  # «Resets in 4h2m10s»
+    seen = json.loads(rec.read_text())
+    assert seen["brief"] == brief and "--conversation" not in seen["argv"]  # no resume: as it was
+    home = Path(seen["home"])
+    assert (
+        home / ".gemini/antigravity-cli/antigravity-oauth-token"
+    ).read_text() == '{"who": "pro3"}'
+    booked = [json.loads(x) for x in (accts / "usage.log").read_text().splitlines()]
+    assert [(b["account"], b["status"]) for b in booked] == [("pro2", "QUOTA"), ("pro3", "SUCCESS")]
+    # the hub never sees pro2's refusal as the turn's end, only that it moved on
+    events = fake_hub.events["q1"]
+    states = [e["data"]["data"]["state"] for e in events
+              if e["type"] == "session_event" and e["data"]["type"] == "state"]  # fmt: skip
+    assert "failed" not in states and states[-1] == "done"
+    assert any("Google quota used up" in str(e["data"].get("text")) for e in events
+               if e["type"] == "progress")  # fmt: skip
+    # the next turn resumes its conversation on pro3, the account that holds it
+    cid = got["data"]["session_id"]
+    got = _turn(fake_hub, cfg, cfg_path, "q2", "go on", session_id=cid)
+    seen = json.loads(rec.read_text())
+    assert (
+        got["exit_code"] == 0 and seen["argv"][seen["argv"].index("--conversation") + 1] == cid[4:]
+    )
+
+
+def test_a_resume_from_a_resting_account_starts_afresh_on_the_next_with_a_note(
+    fake_hub: FakeHub, cfg: Config, cfg_path: Path, tmp_path: Path, agy_home: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:  # fmt: skip
+    accts = _accounts(tmp_path, monkeypatch, "pro2", "pro3")
+    rec = tmp_path / "agy.json"
+    monkeypatch.setenv("FAKE_AGY_RECORD", str(rec))
+    monkeypatch.setenv("HQ_RUNNER_SANDBOX", "off")
+    # the work's last conversation lived on pro2 …
+    assert _turn(fake_hub, cfg, cfg_path, "s1", "first")["data"]["account"] == "pro2"
+    # … and pro2 rests now: pro3 takes the turn afresh, told why
+    (accts / "pro2" / "limited_until").write_text(str(__import__("time").time() + 3600))
+    got = _turn(fake_hub, cfg, cfg_path, "s2", "go on", session_id=f"agy:{CID}")
+    assert got["exit_code"] == 0 and got["data"]["account"] == "pro3"
+    seen = json.loads(rec.read_text())
+    assert "--conversation" not in seen["argv"] and seen["brief"] == agy_build.SWITCH_NOTE + "go on"
+
+
+def test_every_account_resting_fails_the_turn_with_the_quota_reason(
+    fake_hub: FakeHub, cfg: Config, cfg_path: Path, tmp_path: Path, agy_home: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:  # fmt: skip
+    accts = _accounts(tmp_path, monkeypatch, "pro2", "pro3")
+    monkeypatch.setenv("HQ_RUNNER_SANDBOX", "off")
+    (accts / "pro3" / "limited_until").write_text(str(__import__("time").time() + 7200))
+    # pro2 answers with Google's quota, pro3 already rests: nothing is left
+    got = _turn(fake_hub, cfg, cfg_path, "z1", "[[fake:quota:pro2]]")
+    assert got["exit_code"] == 1 and got["data"]["stop_reason"] == "QUOTA"
+    assert got["data"]["accounts_refused"] == ["pro2"] and "Hydrogen" in got["summary_fa"]
+    assert "pro2" in got["summary_fa"] and got["data"]["quota_until"] in got["summary_fa"]
+    # now both rest: the turn does not start at all
+    got = _turn(fake_hub, cfg, cfg_path, "z2", "anything")
+    assert got["exit_code"] == 1 and got["data"]["stop_reason"] == "QUOTA"
+    assert "اجرا نشد" in got["summary_fa"]
+    booked = [json.loads(x) for x in (accts / "usage.log").read_text().splitlines()]
+    assert [(b["account"], b["status"]) for b in booked] == [("pro2", "QUOTA")]
+
+
+def test_without_an_accounts_folder_the_turn_uses_the_plain_login_as_before(
+    fake_hub: FakeHub, cfg: Config, cfg_path: Path, tmp_path: Path, agy_home: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:  # fmt: skip
+    monkeypatch.setenv("AGY_ACCOUNTS", str(tmp_path / "none"))
+    rec = tmp_path / "agy.json"
+    monkeypatch.setenv("FAKE_AGY_RECORD", str(rec))
+    monkeypatch.setenv("HQ_RUNNER_SANDBOX", "off")
+    got = _turn(fake_hub, cfg, cfg_path, "p1", "[[fake:quota:home]]")
+    home = Path(json.loads(rec.read_text())["home"])
+    assert got["exit_code"] == 1 and "account" not in got["data"]
+    assert "stop_reason" in got["data"] and got["data"]["stop_reason"] != "QUOTA"
+    assert (home / ".gemini/antigravity-cli/antigravity-oauth-token").read_text() == "{}"
+    assert agy_job.home_account(home) is None
+    assert not (tmp_path / "none").exists()
+
+
+def test_the_accounts_folder_is_closed_to_a_walled_agy_turn(
+    tmp_path: Path, agy_home: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The walled turn's home links the real home's entries except the closed ones: other
+    accounts' logins and agy-build's conversations are never in it."""
+    from hq_runner import sandbox
+
+    accts = agy_home / ".agy-accounts"
+    _login(accts, "pro3")
+    monkeypatch.delenv("AGY_ACCOUNTS", raising=False)
+    assert agy_build.accounts_dir() == accts
+    home = tmp_path / "turn-home"
+    sandbox.make_home(agy_home, home, [str(agy_home / ".gemini"), str(accts)])
+    assert not os.path.lexists(home / ".agy-accounts") and not os.path.lexists(home / ".gemini")

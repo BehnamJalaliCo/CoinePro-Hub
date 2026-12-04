@@ -9,7 +9,9 @@ The brief chooses the behaviour:
     [[tool:NAME:{json}]] one MCP call of the first server of $HOME/.gemini/config/mcp_config.json
     [[fake:sleep]]       never finishes (cancel and timeout tests)
     [[fake:error]]       ends with an ERROR result and exit code 1
-    [[fake:quota:A,B]]   when $HOME's folder name is A or B: Google's quota answer (stderr, exit 1)
+    [[fake:quota:A,B]]   when the account is A or B: Google's quota answer (stderr, exit 1); the
+                         account is the login's `who` ($HOME/.gemini/…/antigravity-oauth-token,
+                         a test's fake login), else $HOME's folder name (agy-build's accounts)
     anything else        one text answer, then a SUCCESS result with usage
 If FAKE_AGY_RECORD is set, argv, cwd, HOME, the stdin line and the MCP config go to that file.
 """
@@ -36,6 +38,18 @@ def arg(name: str) -> str | None:
 def emit(obj: dict[str, object]) -> None:
     sys.stdout.write(json.dumps(obj) + "\n")
     sys.stdout.flush()
+
+
+def account(home: str) -> str:
+    """Whose login $HOME holds: the token's `who` (a test's fake login), else the folder's name."""
+    try:
+        with open(
+            os.path.join(home, ".gemini", "antigravity-cli", "antigravity-oauth-token")
+        ) as fh:
+            who = json.load(fh).get("who")
+    except (OSError, ValueError, AttributeError):
+        who = None
+    return str(who) if who else os.path.basename(home.rstrip("/"))
 
 
 def main() -> int:
@@ -97,7 +111,7 @@ def main() -> int:
             said += mcp_calls(brief)
     text = " ".join(said)
     q = re.search(r"\[\[fake:quota:([^\]]*)\]\]", brief)
-    if q and os.path.basename(os.environ.get("HOME", "").rstrip("/")) in q.group(1).split(","):
+    if q and account(home) in q.group(1).split(","):
         msg = ("Individual quota reached. Please upgrade your subscription to increase your limits. "
                "Resets in 4h2m10s.")  # fmt: skip
         emit({"event": "result", "result": {"conversation_id": cid, "status": "ERROR", "response": "",
