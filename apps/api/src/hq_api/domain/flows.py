@@ -668,7 +668,7 @@ def video_brief(flow: Flow, day: date, at: datetime) -> str:
     YouTube at the hour, once, after its own checks, and puts the article on the site. ⟨2026-11-18⟩
     Another page's (no site): the video alone (LONG_NO_SITE_FA)."""
     # ⟨2026-12-02⟩ Make The Call: a LONG story (16:9), the kit says everything. ⟨2026-12-04⟩ the owner: one long EVERY
-    # day (~8 minutes, its length ONE parameter in the kit's format.json), made by the full crew, and its cuts (one
+    # day (~8 minutes; 27 from the 12-08 long: a row of the kit's format.json), made by the full crew, and its cuts (one
     # reel/Short + three promo Shorts) made from it; the daily Short flow (makethecall_ep) ends
     if flow.key == MTC_LONG:
         return (
@@ -679,8 +679,14 @@ def video_brief(flow: Flow, day: date, at: datetime) -> str:
             f"روند، قاعده‌ها و همه‌ی ابزارها در کیت ثابت است: {flow.kit}/README.md. اول همان را بخوان و "
             "قدم‌به‌قدم با همه‌ی نقش‌های گروه فیلم‌سازی (CREW) و امضای هر نقش انجام بده؛ ساخت چند ده نوبت طول "
             "میکشد و NOTES.md در هر نوبت جای کار را نگه میدارد. در کیت فقط پوشه‌ی series/ را به‌روز کن.\n"
-            "طول ویدیو: یک عدد در کیت (format.json؛ python3 -I KIT/tools/fmt.py همه‌ی عددها را میگوید: طول، "
-            "تعداد نما، هر تصویر ۴ تا ۶ ثانیه روی صفحه، تعداد واژه).\n"
+            "طول ویدیو: یک عدد در کیت برای هر روز انتشار (format.json؛ python3 -I KIT/tools/fmt.py --day <روز "
+            "انتشار> همه‌ی عددها را میگوید: طول، تعداد نما، چند ثانیه هر تصویر روی صفحه، تعداد واژه، فصل‌ها، "
+            "تصمیم‌ها و خط‌های صدا). از ویدیوی ۲۰۲۶-۱۲-۰۸ به بعد ۲۷ دقیقه، هر ۴ ثانیه یک تصویر تازه، با «ستون "
+            "داستان» کیت (THE SPINE: یک هدف و یک ساعت از دقیقه‌ی اول، گره یا تعلیق هر ۲ تا ۳ دقیقه، پیچش میانه، "
+            "پاسخ در دقیقه‌ی آخر) که نویسنده و کارگردان امضایش میکنند.\n"
+            "شخصیت‌ها: یک جهان داستانی؛ اول از پوشه‌ی series/characters/ کیت (YOU، DEX، MOM و GRANDMA JUNE ستون "
+            "آن‌اند، شرور‌ها برمی‌گردند). هر شخصیت اصلی تازه یا برگه‌ی بازسازی‌شده همان نوبت با "
+            "pics.py cast در همان پوشه و CAST.md ثبت میشود.\n"
             "سهم تصویر: این فرمان حدود ۴۷ ساعت پیش از انتشار میرسد؛ هر تصویر چت‌جی‌پی‌تی حدود ۲ دقیقه و "
             "همه‌ی پیج‌ها در یک صف‌اند، پس تصویرها را از همان روز اول بخواه. سقف‌ها را ابزار pics.py کیت نگه "
             "میدارد (برای یک ویدیو در یک روز تهران، برای همه‌ی ویدیوهای این کانال با هم، و ۲۰ در صف). "
@@ -693,7 +699,8 @@ def video_brief(flow: Flow, day: date, at: datetime) -> str:
             + NEVER_SILENT_FA
             + (f"\n\n{flow.note_fa}" if flow.note_fa else "")
         )
-    if flow.account == "makethecalls":  # ⟨2026-12-02⟩ Make The Call: a daily SHORT (9:16), the kit says everything
+    # ⟨2026-12-02⟩ Make The Call: a daily SHORT (9:16), the kit says everything
+    if flow.account == "makethecalls":
         return (
             f"{flow.title_fa}، {fa_day(day)} (انتشار خودکار شورت یوتیوب {at_fa(at)} به وقت تهران)\n\n"
             "این فرمان را اتوماسیون هاب داده است، به دستور مدیر کل. کار خودکار است: از کسی چیزی نپرس، "

@@ -1,13 +1,62 @@
-# MAKE THE CALL — the DAILY LONG story (YouTube, 16:9, ~8 min) + its cuts. YOU = THE WHOLE FILM CREW (Claude).
+# MAKE THE CALL — the DAILY LONG story (YouTube, 16:9, 27 min from the 12-08 long) + its cuts. YOU = THE WHOLE FILM CREW (Claude).
 
 **Order F-0438 / work W-001562 (Long 02): finish it under README_v1.md, not this file.**
 
-One long video EVERY day on @MakeTheCalls (owner 2026-12-04: «هر روز یک ویدیو بلند، مثل دات‌کوین و بی‌جی‌تک»), ~8
-minutes, each picture 4–6 s on screen, made by the FULL CREW because it must be outstanding; from it ONE reel/Short
+One long video EVERY day on @MakeTheCalls (owner 2026-12-04: «هر روز یک ویدیو بلند، مثل دات‌کوین و بی‌جی‌تک»),
+**25–30 minutes (27) from the 12-08 long, a NEW picture every 4 seconds** (owner 2026-12-04 ~22:10Z/22:30Z: the
+ChatGPT picture seat busy all day, top quality; the 12-06 long is 8 min and the 12-07 one 14 min with 4–6 s pictures),
+made by the FULL CREW because it must be outstanding; from it ONE reel/Short
 (the owner posts it on Instagram himself; the hub puts the same file on YouTube Shorts) and THREE promo Shorts that
 send viewers to the episode. The length is ONE parameter: `KIT/format.json` `target_minutes` (~14 once ChatGPT holds
 400–500 pictures a day). **`python3 -I KIT/tools/fmt.py --day <your publish day YYYY-MM-DD>` prints every number of your long** (each publish day keeps its own length: format.json minutes_by_day) (the film's window, shots,
-words, chapters, the picture caps): use ITS numbers wherever this file says «fmt».
+words, chapters, decisions, open loops, case files, voice lines, the picture caps): use ITS numbers wherever this file
+says «fmt» — they win over any number written below.
+
+## ⟨2026-12-04⟩ THE 27-MINUTE LONG (publish days from 2026-12-08) — read with the steps below
+- **THE SPINE** (owner: «محور داستانی خوبی داشته باشه که کاربر تا ثانیه آخر میخکوب بشینه» — the viewer nailed to the
+  seat to the last second). ONE story, ONE goal, ONE clock:
+  1. **By 1:00** the viewer knows what YOU must get / save / escape, **by when** (a clock in hours or days, on the HUD
+     and said aloud) and what is lost if he fails. Every scene moves him toward or away from that goal; a scene that
+     does neither is cut. No second plot, no detour longer than 30 s.
+  2. **Stakes rise every chapter** (money → someone he loves → his freedom or life); never back down to lower stakes.
+  3. **An open loop or a cliffhanger every 2–3 minutes** (fmt «open loops»): every chapter ends on a question only the
+     next chapter answers; between chapter ends, a re-hook line («And that was not the worst part.») or a reveal.
+     Never more than 3 minutes without one loop closing and a new one opening.
+  4. **Acts for ~27 min:** ACT 1 (0–7) the hook, the goal, the clock, the first decision · ACT 2a (7–14) the plan meets
+     complications → **the MIDPOINT TWIST at ~13–15 min** (the truth flips: an ally lies, the money is not what it
+     seems — the goal stays, the way changes) · ACT 2b (14–21) the clock tightens, ALL IS LOST at ~20–21 · ACT 3
+     (21–end) the last plan, the climax, **the payoff in the last minute** (the opening flash-forward and every big
+     loop paid; nothing the end uses appears for the first time in ACT 3) → the twist, the VOTE, the next-story tease.
+  5. **Decisions** (fmt: 4–6): each at a chapter end or an act break, never two within 3 minutes; each one matters
+     (STORY_BIBLE rule 6). The vote at the end is the last one.
+  6. In NOTES.md the **SPINE table** before any voice is made: `mm:ss | beat (GOAL / CLOCK / LOOP OPENED n / LOOP
+     CLOSED n / TWIST / DECISION / PAYOFF) | shot NNN`, timed by the words (≈ 2.6 words a second). Gates: HEAD WRITER
+     signs the spine (goal + clock by 1:00, midpoint twist, payoff); STORY EDITOR signs the timing (no gap > 3 min
+     between loop events, no dead 20 s, the clock never forgotten for > 4 min); DIRECTOR signs that every chapter ends
+     on a cliffhanger picture; at the review (step 9) the EDITOR watches every chapter end and the midpoint, and the
+     SHOWRUNNER's last yes is «I would watch this to the last second».
+- **ONE story world, its cast first** (owner 2026-12-04): SERIES/characters/ (README.md + <NAME>/sheet.png + card.md:
+  sheet file id, look, voice, first story) holds every main character. The spine of the universe is **YOU + DEX + MOM
+  + GRANDMA JUNE**; villains may return. Cast a long from this folder FIRST (at least two recurring characters with
+  real stakes); invent a new one only when the story needs it. **Every new main character, or a remade sheet, is
+  registered in the SAME turn its sheet is checked:** `python3 -I KIT/tools/pics.py cast NAME --sheet <its .png>
+  --id <its hub file id> --look "<face, hair, clothes>" --voice <Voice> --first "Long NN" --who "<role>"` — it writes
+  SERIES/characters/<NAME>/, its README row and its SERIES/CAST.md row (the hub copies the folder back to
+  /home/Hub/makethecall/characters/ every 30 minutes). From the 12-08 long on, `pics.py prompt` STOPS at a shot that
+  names a character whose sheet is not registered there with the same file id (KIT_EP's cast too).
+- **Voices are the scarce part:** every shot carries ONE voice line (the engine times each picture by its line), so a
+  27-minute long needs ~400 lines (fmt «voice lines»), and the Gemini voice keys made ~130–220 lines a Pacific day for
+  ALL pages (then «quota»; new quota 11:30 Tehran). So: write the script chapter by chapter over turns (NOTES.md keeps
+  the place), make the voices **chapter by chapter**, and as soon as a chapter's voices passed voice_check and
+  voice_clean, **ask that chapter's pictures** (`pics.py next` names shots in order; ask only shots whose voices are
+  done) — the picture seat never waits for the last voice, the voices never wait for the pictures. A «quota» answer =
+  `order.progress` «WAITING: voice quota (11:30 Tehran)», end the turn; never a silent or a narrator-substitute line.
+- **The clock of a 27-minute long:** the order comes ~47 h ahead (or earlier, pulled ahead). Script + spine: turns
+  1–3; voices: as the quota gives (1–2 days); pictures: ~520 calls (fmt) at ~1.5 min each = 13+ h of the shared lane,
+  over 1–2 Tehran days (`pics.py` keeps this long's day cap, the channel cap, and gives the longs published BEFORE yours
+  their calls first); the build ~5–6 h (the render alone ~4–5 h: one render at a time in the workspace) + the cuts; the
+  review ≤ 3 rounds (a re-render costs hours: fix with `--from` the latest step that needs it). out/ complete by D
+  03:30 Tehran.
 The bar: Long 01 «You Bought a $500 Storage Unit. There Was $2 Million Inside.» (COMMON/long/long01/script.md) with
 every fix of its viewer review (COMMON/STORY_BIBLE.md «Retention rules»). The video goes out at **21:00 New York**
 (= 05:30 Tehran in US winter; the hub's uploader publishes it). Work alone: never `order.ask`, never `workshop.run`.
@@ -41,8 +90,8 @@ SERIES = KIT/series (the ONLY kit folder you write in: LONGS.md, CAST.md; votes.
 | when | what |
 |---|---|
 | D−2 06:00 (the order; ~47 h ahead) → ~noon | Turns 1–3: story, script, direction (+ the cuts plan), cast sheets, YouTube text, voices + voice check |
-| D−2 from ~noon | **Pictures**: `pics.py next` as often as it gives room (a ChatGPT picture takes ~2 min and ALL pages share ONE lane: ~110–150 calls = 4–6 h of the lane). Most of them the same Tehran day. |
-| D−1 from 00:00 Tehran (20:30 UTC) | The rest and the redos; the contact sheet; **the build** (`tools/build.py`, ~1.5 h for 8 minutes + ~20 min of cuts) |
+| D−2 from ~noon | **Pictures**: `pics.py next` as often as it gives room (a ChatGPT picture takes ~1.5–2 min and ALL pages share ONE lane: fmt's calls; a 27-min long ~520 = 13+ h of the lane, from the first chapter whose voices are done). |
+| D−1 from 00:00 Tehran (20:30 UTC) | The rest and the redos; the contact sheet; **the build** (`tools/build.py`, ~1.5 h for 8 minutes, ~5–6 h for 27, + the cuts) |
 | D−1 when built | The review of the long AND of the four cuts (≤ 3 rounds of fixes) |
 | **D 03:30 at the latest** | out/ complete (the hub publishes at 05:30; a package more than 90 min late waits for the next 21:00 New York) |
 Two longs overlap every day (yours at day 2, the next one at day 1): the caps below are shared, so ask early.
@@ -52,9 +101,10 @@ crew, gates and caps. Do turns 1–3 and then ask the pictures at once (`pics.py
 build may come any time before D 03:30. More longs are open at once then: claim your story in SERIES/LONGS.md in
 turn 1 so no other open long takes the same one.
 
-**The picture budget:** the ChatGPT seat makes 400 pictures a Tehran day for ALL the owner's pages (the others take
-~30–60). `KIT/tools/pics.py` keeps three caps (numbers from fmt): this long's calls in a Tehran day (160), its calls
-waiting at once (20), and ALL Make The Call longs together in a Tehran day (300: it reads the sibling works' ledgers).
+**The picture budget:** the ChatGPT seat makes 700 pictures a Tehran day for ALL the owner's pages (100 kept for the
+others). `KIT/tools/pics.py` keeps the caps (numbers from fmt --day): this long's calls in a Tehran day, its calls
+waiting at once (20), and ALL Make The Call longs together in a Tehran day (600: it reads the sibling works' ledgers),
+and the longs published BEFORE yours get their remaining shots first (`pics.py plan --day <your publish day>`).
 A refused call (`429`, «per_day»: the hub's day cap) is NOT ChatGPT's limit: `pics.py skipped NNN per_day`, write
 «WAITING: 00:00 Tehran for the picture cap» in NOTES.md and end the turn; ask again after 00:00 Tehran.
 
@@ -75,13 +125,14 @@ an «OK» without the checks done is a lie, the next role sends the work back). 
 2. **Script** `build/script.md` in the model's format (COMMON/long/long01/script.md): the CAST block (each character's
    look in one line: face, hair, clothes — NO prop), the LOCATIONS block (each place with its time of day), then
    fmt's chapters as `### CHAPTER n — TITLE` and **fmt's shots** `NNN | X: line | PICTURE` (X = the speaker's letter,
-   one line per shot; each shot = one picture on screen 4–6 s: a longer line gets a reaction shot or an insert),
-   **fmt's spoken words**. An 8-minute film is tighter than Long 01: fewer scenes, every one earns its place. The
-   retention spine:
+   one line per shot; each shot = one picture on screen for fmt's hold (from 12-08: ~4 s, so a line is ~8–11 words; a
+   longer thought is split over two shots: the line goes on, the picture changes to a reaction or an insert),
+   **fmt's spoken words**, fmt's chapters, decisions, open loops and case files; a 27-minute long: THE SPINE above,
+   its table in NOTES.md first. The retention spine:
    - **Cold open ≤ 20 s**: the first spoken line holds the money and the threat within 3 s; the thumbnail's money shot
      on screen in the first 5 s; a flash-forward at the climax; no logo; then the title card over a moving picture.
    - **Open loops:** by 30 s promise a payoff that lands only at the end; keep 1–2 loops open at all times.
-   - **A decision every ~3 minutes** (2 in 8 minutes): the red phone rings, two choices on screen, «Pause here. Pick
+   - **Decisions: fmt's number** (8 min: 2; 27 min: 4–6, THE SPINE rule 5): the red phone rings, two choices on screen, «Pause here. Pick
      one.»; the story never makes the pick in the next line (STORY_BIBLE rule 6).
    - **Chapter cliffhangers;** re-hooks at ~25/50/75 %; explainers ≤ 15 s, acted inside the scene; **2–4 CASE FILE
      facts**, true and general.
@@ -110,10 +161,12 @@ an «OK» without the checks done is a lie, the next role sends the work back). 
    call, empty hands) and put its new id in SERIES/CAST.md (the note goes). A new character = first ONE ChatGPT call
    for its sheet (seat creative, kind image, placement **banner**, player gpt, `file_ids` = the main sheet first;
    prompt: SHEETS.md's) → look at it (empty hands, no text) → its file id + look (no props) + its OWN Gemini voice
-   (COMMON/CHARACTERS.md: age and temper; never the narrator's Orus) → SERIES/CAST.md.
+   (COMMON/CHARACTERS.md: age and temper; never the narrator's Orus) → **`pics.py cast NAME --sheet … --id …`** (the
+   characters folder + its CAST.md row, one command, the same turn). Cast from SERIES/characters/ FIRST.
    `python3 -I KIT/tools/pics.py sent sheet:<NAME> <CR-ref>` for each (sheets count in the day's budget).
    ⟶ SIGN-OFF CHARACTER DESIGNER.
-5. **Voices** (before the pictures: a line may change): `speech.make` one line per call, the character's OWN voice of
+5. **Voices** (before THAT CHAPTER's pictures: a line may change; a 27-minute long: chapter by chapter, see «Voices
+   are the scarce part»): `speech.make` one line per call, the character's OWN voice of
    CAST.md (narrator Orus, never a character; the hub no longer forces Orus), `style` always "" and the emotion of the
    director's performance note in the FULL director form (COMMON/CHARACTERS.md «Voice acting»: `text_fa` = AUDIO
    PROFILE + SCENE + DIRECTOR'S NOTES + «#### TRANSCRIPT» + the exact line, ≤ 470 characters; a style is read aloud;
@@ -124,7 +177,8 @@ an «OK» without the checks done is a lie, the next role sends the work back). 
    build/asr_raw.json` (the TTS tail-noise check): CUT lines are fine, REMAKE lines are made again. LISTEN-check every
    character line: the emotion of its note is heard, nothing of the notes is spoken (an added word = BAD).
    ⟶ SIGN-OFF VOICE DIRECTOR.
-6. **Pictures — ONE player, the budget kept** (`cd build && python3 -I KIT/tools/pics.py plan` once):
+6. **Pictures — ONE player, the budget kept** (`cd build && python3 -I KIT/tools/pics.py plan --day <your publish
+   day YYYY-MM-DD>` once):
    - `pics.py next` names the shots you may ask for now. One `substitute.call` per shot: seat **creative**, kind
      **image**, placement **banner** (16:9, 1672×941), player **gpt**; prompt and file_ids = EXACTLY what
      `python3 -I KIT/tools/pics.py prompt NNN` prints (PROMPT_STYLE.txt with its PROPS sentence + each named
@@ -173,7 +227,8 @@ an «OK» without the checks done is a lie, the next role sends the work back). 
    Never deliver below the bar: `order.progress` why and end the turn.
 10. **Deliver** — out/ holds ONLY: `title.txt`, `caption.txt`, `chapters.txt` (copy of build/out/chapters.txt),
    `tags.txt`, `vote.txt`, `pin.txt`, `topic.txt`, `thumbnail.jpg` (copy of build/out/thumbnail.jpg), and
-   **`video.mp4` copied in LAST** (build/out/long_1440.mp4; the 1080p long.mp4 only if the 1440 encode failed). The
+   **`video.mp4` LAST, as a hard link** (`ln -f build/out/long_1440.mp4 out/video.mp4`, a copy only if the link is
+   refused: a 27-minute film is ~2.9 GB and the disk is shared; the 1080p long.mp4 only if the 1440 encode failed). The
    cuts stay in the work folder's `cuts/` (NEVER in out/: out/ is the long's package): `cuts.json` + reel.mp4,
    promo1–3.mp4 and their `_cover.jpg` — every `ok`. Then update SERIES/LONGS.md (this long's block: logline, world,
    twist, decisions, case files, vote words, the two branches of its Part 2, «Up next», the cuts' hooks) and
