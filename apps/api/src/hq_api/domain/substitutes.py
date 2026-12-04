@@ -2861,6 +2861,31 @@ async def web_jobs(hub: Any, egress: Any, now: datetime | None = None) -> dict[s
     return {"ran": ran, "wiped": wiped, "expired": expired}
 
 
+# ⟨2026-12-04⟩ the owner: the ChatGPT picture seat never idles. A pass ran one job and ended, and the next one
+# waited for the next minute's tick (~25-50 s of an idle browser after EVERY job: 27 pictures an hour with a full
+# queue, 45 of its 60 minutes busy). The worker's activity now takes the next job in the same pass while it ran one
+# and has run less than WEB_CONTINUE: the pick, the order and the player's 60-second pace are web_jobs' own (a
+# job under 60 s still leaves its player resting); WEB_CONTINUE + the longest job (SLIDES_TIMEOUT_S, 27 min) stays
+# under the activity's 32 minutes (workflows.SUBSTITUTE_WEB_LIMIT).
+WEB_CONTINUE_S = 180.0
+
+
+async def web_lane(hub: Any, egress: Any, *, clock: Any = None) -> dict[str, Any]:
+    """The worker's pass (hq-substitute-web, every minute): web_jobs again and again while it ran a job and
+    the pass is younger than WEB_CONTINUE_S. Its answer is the last pass's, with every job it ran counted."""
+    import time
+
+    tick = clock or time.monotonic
+    t0 = tick()
+    out = await web_jobs(hub, egress)
+    ran, passes = int(out.get("ran") or 0), 1
+    while out.get("ran") and tick() - t0 < WEB_CONTINUE_S:
+        out = await web_jobs(hub, egress)
+        ran += int(out.get("ran") or 0)
+        passes += 1
+    return {**out, "ran": ran, "passes": passes}
+
+
 def web_task(c: dict[str, Any], with_files: bool) -> str:
     """The recipe task a web call runs as."""
     if c["task"] == "image" and c["player"] == "gpt":

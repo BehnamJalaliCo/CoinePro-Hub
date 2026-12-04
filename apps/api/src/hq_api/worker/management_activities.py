@@ -12,6 +12,9 @@ substitute_web_jobs    every minute: the queued web seat calls, one browser job
                        reaper (stale calls end, each told to its caller), also
                        while the holding is locked; nothing else while locked
                        (the owner's sealed profile wipes still run: local only).
+                       ⟨2026-12-04⟩ the next job in the same pass while it ran
+                       one, up to 3 minutes (S.web_lane: the seat never waits
+                       for the next minute's tick).
 substitute_daily       daily 09:15 (Tehran): on the 15th of the Jalali month a
                        signed-in paid player behind its value ratio gets one
                        `report` notification; the CLIs' model lists are asked
@@ -110,7 +113,7 @@ class ManagementActivities:
     @activity.defn(name="substitute_web_jobs")
     async def substitute_web_jobs(self) -> dict[str, Any]:
         egress = OVERRIDE or EgressWeb(self.hub.settings.support_egress_url)
-        return await S.web_jobs(self.hub, egress)
+        return await S.web_lane(self.hub, egress)
 
     @activity.defn(name="substitute_daily")
     async def substitute_daily(self) -> dict[str, Any]:
