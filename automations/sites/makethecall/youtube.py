@@ -38,6 +38,16 @@ thumbnail again by `thumbnail` (at most 3 tries), the hub told (youtube=publishe
 than LATE_GRACE after its hour is held to the next 21:00 New York (the same Tehran hour a day later): never a long at
 New York's small hours. Nothing of the video is kept in the publish folder (thumbnail and texts only).
 
+⟨2026-12-04⟩ THE DAILY LONG (owner: one long every day, ~8 min, its length ONE parameter: the long kit's format.json,
+read through its tools/fmt.py: the duration window of a day from FORMAT's from_day on; earlier days keep 10-13 min)
+and its CUTS: the long's session leaves cuts/ in its work folder (kit engine/cuts.py: reel + promo1-3, 9:16, each
+with its cover, each past its gates). As soon as the work is queued, this pass copies them to CUTS/<ref>/ and the
+reel + its cover + its caption to REELS/<day>/ (the owner posts the Instagram reel himself; the main session sends
+him that folder). Once the long is up (Public), each cut gets a slot on the next New York day (CUT_SLOTS) and goes up
+as a Public Short (at most one a pass): its title + « #Shorts», its caption + the episode's link, then its cover as
+the custom thumbnail (checked on YouTube's public side, as every Short's) and its «related video» = ITS episode
+(growth `related`). Never a duplicate (sha256, the work and cut name, the title among the channel's Shorts).
+
 ⟨2026-12-02⟩ GROWTH (watch time and subscribers), at most GROWTH_JOBS Studio jobs a pass after the uploads, every
 upload once: the vote question pinned as the channel's comment (`comment_pin`: a long's pin.txt, a Short's vote
 words); each upload into its series playlist (`playlist_new` once, `playlist_add`: the long stories into
@@ -71,7 +81,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "youtube"))
-import ytweb as Y
+sys.path.insert(1, str(Path(__file__).resolve().parents[2] / "kits" / "makethecall-long" / "tools"))
+from zoneinfo import ZoneInfo  # noqa: E402
+
+import fmt as FMT  # noqa: E402  (the long's ONE length parameter: format.json)
+import ytweb as Y  # noqa: E402
 
 HOME = Y.HOME  # /home/Hub/sites
 STATE, LOCK = HOME / "makethecall-youtube.json", HOME / "youtube-mtc.lock"
@@ -87,7 +101,18 @@ LONG_KEY = "makethecall_long"
 LONG_FILES = ("video.mp4", "thumbnail.jpg", "title.txt", "caption.txt", "chapters.txt", "tags.txt", "vote.txt",
               "pin.txt", "topic.txt")
 LONG_KEEP = ("thumbnail.jpg", "title.txt", "caption.txt", "chapters.txt", "tags.txt", "vote.txt", "pin.txt", "topic.txt")
-LONG_DURATION_S = (600.0, 800.0)  # 10-13 minutes and the end screen
+LONG_DURATION_S = (600.0, 800.0)  # 10-13 minutes and the end screen (the days before FORMAT's from_day)
+FORMAT = REPO / "automations" / "kits" / "makethecall-long" / "format.json"
+# ⟨2026-12-04⟩ the long's cuts (kit engine/cuts.py): copied here once queued; the reel also to REELS for the owner
+CUTS = HOME / "makethecall-cuts"
+REELS = Path(os.environ.get("MTC_REELS", "/home/Hub/makethecall/reels"))
+CUT_NAMES = ("reel", "promo1", "promo2", "promo3")
+NY = ZoneInfo("America/New_York")
+CUT_SLOTS = {"promo1": "08:30", "reel": "12:30", "promo2": "16:30", "promo3": "19:30"}  # New York, the day after
+CUT_GAP = timedelta(minutes=50)  # a late long: its cuts still at least this far apart
+CUT_DURATION = (15.0, 90.5)
+REELS_KEEP = timedelta(days=14)
+IG_TAGS = "#makethecall #whatwouldyoudo #storytime #animatedstory #moneystory"
 LONG_CAP = 1000 * 1024 * 1024  # under egress's upload_long cap (recipes.TASK_FILE_BYTES, 1 GiB)
 LUFS, LUFS_TOL = -14.0, 1.0
 LATE_GRACE = timedelta(minutes=90)
@@ -142,6 +167,7 @@ def load_state() -> dict:
     s.setdefault("runs", {})
     s.setdefault("holds", {})
     s.setdefault("playlists", {})
+    s.setdefault("cuts", {})
     return s
 
 
@@ -309,15 +335,23 @@ def clean_tags(raw: str) -> str:
     return ",".join(tags)
 
 
-def check_long_package(work: Path) -> tuple[str, dict]:
+def long_window(day: str | None) -> tuple[float, float]:
+    """⟨2026-12-04⟩ the duration window of the long published on `day` (Tehran): the kit's format.json (one
+    parameter) from its from_day on, 10-13 minutes before."""
+    lo, hi = FMT.for_day(day, FMT.load(FORMAT))["duration_s"]
+    return float(lo), float(hi)
+
+
+def check_long_package(work: Path, day: str | None = None) -> tuple[str, dict]:
     """'' and the long's facts when everything is as the long kit says, else why not."""
     info = probe(work / "video.mp4")
     v, dur = vstream(info), duration(info)
     w, h = int(v.get("width") or 0), int(v.get("height") or 0)
     if v.get("codec_name") != "h264" or w < 1920 or not h or abs(w / h - 16 / 9) > 0.01:
         return f"the video is {v.get('codec_name')} {w}x{h}, not h264 16:9 at least 1920 wide", {}
-    if not LONG_DURATION_S[0] <= dur <= LONG_DURATION_S[1]:
-        return f"the video is {dur:.0f} s, not 10-13 minutes", {}
+    lo, hi = long_window(day) if day is not None else LONG_DURATION_S
+    if not lo <= dur <= hi:
+        return f"the video is {dur:.0f} s, not {lo / 60:g}-{hi / 60:g} minutes", {}
     if not any(s.get("codec_type") == "audio" for s in info.get("streams") or []):
         return "the video has no sound", {}
     thumb = work / "thumbnail.jpg"
@@ -676,6 +710,254 @@ def verify_thumbnail(up: dict) -> None:
         thumb_check_line(up)
 
 
+
+# ------------------------------------------------------------------ ⟨2026-12-04⟩ the long's cuts (reel + 3 promos)
+def cut_key(ref: str, name: str) -> str:
+    return f"youtube:{HANDLE}|cut:{ref}:{name}"
+
+
+def cut_ok(path: Path) -> str:
+    """'' when a cut is a Short YouTube takes as it is (H.264 1080x1920, CUT_DURATION, with sound), else why not."""
+    info = probe(path)
+    v, dur = vstream(info), duration(info)
+    if v.get("codec_name") != "h264" or (v.get("width"), v.get("height")) != (1080, 1920):
+        return f"{path.name} is {v.get('codec_name')} {v.get('width')}x{v.get('height')}, not h264 1080x1920"
+    if not CUT_DURATION[0] <= dur <= CUT_DURATION[1]:
+        return f"{path.name} is {dur:.1f} s"
+    if not any(st.get("codec_type") == "audio" for st in info.get("streams") or []):
+        return f"{path.name} has no sound"
+    return ""
+
+
+def ig_caption(c: dict, long_title: str) -> str:
+    text = clean_text(str(c.get("caption") or "")).strip()
+    return (f"{text}\n\nThe full story: «{long_title}» on YouTube, @MakeTheCalls (link in bio).\n\n{IG_TAGS}"
+            if long_title else f"{text}\n\nThe full story is on YouTube: @MakeTheCalls (link in bio).\n\n{IG_TAGS}")
+
+
+def reel_for_owner(ref: str, day: str, c: dict, mp4: Path, cover: Path, long_title: str) -> str:
+    """The reel's file, cover and caption in REELS/<day>/ (+ note.txt: when and what), for the owner's Instagram post
+    (the app is off: the main session sends him the folder)."""
+    dest = REELS / str(day or Y.iso()[:10])
+    try:
+        dest.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(mp4, dest / "reel.mp4")
+        shutil.copyfile(cover, dest / "cover.jpg")
+        (dest / "caption.txt").write_text(ig_caption(c, long_title) + "\n", "utf-8")
+        (dest / "note.txt").write_text(
+            f"Make The Call · the Instagram reel of the long «{long_title}» (work {ref}, published on YouTube "
+            f"{day} 05:30 Tehran = 21:00 New York the evening before).\n"
+            "Post it on Instagram (makethecalls) as a reel with cover.jpg as its cover and caption.txt as its caption, "
+            "any time after the long is out; best: 12:30 New York (21:00 Tehran in US winter), when the same file "
+            "goes to YouTube Shorts.\nNot made for kids; the AI-creator label stays off (cartoon characters).\n",
+            "utf-8")
+    except OSError as e:
+        return f"the owner's reel folder was not written ({e.__class__.__name__}: {str(e)[:120]})"
+    return str(dest)
+
+
+def copy_cuts(state: dict, row: dict) -> None:
+    """A queued long's cuts/ (its session's, engine/cuts.py) into CUTS/<ref>/, once; the reel to the owner's folder.
+    A long with no cuts/ (the days before the daily format, or a session that made none) is recorded as such once
+    its own upload is over, never waited for forever."""
+    ref = row["ref"]
+    rec = state.setdefault("cuts", {}).get(ref) or {}
+    if rec.get("status") in ("copied", "none", "failed"):
+        return
+    src = WORKSPACE / ref / "cuts"
+    got = sudo(["cat", str(src / "cuts.json")])
+    if got.returncode or not got.stdout:
+        long_up = state["uploads"].get(key_of(ref)) or {}
+        if long_up.get("status") in TERMINAL:
+            state["cuts"][ref] = {"status": "none", "why": "the long went out with no cuts/", "at": now()}
+            log(f"{ref}: the long has no cuts (no cuts/cuts.json in its work folder)")
+        elif rec.get("status") != "waiting":
+            state["cuts"][ref] = {"status": "waiting", "why": "no cuts/cuts.json yet", "at": now()}
+        return
+    try:
+        meta = json.loads(got.stdout.decode())
+    except ValueError:
+        state["cuts"][ref] = {"status": "waiting", "why": "cuts.json is not JSON (being written?)", "at": now()}
+        return
+    dest = CUTS / ref
+    dest.mkdir(parents=True, exist_ok=True)
+    long_title = " ".join(clean_text(str(meta.get("long_title") or "")).split())[:200]
+    shorts, problems = [], []
+    for c in meta.get("cuts") or []:
+        name = str(c.get("name") or "")
+        if name not in CUT_NAMES:
+            continue
+        if not c.get("ok"):
+            problems.append(f"{name}: {'; '.join(c.get('problems') or ['not ok'])[:160]}")
+            continue
+        mp4, jpg = dest / f"{name}.mp4", dest / f"{name}_cover.jpg"
+        bad = ""
+        for f_src, f_dst in ((src / str(c.get("file") or f"{name}.mp4"), mp4),
+                             (src / str(c.get("cover") or f"{name}_cover.jpg"), jpg)):
+            with open(f_dst, "wb") as fh:
+                rr = subprocess.run(["sudo", "-n", "cat", str(f_src)], stdout=fh, stderr=subprocess.PIPE, timeout=300)
+            if rr.returncode or not f_dst.stat().st_size:
+                bad = f"{f_src.name} could not be copied"
+        bad = bad or cut_ok(mp4)
+        if not bad and (jpg.read_bytes()[:3] != b"\xff\xd8\xff" or jpg.stat().st_size > MAX_THUMB):
+            bad = f"{jpg.name} is not a JPEG of at most 2 MB (a Short never goes up without its cover)"
+        title = make_title(str(c.get("title") or ""))
+        if not bad and (not str(c.get("title") or "").strip() or len(title) > 100):
+            bad = f"{name}: the title is empty or over 100 characters"
+        if bad:
+            problems.append(bad)
+            mp4.unlink(missing_ok=True)
+            jpg.unlink(missing_ok=True)
+            continue
+        shorts.append({"name": name, "kind": "reel" if name == "reel" else "promo", "file": str(mp4), "cover": str(jpg),
+                       "sha": Y.sha256(mp4), "title": title, "caption": clean_text(str(c.get("caption") or "")).strip(),
+                       "hook": str(c.get("hook") or "")[:80], "duration": c.get("duration"), "lufs": c.get("lufs"),
+                       "status": "ready"})
+    rec = {"status": "copied" if shorts else "failed", "day": row.get("day"), "long_title": long_title,
+           "shorts": shorts, "problems": problems, "at": now()}
+    reel = next((x for x in shorts if x["name"] == "reel"), None)
+    if reel:
+        c = next(x for x in meta["cuts"] if x.get("name") == "reel")
+        rec["owner_reel"] = reel_for_owner(ref, str(row.get("day") or ""), c, Path(reel["file"]), Path(reel["cover"]),
+                                           long_title)
+    state["cuts"][ref] = rec
+    log(f"{ref}: {len(shorts)} cut(s) copied ({', '.join(x['name'] for x in shorts)})"
+        + (f"; the reel for the owner: {rec.get('owner_reel')}" if reel else "")
+        + (f"; NOT taken: {' | '.join(problems)}" if problems else ""))
+
+
+def plan_cuts(rec: dict, long_up: dict) -> None:
+    """Each cut's slot: CUT_SLOTS on the New York day after the long's (21:00 NY) publication; a slot already gone
+    moves to now + CUT_GAP steps (never two Shorts closer than CUT_GAP)."""
+    at = Y.parse(long_up.get("at")) or Y.now()
+    ny_day = (at.astimezone(NY) - timedelta(hours=6)).date() + timedelta(days=1)  # (a long a little after midnight NY)
+    floor = Y.now()
+    for name in sorted(CUT_NAMES, key=CUT_SLOTS.__getitem__):  # (in the day's order)
+        sh = next((x for x in rec.get("shorts") or [] if x["name"] == name and x.get("status") == "ready"), None)
+        if sh is None or sh.get("slot"):
+            continue
+        hh, mm = (int(x) for x in CUT_SLOTS[name].split(":"))
+        t = datetime(ny_day.year, ny_day.month, ny_day.day, hh, mm, tzinfo=NY).astimezone(timezone.utc)
+        t = max(t, floor)
+        sh["slot"] = Y.iso(t)
+        floor = t + CUT_GAP
+    rec["planned_at"] = now()
+
+
+def cut_description(sh: dict, long_up: dict) -> str:
+    vid = str(long_up.get("video_id") or "")
+    title = str(long_up.get("title") or "")
+    text = (f"{sh.get('caption') or ''}\n\n▶ The full story: https://youtu.be/{vid}\n"
+            + (f"«{title}»\n" if title else "") + "\n#makethecall #whatwouldyoudo #shorts")
+    return clean_text(text).strip()[:4900]
+
+
+def upload_cut(state: dict, ref: str, sh: dict, long_up: dict, titles: str, first_attach: int) -> None:
+    """ONE cut as a Public Short (upload_one's retry rules); then its cover as the thumbnail. Its record joins the
+    uploads (key cut_key) so the thumbnail check and the related-video job treat it as every Short."""
+    key = cut_key(ref, sh["name"])
+    if norm_title(sh["title"]) in titles:
+        sh.update(status="exists", why="the channel has a Short of this title", at=now())
+        log(f"{ref}/{sh['name']}: the channel already has \"{sh['title']}\": not uploaded")
+        return
+    path = Path(sh["file"])
+    if not path.is_file() or Y.sha256(path) != sh.get("sha"):
+        sh.update(status="failed", why="its file is gone or changed", at=now())
+        return
+    other = next((k for k, u in state["uploads"].items() if k != key and u.get("sha") == sh["sha"]), None)
+    if other:
+        sh.update(status="exists", why=f"the same video as {other}", at=now())
+        return
+    info = probe(path)
+    video = path if whole_short(info, path.stat().st_size) else None
+    if video is None:
+        make_upload_copy(path, path.with_name(f"{sh['name']}.upload.mp4"), info)
+        video = path.with_name(f"{sh['name']}.upload.mp4")
+    name = f"mtc-cut-{sh['sha'][:16]}.mp4"
+    sh["tries"] = sh.get("tries", 0) + 1
+    sh["tried_at"] = now()
+    save_state(state)
+    log(f"{ref}/{sh['name']}: uploading \"{sh['title']}\" ({video.stat().st_size / 1e6:.1f} MB)")
+    try:
+        Y.spool_put(PROFILE, video, name)
+        ans = Y.call({"account": PROFILE, "task": "upload", "prompt": sh["title"],
+                      "description": cut_description(sh, long_up), "visibility": "public", "spooled": [name],
+                      "timeout_s": 600})
+    finally:
+        Y.spool_drop(PROFILE, [name])
+        if video != path:
+            video.unlink(missing_ok=True)
+    m = Y.VIDEO_URL.search(str(ans.get("text_md") or "") + " " + str(ans.get("partial") or ""))
+    if ans.get("ok") and m:
+        vid = m.group(1)
+        sh.update(status="done", video_id=vid, url=f"https://youtube.com/shorts/{vid}", at=now())
+        sh.pop("why", None)
+        state["uploads"][key] = {
+            "work": f"{ref}/{sh['name']}", "status": "done", "video_id": vid, "url": sh["url"], "at": now(),
+            "kind": "short", "cut": sh["name"], "sha": sh["sha"], "title": sh["title"], "story": "", "vote": {},
+            "cover": sh["cover"], "long_id": long_up.get("video_id"), "long_title": long_up.get("title") or ""}
+        log(f"{ref}/{sh['name']}: uploaded Public {sh['url']} (the episode: {long_up.get('url')})")
+        return
+    if ans.get("error") == "expired":
+        state["signed_out_at"] = now()
+    if not may_retry(ans, first_attach):
+        sh.update(status="check", why=f"may be on YouTube as a draft or a Short: {Y.why(ans)}", at=now())
+        log(f"{ref}/{sh['name']}: CHECK Studio by hand, the upload got past its file ({sh['why']})")
+    elif sh["tries"] >= TRIES:
+        sh.update(status="failed", why=Y.why(ans), at=now())
+        log(f"{ref}/{sh['name']}: upload failed {TRIES} times before its file went in, given up ({Y.why(ans)})")
+    else:
+        sh["why"] = Y.why(ans)
+        log(f"{ref}/{sh['name']}: upload failed before its file went in, tried again next run ({Y.why(ans)})")
+
+
+def due_cut(state: dict) -> tuple[str, dict, dict] | None:
+    """The cut whose slot came first (its long uploaded), planning the slots of every long newly up; None if none."""
+    out = []
+    for ref, rec in (state.get("cuts") or {}).items():
+        if rec.get("status") != "copied":
+            continue
+        long_up = state["uploads"].get(key_of(ref)) or {}
+        if long_up.get("status") != "done" or not Y.YT_ID.fullmatch(str(long_up.get("video_id") or "")):
+            continue
+        if any(x.get("status") == "ready" and not x.get("slot") for x in rec.get("shorts") or []):
+            plan_cuts(rec, long_up)
+            log(f"{ref}: cuts planned " + ", ".join(
+                f"{x['name']} {Y.parse(x['slot']).astimezone(NY):%m-%d %H:%M} NY" for x in rec["shorts"] if x.get("slot")))
+        for x in rec.get("shorts") or []:
+            at = Y.parse(x.get("slot"))
+            if x.get("status") == "ready" and at and at <= Y.now():
+                out.append((at, ref, x, long_up))
+    if not out:
+        return None
+    _, ref, x, long_up = sorted(out, key=lambda r: r[0])[0]
+    return ref, x, long_up
+
+
+def prune_cuts(state: dict) -> None:
+    """A cut's local copy goes once it is up with its thumbnail verified (or 7 days after its upload); the owner's
+    reel folders after REELS_KEEP."""
+    for ref, rec in (state.get("cuts") or {}).items():
+        for x in rec.get("shorts") or []:
+            up = state["uploads"].get(cut_key(ref, x["name"])) or {}
+            gone = x.get("status") in ("done", "exists", "failed") and (
+                up.get("thumb_verified") == "yes" or (Y.parse(x.get("at")) and Y.now() - Y.parse(x.get("at")) > timedelta(days=7)))
+            if gone:
+                for f in (x.get("file"), x.get("cover") if up.get("thumb_verified") == "yes" or x.get("status") != "done" else None):
+                    if f and Path(f).exists():
+                        Path(f).unlink()
+                        x["file_removed"] = now()
+    if REELS.is_dir():
+        for d in REELS.iterdir():
+            if d.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d.name):
+                try:
+                    old = Y.now() - datetime.fromisoformat(d.name).replace(tzinfo=timezone.utc) > REELS_KEEP
+                except ValueError:
+                    continue
+                if old:
+                    shutil.rmtree(d, ignore_errors=True)
+
+
 # ------------------------------------------------------------------ growth (watch time and subscribers)
 EP01_STATE = PUBLISH / "ep01_state.json"  # the hand-made S1E1 Short (2026-12-03)
 LONG01_STATE = PUBLISH / "long01" / "state.json"  # the hand-made Long 01 (2026-12-03)
@@ -720,7 +1002,8 @@ def uploads(state: dict) -> list[dict]:
         if up.get("status") == "done" and Y.YT_ID.fullmatch(vid):
             out.append({"video_id": vid, "kind": up.get("kind") or "short", "story": up.get("story") or "",
                         "vote": up.get("vote") or {}, "pin": up.get("pin") or "", "title": up.get("title") or "",
-                        "at": up.get("at") or ""})
+                        "at": up.get("at") or "", "long_id": up.get("long_id") or "",
+                        "long_title": up.get("long_title") or ""})
             seen.add(vid)
     for path, meta in HAND_MADE:
         st = Y.load_json(path)
@@ -763,6 +1046,8 @@ def growth_jobs(state: dict) -> list[tuple[str, dict]]:
     for u in reversed(ups):
         rec = g.get(u["video_id"]) or {}
         newest = next((x for x in reversed(longs) if str(x["at"]) <= str(u["at"])), None)
+        if u.get("long_id"):  # ⟨2026-12-04⟩ a cut of a long: ITS episode, always
+            newest = {"video_id": u["long_id"], "title": u.get("long_title") or ""}
         if (u["kind"] == "short" and newest and rec.get("related") not in ("done", "check")
                 and rec.get("related_tries", 0) < GROWTH_TRIES):
             jobs.append(("related", {**u, "long": newest}))
@@ -864,6 +1149,12 @@ def one_pass(args) -> int:
             and (not args.only or r["ref"] == args.only)]
     rows.sort(key=lambda r: r.get("key") == LONG_KEY)  # (the quick Short first; the long's 1 GB after it)
     todo = []  # (row, work dir, package, sha)
+    for row in rows:  # ⟨2026-12-04⟩ a queued long's cuts, as soon as its session left them (due or not)
+        if row.get("key") == LONG_KEY and not args.dry_run:
+            try:
+                copy_cuts(state, row)
+            except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as e:
+                log(f"{row['ref']}: its cuts not copied yet: {str(e)[:160]}")
     for row in rows:
         ref = row["ref"]
         is_long = row.get("key") == LONG_KEY
@@ -883,7 +1174,7 @@ def one_pass(args) -> int:
         work = TMP / ref
         missing = fetch_out(ref, work, names)
         why_not, pkg = (f"out/ lacks {', '.join(missing)}", {}) if missing else (
-            check_long_package(work) if is_long else check_package(work))
+            check_long_package(work, row.get("day")) if is_long else check_package(work))
         if why_not:
             if not args.dry_run:
                 state["runs"][ref] = {"status": "waiting" if missing else "blocked", "why": why_not[:300], "at": now(),
@@ -929,6 +1220,9 @@ def one_pass(args) -> int:
         todo.append((row, work, pkg, sha))
     if args.dry_run:
         done = [u for u in state["uploads"].values() if u.get("status") == "done"]
+        for ref, rec in (state.get("cuts") or {}).items():
+            log(f"cuts {ref}: {rec.get('status')} " + ", ".join(
+                f"{x['name']}={x.get('status')}@{x.get('slot') or '-'}" for x in rec.get("shorts") or []))
         log(f"dry run: {len(rows)} queued work(s) of the flows; {len(done)} upload(s) in the state; "
             f"growth would do: {[(j[0], j[1]['video_id']) for j in growth_jobs(state)][:6]}; nothing written")
         return 0
@@ -937,8 +1231,9 @@ def one_pass(args) -> int:
         verify_thumbnail(up)
     thumbs = [u for u in state["uploads"].values() if thumb_due(u)]
     jobs = growth_jobs(state)
+    cut = due_cut(state)
     checked = False
-    if todo or thumbs or jobs:
+    if todo or thumbs or jobs or cut:
         why_not = guard()
         checked = True
         if why_not:
@@ -947,7 +1242,7 @@ def one_pass(args) -> int:
                 log("youtube-mtc is signed out: nothing uploaded (/home/Hub/bin/youtube_mtc_login.sh --force)")
             else:
                 log(f"waiting: {why_not}")
-            todo, thumbs, jobs = [], [], []
+            todo, thumbs, jobs, cut = [], [], [], None
     titles = {"short": None, "long": None}
     for row, work, pkg, sha in todo:
         ref = row["ref"]
@@ -988,6 +1283,22 @@ def one_pass(args) -> int:
         up = state["uploads"].get(key_of(ref)) or {}
         if thumb_due(up) and up not in thumbs:
             thumbs.append(up)
+    if cut and not state.get("signed_out_at"):  # ⟨2026-12-04⟩ at most one cut a pass, after any long
+        ref, sh, long_up = cut
+        listed = Y.call({"account": PROFILE, "task": "titles", "prompt": "the channel's videos", "timeout_s": 90})
+        if listed.get("ok"):
+            try:
+                upload_cut(state, ref, sh, long_up, norm_title(str(listed.get("text_md") or "")), attach_step())
+            except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as e:
+                log(f"{ref}/{sh['name']}: {str(e)[:200]} (tried again next run)")
+            save_state(state)
+            up = state["uploads"].get(cut_key(ref, sh["name"])) or {}
+            if thumb_due(up) and up not in thumbs:
+                thumbs.append(up)
+        elif listed.get("error") == "expired":
+            state["signed_out_at"] = now()
+        else:
+            log(f"the channel's Shorts list could not be read, the cut waits ({Y.why(listed)})")
     for up in thumbs:
         if not thumb_due(up) or state.get("signed_out_at"):
             continue
@@ -998,6 +1309,7 @@ def one_pass(args) -> int:
         save_state(state)
     if checked and jobs and not state.get("signed_out_at"):
         growth(state, growth_jobs(state)[:GROWTH_JOBS])
+    prune_cuts(state)
     if json.dumps(state, sort_keys=True) != before:
         save_state(state)
     return 0

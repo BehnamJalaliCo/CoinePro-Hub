@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Make The Call long: the picture ledger of ONE long (stdlib only; run in your work folder).
 
-The ChatGPT seat makes at most 200 pictures a Tehran day for ALL pages together, and a long needs 100-130 calls
-(shots, cast sheets, redos). So a long spreads its calls over two Tehran days and never takes more than
-DAY_CAP calls in one, and never has more than BATCH of its calls waiting at once (the other pages' pictures go
-between). This ledger (build/pics.json) is the only count: record every call the moment you make it.
+⟨2026-12-04⟩ The ChatGPT seat makes at most 400 pictures a Tehran day for ALL pages together (KIT/format.json); a
+daily long needs ~the shots + 30 % (redos, sheets): tools/fmt.py says how many. A long never takes more than DAY_CAP
+calls in one Tehran day, never has more than BATCH waiting at once (the other pages' pictures go between), and ALL of
+Make The Call's longs together (two overlap: one's day 2, the next one's day 1) never take more than CHANNEL_CAP in a
+Tehran day (every sibling W-*/build/pics.json in the workspace is counted). This ledger (build/pics.json) is the only
+count: record every call the moment you make it.
+THE SHEET GATE (owner 12-04): a shot that names a character whose sheet still holds a prop (SERIES/CAST.md says
+«SHEET HOLDS …») gets no prompt: remake that sheet first (COMMON/characters/SHEETS.md), then put its new id in CAST.md.
 
     pics.py plan                  build/pics.json from script.md (every shot NNN, its cast, its place)
     pics.py next                  the shots you may ask for NOW (today's room, the batch room, in shot order)
@@ -29,8 +33,13 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-DAY_CAP = 80        # calls of this long in one Tehran day (the owner's ceiling is ~90)
-BATCH = 20          # of this long's calls waiting at once (queued or running)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fmt  # noqa: E402  (the one length parameter: KIT/format.json)
+
+_N = fmt.numbers()
+DAY_CAP = max(160, _N["per_long_day"])  # calls of this long in one Tehran day (12-04: 160, raised for daily longs)
+BATCH = _N["batch"]                     # of this long's calls waiting at once (queued or running)
+CHANNEL_CAP = _N["channel_day"]         # ALL Make The Call calls in one Tehran day (the seat's rest = other pages)
 REDOS = 2           # more tries of one shot after the first
 TEHRAN = timezone(timedelta(hours=3, minutes=30))  # (Iran keeps no summer time since 2022)
 LEDGER = Path("build/pics.json")
@@ -58,6 +67,24 @@ def today_calls(d: dict) -> int:
     return sum(1 for c in d["calls"] if c["day"] == day())
 
 
+def channel_today(d: dict) -> int:
+    """Today's calls of EVERY Make The Call long: this ledger + its siblings in the workspace (W-*/build/pics.json;
+    the folder of each work is a sibling of this one)."""
+    n = today_calls(d)
+    here = LEDGER.resolve()
+    cwd = Path.cwd().resolve()
+    work = next((a for a in (cwd, *cwd.parents) if re.fullmatch(r"W-\d{3,9}", a.name)), cwd)
+    ledgers = {*work.parent.glob("W-*/build/pics.json"), *work.parent.glob("W-*/build/build/pics.json")}
+    for other in ledgers:
+        if other.resolve() == here:
+            continue
+        try:
+            n += sum(1 for c in json.loads(other.read_text()).get("calls") or [] if c.get("day") == day())
+        except (OSError, ValueError):
+            continue
+    return n
+
+
 def waiting(d: dict) -> list[str]:
     return [n for n, s in d["shots"].items() if s["state"] == "asked"]
 
@@ -73,16 +100,19 @@ def plan() -> None:
     if not shots:
         sys.exit("script.md has no `NNN | X: line | PICTURE` shots")
     save({"player": "gpt", "shots": shots, "calls": [], "made": datetime.now(timezone.utc).isoformat()})
-    print(f"planned {len(shots)} shots; player gpt; at most {DAY_CAP} calls a Tehran day, {BATCH} waiting at once")
+    print(f"planned {len(shots)} shots; player gpt; at most {DAY_CAP} calls a Tehran day, {BATCH} waiting at once, "
+          f"all Make The Call longs at most {CHANNEL_CAP} a Tehran day")
 
 
 def nxt() -> None:
     d = load()
-    room = min(DAY_CAP - today_calls(d), BATCH - len(waiting(d)))
+    chan = channel_today(d)
+    room = min(DAY_CAP - today_calls(d), BATCH - len(waiting(d)), CHANNEL_CAP - chan)
     want = [n for n, s in sorted(d["shots"].items()) if s["state"] in ("todo", "redo", "skipped")]
     if room <= 0:
         why = "today's calls are used up (next: 00:00 Tehran = 20:30 UTC)" if today_calls(d) >= DAY_CAP else \
-            f"{len(waiting(d))} calls are still waiting: look at what came back first"
+            (f"Make The Call's longs took {chan} calls today (channel cap {CHANNEL_CAP}; next: 00:00 Tehran = 20:30 UTC)"
+             if chan >= CHANNEL_CAP else f"{len(waiting(d))} calls are still waiting: look at what came back first")
         print(f"NONE now: {why}")
         return
     print("ASK " + " ".join(want[:room]) if want else "NONE: every shot is asked or done")
@@ -101,6 +131,8 @@ def mark(n: str, state: str, extra: str = "") -> None:
     if state == "asked":
         if today_calls(d) >= DAY_CAP:
             sys.exit(f"STOP: {today_calls(d)} calls today already (cap {DAY_CAP}); wait for 00:00 Tehran")
+        if channel_today(d) >= CHANNEL_CAP:
+            sys.exit(f"STOP: Make The Call's longs took {channel_today(d)} calls today (cap {CHANNEL_CAP}); wait for 00:00 Tehran")
         if s["tries"] > REDOS:
             sys.exit(f"STOP: shot {n} was asked {s['tries']} times: rewrite its PICTURE line (simpler, clearer) first")
         s["tries"] += 1
@@ -140,7 +172,8 @@ def status() -> None:
     for c in d["calls"]:
         days[c["day"]] = days.get(c["day"], 0) + 1
     print(f"player {d['player']} · shots {total} · done {done} · half {'PASSED' if done * 2 >= total else 'not yet'}")
-    print(f"today ({day()}): {today_calls(d)}/{DAY_CAP} calls · waiting {len(waiting(d))}/{BATCH}")
+    print(f"today ({day()}): {today_calls(d)}/{DAY_CAP} calls · waiting {len(waiting(d))}/{BATCH} · "
+          f"all Make The Call longs {channel_today(d)}/{CHANNEL_CAP}")
     print("calls by Tehran day: " + ", ".join(f"{k} {v}" for k, v in sorted(days.items())))
     for st in ("asked", "redo", "skipped", "todo"):
         if by.get(st):
@@ -182,6 +215,24 @@ def clean_look(look: str) -> tuple[str, list[str]]:
     return ", ".join(p for p in keep if p), [c for c in cut if c]
 
 
+HOLDS = re.compile(r"sheet holds", re.I)
+
+
+def held_sheets() -> dict[str, str]:
+    """SERIES/CAST.md (+ KIT_EP's) rows whose sheet still holds a prop («SHEET HOLDS A BURGER…»): {NAME: note}."""
+    out: dict[str, str] = {}
+    for f in (KIT / "series" / "CAST.md", KIT.parent / "makethecall-episodes" / "series" / "CAST.md"):
+        if not f.exists():
+            continue
+        for ln in f.read_text().splitlines():
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            if len(cells) >= 2 and HOLDS.search(cells[1]):
+                name = re.sub(r"\s*\(.*", "", cells[0]).strip().upper()
+                if name:
+                    out.setdefault(name, cells[1][:120])
+    return out
+
+
 def cast_ids() -> dict[str, str]:
     """SERIES/CAST.md (+ KIT_EP's) rows «| NAME (…) | <uuid> … |» -> {NAME: uuid}."""
     ids: dict[str, str] = {}
@@ -221,9 +272,14 @@ def prompt(n: str) -> None:
     if pic is None:
         sys.exit(f"no shot {n} in script.md")
     refs, lines = [MAIN_SHEET], []
+    held = held_sheets()
     for name, look in cast.items():
         if name in ("YOU",) or not named(name, pic):
             continue
+        hk = next((k for k in held if k == name or k in name or name in k), None)
+        if hk:
+            sys.exit(f"STOP (the sheet gate): {name}'s sheet still holds a prop ({held[hk]}). Remake it first "
+                     "(COMMON/characters/SHEETS.md, one gpt call), put the new id in SERIES/CAST.md, then ask again.")
         look2, cut = clean_look(look)
         if cut:
             warn.append(f"{name}: left out of the look (props only where the shot names them): {'; '.join(cut)}")
@@ -267,6 +323,18 @@ def lint() -> None:
         if m and locs and not any(re.search(rf"\b{re.escape(k)}\b", m.group(4)) for k in locs):
             bad += 1
             print(f"SHOT {m.group(1)}: names no place of LOCATIONS (write it in CAPITALS; add the place to LOCATIONS)")
+    # ⟨2026-12-04⟩ STORY_BIBLE rule 5: the characters play the beats, the narrator (N) connects: ≤ 55 % of the lines
+    spk = [m.group(2) for m in (SHOT.match(ln.strip()) for ln in md.splitlines()) if m]
+    if spk and spk.count("N") / len(spk) > 0.55:
+        bad += 1
+        print(f"NARRATOR: {spk.count('N')} of {len(spk)} lines ({100 * spk.count('N') // len(spk)} %): at most 55 % "
+              "(give beats to the characters: dialogue, reactions)")
+    held = held_sheets()
+    for name in cast:
+        hk = next((k for k in held if k == name or k in name or name in k), None)
+        if hk:
+            bad += 1
+            print(f"SHEET {name}: the sheet still holds a prop ({held[hk]}): remake it before any picture (SHEETS.md)")
     print("lint clean" if not bad else f"{bad} to fix in script.md")
 
 

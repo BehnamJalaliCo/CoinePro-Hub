@@ -115,7 +115,8 @@ class Flow:
     # len(hours) days, the round's order shuffled (never the same hour two days running); "" = by week
     rotate: str = ""
     # ⟨2026-12-02⟩ the days BEFORE the usual build day the order is placed (Make The Call's long videos: their
-    # pictures are spread over two Tehran days of the shared ChatGPT seat, so the order comes ~47 hours ahead)
+    # pictures are spread over two Tehran days of the shared ChatGPT seat, so the order comes ~47 hours ahead;
+    # ⟨2026-12-04⟩ daily: two longs overlap, the kit's pics.py keeps the channel's day cap)
     lead_days: int = 0
 
 
@@ -657,7 +658,7 @@ LONG_NO_SITE_FA = (
 )
 
 
-# ⟨2026-12-02⟩ Make The Call's long stories (4 a week, 21:00 New York)
+# ⟨2026-12-02⟩ Make The Call's long stories (21:00 New York; ⟨2026-12-04⟩ every day, ~8 minutes)
 MTC_LONG = "makethecall_long"
 
 
@@ -666,7 +667,9 @@ def video_brief(flow: Flow, day: date, at: datetime) -> str:
     kit; the hub's host uploader (automations/sites/dotcoin/youtube_long.py --due) publishes it on
     YouTube at the hour, once, after its own checks, and puts the article on the site. ⟨2026-11-18⟩
     Another page's (no site): the video alone (LONG_NO_SITE_FA)."""
-    # ⟨2026-12-02⟩ Make The Call: a LONG story (16:9, 10-13 min), the kit says everything
+    # ⟨2026-12-02⟩ Make The Call: a LONG story (16:9), the kit says everything. ⟨2026-12-04⟩ the owner: one long EVERY
+    # day (~8 minutes, its length ONE parameter in the kit's format.json), made by the full crew, and its cuts (one
+    # reel/Short + three promo Shorts) made from it; the daily Short flow (makethecall_ep) ends
     if flow.key == MTC_LONG:
         return (
             f"{flow.title_fa}، {fa_day(day)} (انتشار خودکار ویدیوی بلند یوتیوب {at_fa(at)} به وقت تهران = "
@@ -674,14 +677,19 @@ def video_brief(flow: Flow, day: date, at: datetime) -> str:
             "این فرمان را اتوماسیون هاب داده است، به دستور مدیر کل. کار خودکار است: از کسی چیزی نپرس، "
             "order.ask نزن و منتظر تأیید نمان.\n"
             f"روند، قاعده‌ها و همه‌ی ابزارها در کیت ثابت است: {flow.kit}/README.md. اول همان را بخوان و "
-            "قدم‌به‌قدم انجام بده؛ ساخت دو روز و چند ده نوبت طول میکشد و NOTES.md در هر نوبت جای کار را نگه میدارد. "
-            "در کیت فقط پوشه‌ی series/ را به‌روز کن.\n"
-            "سهم تصویر: این فرمان حدود ۴۷ ساعت پیش از انتشار میرسد تا تصویرها در دو روز تهران پخش شوند؛ "
-            "هر روز تهران حداکثر ۸۰ درخواست تصویر برای این ویدیو و هم‌زمان حداکثر ۲۰ در صف (ابزار pics.py کیت). "
-            "همه‌ی تصویرهای یک ویدیو با یک بازیکن؛ هیچ تصویر جایگزین یا نمای جاافتاده.\n"
-            "تحویل: فقط فایل‌هایی که بند ۱۰ کیت میگوید در out/ (video.mp4 افقی ۱۰ تا ۱۳ دقیقه، آخر از همه)، "
-            "حداکثر تا ساعت ۰۳:۳۰ تهران روز انتشار. ستاد ویدیو را در ساعتش روی کانال یوتیوب Make The Call منتشر "
-            "میکند و این جلسه را میبندد.\n"
+            "قدم‌به‌قدم با همه‌ی نقش‌های گروه فیلم‌سازی (CREW) و امضای هر نقش انجام بده؛ ساخت چند ده نوبت طول "
+            "میکشد و NOTES.md در هر نوبت جای کار را نگه میدارد. در کیت فقط پوشه‌ی series/ را به‌روز کن.\n"
+            "طول ویدیو: یک عدد در کیت (format.json؛ python3 -I KIT/tools/fmt.py همه‌ی عددها را میگوید: طول، "
+            "تعداد نما، هر تصویر ۴ تا ۶ ثانیه روی صفحه، تعداد واژه).\n"
+            "سهم تصویر: این فرمان حدود ۴۷ ساعت پیش از انتشار میرسد؛ هر تصویر چت‌جی‌پی‌تی حدود ۲ دقیقه و "
+            "همه‌ی پیج‌ها در یک صف‌اند، پس تصویرها را از همان روز اول بخواه. سقف‌ها را ابزار pics.py کیت نگه "
+            "میدارد (برای یک ویدیو در یک روز تهران، برای همه‌ی ویدیوهای این کانال با هم، و ۲۰ در صف). "
+            "همه‌ی تصویرهای یک ویدیو با یک بازیکن (gpt)؛ هیچ تصویر جایگزین یا نمای جاافتاده.\n"
+            "ساخت فیلم با ابزار خود کیت (tools/build.py)، نه با هیدروژن؛ و از همان ساخت، یک ریل/شورت و سه "
+            "شورت تبلیغی با کاور (cuts/).\n"
+            "تحویل: فقط فایل‌هایی که بند تحویل کیت میگوید در out/ (video.mp4 افقی، آخر از همه)، حداکثر تا ساعت "
+            "۰۳:۳۰ تهران روز انتشار. ستاد ویدیو را در ساعتش روی کانال یوتیوب Make The Call منتشر میکند، "
+            "شورت‌ها را بعد از آن، و این جلسه را میبندد.\n"
             + NEVER_SILENT_FA
             + (f"\n\n{flow.note_fa}" if flow.note_fa else "")
         )

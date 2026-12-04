@@ -25,6 +25,9 @@ nice -n 10 $ASR -I tools/check_mix_asr.py $MODEL &&           # every line heard
 nice -n 10 $PY -I engine.py --render-full --clean             # out/long.mp4, out/long_1440.mp4 (≤ ~950 MB), out/chapters.txt,
                                                               # out/thumbnail.jpg, qc/sheet.jpg, qc/scores.json
 ```
+**⟨2026-12-04⟩ The session runs this chain itself, detached: `python3 -I KIT/tools/build.py --detach` (in the work
+folder; `--wait`, `--status`, `--from <step>`, `--only cuts`) — the daily long is built without Hydrogen. Its last step
+is `cuts.py` (below).**
 A test before the full render: `build_audio.py --max-shot=24` then `engine.py --test=24` → out/test_001_024.mp4 +
 qc/test_sheet.jpg. `engine.py --thumbnail` / `--qc` redo just those.
 
@@ -74,3 +77,32 @@ beat that needs it; never two voices over each other; nothing clipped; ambience 
 source with 0.6 s fades (no bed under the whole video); the score changes per chapter and is ducked −18 dB under the
 voice; risers into the title, each decision and the vote; an SFX on every on-screen event; the red-phone RING at the
 title, each decision and the end; −14 LUFS integrated, true peak ≤ −1 dBTP. `check_mix_asr.py` must pass.
+
+## Cuts (owner 2026-12-04: one reel/Short + three promo Shorts from every long) — `cuts.py`, after the full render
+direction.json `cuts` (exactly these four names):
+```json
+"cuts": [
+  {"name": "reel",   "from": 1,  "to": 17, "hook": "YOUR BOSS IS A FRAUD", "cover_shot": 3,
+   "title": "Your boss pays 4% a month. Then you see the second ledger.",
+   "caption": "You found the second ledger. Do you talk, or do you run?\nThe full story is on the channel."},
+  {"name": "promo1", "from": 31, "to": 37, "hook": "TWO LEDGERS", "cover_shot": 32, "title": "…", "caption": "…"},
+  {"name": "promo2", "from": 55, "to": 61, "hook": "…", "cover_shot": 57, "title": "…", "caption": "…"},
+  {"name": "promo3", "from": 88, "to": 94, "hook": "…", "cover_shot": 90, "title": "…", "caption": "…"}
+]
+```
+- **reel** 55–90 s: the cold open and the set-up as ONE arc that stands alone (it is the Instagram reel too), ending on
+  the episode's open question. **promo1–3** 20–50 s each: one scene with its own hook in frame 0 that ends on a
+  cliffhanger only the episode answers (never the twist, never the vote's answer). Ranges are whole shots: the cut
+  starts at the first shot's voice and ends 0.7 s after the last shot's line (never into the next line).
+- `hook` ≤ 6 words, big on the top band and the cover; `title` ≤ 90 characters (the Short's YouTube title, honest,
+  second person; « #Shorts» is added by the hub); `caption` = the Short's description and the reel's Instagram
+  caption (the hub adds the episode's link); `cover_shot` = the cover's picture (a face + the money/the object).
+- What it makes (in the work folder's `cuts/`, NEVER out/): `<name>.mp4` 1080×1920 30 fps (the film's own frames
+  re-rendered with the HUD hidden: a 4:3 window of the picture on its blurred copy; shots under a full-width card —
+  decisions, the vote — show the whole 16:9 frame), the brand band + hook on top, the end card (promos «FULL STORY ▼
+  tap the video below» = YouTube's Related-video link; the reel «THE FULL STORY · ON YOUTUBE») with the red phone's
+  ring; `<name>_cover.jpg` (1080×1920 ≤ 2 MB, the hook huge); `cuts.json`; `qc/cuts_sheet.jpg`.
+- **Its gates (the same as the long's: a failed gate = no file):** the audio is the FINAL mix's (already through the
+  crackle gates), faded at both ends; then no noise burst at any line end (voice_clean.scan_mix), no hard cut
+  (voice_clean.hard_cuts), no silence over 0.6 s, −14 ±0.5 LUFS, TP ≤ −1 dBTP, the length window, h264 1080×1920 at the
+  audio's length, the cover ≤ 2 MB. `$PY -I cuts.py --only promo2` remakes one.

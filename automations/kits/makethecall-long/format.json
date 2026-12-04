@@ -1,0 +1,7 @@
+{
+  "_": "THE ONE LENGTH PARAMETER of the daily long (owner 2026-12-04: ~8 minutes now; ~14 once ChatGPT holds 400-500 pictures a day). Change target_minutes ONLY; everything else (shots, words, the uploader's duration check, the picture caps) is derived by tools/fmt.py. Days before from_day are the old 4-a-week 10-13 min longs (README_v1.md).",
+  "target_minutes": 8,
+  "from_day": "2026-12-06",
+  "chatgpt_seat_per_day": 400,
+  "others_reserve": 100
+}

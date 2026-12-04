@@ -111,6 +111,20 @@
   "vote": {"from": 112, "left_label": "DEAL", "left_sub": "Keep $200,000 · No feds", "right_label": "WIRE", "right_sub": "Wear a wire · Walk away clean?", "headline": "DEAL OR WIRE?", "cta": "Comment below — Part 2 follows the winning vote", "sub_tease": "Subscribe to see what happened to Dex"},
   "end_screen_s": 10.0,
   "thumbnail": {"pic": "pics/112.png", "title": "$2M STORAGE UNIT"},
+  "cuts": [
+    {"name": "reel", "from": 1, "to": 16, "hook": "$2 MILLION IN A FRIDGE", "cover_shot": 9,
+     "title": "You bought a $500 storage unit. Then you opened the fridge.",
+     "caption": "Five hundred dollars. One locked unit. One old fridge. What would you do?\nThe full story is on the channel."},
+    {"name": "promo1", "from": 30, "to": 37, "hook": "THE BANK ALREADY KNOWS", "cover_shot": 33,
+     "title": "Deposit ten thousand in cash and watch what the bank does.",
+     "caption": "Why does the teller look up? The full story is on the channel."},
+    {"name": "promo2", "from": 60, "to": 67, "hook": "HE WANTS HIS MONEY", "cover_shot": 62,
+     "title": "The man who owned the money just found your address.",
+     "caption": "He's calm. He's polite. He wants it back. The full story is on the channel."},
+    {"name": "promo3", "from": 84, "to": 91, "hook": "WEAR THE WIRE?", "cover_shot": 86,
+     "title": "A federal agent asks you to wear a wire. Do you?",
+     "caption": "One wire. One meeting. Your call. The full story is on the channel."}
+  ],
   "audio": {
     "speaker_pan": {"N": 0.0, "D": 0.18, "K": -0.16, "V": -0.14, "R": 0.15, "T": 0.12},
     "music": ["sparse_pulse", "groove", "stealth", "ominous", "noir", "climax"],

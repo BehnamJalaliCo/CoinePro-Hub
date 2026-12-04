@@ -76,8 +76,12 @@ def test_the_long_stories_brief_is_its_kits_never_the_shorts() -> None:
     text = FL.brief_of(
         long_, date(2026, 12, 6), at, done=["The Wrong Number · Part 1 — the phone rings"]
     )
-    assert "/home/studio/kits/makethecall-long/README.md" in text and "بند ۱۰ کیت" in text
-    assert "۸۰ درخواست تصویر" in text and "۱۰ تا ۱۳ دقیقه" in text and FL.NEVER_SILENT_FA in text
+    assert "/home/studio/kits/makethecall-long/README.md" in text and "بند تحویل کیت" in text
+    # ⟨2026-12-04⟩ daily, ~8 min: the length is the kit's one parameter, never a number in the brief
+    assert "format.json" in text and "fmt.py" in text and "۱۰ تا ۱۳ دقیقه" not in text
+    assert "pics.py" in text and "۲ دقیقه" in text and "(gpt)" in text and "CREW" in text
+    assert "tools/build.py" in text and "نه با هیدروژن" in text and "cuts/" in text
+    assert "۰۳:۳۰" in text and FL.NEVER_SILENT_FA in text
     assert "The Wrong Number" in text  # (the channel's topics: never twice)
     assert "شورت" not in text.split("\n")[0]
     short = a_flow(

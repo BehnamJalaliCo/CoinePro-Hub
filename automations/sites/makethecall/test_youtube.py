@@ -153,6 +153,71 @@ class Thumbnail(unittest.TestCase):
                 M.Y.call, M.Y.spool_put, M.Y.spool_drop, M.save_state = saved
 
 
+class DailyLong(unittest.TestCase):
+    """⟨2026-12-04⟩ the daily ~8-minute long (one parameter: the kit's format.json) and its four cuts."""
+
+    def test_the_window_follows_the_format_from_its_day_on(self) -> None:
+        self.assertEqual(M.long_window("2026-12-05"), (600.0, 800.0))  # (Long 02: the old 10-13 minutes)
+        lo, hi = M.long_window("2026-12-06")
+        n = M.FMT.numbers(cfg=M.FMT.load(M.FORMAT))
+        self.assertEqual((lo, hi), tuple(n["duration_s"]))
+        self.assertLessEqual(lo, n["target_minutes"] * 60 - 59)
+        self.assertGreaterEqual(hi, n["target_minutes"] * 60 + 60)
+        self.assertEqual(M.FMT.numbers(14)["duration_s"], (780.0, 990.0))  # (a 14-minute long: one edit)
+
+    def test_cuts_go_on_the_next_new_york_day_in_order_and_apart(self) -> None:
+        from datetime import datetime, timedelta, timezone
+        rec = {"shorts": [{"name": n, "status": "ready"} for n in M.CUT_NAMES]}
+        at = datetime(2026, 12, 7, 2, 1, tzinfo=timezone.utc)  # 21:01 New York, 12-06
+        real = M.Y.now
+        M.Y.now = lambda: at
+        try:
+            M.plan_cuts(rec, {"at": at.isoformat()})
+        finally:
+            M.Y.now = real
+        got = {x["name"]: M.Y.parse(x["slot"]).astimezone(M.NY).strftime("%m-%d %H:%M") for x in rec["shorts"]}
+        self.assertEqual(got, {"promo1": "12-07 08:30", "reel": "12-07 12:30", "promo2": "12-07 16:30",
+                               "promo3": "12-07 19:30"})
+        late = {"shorts": [{"name": n, "status": "ready"} for n in M.CUT_NAMES]}
+        later = datetime(2026, 12, 8, 1, 0, tzinfo=timezone.utc)  # 20:00 NY 12-07: every slot gone
+        M.Y.now = lambda: later
+        try:
+            M.plan_cuts(late, {"at": at.isoformat()})
+        finally:
+            M.Y.now = real
+        slots = sorted(M.Y.parse(x["slot"]) for x in late["shorts"])
+        self.assertTrue(all(b - a >= M.CUT_GAP for a, b in zip(slots, slots[1:])))
+        self.assertGreaterEqual(slots[0], later - timedelta(seconds=1))
+
+    def test_a_cut_short_points_at_its_own_episode(self) -> None:
+        sh = {"caption": "Do you talk, or do you run?", "title": "x #Shorts"}
+        d = M.cut_description(sh, {"video_id": "abcdefghijk", "title": "Your Boss Pays 4% a Month"})
+        self.assertIn("https://youtu.be/abcdefghijk", d)
+        self.assertIn("«Your Boss Pays 4% a Month»", d)
+        self.assertNotIn("<", d)
+        state = {"uploads": {
+            "L": {"status": "done", "video_id": "LLLLLLLLLLL", "kind": "long", "title": "Other long",
+                  "at": "2026-12-07T02:00:00+00:00"},
+            "C": {"status": "done", "video_id": "CCCCCCCCCCC", "kind": "short", "story": "", "title": "c",
+                  "long_id": "EEEEEEEEEEE", "long_title": "Its episode", "at": "2026-12-07T13:30:00+00:00"}}}
+        real = M.Y.now
+        from datetime import datetime, timezone
+        M.Y.now = lambda: datetime(2026, 12, 7, 14, 0, tzinfo=timezone.utc)
+        try:
+            jobs = M.growth_jobs(state)
+        finally:
+            M.Y.now = real
+        rel = [u for what, u in jobs if what == "related"]
+        self.assertEqual([u["long"]["video_id"] for u in rel], ["EEEEEEEEEEE"])
+        self.assertFalse([u for what, u in jobs if what == "playlist" and u["video_id"] == "CCCCCCCCCCC"])
+        self.assertFalse([u for what, u in jobs if what == "pin"])  # (the pinned comment stays off)
+
+    def test_the_owners_reel_caption_names_the_episode(self) -> None:
+        c = M.ig_caption({"caption": "Two ledgers. One of them is fake."}, "Your Boss Pays 4% a Month")
+        self.assertIn("«Your Boss Pays 4% a Month» on YouTube, @MakeTheCalls", c)
+        self.assertTrue(c.rstrip().endswith(M.IG_TAGS))
+
+
 class Votes(unittest.TestCase):
     def test_the_first_word_votes(self) -> None:
         cases = {"OPEN!": "a", "🔥 cops": "b", "open the door": "a", "Cops.": "b", "“Open”": "a",

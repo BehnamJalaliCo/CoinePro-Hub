@@ -12,13 +12,18 @@
    picture when its call is done (`NN.png`, or `NN.failed`). Measured: ~2 min a picture, one lane.
 4. **Voices**: `tools/voice_make.py` (inside the api container, items via ITEMS env) → one ogg per line,
    narrator Orus + the cast voices (CHARACTERS.md). Five billed keys in turn (OpenBao hq/voice/google, -more, -pool): no daily cap reached (113 lines on 12-02).
-5. **Assembly** (Hydrogen): a brief like season1/ep01/brief.md in a workshop folder
+5. **Assembly** — ⟨2026-12-04⟩ the daily long: the kit's own chain, run by the session (`makethecall-long/tools/build.py
+   --detach`: ASR, stills, timeline, audio + crackle gates, mix check, render, then the 9:16 cuts with covers); no
+   Hydrogen. Before (S1E1, Long 01): Hydrogen: a brief like season1/ep01/brief.md in a workshop folder
    (`/home/studio/mtc-<ep>/` with pics/ and voice/), then
    `sudo -u studio bash -lc 'AGY_ALLOW_HIGH=1 /home/studio/bin/agy-build --detach --model gemini-4-hydrogen-high
    --timeout 10800 <dir> <dir>/brief.md'`; follow with `agy-build --wait <dir>`. The brief demands an
    episode.json so the next episode is data, not code.
 6. **Review** (Claude): the contact sheet + spot frames; no blur, no cropped faces, captions in sync, HUD
    readable, sound levels. Then the owner sees the video.
-7. **Publish**: IG reel (by hand until IG-Hub is connected), YT short + long via a separate browser profile
+7. **Publish** — ⟨2026-12-04⟩ the long at 21:00 New York; its reel + 3 promos as YouTube Shorts the next New York day
+   (08:30 promo1, 12:30 the reel, 16:30 promo2, 19:30 promo3 ET), each with its cover and the episode as its Related
+   video; the reel's file + cover + caption in /home/Hub/makethecall/reels/<day>/ for the owner's Instagram post.
+   Before: IG reel (by hand until IG-Hub is connected), YT short + long via a separate browser profile
    for the channel (makethecall.tv@gmail.com). Times (owner 2026-12-02): EVERYTHING at **21:00 New York** — Shorts/reels daily,
    long videos too (1–4 a week) = 05:30 Tehran in US winter, 04:30 from US DST (2027-03-14). Flow hours are stored in Tehran time (+8:30 ET in US winter, +7:30 in US summer).

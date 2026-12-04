@@ -4,7 +4,10 @@
 - **Episode (IG reel + YT short), 9:16, 60–90 s:** cold open on action (no logo) → title card «<SERIES> ·
   PART n» at ~5 s → rising stakes with the HUD → one «case file» card → a twist in the last 15 s → the vote
   card (two choices, «Comment A or B») → «Part n+1 follows the winning vote». ~20–25 pictures.
-- **Long (YouTube), 16:9, 10–15 min:** a flash-forward hook in the first 20 s («In 72 hours, three people
+- **⟨2026-12-04⟩ The DAILY long (YouTube), 16:9, ~8 min (ONE parameter: makethecall-long/format.json; its
+  tools/fmt.py gives the shots, words and chapters), each picture 4–6 s on screen, and its four 9:16 cuts (one reel +
+  three promo Shorts).** The same spine as below, tighter: 3–4 chapters, 2 decisions, 2–4 case files.
+- **Long (YouTube), 16:9, 10–15 min (Long 01, the 4-a-week longs until 12-05):** a flash-forward hook in the first 20 s («In 72 hours, three people
   will be looking for you»), 4–6 chapters, a decision every ~3 min where the narrator says what most people
   would do and moves on, 3–5 case-file facts, a final vote and a subscribe tease. ~110–130 pictures,
   ~1500–2000 words at ~150 wpm.
@@ -43,7 +46,8 @@ Shorts ~55–60 % past the swipe. The writer, director and editor keep these; th
 2. **No text on black after the hook, no silence over 0.6 s in the first minute.** Title and chapter cards sit over
    a moving story picture, ≤ 1.5 s, under a voice or a sound beat. Long 01: 0:15.8–0:21.4 = 5.6 s of black cards
    without a voice; five 1.8 s chapter cards on black.
-3. **Max hold per still: 4 s in a long, 3 s in a Short.** A longer line gets a reaction shot or an insert (a hand, the
+3. **Hold per still: 4–6 s in a long (owner 12-04; never over 6 s without a move or a punch-in), at most 3 s in a
+   Short.** A longer line gets a reaction shot or an insert (a hand, the
    object, the other face). Long 01: 21 stills ≥ 8 s, worst 13.9 / 11.5 / 11.3 / 11.1 s; average 5.6 s.
 4. **Explainers ≤ 15 s a block, acted inside the scene** (a character says it, with a consequence on screen); never a
    lecture + an infographic + a case-file card in a row. Long 01's exits: 0:16–0:51 (auction rules), 2:49–3:16,
