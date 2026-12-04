@@ -821,6 +821,15 @@ def brief_of(
     )
 
 
+# ⟨2026-12-04⟩ a day the pull-ahead placed early (flow_pull): the seat was idle, so the pictures come first
+PULLED_FA = (
+    "\n\nاین فرمان زودتر از زمان معمولش آمده (پیش‌کشی: صف تصویر ChatGPT خالی بود و مدیر کل خواسته این "
+    "صندلی هیچ‌وقت بیکار نماند). ساعت انتشار همان است که بالا آمده و عوض نمیشود. تصویرها را هر چه زودتر "
+    "بخواه (pics.py next، با همه‌ی سقف‌هایش)؛ بقیه‌ی کار و همه‌ی دروازه‌های کیفیت درست مثل همیشه، فقط پیش "
+    "از ساعت تحویل کیت."
+)
+
+
 # --------------------------------------------------------------------- start --
 def n8n_key(key: str, day: date) -> UUID:
     """⟨1.39⟩ The `Idempotency-Key` n8n's flow-*.json sends for a day: sha256 of
@@ -859,12 +868,14 @@ def clock_request(key: str, day: date, again: str = "") -> Request:
 
 
 async def start(
-    ctx: Any, request: Any, background: Any, key: str, day: date | None, *, forced: bool = False
-) -> dict[str, Any]:
+    ctx: Any, request: Any, background: Any, key: str, day: date | None, *, forced: bool = False,
+    pulled: bool = False,
+) -> dict[str, Any]:  # fmt: skip
     """The day's order (one per flow and day: the caller's `Idempotency-Key` makes a second call
     the first one's answer). Returns {order, work, publish_at, why_fa}. ⟨1.39⟩ The flow is its row
     (§61.1); a day it is off, paused, skipped or not one of its days makes nothing, unless `forced`
-    (the owner's run-now)."""
+    (the owner's run-now). ⟨2026-12-04⟩ `pulled`: placed early by the pull-ahead (flow_pull: the
+    ChatGPT picture seat was about to idle); its brief says so, its publish time is its own."""
     from hq_api.domain import dispatch as D
     from hq_api.errors import ApiError
     from hq_api.routes.orders import OrderIn, place_order
@@ -917,7 +928,7 @@ async def start(
         # (a site's SEO day keeps its pages unique by the site's own rules, not by the page's posts)
         done = await published_topics(tx, flow) if flow.account and flow.kind != "article" else []
     body = OrderIn(
-        text=brief_of(flow, the_day, at, used, done, ig),
+        text=brief_of(flow, the_day, at, used, done, ig) + (PULLED_FA if pulled else ""),
         company=flow.company,
         route=D.Route(
             companies=[flow.company],
@@ -939,7 +950,8 @@ async def start(
             "account": flow.account, "story": flow.story, "order": ref,
             **({"kind": flow.kind} if flow.kind in OFF_IG_KINDS else {}),
             **({"model": model} if model else {}),
-            **({"effort": flow.effort} if flow.effort else {})}  # fmt: skip
+            **({"effort": flow.effort} if flow.effort else {}),
+            **({"pulled": datetime.now(UTC).isoformat()} if pulled else {})}  # fmt: skip
     async with ctx.hub.db.tx(await ctx.hub.companies.ids()) as tx:
         if work_ref:
             await tx.exec(
@@ -952,7 +964,8 @@ async def start(
         await audit.record(
             tx, FLOW, company_id=co["id"], action="flow.run", action_class="A2",
             target_kind="order", target_ref=ref,
-            summary=f"{flow.key} for {the_day} (publish {at.isoformat()}, {why}); work {work_ref}",
+            summary=f"{flow.key} for {the_day} (publish {at.isoformat()}, {why}); work {work_ref}"
+            + (" [pulled ahead: the ChatGPT picture seat was idle]" if pulled else ""),
         )  # fmt: skip
     return {"order": ref, "work": work_ref, "publish_at": at.isoformat(), "why_fa": why}
 
@@ -1109,6 +1122,14 @@ async def clock(
         await later()
         if got.get("order"):
             made.append(str(got["order"]))
+    # ⟨2026-12-04⟩ the pull-ahead, with the same clock (never stops it): the ChatGPT picture seat about to idle
+    # takes the next long day early (flow_pull; off: `pull_ahead` in owner.settings.flows_off)
+    from hq_api.domain import flow_pull as FP
+
+    try:
+        made += await FP.pull(hub, now)
+    except Exception:  # (the clock goes on)
+        log.exception("the pull-ahead did not run")
     # ⟨2026-11-24⟩ the keeper, with the same clock (never stops it)
     try:
         await keep(hub, now)
