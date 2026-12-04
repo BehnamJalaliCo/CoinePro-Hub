@@ -25,6 +25,15 @@ session, workspace, outbox, wake-ups and results are the same); a job whose `mod
   as the workshop's own unprivileged user, behind the wall when the server has one. The hub's
   destructive-command hook is Claude Code's (PreToolUse); agy has no hook in --settings, so its
   commands are not classified by the hub (the wall and the user's own rights are the limit).
+- ⟨0.4.1⟩ Google accounts, the same as agy-build's: ~/.agy-accounts/<name>/ is one login each,
+  `order` lists the usable ones. The turn runs on the first account that is not resting (a resume
+  prefers the account that holds its conversation): that account's login is copied into the
+  turn's home (`.gemini/hq-account` names it). When Google answers «Individual quota reached …
+  Resets in 147h18m», the account rests until then (agy_build.rest) and the SAME turn runs again
+  at once on the next one; a resume cannot cross accounts, so it starts afresh with
+  agy_build.SWITCH_NOTE. All resting = the turn fails with the quota reason and the first reset
+  time. Every run is booked in ~/.agy-accounts/usage.log. No ~/.agy-accounts = the plain
+  ~/.gemini login, as before. The accounts folder is closed to the turn like ~/.gemini.
 """
 
 from __future__ import annotations
@@ -42,7 +51,21 @@ from typing import Any
 
 from hq_runner import outbox, sandbox, tools_bridge
 from hq_runner import workspace as workspace_state
-from hq_runner.agy_build import FILE_TOOLS, Stream, argv_for, as_dict, find_agy, user_line
+from hq_runner.agy_build import (
+    FILE_TOOLS,
+    QUOTA_RE,
+    SWITCH_NOTE,
+    Stream,
+    accounts,
+    accounts_dir,
+    argv_for,
+    as_dict,
+    book,
+    find_agy,
+    rest,
+    resting_until,
+    user_line,
+)
 from hq_runner.config import config_path
 from hq_runner.hub import HubError
 from hq_runner.jobs import JobContext, JobError, JobResult, _cwd, _timeout
@@ -65,6 +88,7 @@ LOGIN_FILES = (
     ".gemini/antigravity-cli/installation_id",
     ".gemini/config/config.json",
 )
+ACCOUNT_MARK = ".gemini/hq-account"  # the account whose login (and conversations) a home holds
 CONTINUED_FA = (
     "(یادداشت ستاد: بخش قبلی این کار با مدل دیگری انجام شد و گفت‌وگوی آن اینجا نیست؛ "
     "وضعیت کار را از "
@@ -225,10 +249,31 @@ def agy_mcp_config(sock: Path, key: str) -> dict[str, Any]:
     return {"mcpServers": servers}
 
 
-def agy_home(home: Path, real_home: Path, mcp: dict[str, Any]) -> None:
-    """The turn's own `.gemini` in `home`: a real folder (never a link to the shared one), this
-    server's login copied in when newer, and this turn's MCP config (written anew each turn: an
-    older turn's key never stays)."""
+def home_account(home: Path | None) -> str | None:
+    """The Google account whose login a turn's home holds (ACCOUNT_MARK), None when unknown."""
+    if home is None:
+        return None
+    try:
+        name = (home / ACCOUNT_MARK).read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeDecodeError):
+        return None
+    return name or None
+
+
+def quota_answer(result: dict[str, Any], stderr: list[str]) -> str:
+    """Google's quota answer of a failed run (its error, else agy's stderr), "" when none. The
+    model's own words are not read: a turn may quote a tool's 429 without being refused."""
+    for txt in (str(result.get("error") or ""), "\n".join(stderr)):
+        if QUOTA_RE.search(txt):
+            return txt
+    return ""
+
+
+def agy_home(home: Path, real_home: Path, mcp: dict[str, Any], account: str | None = None) -> None:
+    """The turn's own `.gemini` in `home`: a real folder (never a link to the shared one), the
+    login of `real_home` copied in when newer, and this turn's MCP config (written anew each turn:
+    an older turn's key never stays). ⟨0.4.1⟩ `account`: `real_home` is that account's folder;
+    a home that held another account's login takes this one whole (never "only when newer")."""
     g = home / ".gemini"
     if os.path.lexists(g) and (g.is_symlink() or not g.is_dir()):
         sandbox.remove(g)
@@ -236,18 +281,27 @@ def agy_home(home: Path, real_home: Path, mcp: dict[str, Any]) -> None:
         if os.path.lexists(d) and (d.is_symlink() or not d.is_dir()):
             sandbox.remove(d)
         d.mkdir(mode=0o700, exist_ok=True)
+    mark = home / ACCOUNT_MARK
+    switched = home_account(home) != account
     for rel in LOGIN_FILES:
         src, dst = real_home / rel, home / rel
         try:
-            if not src.is_file():
-                continue
-            if dst.is_symlink() or (dst.exists() and not dst.is_file()):
+            if dst.is_symlink() or (os.path.lexists(dst) and not dst.is_file()):
                 sandbox.remove(dst)
-            if not dst.exists() or src.stat().st_mtime > dst.stat().st_mtime:
+            if not src.is_file():
+                if switched and dst.is_file():
+                    dst.unlink()  # the other account's file never stays beside this one's login
+                continue
+            if switched or not dst.exists() or src.stat().st_mtime > dst.stat().st_mtime:
                 sandbox.copy_file(src, dst)
                 os.chmod(dst, 0o600)
         except OSError:
             continue
+    if account is None:
+        if os.path.lexists(mark):
+            sandbox.remove(mark)
+    elif switched or mark.is_symlink():
+        sandbox.write_new(mark, account + "\n")
     cfg = g / "config" / "mcp_config.json"
     if os.path.lexists(cfg):
         sandbox.remove(cfg)
@@ -295,12 +349,25 @@ async def run_agy(ctx: JobContext) -> JobResult:
         brief = CONTINUED_FA + brief
         ctx.sink.emit("progress", {"text": "resume dropped: the earlier session was not agy's"})
     real_home = Path.home()
+    # ⟨0.4.1⟩ the Google accounts (agy-build's); [] = the plain ~/.gemini login, as before
+    accts = accounts()
+    closed = [str(real_home / ".gemini")]
+    if accounts_dir().is_dir():
+        closed.append(str(accounts_dir()))  # other accounts' logins and agy-build's talks
+    work_home = (
+        workspace_state.root() / sandbox.PRIVATE / str(workspace) / "home"
+        if workspace is not None
+        else None
+    )
+    held_by = home_account(work_home)  # the account the work's last agy conversation lived on
+    if accts and resume:
+        accts.sort(key=lambda a: a.name != held_by)  # a resume stays on its account if it can
     walled = workspace is not None and args.get("sandbox") == "auto"
     wall: sandbox.Plan | None = None
     wall_why: str | None = None
     if walled:
         wall, wall_why = await _wall(
-            ctx, str(workspace), Path(cwd), agy, True, extra_protect=[str(real_home / ".gemini")]
+            ctx, str(workspace), Path(cwd), agy, True, extra_protect=closed
         )
         ctx.sink.emit(
             "progress", {"text": "sandbox on" if wall is not None else f"sandbox off: {wall_why}"}
@@ -341,6 +408,14 @@ async def run_agy(ctx: JobContext) -> JobResult:
     stop = asyncio.Event()
     relay = asyncio.ensure_future(_relay(ctx.cancel, stop))
     stdout_masker = StreamMasker(ctx.masker)
+    stderr_sink = ctx.line_sink("stderr")
+    stderr_tail: list[str] = []
+    held: list[dict[str, Any]] = []  # a quota answer's events: sent only when no account is left
+
+    def on_stderr(line: str) -> None:
+        stderr_tail.append(line)
+        del stderr_tail[:-20]
+        stderr_sink(line)
 
     def on_stdout(line: str) -> None:
         nonlocal capped
@@ -365,14 +440,25 @@ async def run_agy(ctx: JobContext) -> JobResult:
                  "data": {"state": "failed", "token_cap": cap, "tokens": meter.total}},
             )  # fmt: skip
             stop.set()
+        refused = (
+            accts
+            and obj.get("event") == "result"
+            and as_dict(obj.get("result")).get("status") != "SUCCESS"
+            and QUOTA_RE.search(str(as_dict(obj.get("result")).get("error") or ""))
+        )
         for item in session_events(obj, ctx.masker, texts):
             if item["type"] == "file_change" and item["data"].get("path"):
                 path = str(item["data"]["path"])
                 if path not in files_changed:
                     files_changed.append(path)
-            ctx.sink.emit("session_event", item)
+            if refused:
+                held.append(item)
+            else:
+                ctx.sink.emit("session_event", item)
 
-    async def session(plan: sandbox.Plan | None) -> ProcResult:
+    async def session(
+        plan: sandbox.Plan | None, acct: Path | None, resume: str | None, brief: str
+    ) -> ProcResult:
         key = secrets.token_urlsafe(32)
         made_tmp: Path | None = None
         if plan is None:
@@ -386,7 +472,7 @@ async def run_agy(ctx: JobContext) -> JobResult:
                 home = workspace_state.root() / sandbox.PRIVATE / str(workspace) / "home"
                 home.mkdir(parents=True, exist_ok=True, mode=0o700)
                 protect = [str(workspace_state.root()), str(own), str(real_home / ".claude"),
-                           str(real_home / ".gemini")]  # fmt: skip
+                           *closed]  # fmt: skip
                 await asyncio.to_thread(sandbox.make_home, real_home, home, protect)
             else:
                 home = made_tmp / "home"
@@ -395,7 +481,8 @@ async def run_agy(ctx: JobContext) -> JobResult:
             job_dir, home = plan.job, plan.home
         tools_sock = job_dir / "tools.sock"
         mcp = agy_mcp_config(tools_sock, key) if tools_on else {"mcpServers": {}}
-        await asyncio.to_thread(agy_home, home, real_home, mcp)
+        login = acct if acct is not None else real_home
+        await asyncio.to_thread(agy_home, home, login, mcp, acct.name if acct else None)
         argv = argv_for(agy, model=model, resume=resume, timeout_s=timeout)
         env = {
             k: v
@@ -425,7 +512,7 @@ async def run_agy(ctx: JobContext) -> JobResult:
                 limit_s=timeout + 60,  # agy's own --print-timeout ends it first, with a result
                 cancel=stop,
                 on_stdout=on_stdout,
-                on_stderr=ctx.line_sink("stderr"),
+                on_stderr=on_stderr,
                 max_line=JSON_LINE_BYTES,
                 stdin_data=user_line(brief),
             )
@@ -442,25 +529,87 @@ async def run_agy(ctx: JobContext) -> JobResult:
             with contextlib.suppress(OSError):
                 (home / ".gemini" / "config" / "mcp_config.json").unlink()
 
+    res: ProcResult | None = None
+    refused_by: list[str] = []
+    quota_why: str | None = None
+    output_quota: dict[str, Any] = {}
+    used: str | None = None
+    tries: list[Path | None] = [*accts] if accts else [None]
     try:
-        res = await session(wall)
-        if (
-            wall is not None
-            and res.reason is None
-            and not capped
-            and not ctx.cancel.is_set()
-            and stream.conversation_id is None
-            and res.exit_code != 0
-        ):
-            broken = await sandbox.recheck(wall, dict(ctx.env), agy)
-            if broken is not None:
-                wall, wall_why = None, "the walled session did not start"
-                ctx.sink.emit(
-                    "progress", {"text": f"sandbox off: {wall_why} ({broken}); starting without it"}
+        for acct in tries:
+            if acct is not None and resting_until(acct) > time.time():
+                continue
+            turn_resume, turn_brief = resume, brief
+            if acct is not None and resume and acct.name != held_by:
+                # its conversation lives on another Google login: a fresh one, told so
+                turn_resume, turn_brief = None, SWITCH_NOTE + brief
+                why = f"the conversation was on account {held_by or 'unknown'}, not {acct.name}"
+                ctx.sink.emit("progress", {"text": f"resume dropped: {why}"})
+            stream, meter, texts = Stream(), AgyMeter(), {}
+            stderr_tail.clear()
+            held.clear()
+            started = time.time()
+            if acct is not None:
+                ctx.sink.emit("progress", {"text": f"agy on account {acct.name}"})
+            used = acct.name if acct is not None else None
+            res = await session(wall, acct, turn_resume, turn_brief)
+            if (
+                wall is not None
+                and res.reason is None
+                and not capped
+                and not ctx.cancel.is_set()
+                and stream.conversation_id is None
+                and res.exit_code != 0
+            ):
+                broken = await sandbox.recheck(wall, dict(ctx.env), agy)
+                if broken is not None:
+                    wall, wall_why = None, "the walled session did not start"
+                    ctx.sink.emit(
+                        "progress",
+                        {"text": f"sandbox off: {wall_why} ({broken}); starting without it"},
+                    )
+                    res = await session(None, acct, turn_resume, turn_brief)
+            quota = ""
+            if acct is not None and stream.status != "SUCCESS" and not capped \
+                    and not ctx.cancel.is_set():  # fmt: skip
+                quota = quota_answer(as_dict(stream.result), stderr_tail)
+            book(account=acct.name if acct is not None else "home", model=model,
+                 workdir=cwd, job=ctx.id, via="runner",
+                 status="QUOTA" if quota else ("CAPPED" if capped else
+                                               stream.status or res.reason or "ERROR"),
+                 seconds=round(time.time() - started), tokens=meter.total)  # fmt: skip
+            if not quota or acct is None:
+                break
+            until = rest(acct, quota)
+            refused_by.append(acct.name)
+            held_by = acct.name  # the home now holds this account's login
+            ctx.sink.emit("progress", {"text": (
+                f"account {acct.name}: Google quota used up, resting until "
+                f"{time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(until))}; "
+                "the same turn on the next account")})  # fmt: skip
+        else:
+            if accts:
+                # every account rests: the quota answer (if one ran) goes to the hub as it was
+                for item in held:
+                    ctx.sink.emit("session_event", item)
+                first = min(resting_until(a) for a in accts)
+                back = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(first))
+                why = (
+                    f"سهمیه‌ی Hydrogen همه‌ی حساب‌های گوگل این سرور "
+                    f"({'، '.join(a.name for a in accts)}) تمام است؛ "
+                    f"اولین حساب {back} برمی‌گردد."
                 )
-                res = await session(None)
+                if res is None:
+                    return JobResult(
+                        1, why + " نوبت Hydrogen اجرا نشد.",
+                        output={"executor": "agy", "model": model, "stop_reason": "QUOTA",
+                                "quota_until": back, "accounts_refused": refused_by},
+                    )  # fmt: skip
+                quota_why = why
+                output_quota = {"stop_reason": "QUOTA", "quota_until": back}
     finally:
         relay.cancel()
+    assert res is not None
     result = as_dict(stream.result)
     sid = f"{AGY_PREFIX}{stream.conversation_id}" if stream.conversation_id else None
     usage = usage_of(result or None, meter, model, sid) if (result or meter.by_step) else None
@@ -488,6 +637,12 @@ async def run_agy(ctx: JobContext) -> JobResult:
         "executor": "agy",
         "model": model,
     }
+    if used is not None:
+        output["account"] = used
+    if refused_by:
+        output["accounts_refused"] = refused_by
+    if quota_why is not None:
+        output.update(output_quota)
     if result.get("error"):
         output["error_detail"] = ctx.masker.text(str(result["error"]))[:2000]
     if result.get("denied_actions"):
@@ -532,6 +687,8 @@ async def run_agy(ctx: JobContext) -> JobResult:
         summary = "نشست Hydrogen لغو شد."
     elif exit_code == 0:
         summary = "نشست Hydrogen (Antigravity) روی سرور تمام شد."
+    elif quota_why is not None:
+        summary = quota_why
     else:
         summary = f"نشست Hydrogen با کد خروج {exit_code} تمام شد."
         if result.get("error"):
@@ -558,7 +715,7 @@ def installed() -> bool:
     ok = (
         not off
         and bool(find_agy(os.environ.get("HQ_RUNNER_AGY_BIN")))
-        and (Path.home() / LOGIN_FILES[0]).is_file()
+        and ((Path.home() / LOGIN_FILES[0]).is_file() or bool(accounts()))
     )
     _INSTALLED[:] = [now, ok]
     return ok
