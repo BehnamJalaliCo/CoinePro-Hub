@@ -10,10 +10,10 @@ Avatar: `brand/avatar_centered_1024.png`. He is the viewer: never named, always 
 ## Long 01 cast (sheets in `characters/`, made 12-01 from the main sheet)
 | who | look | voice (Gemini TTS) |
 |---|---|---|
-| DEX (best friend) | red beanie over curly black hair, red-black flannel over a yellow tee, ripped jeans, gap-toothed grin (food ONLY when a shot names it; his sheet c1 shows a burger: the PROPS sentence keeps it out) | Puck |
-| MRS. KOVAC (storage manager) | grey bun, cat-eye glasses on a chain, mustard cardigan (clipboard/keys only when a shot names them; her sheet holds both) | Gacrux |
+| DEX (best friend) | red beanie over curly black hair, red-black flannel over a yellow tee, ripped jeans, gap-toothed grin (food ONLY when a shot names it; sheet v2 12-04: empty hands) | Puck |
+| MRS. KOVAC (storage manager) | grey bun, cat-eye glasses on a chain, mustard cardigan (clipboard/keys only when a shot names them; sheet v2 12-04: empty hands) | Gacrux |
 | VICTOR LANE (the money's owner) | tall, slicked silver hair, scar across one eyebrow, charcoal three-piece suit, gold signet ring; calm, polite, scary | Algenib |
-| AGENT RIOS (federal agent) | dark low ponytail, navy windbreaker (no letters), badge on belt, tired sharp eyes (the coffee cup only when a shot names it; her sheet holds one) | Kore |
+| AGENT RIOS (federal agent) | dark low ponytail, navy windbreaker (no letters), badge on belt, tired sharp eyes (the coffee cup only when a shot names it; sheet v2 12-04: empty hands) | Kore |
 | TELLER (bank) | neat bob, behind glass | Leda |
 
 ## S1E1 cast

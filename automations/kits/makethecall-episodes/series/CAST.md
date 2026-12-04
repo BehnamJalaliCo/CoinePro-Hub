@@ -6,4 +6,4 @@
 | THE CALLER (S1, phone voice) | — | unseen | Algenib + telephone EQ |
 | H. (S1, texts only so far) | — | unseen | — |
 | THE WET MAN (S1) | — (make a sheet before Part 2) | long soaking-wet trench coat, wide-brim hat, face always in shadow, gloved hands | Charon |
-| Long 01 cast (YouTube long, not in this series; LOOKS hold no props, STYLE.md «Props») | DEX 438a5f28-a1e6-4202-844c-d9c45a050ad7 · KOVAC 35ea19f4-ac08-42eb-b0a9-01ed8f2cce50 · LANE c286d1a1-4671-4db2-8605-fa14a7c5eaf9 · RIOS b19d3afa-1955-443b-8b46-d5a489325aa3 | COMMON/CHARACTERS.md | Puck · Gacrux · Algenib · Kore |
+| Long 01 cast (YouTube long, not in this series; LOOKS hold no props, STYLE.md «Props») | DEX ff84f47e-5945-4c67-ab3d-5bc604eb2408 · KOVAC 1aac0940-d422-47ea-9ed2-203d699fa694 · LANE c286d1a1-4671-4db2-8605-fa14a7c5eaf9 · RIOS 106e4b72-6257-4541-9e7a-98f6bb3111c6 | COMMON/CHARACTERS.md | Puck · Gacrux · Algenib · Kore |
