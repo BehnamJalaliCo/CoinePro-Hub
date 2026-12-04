@@ -140,8 +140,11 @@ TASK_CAP_S = {"text": 300, "image": 420, "video": 600, "tts": 300, "search": 120
               "gsc_request": 240, "related": 180, "playlist_new": 150, "playlist_add": 180,
               "post_poll": 180, "comment_pin": 180}  # fmt: skip
 # ⟨2026-11-17⟩ the largest file a task's job carries, where it is over egress's web_file_bytes
-# (a Short's video: about 6 Mbit/s for up to two minutes; a long video: up to 20 minutes, spooled)
-TASK_FILE_BYTES = {"upload": 96 * 1024 * 1024, "upload_long": 1024 * 1024 * 1024}
+# (a Short's video: about 6 Mbit/s for up to two minutes; a long video: spooled, ⟨2026-12-04⟩
+# up to 3 GiB: Make The Call's 27-30 minute long at ~13-16 Mbit/s 1440p, YouTube's own advice
+# for 1440p30; the browser reads the spooled file from disk and the upload is not
+# intercepted, so no memory grows with it)
+TASK_FILE_BYTES = {"upload": 96 * 1024 * 1024, "upload_long": 3 * 1024 * 1024 * 1024}
 # ⟨2026-11-18⟩ the tasks whose answer is a ZIP (Search Console's own CSV export), never a picture
 ZIP_TASKS = frozenset({"gsc_28d", "gsc_7d"})
 # the most pictures one `download_images` takes (a day's story slides)

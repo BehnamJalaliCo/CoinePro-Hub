@@ -113,7 +113,8 @@ CUT_GAP = timedelta(minutes=50)  # a late long: its cuts still at least this far
 CUT_DURATION = (15.0, 90.5)
 REELS_KEEP = timedelta(days=14)
 IG_TAGS = "#makethecall #whatwouldyoudo #storytime #animatedstory #moneystory"
-LONG_CAP = 1000 * 1024 * 1024  # under egress's upload_long cap (recipes.TASK_FILE_BYTES, 1 GiB)
+# under egress's upload_long cap (recipes.TASK_FILE_BYTES, ⟨2026-12-04⟩ 3 GiB: a 27-30 minute long at 1440p)
+LONG_CAP = 3000 * 1024 * 1024
 LUFS, LUFS_TOL = -14.0, 1.0
 LATE_GRACE = timedelta(minutes=90)
 LONG_PLAYLIST = "Make The Call — Long Stories"

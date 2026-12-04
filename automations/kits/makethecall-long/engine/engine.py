@@ -188,6 +188,9 @@ def stream_render(page: Path, dur: float, out_mp4: Path, mix_wav: Path, clean: b
         check=True,
     )
     print("Encoded:", out_mp4)
+    if "test" not in out_mp4.name:  # ⟨2026-12-04⟩ the segments are a second copy of the film (~2-3 GB at 27 min)
+        for f in seg_dir.glob("seg*"):
+            f.unlink(missing_ok=True)
 
 
 def run_test(last: int = 24, clean: bool = True):
@@ -236,9 +239,10 @@ def run_full(clean: bool = False):
             "ffmpeg", "-v", "error", "-y", "-i", str(out_mp4),
             "-vf", "scale=2560:1440:flags=lanczos",
             "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p",
-            # (YouTube's upload task takes at most 1 GiB: a rate cap keeps a 10-13 min film under ~950 MB)
-            "-maxrate", f"{min(16000, int(950e6 * 8 / dur / 1000) - 200)}k",
-            "-bufsize", f"{2 * min(16000, int(950e6 * 8 / dur / 1000) - 200)}k",
+            # (YouTube's upload task takes at most 3 GiB (⟨2026-12-04⟩, was 1): a rate cap keeps the film under
+            # ~2.9 GB: 16 Mbit/s (YouTube's 1440p30 advice) up to 23 minutes, ~14 Mbit/s at 27, ~13 at 29.5)
+            "-maxrate", f"{min(16000, int(2.9e9 * 8 / dur / 1000) - 200)}k",
+            "-bufsize", f"{2 * min(16000, int(2.9e9 * 8 / dur / 1000) - 200)}k",
             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
             "-c:a", "copy", "-movflags", "+faststart", str(out_1440),
         ],
