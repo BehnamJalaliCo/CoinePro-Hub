@@ -13,7 +13,7 @@ motif: peg
 description: بورس برزیل (B3) استیبل‌کوین رئال خود به نام Open BRL را با شش نهاد مالی بزرگ می‌سازد و راه‌اندازی‌اش به ۲۰۲۷ رفته است؛ یعنی چه و چه معنایی برای تو دارد؟
 lead: بورس اصلی برزیل می‌خواهد ارز دیجیتال خودش را بسازد، ولی نه امسال. این خبر کوتاه نشان می‌دهد استیبل‌کوین دیگر فقط تتر دلاری نیست.
 answer: استیبل‌کوین بورس برزیل توکنی به نام Open BRL است که بورس B3 با شش نهاد مالی بزرگ برزیل روی آن کار می‌کند. پشت هر توکن یک رئال برزیل است و آن را بانک زیرمجموعه‌ی همین بورس منتشر می‌کند. قرار بود سال ۲۰۲۶ راه بیفتد، اما حالا زودترین زمانش سه‌ماهه‌ی اول ۲۰۲۷ است.
-reel:
+reel: https://www.instagram.com/reel/DgXI9l3y-L_/
 sources:
 - Brazil's stock exchange pushes stablecoin launch back to 2027 (Cointelegraph) | https://cointelegraph.com/news/brazil-b3-stablecoin-tokenization-launch-2027
 summary:
