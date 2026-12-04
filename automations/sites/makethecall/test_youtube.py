@@ -161,8 +161,10 @@ class DailyLong(unittest.TestCase):
     def test_the_window_follows_the_format_from_its_day_on(self) -> None:
         self.assertEqual(M.long_window("2026-12-05"), (600.0, 800.0))  # (Long 02: the old 10-13 minutes)
         lo, hi = M.long_window("2026-12-06")
-        n = M.FMT.numbers(cfg=M.FMT.load(M.FORMAT))
+        # ⟨2026-12-04⟩ each publish day keeps its planned length (minutes_by_day): 12-06 = 8 min, 12-07 on = 14
+        n = M.FMT.numbers(8)
         self.assertEqual((lo, hi), tuple(n["duration_s"]))
+        self.assertEqual(M.long_window("2026-12-07"), (780.0, 990.0))
         self.assertLessEqual(lo, n["target_minutes"] * 60 - 59)
         self.assertGreaterEqual(hi, n["target_minutes"] * 60 + 60)
         self.assertEqual(M.FMT.numbers(14)["duration_s"], (780.0, 990.0))  # (a 14-minute long: one edit)

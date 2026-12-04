@@ -69,6 +69,11 @@ def for_day(day: str | None, cfg: dict | None = None) -> dict:
     minute longs."""
     cfg = cfg or load()
     n = numbers(cfg=cfg)
+    # ⟨2026-12-04⟩ a publish day keeps the length its long was planned with (minutes_by_day: the newest day <= it)
+    by = {str(k): float(v) for k, v in (cfg.get("minutes_by_day") or {}).items()}
+    past = sorted(k for k in by if day and k <= str(day))
+    if past:
+        n = numbers(by[past[-1]], cfg)
     if day and str(day) < n["from_day"]:
         return {**n, "target_minutes": 11.5, "duration_s": LEGACY["duration_s"], "shots": LEGACY["shots"],
                 "words": LEGACY["words"], "per_long_day": LEGACY["per_long_day"], "legacy": True}
@@ -76,7 +81,11 @@ def for_day(day: str | None, cfg: dict | None = None) -> dict:
 
 
 def main() -> int:
-    n = numbers(float(sys.argv[1])) if len(sys.argv) > 1 else numbers()
+    a = sys.argv[1:]
+    if a[:1] == ["--day"] and len(a) > 1:  # ⟨2026-12-04⟩ the numbers of the long published on that day
+        n = for_day(a[1])
+    else:
+        n = numbers(float(a[0])) if a else numbers()
     lo, hi = n["duration_s"]
     print(f"target {n['target_minutes']:g} min · the film {int(lo // 60)}:{int(lo % 60):02d}–{int(hi // 60)}:{int(hi % 60):02d}"
           f" · shots {n['shots'][0]}–{n['shots'][1]} (each {n['hold_s'][0]:g}–{n['hold_s'][1]:g} s on screen)"

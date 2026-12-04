@@ -6,7 +6,7 @@ One long video EVERY day on @MakeTheCalls (owner 2026-12-04: «هر روز یک 
 minutes, each picture 4–6 s on screen, made by the FULL CREW because it must be outstanding; from it ONE reel/Short
 (the owner posts it on Instagram himself; the hub puts the same file on YouTube Shorts) and THREE promo Shorts that
 send viewers to the episode. The length is ONE parameter: `KIT/format.json` `target_minutes` (~14 once ChatGPT holds
-400–500 pictures a day). **`python3 -I KIT/tools/fmt.py` prints every number of your long** (the film's window, shots,
+400–500 pictures a day). **`python3 -I KIT/tools/fmt.py --day <your publish day YYYY-MM-DD>` prints every number of your long** (each publish day keeps its own length: format.json minutes_by_day) (the film's window, shots,
 words, chapters, the picture caps): use ITS numbers wherever this file says «fmt».
 The bar: Long 01 «You Bought a $500 Storage Unit. There Was $2 Million Inside.» (COMMON/long/long01/script.md) with
 every fix of its viewer review (COMMON/STORY_BIBLE.md «Retention rules»). The video goes out at **21:00 New York**
