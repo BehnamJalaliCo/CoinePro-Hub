@@ -183,6 +183,8 @@ an «OK» without the checks done is a lie, the next role sends the work back). 
 - As soon as the work is queued: copies cuts/ (only the cuts whose gates passed) to the hub, and the reel + its
   cover + its caption to /home/Hub/makethecall/reels/<the long's day>/ for the owner's Instagram post.
 - Once the long is public: the four Shorts on the next New York day (promo1 08:30, the reel 12:30, promo2 16:30,
-  promo3 19:30 ET), each Public, its description with the episode's link, its cover as the custom thumbnail (checked on
-  YouTube's public side) and its «Related video» = the episode.
+  promo3 19:30 ET), each Public, its description with the episode's link and title, its cover as the custom
+  thumbnail (checked on YouTube's public side). (The Shorts' «Related video» link: Studio refuses its picker to the
+  Editor account the hub signs in with, tested 12-04 — so the promos send viewers to the CHANNEL: the hook, the end
+  card and the title must make the episode worth finding.)
 - The comments' votes are counted into SERIES/votes.json every 30 minutes.

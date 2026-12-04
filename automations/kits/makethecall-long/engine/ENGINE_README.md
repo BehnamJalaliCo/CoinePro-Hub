@@ -99,8 +99,9 @@ direction.json `cuts` (exactly these four names):
   caption (the hub adds the episode's link); `cover_shot` = the cover's picture (a face + the money/the object).
 - What it makes (in the work folder's `cuts/`, NEVER out/): `<name>.mp4` 1080×1920 30 fps (the film's own frames
   re-rendered with the HUD hidden: a 4:3 window of the picture on its blurred copy; shots under a full-width card —
-  decisions, the vote — show the whole 16:9 frame), the brand band + hook on top, the end card (promos «FULL STORY ▼
-  tap the video below» = YouTube's Related-video link; the reel «THE FULL STORY · ON YOUTUBE») with the red phone's
+  decisions, the vote — show the whole 16:9 frame), the brand band + hook on top, the end card (promos «FULL STORY · ON
+  THE CHANNEL @MAKETHECALLS»; the reel «THE FULL STORY · ON YOUTUBE»; no «tap the video below»: the Related-video
+  link cannot be set by the hub's Editor account, 12-04) with the red phone's
   ring; `<name>_cover.jpg` (1080×1920 ≤ 2 MB, the hook huge); `cuts.json`; `qc/cuts_sheet.jpg`.
 - **Its gates (the same as the long's: a failed gate = no file):** the audio is the FINAL mix's (already through the
   crackle gates), faded at both ends; then no noise burst at any line end (voice_clean.scan_mix), no hard cut

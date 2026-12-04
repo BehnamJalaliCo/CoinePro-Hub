@@ -113,12 +113,14 @@ class LongStories(unittest.TestCase):
             "d": {"status": "check", "video_id": "LONGDDDDDDD", "kind": "long", "at": t(1)}},
             "growth": {"LONGAAAAAAA": {"pin": "done"}}, "playlists": {}}
         M.HAND_MADE = ()
+        M.RELATED = True  # (off since 12-04: the Editor gets no picker; the order when it is on)
         jobs = [(w, u["video_id"]) for w, u in M.growth_jobs(state)]
         # (the pinned-comment step is OFF since 2026-12-03: it posted under a stranger's video)
         self.assertEqual(jobs, [("related", "SHORTBBBBBB"),
                                 ("playlist", "LONGAAAAAAA"), ("playlist", "SHORTBBBBBB")])
         rel = next(u for w, u in M.growth_jobs(state) if w == "related")
         self.assertEqual(rel["long"]["video_id"], "LONGAAAAAAA")
+        M.RELATED = False
 
 
 class Thumbnail(unittest.TestCase):
@@ -207,8 +209,15 @@ class DailyLong(unittest.TestCase):
             jobs = M.growth_jobs(state)
         finally:
             M.Y.now = real
-        rel = [u for what, u in jobs if what == "related"]
-        self.assertEqual([u["long"]["video_id"] for u in rel], ["EEEEEEEEEEE"])
+        self.assertFalse([u for what, u in jobs if what == "related"])  # (off: the Editor gets no picker)
+        M.RELATED = True
+        M.Y.now = lambda: datetime(2026, 12, 7, 14, 0, tzinfo=timezone.utc)
+        try:
+            jobs_on = M.growth_jobs(state)
+        finally:
+            M.Y.now, M.RELATED = real, False
+        rel = [u for what, u in jobs_on if what == "related"]
+        self.assertEqual([u["long"]["video_id"] for u in rel], ["EEEEEEEEEEE"])  # (on: ITS episode, never the newest)
         self.assertFalse([u for what, u in jobs if what == "playlist" and u["video_id"] == "CCCCCCCCCCC"])
         self.assertFalse([u for what, u in jobs if what == "pin"])  # (the pinned comment stays off)
 

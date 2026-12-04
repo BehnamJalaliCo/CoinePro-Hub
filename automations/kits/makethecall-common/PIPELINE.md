@@ -22,8 +22,8 @@
 6. **Review** (Claude): the contact sheet + spot frames; no blur, no cropped faces, captions in sync, HUD
    readable, sound levels. Then the owner sees the video.
 7. **Publish** — ⟨2026-12-04⟩ the long at 21:00 New York; its reel + 3 promos as YouTube Shorts the next New York day
-   (08:30 promo1, 12:30 the reel, 16:30 promo2, 19:30 promo3 ET), each with its cover and the episode as its Related
-   video; the reel's file + cover + caption in /home/Hub/makethecall/reels/<day>/ for the owner's Instagram post.
+   (08:30 promo1, 12:30 the reel, 16:30 promo2, 19:30 promo3 ET), each with its cover and the episode in its
+   description (Related video: refused to the Editor account, 12-04); the reel's file + cover + caption in /home/Hub/makethecall/reels/<day>/ for the owner's Instagram post.
    Before: IG reel (by hand until IG-Hub is connected), YT short + long via a separate browser profile
    for the channel (makethecall.tv@gmail.com). Times (owner 2026-12-02): EVERYTHING at **21:00 New York** — Shorts/reels daily,
    long videos too (1–4 a week) = 05:30 Tehran in US winter, 04:30 from US DST (2027-03-14). Flow hours are stored in Tehran time (+8:30 ET in US winter, +7:30 in US summer).

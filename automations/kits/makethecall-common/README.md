@@ -71,7 +71,7 @@ Working folders with the made pictures/voices/renders: `/home/Hub/makethecall/` 
 - **Cadence (owner 2026-12-04): ONE LONG EVERY DAY** (~8 minutes, like DotCoin and bjtech; flow makethecall_long, every
   day from 2026-12-06 at 21:00 New York), made by the full crew, and from each long ONE reel/Short (the owner posts
   the Instagram reel himself: the hub leaves it in /home/Hub/makethecall/reels/<day>/; the same file goes to YouTube
-  Shorts) + THREE promo Shorts that send viewers to the episode (Related video). The separate daily Short
+  Shorts) + THREE promo Shorts that send viewers to the episode (the channel; Related video refused to the Editor). The separate daily Short
   (makethecall_ep) ends with its 12-05 Short. Assembly by the kit's own tools (makethecall-long/tools/build.py), not
   Hydrogen (one account left, ~22 M tokens a week for every page). If ChatGPT holds 400–500 pictures a day, the long
   grows to ~14 minutes (format.json).

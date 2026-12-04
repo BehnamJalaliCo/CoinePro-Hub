@@ -14,8 +14,8 @@ What it makes in ../cuts/ (the work folder's cuts/, never out/: out/ is the long
   <name>.mp4  1080x1920 H.264 High CRF 17 30 fps BT.709, AAC 192k 48 kHz. The film's own frames re-rendered for the
               range with the HUD hidden (its meters live in the 16:9 corners): a 4:3 window of the picture (1080x810)
               on a blurred, darkened copy of itself; shots under a full-width card (decisions, the vote) show the whole
-              16:9 frame instead. Top band: MAKE THE CALL + the hook; the last 1.8 s: «FULL STORY ▼» (promos) /
-              «FULL STORY ON YOUTUBE» (the reel) with the red phone's ring.
+              16:9 frame instead. Top band: MAKE THE CALL + the hook; the last 1.8 s: «FULL STORY · ON THE CHANNEL» (promos) /
+              «THE FULL STORY · ON YOUTUBE» (the reel) with the red phone's ring.
   <name>_cover.jpg  1080x1920 JPEG ≤ 2 MB: the cover shot's still in the same frame + the hook, huge (every Short gets
               its cover as the custom thumbnail; the reel's is the Instagram cover).
   cuts.json   every cut: file, cover, title, hook, caption, range, duration, LUFS, true peak, the gates' results.
@@ -120,14 +120,14 @@ def end_card(kind: str) -> Image.Image:
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rectangle([0, 470, W, 1330], fill=(10, 12, 16, 150))
+    # (⟨2026-12-04⟩ no «tap the video below»: Studio refuses the Shorts' Related-video picker to the channel's Editor
+    # account the hub signs in with, and a Short's description link is not clickable: the channel is the way)
     top = "FULL STORY" if kind == "promo" else "THE FULL STORY"
-    sub = "TAP THE VIDEO BELOW" if kind == "promo" else "ON YOUTUBE  @MAKETHECALLS"
+    sub = "ON THE CHANNEL  @MAKETHECALLS" if kind == "promo" else "ON YOUTUBE  @MAKETHECALLS"
     f1, f2 = font(ANTON, 150), font(BEBAS, 76)
     for txt, f, y, col in ((top, f1, 700, YELLOW), (sub, f2, 900, (255, 255, 255))):
         w = d.textlength(txt, font=f)
         d.text(((W - w) / 2, y), txt, font=f, fill=col, stroke_width=8 if f is f1 else 5, stroke_fill=INK)
-    if kind == "promo":  # an arrow down to YouTube's Related-video link (a drawn one: the fonts have no ▼)
-        d.polygon([(W / 2 - 60, 1010), (W / 2 + 60, 1010), (W / 2, 1100)], fill=YELLOW, outline=INK, width=6)
     return im
 
 

@@ -45,8 +45,8 @@ with its cover, each past its gates). As soon as the work is queued, this pass c
 reel + its cover + its caption to REELS/<day>/ (the owner posts the Instagram reel himself; the main session sends
 him that folder). Once the long is up (Public), each cut gets a slot on the next New York day (CUT_SLOTS) and goes up
 as a Public Short (at most one a pass): its title + « #Shorts», its caption + the episode's link, then its cover as
-the custom thumbnail (checked on YouTube's public side, as every Short's) and its «related video» = ITS episode
-(growth `related`). Never a duplicate (sha256, the work and cut name, the title among the channel's Shorts).
+the custom thumbnail (checked on YouTube's public side, as every Short's); its «related video» = ITS episode
+(growth `related`) only when RELATED is on (it is off: Studio refuses the picker to the Editor account). Never a duplicate (sha256, the work and cut name, the title among the channel's Shorts).
 
 ⟨2026-12-02⟩ GROWTH (watch time and subscribers), at most GROWTH_JOBS Studio jobs a pass after the uploads, every
 upload once: the vote question pinned as the channel's comment (`comment_pin`: a long's pin.txt, a Short's vote
@@ -121,6 +121,12 @@ LONG_PLAYLIST_DESC = ("Every long Make The Call story: you are in it, you make t
                       "happens next. New stories Sunday, Tuesday, Thursday and Saturday at 9 PM ET.")
 SERIES_DESC = "Every part of «{story}», in order. You make the call; the comments decide the next part."
 GROWTH_JOBS, GROWTH_TRIES = 2, 3
+# ⟨2026-12-04⟩ the Shorts' «Related video»: OFF. youtube-mtc runs as dotcoin.me, the channel's EDITOR, in youtube-web,
+# and Studio answers the Related-video picker with «You're all set — You already have access to this feature. Try
+# refreshing the page» and no list (tested 12-04 14:31Z on C2yyGPdOXTU -> Long 01; the same as bjtech's Editor on
+# 11-30). Only the channel's own account (makethecall.tv, its sign-in behind a captcha + SMS) could set it. On again =
+# True here once that account signs in to youtube-mtc.
+RELATED = False
 PROCESS_WAIT = timedelta(minutes=5)  # (a just-uploaded video's page needs a moment before comments and playlists)
 PACKAGE = ("video.mp4", "cover.jpg", "caption.txt")
 DURATION_S = (59.5, 90.5)
@@ -1048,7 +1054,7 @@ def growth_jobs(state: dict) -> list[tuple[str, dict]]:
         newest = next((x for x in reversed(longs) if str(x["at"]) <= str(u["at"])), None)
         if u.get("long_id"):  # ⟨2026-12-04⟩ a cut of a long: ITS episode, always
             newest = {"video_id": u["long_id"], "title": u.get("long_title") or ""}
-        if (u["kind"] == "short" and newest and rec.get("related") not in ("done", "check")
+        if (RELATED and u["kind"] == "short" and newest and rec.get("related") not in ("done", "check")
                 and rec.get("related_tries", 0) < GROWTH_TRIES):
             jobs.append(("related", {**u, "long": newest}))
     for u in ups:
