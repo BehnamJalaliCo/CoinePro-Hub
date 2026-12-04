@@ -2383,7 +2383,13 @@ async def follow_up(hub: Any, now: datetime | None = None) -> int:
             due += CHECK_HELD if held else CHECK_EVERY if again else CHECK_AFTER
             if not ext.startswith(PENDING) or now < due:
                 continue
-            if not held and now > (when or first) + CHECK_FOR:
+            # ⟨2026-12-04⟩ IG-Hub's own quiet night holds every page till the morning (bitcalls
+            # P-001026: sent 22:0xZ, out after 04:40Z, the 6 h ended 04:12Z and the hub never
+            # heard of the post): the night's hours are not counted in the 6
+            from hq_api.domain import quiet_hours as QH
+
+            start = when or first
+            if not held and now > start + CHECK_FOR + QH.night_between(start, now):
                 continue
             try:
                 async with tx.conn.begin_nested():
