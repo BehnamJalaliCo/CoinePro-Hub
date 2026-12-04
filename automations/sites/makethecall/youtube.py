@@ -419,6 +419,12 @@ def long_upload_file(work: Path, info: dict) -> Path:
     return dest
 
 
+# ⟨2026-12-05⟩ owner: «هر لحظه ای که آماده بود و تمام فیلتر هارو رد کرده بود منتشر بشه» — a late long goes out the
+# moment its package passes every gate (check_long_package + the session's review), no hold to the next 21:00 NY.
+# (makethecalls is night-free.) On-time longs still wait for their publish_at. False = the old hold.
+LATE_GOES_NOW = True
+
+
 def hold_until(publish_at: datetime, now_: datetime) -> datetime:
     """A long whose package came more than LATE_GRACE after its hour: the same hour on the next day still ahead
     (21:00 New York again), never at New York's small hours."""
@@ -1170,7 +1176,7 @@ def one_pass(args) -> int:
         if not row.get("due") and not args.dry_run:
             continue
         hold = Y.parse(state["holds"].get(ref))
-        if hold and Y.now() < hold and not args.dry_run:
+        if hold and Y.now() < hold and not args.dry_run and not LATE_GOES_NOW:
             continue  # (a late long, held to the next 21:00 New York)
         names = LONG_FILES if is_long else OUT_FILES
         stamp = out_stamp(ref, names) if is_long else ""
@@ -1190,7 +1196,7 @@ def one_pass(args) -> int:
             if is_long and not missing:
                 shutil.rmtree(work, ignore_errors=True)
             continue
-        if is_long and not args.dry_run:
+        if is_long and not args.dry_run and not LATE_GOES_NOW:
             at = Y.parse(row.get("publish_at"))
             if at and Y.now() > at + LATE_GRACE and not hold:
                 hold = hold_until(at, Y.now())
