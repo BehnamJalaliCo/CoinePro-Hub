@@ -10,7 +10,8 @@ count: record every call the moment you make it.
 THE SHEET GATE (owner 12-04): a shot that names a character whose sheet still holds a prop (SERIES/CAST.md says
 «SHEET HOLDS …») gets no prompt: remake that sheet first (COMMON/characters/SHEETS.md), then put its new id in CAST.md.
 
-    pics.py plan                  build/pics.json from script.md (every shot NNN, its cast, its place)
+    pics.py plan --day YYYY-MM-DD build/pics.json from script.md (every shot NNN, its cast, its place); the day =
+                                  your PUBLISH day (its caps: fmt.py --day; a nearer day's long goes first)
     pics.py next                  the shots you may ask for NOW (today's room, the batch room, in shot order)
     pics.py sent NNN CR-xxxx      one call made for shot NNN (also: sheet:<NAME> for a cast sheet)
     pics.py done NNN              the picture is in pics/NNN.png and you looked at it: good
@@ -23,7 +24,14 @@ THE SHEET GATE (owner 12-04): a shot that names a character whose sheet still ho
                                   + each NAMED character's look (case-insensitive, props stripped out of looks) + the
                                   place carried from the last named LOCATION + the SHOT. Use it for every call.
     pics.py lint                  every look that carries a prop/habit, every shot naming a cast member in lower case,
-                                  every shot that names no place of the LOCATIONS block
+                                  every shot that names no place of the LOCATIONS block, every cast sheet not in
+                                  SERIES/characters/
+    pics.py cast NAME --sheet PATH.png --id <file uuid> --look "face, hair, clothes" --voice <Voice> --first "Long NN"
+                 [--who "role"]   ⟨2026-12-04⟩ register a character (new or a remade sheet) in ONE step:
+                                  SERIES/characters/<NAME>/{sheet.png, card.md}, its README row and its CAST.md row
+THE CHARACTERS FOLDER (owner 2026-12-04): SERIES/characters/ holds every main character of the ONE story world (the
+hub copies it back to /home/Hub/makethecall/characters/). From the 12-08 long on, `pics.py prompt` refuses a shot that
+names a character whose CAST.md sheet is not registered there with the same file id: run `pics.py cast` first.
 """
 from __future__ import annotations
 
@@ -40,6 +48,7 @@ _N = fmt.numbers()
 DAY_CAP = max(160, _N["per_long_day"])  # calls of this long in one Tehran day (12-04: 160, raised for daily longs)
 BATCH = _N["batch"]                     # of this long's calls waiting at once (queued or running)
 CHANNEL_CAP = _N["channel_day"]         # ALL Make The Call calls in one Tehran day (the seat's rest = other pages)
+CHARACTERS_FROM = "2026-12-08"          # the first publish day whose prompts need the characters folder (owner 12-04)
 REDOS = 2           # more tries of one shot after the first
 TEHRAN = timezone(timedelta(hours=3, minutes=30))  # (Iran keeps no summer time since 2022)
 LEDGER = Path("build/pics.json")
@@ -63,35 +72,63 @@ def save(d: dict) -> None:
     tmp.replace(LEDGER)
 
 
+def day_cap(d: dict) -> int:
+    """This long's calls in one Tehran day: its OWN publish day's numbers (fmt.py --day) when the ledger has one."""
+    return max(160, fmt.for_day(d["day"])["per_long_day"]) if d.get("day") else DAY_CAP
+
+
 def today_calls(d: dict) -> int:
     return sum(1 for c in d["calls"] if c["day"] == day())
 
 
-def channel_today(d: dict) -> int:
-    """Today's calls of EVERY Make The Call long: this ledger + its siblings in the workspace (W-*/build/pics.json;
-    the folder of each work is a sibling of this one)."""
-    n = today_calls(d)
+def siblings() -> list[dict]:
+    """The other Make The Call longs' ledgers in the workspace (W-*/build/pics.json; each work's folder is a sibling
+    of this one)."""
     here = LEDGER.resolve()
     cwd = Path.cwd().resolve()
     work = next((a for a in (cwd, *cwd.parents) if re.fullmatch(r"W-\d{3,9}", a.name)), cwd)
-    ledgers = {*work.parent.glob("W-*/build/pics.json"), *work.parent.glob("W-*/build/build/pics.json")}
-    for other in ledgers:
+    out = []
+    for other in {*work.parent.glob("W-*/build/pics.json"), *work.parent.glob("W-*/build/build/pics.json")}:
         if other.resolve() == here:
             continue
         try:
-            n += sum(1 for c in json.loads(other.read_text()).get("calls") or [] if c.get("day") == day())
+            out.append(json.loads(other.read_text()))
         except (OSError, ValueError):
             continue
-    return n
+    return out
+
+
+def channel_today(d: dict) -> int:
+    """Today's calls of EVERY Make The Call long: this ledger + its siblings."""
+    return today_calls(d) + sum(1 for o in siblings() for c in o.get("calls") or [] if c.get("day") == day())
+
+
+def held_for_nearer(d: dict) -> int:
+    """⟨2026-12-04⟩ The channel's calls kept for the longs published BEFORE this one (a nearer day goes first: a
+    27-minute long asking early must never starve the next day's long): their shots still to ask. A ledger with no
+    day is an older long (nearer). A ledger with no day of its own keeps nothing back (the old rule)."""
+    if not d.get("day"):
+        return 0
+    return sum(sum(1 for s in (o.get("shots") or {}).values() if s.get("state") in ("todo", "redo", "skipped"))
+               for o in siblings() if str(o.get("day") or "") < d["day"])
 
 
 def waiting(d: dict) -> list[str]:
     return [n for n, s in d["shots"].items() if s["state"] == "asked"]
 
 
-def plan() -> None:
+def plan(pub: str | None = None) -> None:
     if LEDGER.exists():
+        if pub and re.fullmatch(r"\d{4}-\d{2}-\d{2}", pub):  # (an older ledger gets its publish day once)
+            d = load()
+            if not d.get("day"):
+                d["day"] = pub
+                save(d)
+                print(f"the ledger's publish day: {pub} (at most {day_cap(d)} calls a Tehran day)")
+                return
         sys.exit("build/pics.json exists (the ledger is never made twice)")
+    if pub is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", pub):
+        sys.exit("--day YYYY-MM-DD: your publish day")
     shots = {}
     for ln in Path("script.md").read_text().splitlines():
         m = SHOT.match(ln.strip())
@@ -99,20 +136,26 @@ def plan() -> None:
             shots[m.group(1)] = {"state": "todo", "tries": 0, "why": ""}
     if not shots:
         sys.exit("script.md has no `NNN | X: line | PICTURE` shots")
-    save({"player": "gpt", "shots": shots, "calls": [], "made": datetime.now(timezone.utc).isoformat()})
-    print(f"planned {len(shots)} shots; player gpt; at most {DAY_CAP} calls a Tehran day, {BATCH} waiting at once, "
-          f"all Make The Call longs at most {CHANNEL_CAP} a Tehran day")
+    d = {"player": "gpt", "shots": shots, "calls": [], "made": datetime.now(timezone.utc).isoformat(),
+         **({"day": pub} if pub else {})}
+    save(d)
+    print(f"planned {len(shots)} shots; player gpt; at most {day_cap(d)} calls a Tehran day, {BATCH} waiting at once, "
+          f"all Make The Call longs at most {CHANNEL_CAP} a Tehran day (the longs published before yours first)"
+          + ("" if pub else "; NO publish day: run `pics.py plan --day <your publish day>`"))
 
 
 def nxt() -> None:
     d = load()
-    chan = channel_today(d)
-    room = min(DAY_CAP - today_calls(d), BATCH - len(waiting(d)), CHANNEL_CAP - chan)
+    chan, cap, kept = channel_today(d), day_cap(d), held_for_nearer(d)
+    room = min(cap - today_calls(d), BATCH - len(waiting(d)), CHANNEL_CAP - chan - kept)
     want = [n for n, s in sorted(d["shots"].items()) if s["state"] in ("todo", "redo", "skipped")]
     if room <= 0:
-        why = "today's calls are used up (next: 00:00 Tehran = 20:30 UTC)" if today_calls(d) >= DAY_CAP else \
+        why = "today's calls are used up (next: 00:00 Tehran = 20:30 UTC)" if today_calls(d) >= cap else \
             (f"Make The Call's longs took {chan} calls today (channel cap {CHANNEL_CAP}; next: 00:00 Tehran = 20:30 UTC)"
-             if chan >= CHANNEL_CAP else f"{len(waiting(d))} calls are still waiting: look at what came back first")
+             if chan >= CHANNEL_CAP else
+             (f"{kept} of today's channel calls are kept for the longs published before yours (they go first): "
+              "ask again in an hour or after 00:00 Tehran" if chan + kept >= CHANNEL_CAP else
+              f"{len(waiting(d))} calls are still waiting: look at what came back first"))
         print(f"NONE now: {why}")
         return
     print("ASK " + " ".join(want[:room]) if want else "NONE: every shot is asked or done")
@@ -123,14 +166,14 @@ def mark(n: str, state: str, extra: str = "") -> None:
     if n.startswith("sheet:"):
         d["calls"].append({"day": day(), "shot": n, "ref": extra, "at": datetime.now(timezone.utc).isoformat()})
         save(d)
-        print(f"{n}: call {extra} ({today_calls(d)}/{DAY_CAP} today)")
+        print(f"{n}: call {extra} ({today_calls(d)}/{day_cap(d)} today)")
         return
     if n not in d["shots"]:
         sys.exit(f"no shot {n}")
     s = d["shots"][n]
     if state == "asked":
-        if today_calls(d) >= DAY_CAP:
-            sys.exit(f"STOP: {today_calls(d)} calls today already (cap {DAY_CAP}); wait for 00:00 Tehran")
+        if today_calls(d) >= day_cap(d):
+            sys.exit(f"STOP: {today_calls(d)} calls today already (cap {day_cap(d)}); wait for 00:00 Tehran")
         if channel_today(d) >= CHANNEL_CAP:
             sys.exit(f"STOP: Make The Call's longs took {channel_today(d)} calls today (cap {CHANNEL_CAP}); wait for 00:00 Tehran")
         if s["tries"] > REDOS:
@@ -145,7 +188,7 @@ def mark(n: str, state: str, extra: str = "") -> None:
         s["tries"] = max(0, s["tries"] - 1)
     s["state"], s["why"] = state, (extra if state in ("redo", "skipped") else "")
     save(d)
-    print(f"{n}: {state} ({today_calls(d)}/{DAY_CAP} calls today)")
+    print(f"{n}: {state} ({today_calls(d)}/{day_cap(d)} calls today)")
 
 
 def player(name: str) -> None:
@@ -172,8 +215,9 @@ def status() -> None:
     for c in d["calls"]:
         days[c["day"]] = days.get(c["day"], 0) + 1
     print(f"player {d['player']} · shots {total} · done {done} · half {'PASSED' if done * 2 >= total else 'not yet'}")
-    print(f"today ({day()}): {today_calls(d)}/{DAY_CAP} calls · waiting {len(waiting(d))}/{BATCH} · "
-          f"all Make The Call longs {channel_today(d)}/{CHANNEL_CAP}")
+    print(f"today ({day()}): {today_calls(d)}/{day_cap(d)} calls · waiting {len(waiting(d))}/{BATCH} · "
+          f"all Make The Call longs {channel_today(d)}/{CHANNEL_CAP} (kept for nearer days: {held_for_nearer(d)})"
+          f" · publish day {d.get('day') or 'NOT SET (pics.py plan --day)'}")
     print("calls by Tehran day: " + ", ".join(f"{k} {v}" for k, v in sorted(days.items())))
     for st in ("asked", "redo", "skipped", "todo"):
         if by.get(st):
@@ -249,6 +293,89 @@ def cast_ids() -> dict[str, str]:
     return ids
 
 
+UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+CHARS = KIT / "series" / "characters"
+
+
+def char_dir(name: str) -> str:
+    """«MRS. KOVAC» -> MRS_KOVAC (the characters folder's name of a cast member)."""
+    return re.sub(r"[^A-Z0-9]+", "_", name.upper()).strip("_")
+
+
+def registered(name: str, sheet_id: str) -> str | None:
+    """None when SERIES/characters/<NAME>/ holds sheet.png and a card.md naming this sheet id; else what is missing."""
+    d = CHARS / char_dir(name)
+    if not (d / "sheet.png").is_file():
+        return f"no {d.name}/sheet.png"
+    try:
+        card = (d / "card.md").read_text("utf-8")
+    except OSError:
+        return f"no {d.name}/card.md"
+    return None if sheet_id in card else f"{d.name}/card.md names another sheet (remade? register the new one)"
+
+
+def cast_cmd(a: list[str]) -> None:
+    """pics.py cast NAME --sheet PATH --id UUID --look "..." --voice V --first "Long NN" [--who "role"]"""
+    if not a or a[0].startswith("--"):
+        sys.exit(__doc__)
+    name = " ".join(w for w in a[0].upper().split())
+    opts: dict[str, str] = {}
+    rest = a[1:]
+    while rest:
+        if not rest[0].startswith("--") or len(rest) < 2:
+            sys.exit(f"cast: «{rest[0]}»: options are --sheet --id --look --voice --first --who")
+        opts[rest[0][2:]] = rest[1]
+        rest = rest[2:]
+    miss = [k for k in ("sheet", "id", "look", "voice", "first") if not opts.get(k)]
+    if miss:
+        sys.exit(f"cast: missing --{' --'.join(miss)}")
+    src = Path(opts["sheet"])
+    try:
+        png = src.read_bytes()
+    except OSError:
+        sys.exit(f"cast: no sheet file {src}")
+    if not png.startswith(b"\x89PNG\r\n\x1a\n"):
+        sys.exit("cast: the sheet must be the creative's own PNG file")
+    if not UUID.fullmatch(opts["id"]):
+        sys.exit("cast: --id must be the sheet's hub file id (uuid)")
+    look, cut = clean_look(opts["look"])
+    if cut:
+        sys.exit(f"cast: a look is face, hair and clothes only, no prop or habit: {'; '.join(cut)}")
+    who = " ".join(opts.get("who", "").split())
+    label = f"{name} ({who})" if who else name
+    when = datetime.now(TEHRAN).date().isoformat()
+    d = CHARS / char_dir(name)
+    d.mkdir(parents=True, exist_ok=True)
+    tmp = d / ".sheet.png.part"
+    tmp.write_bytes(png)
+    tmp.replace(d / "sheet.png")
+    (d / "card.md").write_text(
+        f"# {label}\n\n- sheet file id (hub, company IG): {opts['id']} (registered {when})\n- look: {look}\n"
+        f"- voice: {opts['voice']}\n- first story: {opts['first']}\n", "utf-8")
+    # the folder's README table: one row per character
+    readme = CHARS / "README.md"
+    rows = readme.read_text("utf-8") if readme.exists() else (
+        "# Make The Call — the main characters (owner 2026-12-04: one folder for the whole story)\n\n"
+        "| who | folder |\n|---|---|\n")
+    if not re.search(rf"^\|[^|]*\|\s*{re.escape(d.name)}\s*\|\s*$", rows, re.M):
+        rows = rows.rstrip("\n") + f"\n| {label} | {d.name} |\n"
+        readme.write_text(rows, "utf-8")
+    # SERIES/CAST.md: the character's row replaced (a remade sheet) or added
+    cast_md = KIT / "series" / "CAST.md"
+    row = f"| {label} | {opts['id']} ({when}, characters/{d.name}) | {look} | {opts['voice']} | {opts['first']} |"
+    lines = cast_md.read_text("utf-8").splitlines() if cast_md.exists() else [
+        "| who | file id | look | voice | first long |", "|---|---|---|---|---|"]
+    at = next((i for i, ln in enumerate(lines) if ln.startswith("|")
+               and re.sub(r"\s*\(.*", "", ln.strip("|").split("|")[0]).strip().upper() == name), None)
+    if at is not None:
+        lines[at] = row
+    else:
+        last = max((i for i, ln in enumerate(lines) if ln.startswith("|")), default=len(lines) - 1)
+        lines.insert(last + 1, row)
+    cast_md.write_text("\n".join(lines) + "\n", "utf-8")
+    print(f"registered {label}: characters/{d.name}/ (sheet.png, card.md), its README row and its CAST.md row")
+
+
 def named(name: str, pic: str) -> bool:
     words = [name] + [w for w in name.replace(".", "").split() if len(w) > 2 and w not in ("MRS", "MR", "THE", "AGENT", "DR")]
     return any(re.search(rf"\b{re.escape(w)}\b", pic, re.I) for w in words)
@@ -273,6 +400,10 @@ def prompt(n: str) -> None:
         sys.exit(f"no shot {n} in script.md")
     refs, lines = [MAIN_SHEET], []
     held = held_sheets()
+    try:  # (the folder gate from the 12-08 long on; an older ledger warns only)
+        gate = str(json.loads(LEDGER.read_text()).get("day") or "") >= CHARACTERS_FROM
+    except (OSError, ValueError):
+        gate = True
     for name, look in cast.items():
         if name in ("YOU",) or not named(name, pic):
             continue
@@ -284,6 +415,13 @@ def prompt(n: str) -> None:
         if cut:
             warn.append(f"{name}: left out of the look (props only where the shot names them): {'; '.join(cut)}")
         key = next((k for k in ids if k == name or k in name or name in k), None)
+        gap = registered(key, ids[key]) if key else None
+        if gap and gate:
+            sys.exit(f"STOP (the characters folder): {name}: {gap}. Register it first: python3 -I KIT/tools/pics.py "
+                     f"cast \"{key}\" --sheet <its sheet .png> --id {ids[key]} --look \"<face, hair, clothes>\" "
+                     "--voice <Voice> --first \"Long NN\" [--who \"role\"]")
+        if gap:
+            warn.append(f"{name}: not in SERIES/characters/ ({gap}): register it (pics.py cast)")
         if key and ids[key] not in refs:
             refs.append(ids[key])
         elif not key:
@@ -335,6 +473,12 @@ def lint() -> None:
         if hk:
             bad += 1
             print(f"SHEET {name}: the sheet still holds a prop ({held[hk]}): remake it before any picture (SHEETS.md)")
+    ids = cast_ids()
+    for name in cast:
+        key = next((k for k in ids if k == name or k in name or name in k), None)
+        gap = registered(key, ids[key]) if key else None
+        if gap:  # (not counted: `pics.py prompt` stops at it from the 12-08 long on)
+            print(f"CHARACTER {name}: not in SERIES/characters/ ({gap}): `pics.py cast` before its pictures")
     print("lint clean" if not bad else f"{bad} to fix in script.md")
 
 
@@ -344,7 +488,9 @@ def main() -> None:
         sys.exit(__doc__)
     cmd = a[0]
     if cmd == "plan":
-        plan()
+        plan(a[2] if len(a) >= 3 and a[1] == "--day" else None)
+    elif cmd == "cast":
+        cast_cmd(a[1:])
     elif cmd == "next":
         nxt()
     elif cmd == "sent" and len(a) >= 3:
