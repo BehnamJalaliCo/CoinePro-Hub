@@ -155,8 +155,8 @@ def classify(http_status: int, parsed: Any) -> str:
     if http_status == 401 or status == "unauthenticated":
         return "bad_key"
     if http_status == 429 or status == "resource_exhausted":
-        # ⟨2026-12-05⟩ a PER-MINUTE cap (10 requests a minute per project and model) is not the day's
-        # quota: read as «quota» it parked the model on every key until midnight Pacific (day had room)
+        # ⟨2026-12-05⟩ a PER-MINUTE cap (10 a minute per project and model) is not the day's
+        # quota: read as «quota» it parked the model on every key until midnight Pacific
         if _per_minute(parsed):
             return "rate_limited"
         # a free-tier key has no quota at all for the speech models: `limit: 0`
