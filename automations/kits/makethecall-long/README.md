@@ -1,5 +1,8 @@
 # MAKE THE CALL — the DAILY LONG story (YouTube, 16:9, 27 min from the 12-08 long) + its cuts. YOU = THE WHOLE FILM CREW (Claude).
 
+**RULE 0, ABOVE ALL (owner 2026-12-05): ORIGINAL, NEVER MASS-PRODUCED — COMMON/ORIGINALITY.md. ⟶ SIGN-OFF ORIGINALITY before
+the build (showrunner + story editor); an open FIX = nothing is built or published.**
+
 **Order F-0438 / work W-001562 (Long 02): finish it under README_v1.md, not this file.**
 
 One long video EVERY day on @MakeTheCalls (owner 2026-12-04: «هر روز یک ویدیو بلند، مثل دات‌کوین و بی‌جی‌تک»),
@@ -120,7 +123,7 @@ an «OK» without the checks done is a lie, the next role sends the work back). 
    = «You chose to wear the wire.» — never an invented percentage). Else the «Up next» the last long promised. Else a
    NEW standalone story from COMMON/STORY_BIBLE.md «Topics», a world unlike every block in LONGS.md and your order's
    list. `topic.claim` "MAKE THE CALL LONG: <title>". Write `out/topic.txt` now (line 1 «LONG NN «<Title>» — <one-line
-   logline>», line 2 «style: <the look>») — the hub's never-twice list reads it. ⟶ SIGN-OFF SHOWRUNNER (the story
+   logline>», line 2 «style: <the look>») — the hub's never-twice list reads it. ⟶ SIGN-OFF SHOWRUNNER + the ORIGINALITY line vs LONGS.md (COMMON/ORIGINALITY.md) (the story
    and its one-line hook).
 2. **Script** `build/script.md` in the model's format (COMMON/long/long01/script.md): the CAST block (each character's
    look in one line: face, hair, clothes — NO prop), the LOCATIONS block (each place with its time of day), then
@@ -144,7 +147,7 @@ an «OK» without the checks done is a lie, the next role sends the work back). 
    PICTURE: one clear moment (who, doing what, where, the light, the EMOTION word of its line), the cast by NAME in
    CAPITALS, never text; a prop only in the PICTURE line of the shot that needs it; every PICTURE line names its place
    in CAPITALS from LOCATIONS. `cd build && python3 -I KIT/tools/pics.py lint` must say «lint clean» (props in looks,
-   lower-case names, places, the narrator share, the SHEET GATE). ⟶ SIGN-OFF HEAD WRITER, STORY EDITOR (read it
+   lower-case names, places, the narrator share, the SHEET GATE). ⟶ SIGN-OFF HEAD WRITER, STORY EDITOR, ORIGINALITY (COMMON/ORIGINALITY.md 1–8) (read it
    aloud as a stranger: clear, no hole, no dead 20 s, facts true; time it: inside fmt's window).
 3. **direction.json** (KIT/engine/ENGINE_README.md «direction.json», the model KIT/engine/direction.example.json):
    the title card, HUD ranges (every meter explained once, readable on a phone), case files (exact wording),

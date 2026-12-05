@@ -1,5 +1,8 @@
 # MAKE THE CALL — project kit (start here)
 
+**RULE 0, ABOVE ALL (owner 2026-12-05): ORIGINAL, NEVER MASS-PRODUCED — read `ORIGINALITY.md` first.** YouTube does not
+monetize repetitive / template / mass-produced («inauthentic») videos; every video passes ⟶ SIGN-OFF ORIGINALITY.
+
 The owner's English animated interactive-story channel. Started 2026-12-01. If a new session is told
 «میک د کال», «کیت میک د کال», «سبک سیوو» or «اتوماسیون کانال جدید», this folder is the whole project.
 
