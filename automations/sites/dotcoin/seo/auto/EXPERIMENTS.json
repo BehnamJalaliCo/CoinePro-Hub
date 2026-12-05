@@ -560,5 +560,45 @@
   "opened": "2026-12-03",
   "judge_on": "2026-12-17",
   "verdict": null
+ },
+ {
+  "id": "exp-2026-12-05-01",
+  "page": "/learn/bollinger-bands/",
+  "query": "باند بولینگر چیست",
+  "change": "new page + contextual links in from /learn/crypto-signal/ («تحلیل تکنیکال» bullet), /learn/price-action/ («پرایس اکشن یا اندیکاتور»), /learn/risk-reward/ (stop-from-structure bullet)",
+  "baseline": {
+   "index": "new (not in sitemap yet)",
+   "impressions": 0,
+   "clicks": 0
+  },
+  "opened": "2026-12-05",
+  "judge_on": "2026-12-19",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-05-02",
+  "page": "/learn/technical-analysis/",
+  "query": "(index state)",
+  "change": "contextual link in from /learn/open-interest/ «خواندن آن کنار قیمت» last paragraph (+ from the new bollinger-bands page); 1 lesson link in before (topic page only)",
+  "baseline": {
+   "index": "not on Google (inspected 2026-12-03)",
+   "impressions": 0
+  },
+  "opened": "2026-12-05",
+  "judge_on": "2026-12-19",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-05-03",
+  "page": "/learn/market-vs-limit-order/",
+  "query": "سفارش لیمیت چیست",
+  "change": "contextual link in from /learn/how-to-buy-crypto/ (one-sentence paragraph under the market/limit table); 0 lesson links in before; page not deployed yet (dated 2026-12-04)",
+  "baseline": {
+   "index": "not live yet (404 on 2026-12-05)",
+   "impressions": 0
+  },
+  "opened": "2026-12-05",
+  "judge_on": "2026-12-19",
+  "verdict": null
  }
 ]

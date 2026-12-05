@@ -341,3 +341,38 @@ the next day's input pack (applied.json); the session copies the outcome here th
 - **Measure (2026-12-17):** exp-2026-12-03-01…03. First judgements due 2026-12-06 (exp-2026-11-22-*).
 - **For a later day:** bitcoin-etf needs the news lesson's `keyword` moved off «ای تی اف بیت کوین» (a content/auto file:
   the hub's); divergence after rsi-indicator/macd go live.
+
+## 2026-12-05 — the daily session (F-0448)
+- **Yesterday (applied.json):** 2026-12-04 (W-001542) **blocked**: «the phone review found -1 problem(s)» (the hub's reviewer
+  returned -1, i.e. it did not run to a count; nothing of 12-04 applied, its new page unknown here). 2026-12-03 (W-001491):
+  applied and committed but **deployed: false**, /learn/risk-reward/ live: false (404 today), «Request indexing» failed.
+  The live sitemap still has 58 URLs, newest lastmod 2026-12-02: no deploy since 12-02. Read errors today: none.
+- **Data (Search Console, 28 days to the 2026-12-04 export):** 36 impressions, 1 click, CTR 2.8%, position 41.8; daily rows
+  2026-11-22…12-02 = 0 except 11-29 = 1. Week 11-26…12-02: 1 impression, 0 clicks (week 11-19…11-25: 30 impressions,
+  1 click; the referral queries lbank/ourbit/weex fell to 0 in the 7-day export).
+  No striking-distance or CTR row, no new queries, experiments due 0 (first 2026-12-06). Index: 31 of 58 seen; not on
+  Google incl. the home page / (inspected 12-01), technical-analysis, price-action, open-interest. Indexing phase.
+- **Health:** build + audit 0 errors / 0 warnings (67 pages with today's: 58 live + risk-reward + market-vs-limit-order +
+  7 /topics/ pages, none deployed yet); live_check 0 FAIL (/vip/, /go/vip-*, robots); Lighthouse mobile /exchanges/lbank/
+  98/100/100/92, /vip/ 98/100/100/92 (robots Content-Signal, known §8); /learn/risk-reward/ = 404 (not deployed).
+- **New page:** /learn/bollinger-bands/ «باند بولینگر چیست؟ آموزش اندیکاتور بولینگر باند، تنظیمات و فشردگی آن» (TOPIC_MAP
+  #12). Evidence: suggest «باند بولینگر» 9/9 on-topic, --deep 30 (چیست، تنظیمات، فشردگی، و rsi، و مکدی، تریدینگ ویو، اسکالپ،
+  استراتژی، سیگنال). Compared today: ایچیموکو / اسمارت مانی / امواج الیوت (suggest dominated by teachers, pdf, courses),
+  خط روند (phone-number noise), استاپ لیمیت (exchange-brand how-tos), کانال سیگنال (platform/brand names). Ours: 2,264 words,
+  the temperature example (mean 20, sd 2 vs 4 → %b and BandWidth table), Bollinger's own settings table (10/1.9, 20/2,
+  50/2.1), tag ≠ signal / walking the band / close outside = continuation (rules 6–8), «~90% not 95%» (rule 14), squeeze,
+  %b, RSI+MACD = two momentum (rule 4) → pair with volume or open interest, TradingView steps, crypto 24/7 window, mistakes,
+  6 FAQ. RSI and moving average stay one sentence (longform #34, #28). Sources: bollingerbands.com rules, TradingView Help.
+  Glossary: + bollinger-bands, volatility, standard-deviation.
+- **Changes (link additions; no `updated:`):**
+  - /learn/crypto-signal/ «تحلیل تکنیکال» bullet: +1 sentence → /learn/bollinger-bands/ (exp-01).
+  - /learn/price-action/ «پرایس اکشن یا اندیکاتور؟» paragraph: +1 sentence → /learn/bollinger-bands/ (exp-01).
+  - /learn/risk-reward/ «حد ضرر را نمودار تعیین می‌کند» bullet: +1 sentence → /learn/bollinger-bands/ (exp-01).
+  - /learn/open-interest/ «خواندن آن کنار قیمت» last paragraph: +1 clause → /learn/technical-analysis/ (1 lesson link in,
+    not on Google; exp-02).
+  - /learn/how-to-buy-crypto/ under the market/limit table: +1 sentence → /learn/market-vs-limit-order/ (0 links in, dated
+    12-04, not live yet; exp-03).
+- **Index requests first:** /learn/bollinger-bands/, /learn/risk-reward/ (never deployed), / (home page not on Google).
+- **Measure (2026-12-19):** exp-2026-12-05-01…03. First judgements due 2026-12-06 (exp-2026-11-22-*).
+- **For the hub:** two days without a deploy (12-03 deployed:false, 12-04 review -1). If today's package is refused for
+  the same reason, the cause is in the hub's deploy/review step, not in content (our build + audit + review are clean).

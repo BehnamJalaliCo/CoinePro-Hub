@@ -707,6 +707,104 @@
    "suggest": "suggest «etf بیت کوین» 9 (incl. «در ایران»، «در بورس ایران»: legal intent) — #9 held: news lesson blackrock-ibit holds keyword «ای تی اف بیت کوین»",
    "gsc": null,
    "updated": "2026-12-03"
+  },
+  "باند بولینگر چیست": {
+   "page": "/learn/bollinger-bands/",
+   "cluster": "bollinger-bands",
+   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+   "gsc": null,
+   "updated": "2026-12-05"
+  },
+  "اندیکاتور باند بولینگر": {
+   "page": "/learn/bollinger-bands/",
+   "cluster": "bollinger-bands",
+   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+   "gsc": null,
+   "updated": "2026-12-05"
+  },
+  "بولینگر باند آموزش": {
+   "page": "/learn/bollinger-bands/",
+   "cluster": "bollinger-bands",
+   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+   "gsc": null,
+   "updated": "2026-12-05"
+  },
+  "تنظیمات باند بولینگر": {
+   "page": "/learn/bollinger-bands/",
+   "cluster": "bollinger-bands",
+   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+   "gsc": null,
+   "updated": "2026-12-05"
+  },
+  "فشردگی باند بولینگر": {
+   "page": "/learn/bollinger-bands/",
+   "cluster": "bollinger-bands",
+   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+   "gsc": null,
+   "updated": "2026-12-05"
+  },
+  "باند بولینگر و rsi": {
+   "page": "/learn/bollinger-bands/",
+   "cluster": "bollinger-bands",
+   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+   "gsc": null,
+   "updated": "2026-12-05"
+  },
+  "بولینگر باند در تریدینگ ویو": {
+   "page": "/learn/bollinger-bands/",
+   "cluster": "bollinger-bands",
+   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+   "gsc": null,
+   "updated": "2026-12-05"
+  },
+  "تنظیمات بولینگر باند برای اسکالپ": {
+   "page": "/learn/bollinger-bands/",
+   "cluster": "bollinger-bands",
+   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+   "gsc": null,
+   "updated": "2026-12-05"
+  },
+  "ترکیب بولینگر باند و مکدی": {
+   "page": "/learn/bollinger-bands/",
+   "cluster": "bollinger-bands",
+   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+   "gsc": null,
+   "updated": "2026-12-05"
+  },
+  "ایچیموکو چیست": {
+   "page": null,
+   "cluster": "ichimoku",
+   "suggest": "suggest «ایچیموکو» 9 (chiefly course/teacher names; «چیست» first) (2026-12-05)",
+   "gsc": null,
+   "updated": "2026-12-05"
+  },
+  "اسمارت مانی چیست": {
+   "page": null,
+   "cluster": "smart-money",
+   "suggest": "suggest «اسمارت مانی» 9 (teacher names, «کانسپت»، «در فارکس») (2026-12-05)",
+   "gsc": null,
+   "updated": "2026-12-05"
+  },
+  "امواج الیوت چیست": {
+   "page": null,
+   "cluster": "elliott-wave",
+   "suggest": "suggest «امواج الیوت» 9 (pdf/teacher heavy; «چیست»، «به زبان ساده») (2026-12-05)",
+   "gsc": null,
+   "updated": "2026-12-05"
+  },
+  "خط روند چیست": {
+   "page": null,
+   "cluster": "trend-line",
+   "suggest": "suggest «خط روند» 9 (mixed with phone-number «خط رند» noise; «صعودی و نزولی»، «در ترید») (2026-12-05)",
+   "gsc": null,
+   "updated": "2026-12-05"
+  },
+  "استاپ لیمیت یعنی چه": {
+   "page": null,
+   "cluster": "limit-stop-order",
+   "suggest": "suggest «استاپ لیمیت» 9 (exchange-brand how-tos; «بای/سل استاپ لیمیت چیست») (2026-12-05)",
+   "gsc": null,
+   "updated": "2026-12-05"
   }
  }
 }
