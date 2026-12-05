@@ -190,6 +190,15 @@ def shorts_cut(ref: str) -> bool:
     return ((load(MTC_STATE).get("cuts") or {}).get(ref) or {}).get("status") in ("copied", "none", "failed")
 
 
+MTC_HELD_H = 96
+
+
+def mtc_held(ref: str) -> bool:
+    """⟨2026-12-05⟩ One of this Make The Call long's Shorts waits for a re-made (vertical) cut from its folder."""
+    rec = (load(MTC_STATE).get("cuts") or {}).get(ref) or {}
+    return any(isinstance(x, dict) and x.get("status") == "held" for x in rec.get("shorts") or [])
+
+
 def long_done(ref: str) -> str | None:
     """The long video of `ref` is uploaded: its URL, else None."""
     for path, key in LONG_STATES:
@@ -445,6 +454,11 @@ def workshop() -> None:
         # ⟨2026-11-30⟩ the Shorts of a long video are cut from its out/video.mp4 (long_shorts.py): the folder
         # stays until that cut is over (cut or given up), at most SHORTS_CUT_H quiet hours
         if url and big_out and long_kind and not shorts_cut(ref) and not quiet_for(d, SHORTS_CUT_H * 60):
+            continue
+        # ⟨2026-12-05⟩ W-001562 was removed here 07:45Z (5 GB) while its 4 Shorts were `held` for vertical redraws
+        # (owner: letterboxed cuts are not fit for Shorts/Instagram): the redraws need its build/ (pics, audio,
+        # direction). A Make The Call long's folder stays while one of its cuts is held, at most MTC_HELD_H quiet hours.
+        if mtc_held(ref) and not quiet_for(d, MTC_HELD_H * 60):
             continue
         note(
             "workshop folder",
