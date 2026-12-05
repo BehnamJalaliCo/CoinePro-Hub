@@ -890,7 +890,7 @@ def recopy_cuts(state: dict) -> None:
     for ref, rec in list((state.get("cuts") or {}).items()):
         shorts = rec.get("shorts") or []
         held = any(x.get("status") == "held" for x in shorts)
-        late = rec.get("status") == "none" and Y.parse(rec.get("at")) and Y.now() - Y.parse(rec["at"]) < timedelta(
+        late = rec.get("status") in ("none", "waiting") and Y.parse(rec.get("at")) and Y.now() - Y.parse(rec["at"]) < timedelta(
             days=RECOPY_DAYS)
         if not (held or late) or any(x.get("status") in ("done", "check", "exists") for x in shorts):
             continue
