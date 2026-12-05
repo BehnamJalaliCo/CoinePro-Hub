@@ -251,10 +251,18 @@ class DailyLong(unittest.TestCase):
         self.assertFalse([u for what, u in jobs if what == "playlist" and u["video_id"] == "CCCCCCCCCCC"])
         self.assertFalse([u for what, u in jobs if what == "pin"])  # (the pinned comment stays off)
 
-    def test_the_owners_reel_caption_names_the_episode(self) -> None:
-        c = M.ig_caption({"caption": "Two ledgers. One of them is fake."}, "Your Boss Pays 4% a Month")
-        self.assertIn("«Your Boss Pays 4% a Month» on YouTube, @MakeTheCalls", c)
-        self.assertTrue(c.rstrip().endswith(M.IG_TAGS))
+    def test_instagram_gets_the_shorts_own_text_with_its_part_line_and_no_shorts_tag(self) -> None:
+        self.assertEqual(M.part_line("The Wrong Number · Part 2"), "The Wrong Number · PART 2")
+        self.assertEqual(M.part_line("Your Boss Pays 4% a Month"), "Your Boss Pays 4% a Month · PART 1")
+        c = M.ig_text("The Wrong Number · PART 2", "You found it.\n\n#makethecall #whatwouldyoudo #shorts")
+        self.assertTrue(c.startswith("The Wrong Number · PART 2\n\nYou found it."))
+        self.assertNotIn("#shorts", c.lower())
+        self.assertIn("#makethecall #whatwouldyoudo", c)
+
+    def test_a_cut_that_is_not_true_vertical_is_never_taken(self) -> None:
+        import inspect
+        self.assertIn('c.get("vertical")', inspect.getsource(M.copy_cuts))
+        self.assertFalse(hasattr(M, "reel_for_owner"))  # (no separate IG reel of the long: IG = the Shorts)
 
 
 class Votes(unittest.TestCase):

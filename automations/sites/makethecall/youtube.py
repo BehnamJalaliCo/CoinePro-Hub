@@ -26,8 +26,11 @@ does not apply: makethecalls is in quiet_hours.NIGHT_FREE, an audience abroad):
      THUMB_SLOW up to THUMB_MAX, then a CHECK line (a person looks in Studio); the hand-made S1E1 Short too;
   6. the hub is told: the work's run_meta.flow gets youtube=published, youtube_video_id, youtube_url (one
      UPDATE of that row; nothing else is written in the hub);
-  7. the package for the owner's Instagram reel: video.mp4, cover.jpg, caption.txt copied to
-     /home/Hub/makethecall/publish/<work ref>/.
+  7. the package kept: video.mp4, cover.jpg, caption.txt copied to /home/Hub/makethecall/publish/<work ref>/;
+  8. ⟨2026-12-05⟩ THE INSTAGRAM RULE (owner): Instagram gets exactly what goes to Shorts on @MakeTheCalls and nothing
+     else (he posts it himself): after every Short that went up (an episode part, a long's cut), its IG package in
+     /home/Hub/makethecall/reels/<Tehran day>/<short name>/: reel.mp4 (the same file; over 29 MB re-encoded 2-pass),
+     cover.jpg (the Short's own cover), caption.txt (line 1 «<STORY> · PART n», the Short's description, no #Shorts).
 ⟨2026-12-02⟩ THE LONG STORIES (flow makethecall_long, 4 a week, 21:00 New York; kit makethecall-long): the same pass
 takes them too: out/ = video.mp4 (H.264 16:9, at least 1920 wide, 10-13 minutes, -14 +-1 LUFS), thumbnail.jpg
 (JPEG 1280x720, at most 2 MB), title.txt (at most 100 characters, no #Shorts), caption.txt (the description; the
@@ -41,9 +44,9 @@ New York's small hours. Nothing of the video is kept in the publish folder (thum
 ⟨2026-12-04⟩ THE DAILY LONG (owner: one long every day, ~8 min, its length ONE parameter: the long kit's format.json,
 read through its tools/fmt.py: the duration window of a day from FORMAT's from_day on; earlier days keep 10-13 min)
 and its CUTS: the long's session leaves cuts/ in its work folder (kit engine/cuts.py: reel + promo1-3, 9:16, each
-with its cover, each past its gates). As soon as the work is queued, this pass copies them to CUTS/<ref>/ and the
-reel + its cover + its caption to REELS/<day>/ (the owner posts the Instagram reel himself; the main session sends
-him that folder). Once the long is up (Public), each cut gets a slot on the next New York day (CUT_SLOTS) and goes up
+with its cover, each past its gates; ⟨2026-12-05⟩ only a TRUE vertical cut: cuts.json `vertical`, never the 16:9 film
+letterboxed on blur). As soon as the work is queued, this pass copies them to CUTS/<ref>/ (no separate Instagram reel
+of the long any more: each cut reaches the owner's REELS/ folder as the Short it became, step 8). Once the long is up (Public), each cut gets a slot on the next New York day (CUT_SLOTS) and goes up
 as a Public Short (at most one a pass): its title + « #Shorts», its caption + the episode's link, then its cover as
 the custom thumbnail (checked on YouTube's public side, as every Short's); its «related video» = ITS episode
 (growth `related`) only when RELATED is on (it is off: Studio refuses the picker to the Editor account). Never a duplicate (sha256, the work and cut name, the title among the channel's Shorts).
@@ -103,7 +106,7 @@ LONG_FILES = ("video.mp4", "thumbnail.jpg", "title.txt", "caption.txt", "chapter
 LONG_KEEP = ("thumbnail.jpg", "title.txt", "caption.txt", "chapters.txt", "tags.txt", "vote.txt", "pin.txt", "topic.txt")
 LONG_DURATION_S = (600.0, 800.0)  # 10-13 minutes and the end screen (the days before FORMAT's from_day)
 FORMAT = REPO / "automations" / "kits" / "makethecall-long" / "format.json"
-# ⟨2026-12-04⟩ the long's cuts (kit engine/cuts.py): copied here once queued; the reel also to REELS for the owner
+# ⟨2026-12-04⟩ the long's cuts (kit engine/cuts.py): copied here once queued; ⟨12-05⟩ IG packages: REELS/<day>/<short>/
 CUTS = HOME / "makethecall-cuts"
 REELS = Path(os.environ.get("MTC_REELS", "/home/Hub/makethecall/reels"))
 CUT_NAMES = ("reel", "promo1", "promo2", "promo3")
@@ -112,7 +115,6 @@ CUT_SLOTS = {"promo1": "08:30", "reel": "12:30", "promo2": "16:30", "promo3": "1
 CUT_GAP = timedelta(minutes=50)  # a late long: its cuts still at least this far apart
 CUT_DURATION = (15.0, 90.5)
 REELS_KEEP = timedelta(days=14)
-IG_TAGS = "#makethecall #whatwouldyoudo #storytime #animatedstory #moneystory"
 # under egress's upload_long cap (recipes.TASK_FILE_BYTES, ⟨2026-12-04⟩ 3 GiB: a 27-30 minute long at 1440p)
 LONG_CAP = 3000 * 1024 * 1024
 LUFS, LUFS_TOL = -14.0, 1.0
@@ -546,6 +548,70 @@ def keep_package(ref: str, work: Path) -> str:
     return str(dest)
 
 
+# ⟨2026-12-05⟩ THE INSTAGRAM RULE (owner): Instagram gets exactly what goes to YouTube Shorts on @MakeTheCalls and
+# nothing else (he posts it himself). After every Short that went up (a daily episode part, a long's cut): its IG
+# package in REELS/<Tehran day>/<short name>/: reel.mp4 (the same video; over IG_MAX re-encoded, 2-pass), cover.jpg (the
+# Short's own vertical cover) and caption.txt (line 1 «<STORY> · PART n», then the Short's description, no #Shorts).
+IG_MAX = 29 * 1024 * 1024
+SHORTS_TAG = re.compile(r"\s*#shorts\b", re.I)
+
+
+def ig_text(first: str, description: str) -> str:
+    body = "\n".join(SHORTS_TAG.sub("", ln).rstrip() for ln in clean_text(description).splitlines())
+    return (" ".join(first.split()) + "\n\n" + body.strip()).strip() + "\n"
+
+
+def part_line(story: str) -> str:
+    """«The Wrong Number · Part 2» -> «The Wrong Number · PART 2» (a story with no part: · PART 1)."""
+    m = re.search(r"\s*·\s*part\s*(\d+)\s*$", story, re.I)
+    base = story[: m.start()].strip() if m else story.strip()
+    return f"{base} · PART {m.group(1) if m else 1}"
+
+
+def ig_video(src: Path, dest: Path) -> str:
+    """The Short's file for IG: as it is when ≤ IG_MAX, else 2-pass libx264 slow to fit (1080x1920, BT.709, AAC
+    192k, +faststart)."""
+    if src.stat().st_size <= IG_MAX:
+        shutil.copyfile(src, dest)
+        return ""
+    dur = duration(probe(src))
+    if dur <= 0:
+        return "its length is unknown"
+    kbps = int(IG_MAX * 8 * 0.95 / dur / 1000) - 192
+    with tempfile.TemporaryDirectory(dir=str(dest.parent)) as td:
+        log_base = str(Path(td) / "pass")
+        common = ["-c:v", "libx264", "-preset", "slow", "-b:v", f"{kbps}k", "-maxrate", f"{int(kbps * 1.5)}k",
+                  "-bufsize", f"{kbps * 2}k", "-pix_fmt", "yuv420p", "-profile:v", "high", "-vf",
+                  "scale=1080:1920:flags=lanczos", "-color_primaries", "bt709", "-color_trc", "bt709",
+                  "-colorspace", "bt709", "-color_range", "tv", "-passlogfile", log_base]
+        r1 = subprocess.run(["nice", "-n", "10", "ffmpeg", "-v", "error", "-y", "-i", str(src), *common, "-pass", "1",
+                             "-an", "-f", "mp4", os.devnull], capture_output=True, timeout=3600)
+        r2 = subprocess.run(["nice", "-n", "10", "ffmpeg", "-v", "error", "-y", "-i", str(src), *common, "-pass", "2",
+                             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(dest)],
+                            capture_output=True, timeout=3600)
+    if r1.returncode or r2.returncode or not dest.exists():
+        return "the re-encode failed: " + Y.tail(r2.stderr or r1.stderr, 1)
+    if dest.stat().st_size > IG_MAX:
+        return f"the re-encode is {dest.stat().st_size / 1e6:.1f} MB, over 29 MB"
+    return ""
+
+
+def ig_package(name: str, video: Path, cover: Path, first: str, description: str) -> str:
+    """The IG package of ONE Short that went up; its folder, or why not (the Short stays up either way)."""
+    dest = REELS / datetime.now(Y.TEHRAN).date().isoformat() / name
+    try:
+        dest.mkdir(parents=True, exist_ok=True)
+        why = ig_video(video, dest / "reel.mp4")
+        if why:
+            (dest / "reel.mp4").unlink(missing_ok=True)
+            return f"the IG package of {name} was not made: {why}"
+        shutil.copyfile(cover, dest / "cover.jpg")
+        (dest / "caption.txt").write_text(ig_text(first, description), "utf-8")
+    except (OSError, subprocess.SubprocessError) as e:
+        return f"the IG package of {name} was not made ({e.__class__.__name__}: {str(e)[:120]})"
+    return str(dest)
+
+
 def upload_one(state: dict, row: dict, work: Path, pkg: dict, sha: str, first_attach: int) -> None:
     ref = row["ref"]
     up = state["uploads"].setdefault(key_of(ref), {"work": ref})
@@ -572,7 +638,9 @@ def upload_one(state: dict, row: dict, work: Path, pkg: dict, sha: str, first_at
         log(f"{ref}: uploaded Public {up['url']}")
         up["hub"] = tell_hub(ref, vid, up["url"]) or "told"
         up["package"] = keep_package(ref, work)
-        for note in (up["hub"], up["package"]):
+        up["ig"] = ig_package(ref, video if video.exists() else work / "video.mp4", work / "cover.jpg",
+                              part_line(pkg["story"] or pkg["title"]), pkg["description"])
+        for note in (up["hub"], up["package"], up["ig"]):
             if note.startswith("the "):
                 log(f"{ref}: {note}")
         return
@@ -742,33 +810,6 @@ def cut_ok(path: Path) -> str:
     return ""
 
 
-def ig_caption(c: dict, long_title: str) -> str:
-    text = clean_text(str(c.get("caption") or "")).strip()
-    return (f"{text}\n\nThe full story: «{long_title}» on YouTube, @MakeTheCalls (link in bio).\n\n{IG_TAGS}"
-            if long_title else f"{text}\n\nThe full story is on YouTube: @MakeTheCalls (link in bio).\n\n{IG_TAGS}")
-
-
-def reel_for_owner(ref: str, day: str, c: dict, mp4: Path, cover: Path, long_title: str) -> str:
-    """The reel's file, cover and caption in REELS/<day>/ (+ note.txt: when and what), for the owner's Instagram post
-    (the app is off: the main session sends him the folder)."""
-    dest = REELS / str(day or Y.iso()[:10])
-    try:
-        dest.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(mp4, dest / "reel.mp4")
-        shutil.copyfile(cover, dest / "cover.jpg")
-        (dest / "caption.txt").write_text(ig_caption(c, long_title) + "\n", "utf-8")
-        (dest / "note.txt").write_text(
-            f"Make The Call · the Instagram reel of the long «{long_title}» (work {ref}, published on YouTube "
-            f"{day} 05:30 Tehran = 21:00 New York the evening before).\n"
-            "Post it on Instagram (makethecalls) as a reel with cover.jpg as its cover and caption.txt as its caption, "
-            "any time after the long is out; best: 12:30 New York (21:00 Tehran in US winter), when the same file "
-            "goes to YouTube Shorts.\nNot made for kids; the AI-creator label stays off (cartoon characters).\n",
-            "utf-8")
-    except OSError as e:
-        return f"the owner's reel folder was not written ({e.__class__.__name__}: {str(e)[:120]})"
-    return str(dest)
-
-
 def copy_cuts(state: dict, row: dict) -> None:
     """A queued long's cuts/ (its session's, engine/cuts.py) into CUTS/<ref>/, once; the reel to the owner's folder.
     A long with no cuts/ (the days before the daily format, or a session that made none) is recorded as such once
@@ -803,6 +844,9 @@ def copy_cuts(state: dict, row: dict) -> None:
         if not c.get("ok"):
             problems.append(f"{name}: {'; '.join(c.get('problems') or ['not ok'])[:160]}")
             continue
+        if not c.get("vertical"):  # ⟨2026-12-05⟩ the owner: a cut is never the 16:9 film letterboxed on blur
+            problems.append(f"{name}: not a true vertical cut (cuts.json `vertical`: the kit's cuts.py of 12-05)")
+            continue
         mp4, jpg = dest / f"{name}.mp4", dest / f"{name}_cover.jpg"
         bad = ""
         for f_src, f_dst in ((src / str(c.get("file") or f"{name}.mp4"), mp4),
@@ -827,16 +871,47 @@ def copy_cuts(state: dict, row: dict) -> None:
                        "hook": str(c.get("hook") or "")[:80], "duration": c.get("duration"), "lufs": c.get("lufs"),
                        "status": "ready"})
     rec = {"status": "copied" if shorts else "failed", "day": row.get("day"), "long_title": long_title,
-           "shorts": shorts, "problems": problems, "at": now()}
-    reel = next((x for x in shorts if x["name"] == "reel"), None)
-    if reel:
-        c = next(x for x in meta["cuts"] if x.get("name") == "reel")
-        rec["owner_reel"] = reel_for_owner(ref, str(row.get("day") or ""), c, Path(reel["file"]), Path(reel["cover"]),
-                                           long_title)
+           "shorts": shorts, "problems": problems, "at": now(), "made": str(meta.get("made") or "")}
+    # ⟨2026-12-05⟩ no separate Instagram reel of the long any more (the owner: IG gets exactly the Shorts): each cut
+    # reaches REELS/ only once it is up as a Short (upload_cut -> ig_package)
     state["cuts"][ref] = rec
     log(f"{ref}: {len(shorts)} cut(s) copied ({', '.join(x['name'] for x in shorts)})"
-        + (f"; the reel for the owner: {rec.get('owner_reel')}" if reel else "")
         + (f"; NOT taken: {' | '.join(problems)}" if problems else ""))
+
+
+RECOPY_DAYS = 3
+
+
+def recopy_cuts(state: dict) -> None:
+    """⟨2026-12-05⟩ A long's cuts made again after it went out (the owner held Long 02's letterboxed cuts: «fix, then
+    build»), or made only after its upload: once its work folder's cuts.json is NEWER than the copy and all four cuts
+    are ok and true vertical, they are copied again (held shorts replaced) and planned like new ones. A long whose
+    cuts already went up (one done, check or exists) is never touched."""
+    for ref, rec in list((state.get("cuts") or {}).items()):
+        shorts = rec.get("shorts") or []
+        held = any(x.get("status") == "held" for x in shorts)
+        late = rec.get("status") == "none" and Y.parse(rec.get("at")) and Y.now() - Y.parse(rec["at"]) < timedelta(
+            days=RECOPY_DAYS)
+        if not (held or late) or any(x.get("status") in ("done", "check", "exists") for x in shorts):
+            continue
+        got = sudo(["cat", str(WORKSPACE / ref / "cuts" / "cuts.json")])
+        if got.returncode or not got.stdout:
+            continue
+        try:
+            meta = json.loads(got.stdout.decode())
+        except ValueError:
+            continue
+        cuts = [c for c in meta.get("cuts") or [] if c.get("name") in CUT_NAMES]
+        if str(meta.get("made") or "") <= str(rec.get("made") or rec.get("at") or "") or len(cuts) != len(CUT_NAMES) \
+                or not all(c.get("ok") and c.get("vertical") for c in cuts):
+            continue
+        old = state["cuts"].pop(ref)
+        try:
+            copy_cuts(state, {"ref": ref, "day": old.get("day")})
+        finally:
+            if ref not in state["cuts"]:
+                state["cuts"][ref] = old
+        log(f"{ref}: its cuts were made again ({meta.get('made')}): copied again, planned like new ones")
 
 
 def plan_cuts(rec: dict, long_up: dict) -> None:
@@ -910,6 +985,11 @@ def upload_cut(state: dict, ref: str, sh: dict, long_up: dict, titles: str, firs
             "kind": "short", "cut": sh["name"], "sha": sh["sha"], "title": sh["title"], "story": "", "vote": {},
             "cover": sh["cover"], "long_id": long_up.get("video_id"), "long_title": long_up.get("title") or ""}
         log(f"{ref}/{sh['name']}: uploaded Public {sh['url']} (the episode: {long_up.get('url')})")
+        # ⟨2026-12-05⟩ the owner's Instagram gets exactly this Short (the long's story is its PART 1)
+        sh["ig"] = ig_package(f"{ref}-{sh['name']}", path, Path(sh["cover"]),
+                              part_line(str(long_up.get("title") or ref)), cut_description(sh, long_up))
+        if sh["ig"].startswith("the "):
+            log(f"{ref}/{sh['name']}: {sh['ig']}")
         return
     if ans.get("error") == "expired":
         state["signed_out_at"] = now()
@@ -1168,6 +1248,11 @@ def one_pass(args) -> int:
                 copy_cuts(state, row)
             except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as e:
                 log(f"{row['ref']}: its cuts not copied yet: {str(e)[:160]}")
+    if not args.dry_run:
+        try:
+            recopy_cuts(state)
+        except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as e:
+            log(f"the cuts made again were not copied yet: {str(e)[:160]}")
     for row in rows:
         ref = row["ref"]
         is_long = row.get("key") == LONG_KEY
