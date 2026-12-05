@@ -9,6 +9,7 @@ Temporal is a file id and the provider's own token counts.
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import binascii
 import hashlib
@@ -33,7 +34,11 @@ RATE = re.compile(r"rate=(\d{4,6})")
 # kv/hq/voice/<provider>-more {secrets: [...]}. A refused key hands the call to the next one; a key
 # whose quota is spent is left until Google's day turns (midnight, Pacific) — the 11-18 morning ran
 # out at 03:20Z and every voice waited (one reel went out silent)
-NEXT_KEY_CODES = frozenset({"quota", "billing_off", "bad_key", "no_model_access"})
+NEXT_KEY_CODES = frozenset({"quota", "rate_limited", "billing_off", "bad_key", "no_model_access"})
+# ⟨2026-12-05⟩ Google's per-minute cap (10 a minute per project and model): that key and model rest a
+# minute, never the rest of the day; a call that finds every model resting waits for the minute to pass
+MINUTE_REST_S = 61.0
+MINUTE_WAITS = (31.0, 31.0)
 SPENT: dict[str, float] = {}  # a key's sha256 (never the key) -> when it may be asked again
 GOOGLE_DAY = ZoneInfo("America/Los_Angeles")
 # speech models tried in this order once the asked one is spent (all answered 200 on 12-05)
@@ -145,7 +150,22 @@ def _rate_of(mime: str) -> int:
 
 
 async def run(hub: Any, op: str, args: dict[str, Any]) -> dict[str, Any]:
-    """One provider call: {outcome, code, data} (the egress answer, speech already stored)."""
+    """One provider call: {outcome, code, data} (the egress answer, speech already stored); a call
+    refused only by Google's per-minute cap waits for its minute (MINUTE_WAITS) and is asked again."""
+    out = await _run_once(hub, op, args)
+    for wait in MINUTE_WAITS:
+        if out.get("code") != "rate_limited":
+            break
+        log.info(
+            "every key at its per-minute cap; asked again after a pause", extra={"wait_s": wait}
+        )
+        await asyncio.sleep(wait)
+        out = await _run_once(hub, op, args)
+    return out
+
+
+async def _run_once(hub: Any, op: str, args: dict[str, Any]) -> dict[str, Any]:
+    """One pass over the models and keys."""
     cat = catalog.load()
     provider = str(args.get("provider") or "")
     if provider != "google" or provider not in cat.providers:
@@ -188,10 +208,12 @@ async def run(hub: Any, op: str, args: dict[str, Any]) -> dict[str, Any]:
                 break
             if code == "quota":
                 SPENT[_mark(key, model)] = next_turn(now)
+            elif code == "rate_limited":
+                SPENT[_mark(key, model)] = time.time() + MINUTE_REST_S
             if code not in NEXT_KEY_CODES:
                 break
             if n == len(live):
-                moved = code == "quota" and not last_model
+                moved = code in ("quota", "rate_limited") and not last_model
                 break
             log.info("voice key refused; the next key is asked", extra={"code": code, "key_n": n})
         if out.get("outcome") == "ok" or not moved:

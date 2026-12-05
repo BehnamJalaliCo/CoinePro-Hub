@@ -132,6 +132,17 @@ def _error_parts(parsed: Any) -> tuple[str, str, str]:
     return status, message, reason
 
 
+def _per_minute(parsed: Any) -> bool:
+    """Google's 429 names its quota (`quotaId`): a per-minute one passes within a minute."""
+    err = parsed.get("error") if isinstance(parsed, dict) else None
+    for d in (err.get("details") or []) if isinstance(err, dict) else []:
+        for v in (d.get("violations") or []) if isinstance(d, dict) else []:
+            q = str(v.get("quotaId") or "") if isinstance(v, dict) else ""
+            if "perminute" in q.lower():
+                return True
+    return False
+
+
 def classify(http_status: int, parsed: Any) -> str:
     """Google's refusal as one of the stable codes."""
     status, message, reason = _error_parts(parsed)
@@ -144,6 +155,10 @@ def classify(http_status: int, parsed: Any) -> str:
     if http_status == 401 or status == "unauthenticated":
         return "bad_key"
     if http_status == 429 or status == "resource_exhausted":
+        # ⟨2026-12-05⟩ a PER-MINUTE cap (10 requests a minute per project and model) is not the day's
+        # quota: read as «quota» it parked the model on every key until midnight Pacific (day had room)
+        if _per_minute(parsed):
+            return "rate_limited"
         # a free-tier key has no quota at all for the speech models: `limit: 0`
         if "limit: 0" in message or "free tier" in message or "free_tier" in message:
             return "billing_off"

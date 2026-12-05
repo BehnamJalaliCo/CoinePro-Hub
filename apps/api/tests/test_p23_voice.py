@@ -1507,3 +1507,56 @@ async def test_a_spent_speech_model_hands_the_call_to_the_next_model(
     got = await remote.run(hub, "models_get", {"provider": "google", "model": FLASH})
     assert got["code"] == "quota"
     assert q.models == [FLASH]  # never for anything but speech
+
+
+async def test_a_per_minute_cap_rests_the_model_a_minute_not_a_day(
+    hub: Hub, voice: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """⟨2026-12-05⟩ Google's per-minute cap (`rate_limited`) moved the call on to the next model like a
+    spent day did, but the model rests one minute only; a call refused on every model waits for the
+    minute and is asked again."""
+    voice.bao.data[PATH] = KEY
+    monkeypatch.setattr(remote, "SPENT", {})
+    monkeypatch.setattr(remote, "TURN", [0])
+    monkeypatch.setattr(remote, "FALLBACK_ON", True)
+    monkeypatch.setattr(remote, "MINUTE_WAITS", (0.0,))
+    first = remote.SPEECH_FALLBACK[0]
+    clock = [1_000_000.0]
+    monkeypatch.setattr(remote.time, "time", lambda: clock[0])
+
+    class PerMinute:
+        def __init__(self) -> None:
+            self.models: list[str] = []
+            self.busy = {FLASH}
+
+        async def call(self, hub: Any, body: dict[str, Any]) -> dict[str, Any]:
+            self.models.append(body["model"])
+            if body["model"] in self.busy:
+                return {"outcome": "error", "code": "rate_limited", "data": None}
+            return await voice.egress.call(hub, {**body, "model": FLASH})
+
+    q = PerMinute()
+    remote.OVERRIDE = q  # type: ignore[assignment]
+    args = {"provider": "google", "model": FLASH, "voice": "Kore", "text": "سلام"}
+    assert (await remote.run(hub, "speak", args))["outcome"] == "ok"
+    assert q.models == [FLASH, first]
+    clock[0] += remote.MINUTE_REST_S + 1  # a minute later the asked model is asked again
+    q.models.clear()
+    q.busy = set()
+    assert (await remote.run(hub, "speak", args))["outcome"] == "ok"
+    assert q.models == [FLASH]
+    # every model at its cap: one pause, then asked again
+    q.models.clear()
+    q.busy = {FLASH, *remote.SPEECH_FALLBACK}
+    calls = {"n": 0}
+    real = q.call
+
+    async def frees_after_a_pass(hub: Any, body: dict[str, Any]) -> dict[str, Any]:
+        calls["n"] += 1
+        if calls["n"] > 1 + len(remote.SPEECH_FALLBACK):
+            q.busy = set()
+            clock[0] += remote.MINUTE_REST_S + 1
+        return await real(hub, body)
+
+    q.call = frees_after_a_pass  # type: ignore[method-assign]
+    assert (await remote.run(hub, "speak", args))["outcome"] == "ok"

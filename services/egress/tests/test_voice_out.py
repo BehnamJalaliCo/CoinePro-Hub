@@ -65,7 +65,11 @@ class Fakes:
             ),
             "gemini-quota": google_error(429, "RESOURCE_EXHAUSTED", "You exceeded your quota"),
             # ⟨2026-12-01⟩ a billed key's daily cap names «billing details» but is a quota
-            "gemini-daycap": google_error(429, "RESOURCE_EXHAUSTED", "You exceeded your current quota, please check your plan and billing details."),
+            "gemini-daycap": google_error(
+                429,
+                "RESOURCE_EXHAUSTED",
+                "You exceeded your current quota, please check your plan and billing details.",
+            ),
             "gemini-malformed": google_error(400, "INVALID_ARGUMENT", "bad voice config"),
             "gemini-boom": httpx.Response(503, text="<html>down</html>"),
             "gemini-noaudio": httpx.Response(200, json={"candidates": [{"finishReason": "OTHER"}]}),
@@ -286,3 +290,25 @@ def test_classify_reads_google_without_passing_its_text_on() -> None:
     assert V.classify(429, {"error": {"status": "RESOURCE_EXHAUSTED", "message": "free tier"}}) == (
         "billing_off"
     )
+
+
+def test_a_per_minute_429_is_rate_limited_not_the_days_quota() -> None:
+    """⟨2026-12-05⟩ Google names its quota: a per-minute cap passes in a minute; a day cap is `quota`."""
+
+    def body(qid: str) -> dict[str, Any]:
+        return {
+            "error": {
+                "code": 429,
+                "status": "RESOURCE_EXHAUSTED",
+                "message": "You exceeded your current quota, please check your plan and billing details.",
+                "details": [
+                    {
+                        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+                        "violations": [{"quotaId": qid, "quotaValue": "10"}],
+                    }
+                ],
+            }
+        }
+
+    assert V.classify(429, body("GenerateRequestsPerMinutePerProjectPerModel")) == "rate_limited"
+    assert V.classify(429, body("GenerateRequestsPerDayPerProjectPerModel")) == "quota"
