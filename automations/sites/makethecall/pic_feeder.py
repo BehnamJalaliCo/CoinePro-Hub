@@ -63,6 +63,7 @@ CR = re.compile(r"^CR-\d{4,}$")
 
 PRECHECK = f"""SELECT
   (SELECT coalesce('{OFF_KEY}' = ANY(flows_off), false) FROM owner.settings WHERE id = 1) AS off,
+  (SELECT coalesce(web_error_until > now(), false) FROM substitutes.players WHERE player = 'gpt') AS held,
   (SELECT count(*) FROM substitutes.calls WHERE player = 'gpt' AND seat = 'creative'
      AND state IN ('queued', 'running')) AS waiting,
   (SELECT coalesce(json_agg(json_build_object('ref', ref, 'day', day) ORDER BY day, created_at), '[]'::json) FROM (
@@ -232,7 +233,7 @@ def record(cwd: Path, shot: str, cr: str) -> bool:
 
 def one_pass(dry: bool, only: str | None) -> int:
     pre = precheck()
-    if pre.get("off"):
+    if pre.get("off") or (pre.get("held") and not dry):  # (ChatGPT's web hold: the hub says why at its end)
         return 0
     if int(pre.get("waiting") or 0) >= LOW and not dry:
         return 0
