@@ -63,8 +63,15 @@
 # composer, so `div[contenteditable=true]`'s first match was never fillable (a probe typed into
 # `div[contenteditable=true]:visible` at once). The set task finds the composer by `:visible`, and the hub's
 # note asks for ONE picture per answer (slide 1 now, each next slide when asked), so no gallery forms.
+# 2026-12-05.1: on 12-04 ~23:00Z the account reached ChatGPT's OWN daily image limit. ChatGPT drew nothing and
+# said so in its answer, in its own words each time («The image generator reached its usage limit. … The limit
+# resets on December 5 at 14:07 UTC.», «… the image generation limit was reached … resets in about 46 minutes.»):
+# the picture waits timed out (7:wait), the hub held ChatGPT a generic 6 h and the calls queued before it failed
+# one by one until the real reset (14:08Z). The newest answer (and a notice) is now read for a usage limit
+# (`quota`, matched by hq_egress.quota): the picture waits end at once on it, and the job answers `quota`
+# with the reset time the page said; the hub holds ChatGPT until then and the call waits in its queue.
 key: chatgpt-web
-version: "2026-11-27.2"
+version: "2026-12-05.1"
 site: chatgpt.com
 # A temporary chat: nothing of the job stays in the account's history.
 start_url: "https://chatgpt.com/?temporary-chat=true"
@@ -95,6 +102,12 @@ expired:
   selectors:
     - "[data-testid=login-button]"
     - "button:has-text('Log in')"
+# 2026-12-05.1: where ChatGPT says its own usage limit is reached (its newest answer; an error notice)
+quota:
+  selectors:
+    - "[data-message-author-role=assistant]"
+    - "div.markdown"
+    - "[role=alert]"
 tasks:
   text:
     timeout_s: 240
@@ -137,6 +150,7 @@ tasks:
           img[alt^='تصویر تولیدشده'], img[alt^='Generated image'],
           img[src*='/backend-api/estuary/content'], img[src*='oaiusercontent.com']
         timeout_s: 30
+        quota: true
       - do: wait
         selector: >-
           [data-testid=copy-turn-action-button], [data-testid=good-response-turn-action-button],
@@ -169,6 +183,7 @@ tasks:
           img[alt^='تصویر تولیدشده'], img[alt^='Generated image'],
           img[src*='/backend-api/estuary/content'], img[src*='oaiusercontent.com']
         timeout_s: 230
+        quota: true
       - {do: wait_gone, selector: "[data-testid=stop-button], button[aria-label*='توقف'], button[aria-label*='Stop']", timeout_s: 40, optional: true}
       - do: wait
         selector: >-
@@ -198,7 +213,7 @@ tasks:
       - {do: wait, selector: "[data-testid=stop-button], button[aria-label*='توقف'], button[aria-label*='Stop']", timeout_s: 20, optional: true}
       # 2026-11-27.1: the thinking phase shows no stop button: the first drawn picture itself is waited for
       # (by its alt only: an attached reference picture is on the same file addresses)
-      - {do: wait, selector: "img[alt^='تصویر تولیدشده'], img[alt^='Generated image']", timeout_s: 600}
+      - {do: wait, selector: "img[alt^='تصویر تولیدشده'], img[alt^='Generated image']", timeout_s: 600, quota: true}
       - {do: wait_gone, selector: "[data-testid=stop-button], button[aria-label*='توقف'], button[aria-label*='Stop']", timeout_s: 600}
       - do: wait
         selector: >-

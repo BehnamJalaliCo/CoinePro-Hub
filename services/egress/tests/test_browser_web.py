@@ -104,6 +104,24 @@ box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) {
 document.querySelector('[data-testid=send-button]').onclick = send;
 </script></body></html>""".encode()
 LOGIN = b"<html><body><button data-testid='login-button'>Log in</button></body></html>"
+# ⟨2026-12-05⟩ ChatGPT's answer when its own daily image limit is reached (the words of a 12-05 screenshot);
+# the asker's message sits in the thread too, as the user's (never read for a limit)
+LIMIT_SAID = (
+    "I could not generate the illustration. The image generation limit has been reached and resets in "
+    "about 26 minutes."
+)
+LIMIT_CHAT = b"""<html><body><main><div id='thread'></div>
+<textarea id='prompt'></textarea><button id='send'>Send</button></main>
+<script>
+document.getElementById('send').onclick = () => {
+  const q = document.getElementById('prompt').value;
+  const thread = document.getElementById('thread');
+  thread.innerHTML = "<div data-message-author-role='user'><div class='markdown'>" + q + "</div></div>";
+  setTimeout(() => {
+    thread.innerHTML += "<div data-message-author-role='assistant'><div class='markdown'><p>ANSWER</p></div></div>";
+  }, 300);
+};
+</script></body></html>"""
 # ⟨2026-11-18⟩ Search Console's export: a menu item whose click navigates to a file the site sends
 # as an attachment (Chromium's download path ends the profile browser there; `capture` takes it)
 EXPORT = b"""<html><body><div role='menuitem' aria-label='Download CSV' id='csv'
@@ -177,6 +195,12 @@ class Site:
             body = LOGIN
         elif path == "/broken":
             body = BROKEN
+        elif path == "/limit":
+            body = LIMIT_CHAT.replace(b"ANSWER", LIMIT_SAID.encode())
+        elif path == "/no-limit":
+            body = LIMIT_CHAT.replace(
+                b"ANSWER", b"Here is a short description of the scene instead."
+            )
         elif path == "/revoked":
             body = REVOKED
         elif path == "/report":
@@ -384,6 +408,63 @@ async def test_a_broken_page_names_its_failing_step(world: Any) -> None:
     site, d, buckets, server, _ = world
     got = await d.job(_job(site, buckets, server, "/broken"))
     assert (got["ok"], got["error"], got["step"]) == (False, "recipe_failed", "1:wait"), got
+
+
+def _limit_steps(quota: bool) -> list[dict[str, Any]]:
+    wait = {"do": "wait", "selector": "img.gen", "timeout_s": 20}
+    return [
+        {"do": "goto", "url": "{start_url}"},
+        {"do": "wait", "selector": "#prompt", "timeout_s": 10},
+        {"do": "fill", "selector": "#prompt", "text": "{prompt}"},
+        {"do": "click", "selector": "#send"},
+        {**wait, "quota": True} if quota else {**wait, "timeout_s": 3},
+        {"do": "download_image", "selector": "img.gen", "attr": "src"},
+    ]
+
+
+QUOTA_RULE = {"selectors": ["[data-message-author-role=assistant]", "div.markdown", "[role=alert]"]}
+
+
+async def test_chatgpts_usage_limit_ends_the_picture_wait_as_quota(world: Any) -> None:
+    """⟨2026-12-05⟩ ChatGPT's own daily image limit (12-04): its answer says so; the picture wait ends
+    at once as `quota` with the reset time it said, not after its whole time as `recipe_failed`."""
+    import time
+    from datetime import UTC, datetime, timedelta
+
+    site, d, buckets, server, _ = world
+    j = _job(site, buckets, server, "/limit", steps=_limit_steps(quota=True))
+    j.recipe["quota"] = QUOTA_RULE
+    t0, before = time.monotonic(), datetime.now(UTC)
+    got = await d.job(j)
+    assert (got["ok"], got["error"], got["step"]) == (False, "quota", "4:wait"), got
+    assert time.monotonic() - t0 < 15  # never the wait's whole 20 s
+    assert "limit has been reached" in got["detail"]
+    at = datetime.fromisoformat(got["retry_at"])
+    assert before + timedelta(minutes=25) <= at <= datetime.now(UTC) + timedelta(minutes=27)
+    assert "screenshot" not in got  # not a broken recipe
+
+
+async def test_a_failed_step_reads_the_page_for_a_usage_limit(world: Any) -> None:
+    """A step that fails without watching (no `quota: true`) still answers `quota` when the page says it."""
+    site, d, buckets, server, _ = world
+    j = _job(site, buckets, server, "/limit", steps=_limit_steps(quota=False))
+    j.recipe["quota"] = QUOTA_RULE
+    got = await d.job(j)
+    assert (got["ok"], got["error"], got["step"]) == (False, "quota", "4:wait"), got
+
+
+async def test_the_askers_own_words_are_never_read_as_a_usage_limit(world: Any) -> None:
+    """The prompt names a limit (in the user's message); the answer does not: a plain recipe failure."""
+    site, d, buckets, server, _ = world
+    j = _job(site, buckets, server, "/no-limit", steps=_limit_steps(quota=True))
+    j.recipe["quota"] = QUOTA_RULE
+    j.prompt = "The image generation limit was reached and resets in about 3 hours, draw anyway"
+    got = await d.job(j)
+    assert (got["ok"], got["error"], got["step"]) == (False, "recipe_failed", "4:wait"), got
+    # and without the recipe's `quota` places nothing is read at all
+    j2 = _job(site, buckets, server, "/limit", steps=_limit_steps(quota=False))
+    got = await d.job(j2)
+    assert (got["ok"], got["error"]) == (False, "recipe_failed"), got
 
 
 async def test_a_foreign_host_is_refused(world: Any) -> None:

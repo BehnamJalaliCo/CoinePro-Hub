@@ -738,11 +738,41 @@ SET_ERROR_HOLD = timedelta(minutes=20)
 # ⟨2026-11-11⟩ the hub's browser was not available (egress `off`): the player's web seats are
 # refused (`browser_unavailable`) for this long, not queued to fail one by one
 BROWSER_HOLD = timedelta(minutes=10)
+# ⟨2026-12-05⟩ the site's OWN usage limit (egress `quota`: ChatGPT's daily image limit of 12-04, which the
+# recipe took for a broken page): the player is held (`limited`) until the end the page said, a little after
+# it (its words are approximate: «in about 7 hours»), never less than QUOTA_MIN; QUOTA_HOLD when it said no
+# time (or one past or further than QUOTA_MAX). Its call is not failed: it waits in its queue, with every
+# other web call of the player, until the hold ends (web_jobs takes none of them before).
+QUOTA_HOLD = timedelta(hours=6)
+QUOTA_GRACE = timedelta(minutes=3)
+QUOTA_MIN = timedelta(minutes=5)
+QUOTA_MAX = timedelta(hours=48)
 MODEL_REFUSED = re.compile(
     r"(model\W[^\n]{0,120}?(not supported|unsupported|not available|does not exist|not found|"
     r"no access|not allowed))|(unsupported[_ ]model)|(model[_ ]not[_ ]found)",
     re.I,
 )
+
+
+def quota_until(retry_at: Any, now: datetime) -> datetime:
+    """⟨2026-12-05⟩ Until when a usage limit holds its player: egress's `retry_at` (an ISO time with its
+    zone) + QUOTA_GRACE, at least QUOTA_MIN away; QUOTA_HOLD when there is none, or it is past or more
+    than QUOTA_MAX away."""
+    at: datetime | None = None
+    if isinstance(retry_at, str) and len(retry_at) <= 40:
+        try:
+            at = datetime.fromisoformat(retry_at)
+        except ValueError:
+            at = None
+    if at is None or at.tzinfo is None or at <= now or at - now > QUOTA_MAX:
+        return now + QUOTA_HOLD
+    return max(at + QUOTA_GRACE, now + QUOTA_MIN)
+
+
+def quota_held(p: dict[str, Any], now: datetime | None = None) -> bool:
+    """⟨2026-12-05⟩ The player's web path is held by a usage limit of its own (`limited`, the site's or
+    its CLI's): its queued web calls wait for the hold's end, none is taken before."""
+    return web_error(p, now) and str(p.get("web_last_failure") or "") == "limited"
 
 
 def web_error(p: dict[str, Any], now: datetime | None = None) -> bool:
@@ -2835,6 +2865,10 @@ async def web_jobs(hub: Any, egress: Any, now: datetime | None = None) -> dict[s
                 continue
             if p["web_last_job_at"] and now - p["web_last_job_at"] < WEB_PACE:
                 continue
+            if quota_held(p, now):
+                # ⟨2026-12-05⟩ its usage limit: its calls wait in the queue (their clock starts at the
+                # hold's end: apply_web), none is sent to fail against the limit
+                continue
             c = await tx.first(
                 """SELECT * FROM substitutes.calls WHERE id = :id AND state = 'queued'
                    FOR UPDATE SKIP LOCKED""",
@@ -3100,6 +3134,9 @@ async def apply_web(hub: Any, c: dict[str, Any], account: str, answer: dict[str,
                     tx, holding.code, "creative.updated", creative["ref"], {"state": "review"}
                 )
             return
+        if error == "quota":
+            await _quota_wait(tx, hub, c, p, answer)
+            return
         await tx.exec(
             "UPDATE substitutes.players SET web_last_failure = :f, updated_at = now() WHERE id = :id",
             f=(f"{error}: {answer.get('step') or ''}".strip(": "))[:300],
@@ -3158,7 +3195,10 @@ async def apply_web(hub: Any, c: dict[str, Any], account: str, answer: dict[str,
         # ⟨2026-12-03⟩ the site ANSWERED but sent no picture (Gemini's «I encountered an error … try again»
         # on covers with the owner's photos): that call's own refusal, not a broken recipe; no 6 h hold
         # of the whole player (12-03: two refused covers held every Gemini picture for 12 h)
-        no_picture = str(answer.get("step") or "").split(":")[-1] in ("download_image", "download_images")
+        no_picture = str(answer.get("step") or "").split(":")[-1] in (
+            "download_image",
+            "download_images",
+        )
         if error == "recipe_failed" and not no_picture:
             # out of the next councils until the recipe is looked at (§28.4)
             await tx.exec(
@@ -3191,6 +3231,59 @@ async def apply_web(hub: Any, c: dict[str, Any], account: str, answer: dict[str,
         if error == "recipe_failed":
             await recipe_fallback(tx, hub, c, account, answer, shot)
         await _applied(tx, hub, failed)
+
+
+async def _quota_wait(
+    tx: Tx, hub: Any, c: dict[str, Any], p: dict[str, Any], answer: dict[str, Any]
+) -> None:
+    """⟨2026-12-05⟩ The site said its OWN usage limit is reached (egress `quota`; ChatGPT's daily image
+    limit of 12-04, whose calls failed one by one as `recipe_failed: 7:wait` until the reset): the player
+    is held `limited` until the end it said (quota_until), and the call goes back to its queue, not failed
+    and not retried (its attempt stays): it runs after the hold, as do the player's other queued web calls.
+    Their queue clock (queued_at) starts at the hold's end, so the reaper does not end them `not_claimed`
+    while they wait. New calls meanwhile are `limited` (_skip_reason), as for any held player."""
+    now = datetime.now(UTC)
+    until = quota_until(answer.get("retry_at"), now)
+    said = scrub(str(answer.get("detail") or "the site's usage limit"))
+    await tx.exec(
+        """UPDATE substitutes.players SET web_error_until = :u, web_last_failure = 'limited',
+               updated_at = now() WHERE id = :id""",
+        u=until,
+        id=p["id"],
+    )
+    reason = f"quota: the site's usage limit, waits until {until.strftime('%Y-%m-%d %H:%M')}Z"
+    await tx.exec(
+        """UPDATE substitutes.calls SET state = 'queued', claimed_at = NULL, queued_at = :u,
+               state_reason = :r WHERE id = :id""",
+        u=until,
+        r=reason[:300],
+        id=c["id"],
+    )
+    await tx.exec(
+        """UPDATE substitutes.calls SET queued_at = :u
+           WHERE player = :p AND via = 'web' AND state = 'queued' AND id <> :id
+             AND COALESCE(queued_at, created_at) < :u""",
+        u=until,
+        p=c["player"],
+        id=c["id"],
+    )
+    log.warning(
+        "a substitute player's own usage limit: its calls wait",
+        extra={"call": str(c["id"]), "player": c["player"], "until": until.isoformat(),
+               "said": said[:200]},
+    )  # fmt: skip
+    if c["purpose_kind"] == "council":
+        from hq_api.domain import players
+
+        await players.on_call(tx, hub, {**c, "state": "queued"})
+    holding = await hub.companies.holding()
+    await events.emit(
+        tx,
+        holding.code,
+        "substitute.updated",
+        c["player"],
+        {"seat": c["seat"], "call": str(c["id"]), "state": "queued", "reason": "limited"},
+    )
 
 
 async def web_expired(tx: Tx, hub: Any, p: dict[str, Any]) -> None:

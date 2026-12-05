@@ -220,6 +220,9 @@ class RStep(BaseModel):
     # ⟨2026-11-17⟩ `fill` only: typed key by key, as a person types (YouTube's tag box makes a tag
     # of each comma it sees typed)
     typed: bool = False
+    # ⟨2026-12-05⟩ `wait` only: while it waits, the recipe's `quota` places are looked at; a usage
+    # limit the page says ends the job at once as `quota` (browser_web._wait_watching)
+    quota: bool = False
 
     @model_validator(mode="after")
     def _needs(self) -> RStep:
@@ -238,6 +241,8 @@ class RStep(BaseModel):
             raise ValueError("note is for read and wait_sent only")
         if self.typed and self.do != "fill":
             raise ValueError("typed is for fill only")
+        if self.quota and self.do != "wait":
+            raise ValueError("quota is for wait only")
         if self.do == "click_unless" and not self.unless:
             raise ValueError("click_unless needs `unless`")
         if self.do == "press" and not self.key:
@@ -282,6 +287,24 @@ class Expired(BaseModel):
     selectors: list[str] = Field(default_factory=list, max_length=20)
 
 
+class Quota(BaseModel):
+    """⟨2026-12-05⟩ Where the page says the site's OWN usage limit is reached (ChatGPT's daily
+    image limit: its answer says so, in its own words): the places whose text is read (the newest
+    answer, a notice), matched by hq_egress.quota. A step that fails, or a `wait` with
+    `quota: true`, reads them; a limit found there ends the job as `quota` (with when it ends,
+    when the page says), never `recipe_failed`."""
+
+    model_config = ConfigDict(extra="forbid")
+    selectors: list[str] = Field(min_length=1, max_length=10)
+
+    @field_validator("selectors")
+    @classmethod
+    def _sized(cls, v: list[str]) -> list[str]:
+        if any(not s or len(s) > 500 for s in v):
+            raise ValueError("a quota selector is 1-500 characters")
+        return v
+
+
 class Recipe(BaseModel):
     model_config = ConfigDict(extra="forbid")
     key: Account
@@ -291,6 +314,7 @@ class Recipe(BaseModel):
     hosts: list[str] = Field(min_length=1, max_length=30)
     login_hosts: list[str] = Field(default_factory=list, max_length=30)
     expired: Expired
+    quota: Quota | None = None
     # Site features always used (DeepSeek: deep thinking and web search, the
     # owner's decision 2026-10-22); documentation only, the steps do it.
     features: list[str] = Field(default_factory=list, max_length=10)
@@ -316,6 +340,10 @@ class Recipe(BaseModel):
             if t.timeout_s > TASK_CAP_S[name]:
                 raise ValueError(f"{name} waits at most {TASK_CAP_S[name]} s")
             for st in t.steps:
+                if st.quota and self.quota is None:
+                    raise ValueError(
+                        f"{name}: a step watches for a usage limit the recipe does not name"
+                    )
                 if st.do not in ("wait_sent", "capture"):
                     continue
                 host = re.sub(r"^https://([^/:?#]+).*$", r"\1", str(st.url)).lower()
@@ -337,6 +365,7 @@ class Recipe(BaseModel):
             "start_url": self.start_url,
             "hosts": sorted(self.hosts),
             "expired": self.expired.model_dump(),
+            **({"quota": self.quota.model_dump()} if self.quota is not None else {}),
             "task": task,
             "timeout_s": self.tasks[task].timeout_s,  # type: ignore[index]
             "steps": [s.model_dump(exclude_none=True) for s in self.tasks[task].steps],  # type: ignore[index]

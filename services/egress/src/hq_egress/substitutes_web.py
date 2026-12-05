@@ -30,6 +30,7 @@ import logging
 import re
 import time
 import zipfile
+from datetime import UTC, datetime
 from typing import Annotated, Any, Literal
 from urllib.parse import urlsplit
 
@@ -49,7 +50,10 @@ log = logging.getLogger("hq_egress.substitutes_web")
 router = APIRouter()
 # `unsupported`: the job carries files and the recipe's task has no step that attaches them
 # (never sent without them: a video "of the attached image" made from the text alone is wrong)
-ERRORS = ("expired", "recipe_failed", "timeout", "busy", "off", "unsupported")
+# ⟨2026-12-05⟩ `quota`: the page said the site's OWN usage limit is reached (ChatGPT's daily image
+# limit): `retry_at` (ISO, UTC) is when it said the limit ends, or null; the hub holds the player
+# until then
+ERRORS = ("expired", "recipe_failed", "timeout", "busy", "off", "unsupported", "quota")
 DETAIL_CHARS = 300
 SCREENSHOT_BYTES = 2 * 1024 * 1024
 MIME_OK = (
@@ -158,6 +162,20 @@ def extras(got: dict[str, Any], *, partial: bool = False) -> dict[str, Any]:
     if partial and isinstance(text, str) and text:
         out["partial"] = scrub(text)[:PARTIAL_CHARS]
     return out
+
+
+def retry_at(value: Any) -> str | None:
+    """⟨2026-12-05⟩ A `quota` answer's end of the limit as the profile browser gave it: an ISO time
+    with its zone (normalised to UTC), else none."""
+    if not isinstance(value, str) or len(value) > 40:
+        return None
+    try:
+        at = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    if at.tzinfo is None:
+        return None
+    return at.astimezone(UTC).isoformat()
 
 
 def screenshot_of(got: dict[str, Any]) -> dict[str, str] | None:
@@ -280,13 +298,16 @@ def _job_answer(got: Any, version: str, max_bytes: int, *, task: str = "") -> JS
         err = str(got.get("error") or "recipe_failed")
         err = err if err in ERRORS else "recipe_failed"
         step = got.get("step")
+        extra = extras(got, partial=True)
+        if err == "quota":
+            extra["retry_at"] = retry_at(got.get("retry_at"))
         return failed(
             err,
             str(got.get("detail") or err),
             step=str(step)[:60] if step is not None else None,
             version=version,
             screenshot=screenshot_of(got) if err == "recipe_failed" else None,
-            extra=extras(got, partial=True),
+            extra=extra,
         )
     text = got.get("text_md")
     file = got.get("file") if isinstance(got.get("file"), dict) else None

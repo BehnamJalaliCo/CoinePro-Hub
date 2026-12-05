@@ -656,7 +656,8 @@ async def test_an_answer_the_recipe_made_ends_a_failures_hold_but_not_a_limits(
 ) -> None:
     """⟨2026-11-24⟩ two slow images held ChatGPT for 6 hours while the calls queued before the hold
     all came back made, and no cover could be asked for. An answer the recipe made ends a
-    failure's hold; a limit's hold stays."""
+    failure's hold; a limit's hold stays (⟨2026-12-05⟩ and under a limit's hold no queued call is
+    taken at all: it waits for the hold's end, test_gpt_image_limit)."""
     co = (await new_company())["code"]
     ok = {"ok": True, "file": {"name": "image.png", "mime": "image/png", "b64": png()},
           "recipe_version": "2"}  # fmt: skip
@@ -674,8 +675,11 @@ async def test_an_answer_the_recipe_made_ends_a_failures_hold_but_not_a_limits(
                        web_last_failure = $1, web_last_job_at = NULL WHERE player = 'gpt'""",
                 failure,
             )
-            out = await S.web_jobs(hub, FakeEgress(ok))
-            assert out["ran"] == 1, out
+            fake = FakeEgress(ok)
+            out = await S.web_jobs(hub, fake)
+            # ⟨2026-12-05⟩ a limit's hold: its queued call waits (never sent against the limit)
+            assert out["ran"] == (0 if failure == "limited" else 1), out
+            assert bool(fake.calls) is (failure != "limited")
             held = await su.fetchval(
                 "SELECT web_error_until IS NOT NULL FROM substitutes.players WHERE player = 'gpt'"
             )

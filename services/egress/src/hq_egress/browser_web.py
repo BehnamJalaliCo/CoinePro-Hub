@@ -51,6 +51,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from hq_common import heartbeat, logs
 from hq_egress import browser as B
+from hq_egress import quota as Q
 from hq_egress.hosts import covered
 
 log = logging.getLogger("hq_egress.browser_web")
@@ -218,6 +219,47 @@ class StepFailed(Exception):
 
 def fail(error: str, detail: str, step: str | None = None) -> dict[str, Any]:
     return {"ok": False, "error": error, "detail": detail[:300], "step": step}
+
+
+class QuotaHit(Exception):
+    """⟨2026-12-05⟩ The page says the site's own usage limit is reached (hq_egress.quota)."""
+
+    def __init__(self, said: str) -> None:
+        super().__init__(said)
+        self.said = said
+
+
+# ⟨2026-12-05⟩ a `wait` with `quota: true` looks at the recipe's `quota` places this often while it
+# waits
+QUOTA_POLL_MS = 3000.0
+# the last texts of each `quota` place (the newest answer, a notice), never the user's own message
+QUOTA_JS = """(els) => els
+  .filter((e) => !e.closest('[data-message-author-role="user"]'))
+  .slice(-2)
+  .map((e) => (e.innerText || '').slice(0, 3000))"""
+
+
+async def quota_seen(page: Page, rule: dict[str, Any] | None) -> str | None:
+    """⟨2026-12-05⟩ The text in one of the recipe's `quota` places (its newest answer, a notice)
+    that says the site's own usage limit is reached (hq_egress.quota.hit), or None (also when a
+    read fails)."""
+    for sel in (rule or {}).get("selectors") or []:
+        try:
+            texts = await page.locator(str(sel)).evaluate_all(QUOTA_JS)
+        except (PwTimeout, Error):
+            continue
+        for t in reversed([str(x) for x in texts or []]):
+            if Q.hit(t):
+                return " ".join(t.split())[: Q.MAX_CHARS]
+    return None
+
+
+def quota_failed(said: str, tag: str) -> dict[str, Any]:
+    """The job's answer for a usage limit: `quota`, what the page said, when it ends (if said)."""
+    out = fail("quota", f"the site's usage limit: {said}", tag)
+    at = Q.reset_at(said)
+    out["retry_at"] = at.isoformat() if at is not None else None
+    return out
 
 
 # ⟨2026-11-21⟩ an account whose jobs run in another account's profile, under that profile's
@@ -751,12 +793,19 @@ async def run_recipe(
             if do == "goto" and j.reload and not reloaded:
                 reloaded = True  # ⟨1.10⟩ the retry: a fresh load of the page
                 await page.reload(wait_until="load", timeout=ms)
+        except QuotaHit as hit:  # ⟨2026-12-05⟩ the site's own usage limit, seen while a step waited
+            return said(quota_failed(hit.said, tag))
         except (PwTimeout, Error, StepFailed, ValueError) as exc:
             if await expired(page, rule):
                 return said(fail("expired", "the profile shows a login page: sign in again", tag))
             if st.get("optional"):
                 skipped.append(tag)
                 continue
+            # ⟨2026-12-05⟩ the page answered with the site's own usage limit (ChatGPT's daily image
+            # limit, 12-04): not a broken recipe; the hub holds the player until it ends
+            limit = await quota_seen(page, j.recipe.get("quota"))
+            if limit is not None:
+                return said(quota_failed(limit, tag))
             why = exc.detail if isinstance(exc, StepFailed) else _why(exc)
             if crashed or page.is_closed():
                 # ⟨2026-11-18⟩ a dead page has no screenshot: the failure says so plainly
@@ -782,6 +831,28 @@ async def run_recipe(
     if files:
         done["files"] = files
     return said(done)
+
+
+async def _wait_watching(page: Page, sel: str, state: Any, ms: float, rule: dict[str, Any]) -> None:
+    """⟨2026-12-05⟩ A `wait` that also looks, every QUOTA_POLL_MS, at the recipe's `quota` places: a
+    usage limit the page says ends it at once (QuotaHit), not after its whole time (a cover's 230 s,
+    a set's 10 minutes). Otherwise the same wait: done when the selector is there, a timeout at the
+    end."""
+    end = time.monotonic() + ms / 1000
+    while True:
+        left = (end - time.monotonic()) * 1000
+        try:
+            await page.locator(sel).first.wait_for(
+                state=state,
+                timeout=max(1.0, min(QUOTA_POLL_MS, left)),
+            )
+            return
+        except PwTimeout:
+            said = await quota_seen(page, rule)
+            if said is not None:
+                raise QuotaHit(said) from None
+            if end - time.monotonic() <= 0:
+                raise
 
 
 def _why(exc: BaseException) -> str:
@@ -825,7 +896,11 @@ async def _recipe_step(
             raise StepFailed(do, "not one of the site's own hosts")
         await page.goto(url, wait_until="domcontentloaded", timeout=ms)
     elif do == "wait":
-        await page.locator(sel).first.wait_for(state=st.get("state") or "visible", timeout=ms)
+        state = st.get("state") or "visible"
+        if st.get("quota") and j.recipe.get("quota"):
+            await _wait_watching(page, sel, state, ms, j.recipe["quota"])
+        else:
+            await page.locator(sel).first.wait_for(state=state, timeout=ms)
     elif do == "wait_gone":
         await page.locator(sel).first.wait_for(state="hidden", timeout=ms)
     elif do == "click":

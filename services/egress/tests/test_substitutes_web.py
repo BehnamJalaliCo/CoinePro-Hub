@@ -103,7 +103,12 @@ def test_the_reviewed_recipes_load_and_keep_to_their_own_hosts() -> None:
         last = steps[-1]
         assert last.do == "download_image" and "تصویر تولیدشده" in str(last.selector)
         assert "Generated image" in str(last.selector)
-        assert any(s.do == "wait_gone" and not s.optional for s in steps)
+        # (⟨2026-11-21⟩ a cover waits for the picture itself: GPT thinks first with no stop button,
+        # so its stop-button wait_gone is optional there)
+        assert any(
+            (s.do == "wait_gone" and not s.optional) or (task == "cover" and s.do == "wait")
+            for s in steps[3:]
+        )
     assert got["gemini-web"].tasks["video"].timeout_s <= 600
 
 
@@ -160,6 +165,7 @@ def test_a_job_gets_only_its_tasks_steps() -> None:
     assert job["hosts"] == ["chat.test"] and job["task"] == "text"
     assert job["steps"][0] == {
         "do": "goto", "url": "{start_url}", "optional": False, "links": False, "typed": False,
+        "quota": False,
     }  # fmt: skip
 
 
@@ -817,6 +823,56 @@ def test_a_recipe_failure_carries_one_screenshot_and_nothing_else_does() -> None
     }
     assert "screenshot" not in _json.loads(SW._job_answer(fake, "3", 1000).body)
     assert SW.WebIn(account="gemini-web", task="text", prompt="x", reload=True).reload is True
+
+
+def test_a_usage_limit_comes_back_as_quota_with_its_reset_time() -> None:
+    """⟨2026-12-05⟩ ChatGPT's own daily image limit: `quota` with `retry_at` (UTC ISO, or null when the
+    page named no time or something unreadable), never a screenshot (not a broken recipe)."""
+    import json as _json
+
+    from hq_egress import substitutes_web as SW
+
+    got = {"ok": False, "error": "quota", "detail": "the site's usage limit: resets in 46 minutes",
+           "step": "7:wait", "retry_at": "2026-12-05T17:37:00+03:30",
+           "screenshot": {"mime": "image/jpeg", "b64": "AAAA"}}  # fmt: skip
+    body = _json.loads(SW._job_answer(got, "2026-12-05.1", 1000).body)
+    assert (body["ok"], body["error"], body["step"]) == (False, "quota", "7:wait")
+    assert body["retry_at"] == "2026-12-05T14:07:00+00:00"
+    assert "screenshot" not in body
+    for bad in (None, "", "tomorrow", "2026-12-05T14:07:00", 5, "x" * 50):
+        body = _json.loads(SW._job_answer({**got, "retry_at": bad}, "1", 1000).body)
+        assert body["error"] == "quota" and body["retry_at"] is None
+    # a recipe failure carries no retry_at
+    assert "retry_at" not in _json.loads(
+        SW._job_answer({**got, "error": "recipe_failed"}, "1", 1000).body
+    )
+
+
+def test_chatgpts_picture_waits_watch_for_its_usage_limit() -> None:
+    """⟨2026-12-05⟩ the reviewed chatgpt-web recipe names where its usage limit is said, and every picture
+    task's wait for the first picture watches for it; its text task does not."""
+    r = RC.load(recipes_dir())["chatgpt-web"]
+    assert r.quota is not None and "[data-message-author-role=assistant]" in r.quota.selectors
+    for task in ("image", "cover", "slides"):
+        job = r.for_job(task)
+        assert job["quota"] == r.quota.model_dump()
+        watched = [s for s in job["steps"] if s.get("quota")]
+        assert len(watched) == 1 and watched[0]["do"] == "wait", task
+        assert "img[alt^='Generated image']" in watched[0]["selector"]
+    assert not any(s.get("quota") for s in r.for_job("text")["steps"])
+    with pytest.raises(ValidationError, match="quota is for wait only"):
+        RC.RStep.model_validate({"do": "click", "selector": "x", "quota": True})
+    steps = [{"do": "goto", "url": "{start_url}"}, {"do": "wait", "selector": "img", "quota": True}]
+    with pytest.raises(ValidationError, match="does not name"):
+        RC.Recipe.model_validate(_recipe(tasks={"image": {"timeout_s": 60, "steps": steps}}))
+    ok = RC.Recipe.model_validate(
+        _recipe(
+            quota={"selectors": ["div.markdown"]},
+            tasks={"image": {"timeout_s": 60, "steps": steps}},
+        )
+    )
+    assert ok.for_job("image")["quota"] == {"selectors": ["div.markdown"]}
+    assert "quota" not in RC.Recipe.model_validate(_recipe()).for_job("text")
 
 
 def test_every_gemini_label_selector_takes_both_languages() -> None:
