@@ -187,6 +187,11 @@ an «OK» without the checks done is a lie, the next role sends the work back). 
      `python3 -I KIT/tools/pics.py prompt NNN` prints (PROMPT_STYLE.txt with its PROPS sentence + each named
      character's look without props + the carried place + «SHOT: …»; never typed by hand; fix its warnings first; a
      STOP = the sheet gate). `pics.py sent NNN <CR-ref>` right after each call.
+   - **The picture feeder** (owner 2026-12-05: the seat never idles): while your turn WAITS for the workshop, the hub
+     asks your next `todo` shots itself, exactly as you would (`pics.py next`, `pics.py prompt NNN` with no warning
+     and no STOP, your holder, your work), and writes `pics.py sent NNN <CR-ref>` in YOUR ledger. Those are your
+     calls: their pictures come into in/ as yours do; look at each and mark it done or redo, as always. It never
+     asks a redo, never marks anything, and never while your turn runs (off: `pic_feeder` in flows_off).
    - When a picture comes back: save the creative's OWN file (1672×941) as `build/pics/NNN.png`, LOOK at it (faces
      and clothes as the sheets, hands not broken, no letters/numbers/logos, faces not at an edge nor in the bottom
      fifth, the place and the light of the story) and write its CONTINUITY row in NOTES.md (who, wardrobe, WHAT EACH

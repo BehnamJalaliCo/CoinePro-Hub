@@ -1,0 +1,16 @@
+[Unit]
+Description=Make The Call: the picture feeder: while a long's session waits for its workshop turn, its next picture calls are placed as the session would (domain/pic_feeder.py; off: pic_feeder in owner.settings.flows_off)
+Requires=docker.service
+After=docker.service
+
+[Service]
+# a SYSTEM unit run as Hub (user units never run here: Hub has no linger); the ledgers through sudo -u studio
+User=Hub
+Group=Hub
+Type=oneshot
+WorkingDirectory=/home/Hub/sites
+ExecStart=/usr/bin/python3 -I /home/Hub/CoinePro-Hub/automations/sites/makethecall/pic_feeder.py
+TimeoutStartSec=600
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

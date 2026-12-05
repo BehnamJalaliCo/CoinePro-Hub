@@ -1,0 +1,11 @@
+[Unit]
+Description=Make The Call: the picture feeder (a waiting long's next ChatGPT pictures, every 3 minutes)
+
+[Timer]
+OnBootSec=8min
+OnUnitActiveSec=3min
+AccuracySec=20s
+Unit=makethecall-pic-feeder.service
+
+[Install]
+WantedBy=timers.target
