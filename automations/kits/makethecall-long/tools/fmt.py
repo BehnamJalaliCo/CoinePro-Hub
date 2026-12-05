@@ -22,6 +22,8 @@ HOLD_4 = (3.5, 4.5)
 WPM = (150, 170)             # spoken words a minute (a thriller: tight gaps)
 CARDS_S = 45.0               # title + chapter cards, case files, decisions, vote, the 10 s end screen
 REDO_SHARE = 0.30            # redos and sheets on top of the shots (Long 01: 230 calls for 113 shots, 12-02)
+CUT_NAMES = ("reel", "promo1", "promo2", "promo3")  # the long's four vertical cuts (engine/cuts.py)
+CUTS_MAX_S = 90.0 + 3 * 50.0  # the reel's and the three promos' longest lengths (cuts.py LIMITS)
 LEGACY = {"minutes": (10.0, 13.0), "duration_s": (600.0, 800.0), "shots": (90, 115), "words": (1500, 1900),
           "per_long_day": 160, "batch": 20}
 
@@ -51,6 +53,8 @@ def numbers(minutes: float | None = None, cfg: dict | None = None, every: float 
         shots = (int(math.ceil(film / 5.25)), int(film // HOLD_S[0]))
     words = (int(round(story / 60 * WPM[0] * 0.92)), int(round(story / 60 * WPM[1] * 0.92)))
     calls = int(math.ceil(shots[1] * (1 + REDO_SHARE)))
+    beat = float(every) if every else sum(hold) / 2
+    vshots = int(math.ceil(CUTS_MAX_S / beat))
     # ⟨2026-12-04⟩ the voice calls: every shot carries ONE voice line (the engine times each picture by its line:
     # build_episode.py), one speech.make call a line, ~10 % remade. The Gemini voice keys made ~130-220 lines a
     # Pacific day for ALL pages (12-03/04, then «quota»): a 27-minute long's ~450 calls take 2-3 days of them.
@@ -76,6 +80,12 @@ def numbers(minutes: float | None = None, cfg: dict | None = None, every: float 
         "loops": (max(2, int(m // 3)), max(3, int(m // 2))),
         "case_files": (2, 4) if m < 20 else (4, 6),
         "calls_per_long": calls,
+        # ⟨2026-12-05⟩ THE VERTICAL CUTS (owner: a cut is never the 16:9 film letterboxed on blur): every shot of the
+        # reel (≤ 90 s) and of the three promos (≤ 50 s each) is redrawn as a 9:16 portrait (pics.py vplan: `vNNN`),
+        # plus one vertical cover picture a cut (`cover_<name>`); their calls on top of the film's, redos in. They
+        # are asked after the film's own shots (pics.py next), on the long's second picture day
+        "vertical_shots": vshots,
+        "vertical_calls": int(math.ceil((vshots + len(CUT_NAMES)) * (1 + REDO_SHARE))),
         # one long may take all its calls in one Tehran day (the order comes ~47 h ahead: two Tehran days), never
         # more than this (the coordinator's 160 of 12-04 is the floor), and never more than BATCH waiting at once
         "per_long_day": max(160, calls),
@@ -130,6 +140,8 @@ def main() -> int:
     print(f"pictures: ~{n['calls_per_long']} calls a long (redos + sheets in) · at most {n['per_long_day']} of one long "
           f"in a Tehran day, {n['batch']} waiting · all Make The Call ≤ {n['channel_day']} a Tehran day "
           f"(the ChatGPT seat: {n['seat_per_day']} for every page)")
+    print(f"the vertical cuts: ~{n['vertical_shots']} portrait redraws (vNNN) + {len(CUT_NAMES)} cover pictures "
+          f"(cover_<cut>) = ~{n['vertical_calls']} more calls (pics.py vplan; asked after the film's shots)")
     return 0
 
 

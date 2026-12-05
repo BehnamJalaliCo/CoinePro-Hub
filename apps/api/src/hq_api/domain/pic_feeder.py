@@ -16,7 +16,8 @@ Two halves, because the hub's containers never see the workshop's folders (the s
     transaction and places the calls as the session's own `substitute.call` does (routes/substitutes.py): the
     data guard, the reference pictures of the long's own company, `create_creative` as the long's holder (an
     agent: the call's caller, the creative's asker) for the long's root work (the same `work_id`), seat
-    creative, kind image, placement banner, player gpt. A finished call wakes the session as its own would
+    creative, kind image, placement banner (a cut's vNNN / cover_<cut>: instagram_story, 9:16), player gpt.
+    A finished call wakes the session as its own would
     (`creative_done:<ref>`, agents.queue_run keeps ONE queued run per work, and a turn still queued or running
     takes no second one), its picture reaches the turn's in/ as its own do.
 
@@ -57,7 +58,15 @@ LOW = (
 )  # the seat's calls waiting or running: the feeder tops the queue up to this, never more
 RESERVE = FP.RESERVE  # the seat's Tehran day kept for the other pages
 ACTOR = Principal(kind="service", code="pic_feeder", role="service")
-SHOT = re.compile(r"^\d{3}$")
+# a film shot (NNN, 16:9 banner); ⟨2026-12-05⟩ a vertical cut's portrait redraw (vNNN) or a cut's cover
+# (cover_<cut>): 9:16, placement instagram_story (kit pics.py vplan; the owner: no cut is a letterboxed 16:9)
+SHOT = re.compile(r"^(?:v?\d{3}|cover_(?:reel|promo[1-3]))$")
+TALL = "instagram_story"
+
+
+def placement_of(shot: str) -> str:
+    return PLACEMENT if shot[:1].isdigit() else TALL
+
 
 # the open longs the feeder may feed, the nearer publish day first: in progress, a holder, no turn of its
 # session running now (a queued one is the very wait the feeder fills), not stopped by the owner
@@ -146,7 +155,7 @@ def _ask(shot: dict[str, Any]) -> S.CallIn | str:
         return "bad_shot"
     try:
         return S.CallIn(
-            seat=SEAT, kind=KIND, placement=PLACEMENT, player=PLAYER,
+            seat=SEAT, kind=KIND, placement=placement_of(n), player=PLAYER,
             input_md=str(shot.get("prompt") or ""), file_ids=list(shot.get("file_ids") or []),
         )  # fmt: skip
     except ValueError:  # (pydantic's ValidationError is one)
@@ -168,7 +177,8 @@ async def _place_one(
         async with tx.conn.begin_nested():
             row = await S.create_creative(
                 tx, hub, who, company_id=w["company_id"], kind=KIND, brief_md=body.input_md[:4000],
-                prompt_md=body.input_md, placement=PLACEMENT, overlay=None, duration_s=None, player=PLAYER,
+                prompt_md=body.input_md, placement=body.placement or PLACEMENT, overlay=None, duration_s=None,
+                player=PLAYER,
                 work_id=w["id"], reference_files=refs or None, images=1,
             )  # fmt: skip
             if row["state"] == "failed":
@@ -184,6 +194,40 @@ async def _place_one(
     except _Refused as exc:
         return {"shot": shot, "refused": exc.reason}
     return {"shot": shot, "creative": str(row["ref"])}
+
+
+async def _feed(
+    tx: Tx, hub: Any, w: dict[str, Any], ask: dict[str, Any], n: int,
+    placed: list[dict[str, str]], skipped: list[dict[str, str]],
+) -> int:  # fmt: skip
+    """One work's asks placed, at most n; the room left (0 after a seat refusal: nothing more this pass)."""
+    emp = await tx.first(HOLDER_SQL, id=w["assignee_id"])
+    if emp is None:
+        skipped.append({"ref": w["ref"], "shot": "", "why": "no_holder"})
+        return n
+    who = holder(dict(emp))
+    for shot in list(ask.get("shots") or []):
+        if n <= 0:
+            break
+        body = _ask(shot if isinstance(shot, dict) else {})
+        sn = str((shot or {}).get("shot") or "") if isinstance(shot, dict) else ""
+        if isinstance(body, str):
+            skipped.append({"ref": w["ref"], "shot": sn, "why": body})
+            continue
+        try:
+            got = await _place_one(tx, hub, w, who, body, sn)
+        except ApiError as exc:  # (create_creative's own refusal of a shape)
+            skipped.append({"ref": w["ref"], "shot": sn, "why": exc.code})
+            continue
+        if "creative" in got:
+            placed.append({"ref": w["ref"], "shot": sn, "creative": got["creative"]})
+            n -= 1
+        elif "refused" in got:  # the seat itself said no (its cap, a lock): nothing more this pass
+            skipped.append({"ref": w["ref"], "shot": sn, "why": got["refused"]})
+            n = 0
+        else:
+            skipped.append({"ref": w["ref"], "shot": sn, "why": got["skipped"]})
+    return n
 
 
 async def place(
@@ -203,37 +247,40 @@ async def place(
             return {"why": why, "placed": [], "skipped": []}
         for w in await longs(tx):
             ask = by_ref.get(str(w["ref"]))
-            if ask is None or n <= 0:
-                continue
-            emp = await tx.first(HOLDER_SQL, id=w["assignee_id"])
-            if emp is None:
-                skipped.append({"ref": w["ref"], "shot": "", "why": "no_holder"})
-                continue
-            who = holder(dict(emp))
-            for shot in list(ask.get("shots") or []):
-                if n <= 0:
-                    break
-                body = _ask(shot if isinstance(shot, dict) else {})
-                sn = str((shot or {}).get("shot") or "") if isinstance(shot, dict) else ""
-                if isinstance(body, str):
-                    skipped.append({"ref": w["ref"], "shot": sn, "why": body})
-                    continue
-                try:
-                    got = await _place_one(tx, hub, w, who, body, sn)
-                except ApiError as exc:  # (create_creative's own refusal of a shape)
-                    skipped.append({"ref": w["ref"], "shot": sn, "why": exc.code})
-                    continue
-                if "creative" in got:
-                    placed.append({"ref": w["ref"], "shot": sn, "creative": got["creative"]})
-                    n -= 1
-                elif (
-                    "refused" in got
-                ):  # the seat itself said no (its cap, a lock): nothing more this pass
-                    skipped.append({"ref": w["ref"], "shot": sn, "why": got["refused"]})
-                    n = 0
-                else:
-                    skipped.append({"ref": w["ref"], "shot": sn, "why": got["skipped"]})
+            if ask is not None and n > 0:
+                n = await _feed(tx, hub, w, ask, n, placed, skipped)
     if placed:
         log.info("the picture feeder placed calls", extra={"placed": len(placed),
                                                             "works": sorted({p["ref"] for p in placed})})  # fmt: skip
+    return {"placed": placed, "skipped": skipped}
+
+
+# ⟨2026-12-05⟩ an owner's order for ONE long (Long 02's vertical cuts after it went out, its work closed): its asks
+# placed now whatever the work's status and the queue's length (the seat's day share and its cap still hold)
+WORK_SQL = """SELECT w.id, w.ref, w.company_id, w.assignee_id, w.run_meta -> 'flow' ->> 'day' AS day
+  FROM work.work w WHERE w.ref = :r AND w.parent_id IS NULL AND w.run_meta -> 'flow' ->> 'key' = :k
+   AND w.assignee_id IS NOT NULL"""
+ORDER_MAX = 30
+
+
+async def place_for(
+    hub: Any, ref: str, shots: list[dict[str, Any]], now: datetime | None = None
+) -> dict[str, Any]:
+    """The owner's order: ONE long's asks placed now as its session's own calls (at most ORDER_MAX)."""
+    now = now or datetime.now(UTC)
+    placed: list[dict[str, str]] = []
+    skipped: list[dict[str, str]] = []
+    async with hub.db.tx(await hub.companies.ids()) as tx:
+        if await gate.automation_lock(tx) is not None:
+            return {"why": "locked", "placed": [], "skipped": []}
+        seat = await FP.seat_now(tx, now)
+        if not seat.ready:
+            return {"why": "seat_not_ready", "placed": [], "skipped": []}
+        n = min(ORDER_MAX, seat.cap - RESERVE - seat.today)
+        if n <= 0:
+            return {"why": "seat_day_full", "placed": [], "skipped": []}
+        w = await tx.first(WORK_SQL, r=ref, k=KEY)
+        if w is None:
+            return {"why": "no_long", "placed": [], "skipped": []}
+        await _feed(tx, hub, dict(w), {"shots": shots}, n, placed, skipped)
     return {"placed": placed, "skipped": skipped}

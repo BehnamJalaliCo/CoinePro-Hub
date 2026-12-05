@@ -52,6 +52,7 @@ CHARACTERS_FROM = "2026-12-08"          # the first publish day whose prompts ne
 REDOS = 2           # more tries of one shot after the first
 TEHRAN = timezone(timedelta(hours=3, minutes=30))  # (Iran keeps no summer time since 2022)
 LEDGER = Path("build/pics.json")
+SHOT_ID = re.compile(r"^\d{3}$")  # a film shot's key (the vertical cuts' keys: vNNN, cover_<cut>)
 SHOT = re.compile(r"^(\d{3})\s*\|\s*([A-Z]):\s*(.+?)\s*\|\s*(.+)$")
 
 
@@ -195,9 +196,10 @@ def player(name: str) -> None:
     d = load()
     if name != "gemini" or d["player"] == "gemini":
         sys.exit("only gpt -> gemini, once (the half rule)")
-    done = sum(1 for s in d["shots"].values() if s["state"] == "done")
-    if done * 2 >= len(d["shots"]):
-        sys.exit(f"NO: {done} of {len(d['shots'])} shots are done (half or more): wait for ChatGPT, never a mix")
+    film = [s for n, s in d["shots"].items() if SHOT_ID.match(n)]
+    done = sum(1 for s in film if s["state"] == "done")
+    if done * 2 >= len(film):
+        sys.exit(f"NO: {done} of {len(film)} shots are done (half or more): wait for ChatGPT, never a mix")
     d["player"] = "gemini"
     for s in d["shots"].values():
         s.update(state="todo", tries=0, why="")
@@ -210,7 +212,9 @@ def status() -> None:
     by: dict[str, list[str]] = {}
     for n, s in sorted(d["shots"].items()):
         by.setdefault(s["state"], []).append(n)
-    total, done = len(d["shots"]), len(by.get("done", []))
+    film = {n: s for n, s in d["shots"].items() if SHOT_ID.match(n)}  # (vNNN / cover_<cut>: the vertical cuts')
+    total, done = len(film), sum(1 for s in film.values() if s["state"] == "done")
+    vert = {n: s for n, s in d["shots"].items() if n not in film}
     days: dict[str, int] = {}
     for c in d["calls"]:
         days[c["day"]] = days.get(c["day"], 0) + 1
@@ -224,6 +228,12 @@ def status() -> None:
             print(f"{st}: {' '.join(by[st])}")
     if done == total:
         print("ALL DONE: every picture is in and looked at")
+    if vert:
+        vd = sum(1 for s in vert.values() if s["state"] == "done")
+        print(f"the vertical cuts: {vd}/{len(vert)} done" + (" · VERTICALS DONE: the cuts may be made" if vd == len(vert)
+                                                             else ""))
+    elif done == total:
+        print("the vertical cuts: not planned yet (pics.py vplan, after direction.json `cuts`)")
 
 
 # ⟨2026-12-03⟩ props (owner: Dex held a burger in 18 of 21 Long 01 shots): a look is face, hair and clothes only;
@@ -381,23 +391,65 @@ def named(name: str, pic: str) -> bool:
     return any(re.search(rf"\b{re.escape(w)}\b", pic, re.I) for w in words)
 
 
+# ⟨2026-12-05⟩ THE VERTICAL CUTS (owner: Long 02's reel and promos were the 16:9 film letterboxed on a blurred copy,
+# 60 % of the phone screen blur, the cover the same): every shot of a cut is redrawn as a 9:16 PORTRAIT (`vNNN`, the
+# same moment, the same sheets) and every cut gets its own vertical cover picture (`cover_<cut>`, from direction.json
+# `cuts[].cover_picture`). Their prompts swap the film's frame sentences for these.
+WIDE = "WIDE HORIZONTAL 16:9 LANDSCAPE picture."
+EDGES = "Keep faces and key objects away from the frame edges and out of the bottom fifth (the captions live there)."
+TALL = ("TALL VERTICAL 9:16 PORTRAIT picture (a phone screen), the moment recomposed for it, never a wide picture "
+        "squeezed: the subject large and close, filling the frame top to bottom.")
+TALL_EDGES = ("Keep every face and key object inside the middle of the frame: away from the left and right edges, "
+              "out of the top eighth and out of the bottom third (the phone's buttons and the captions live there).")
+COVER_EDGES = ("A COVER: ONE big expressive face fills the upper-middle of the frame (between 15 % and 60 % of the "
+               "height), the eyes sharp and readable even as a tiny thumbnail; the stake of the story clearly shown; "
+               "the lower 35 % of the frame darker and calmer (the title goes there); nothing important within 12 % of "
+               "the top or the bottom edge.")
+CUT_KEY = re.compile(r"^(?:v(\d{3})|cover_(reel|promo[1-3]))$")
+
+
+def cuts_of() -> list[dict]:
+    """direction.json `cuts` (in build/, beside script.md)."""
+    try:
+        cuts = json.loads(Path("direction.json").read_text("utf-8")).get("cuts") or []
+    except (OSError, ValueError):
+        sys.exit("no direction.json with `cuts` here (run in build/)")
+    return [c for c in cuts if isinstance(c, dict)]
+
+
 def prompt(n: str) -> None:
     md = Path("script.md").read_text()
     cast, locs, ids = blocks(md, "CAST"), blocks(md, "LOCATIONS"), cast_ids()
     style = (KIT / "PROMPT_STYLE.txt").read_text().strip()
+    m = CUT_KEY.match(n)
+    shot_id = m.group(1) if m and m.group(1) else (None if m else n)
+    cover = m.group(2) if m and m.group(2) else None
     last_loc, pic, warn = None, None, []
     for ln in md.splitlines():
-        m = SHOT.match(ln.strip())
-        if not m:
+        s = SHOT.match(ln.strip())
+        if not s:
             continue
         for k in locs:
-            if re.search(rf"\b{re.escape(k)}\b", m.group(4)):
+            if re.search(rf"\b{re.escape(k)}\b", s.group(4)):
                 last_loc = k
-        if m.group(1) == n:
-            pic = m.group(4)
+        if shot_id is not None and s.group(1) == shot_id:
+            pic = s.group(4)
             break
+    if cover:
+        cut = next((c for c in cuts_of() if c.get("name") == cover), None)
+        pic = str((cut or {}).get("cover_picture") or "").strip() or None
+        if pic is None:
+            sys.exit(f"no `cover_picture` for the cut {cover} in direction.json (its PICTURE line: the cast in "
+                     "CAPITALS, a place of LOCATIONS, one big face + the stake)")
+        last_loc = next((k for k in locs if re.search(rf"\b{re.escape(k)}\b", pic)), None)
     if pic is None:
-        sys.exit(f"no shot {n} in script.md")
+        sys.exit(f"no shot {shot_id or n} in script.md")
+    if m:  # (a vertical redraw or a cover: the frame sentences of a phone screen)
+        style = " ".join(style.split())
+        if WIDE not in style or EDGES not in style:
+            sys.exit("PROMPT_STYLE.txt's frame sentences changed (WIDE HORIZONTAL 16:9 … / Keep faces …): fix pics.py "
+                     "WIDE and EDGES first")
+        style = style.replace(WIDE, TALL).replace(EDGES, COVER_EDGES if cover else TALL_EDGES)
     refs, lines = [MAIN_SHEET], []
     held = held_sheets()
     try:  # (the folder gate from the 12-08 long on; an older ledger warns only)
@@ -431,8 +483,51 @@ def prompt(n: str) -> None:
         warn.append(f"{len(refs) - 1} cast sheets named: at most 3 attach; keep the shot to 3 named characters")
     if last_loc:
         lines.append(f"The place (unless the shot says otherwise), {last_loc}: {locs[last_loc]}")
-    text = style + "\n\n" + "\n".join(lines) + f"\n\nSHOT: {pic}\n\nWide horizontal 16:9 landscape picture."
-    print(json.dumps({"shot": n, "file_ids": refs[:4], "prompt": text, "warnings": warn}, indent=1, ensure_ascii=False))
+    frame = ("Tall vertical 9:16 portrait picture." if m else "Wide horizontal 16:9 landscape picture.")
+    text = style + "\n\n" + "\n".join(lines) + f"\n\nSHOT: {pic}\n\n{frame}"
+    print(json.dumps({"shot": n, "file_ids": refs[:4], "prompt": text, "warnings": warn,
+                      **({"placement": "instagram_story"} if m else {})}, indent=1, ensure_ascii=False))
+
+
+def vplan() -> None:
+    """⟨2026-12-05⟩ The vertical cuts' pictures into the ledger: `vNNN` for every shot of every cut's range and
+    `cover_<cut>` for each cut (direction.json `cuts`: from/to, cover_picture, cover_title, cover_hook); once, and
+    again after the cuts' ranges change (only the missing ones are added; a shot no cut uses any more is dropped
+    while never asked)."""
+    d = load()
+    cuts = cuts_of()
+    names = sorted(str(c.get("name")) for c in cuts)
+    if names != ["promo1", "promo2", "promo3", "reel"]:
+        sys.exit(f"direction.json `cuts` must hold reel, promo1, promo2, promo3 (has {names})")
+    bad = []
+    for c in cuts:
+        for k in ("cover_picture", "cover_title", "cover_hook"):
+            if not str(c.get(k) or "").strip():
+                bad.append(f"{c['name']}: no `{k}`")
+        words = len(str(c.get("cover_title") or "").split())
+        if c.get("cover_title") and not 2 <= words <= 4:
+            bad.append(f"{c['name']}: cover_title is {words} words (2-4, a title that means something on its own)")
+        if len(str(c.get("cover_hook") or "")) > 48:
+            bad.append(f"{c['name']}: cover_hook is over 48 characters (one line on the red bar)")
+    if bad:
+        sys.exit("vplan: " + "; ".join(bad))
+    want: list[str] = []
+    for c in cuts:
+        a, z = int(c["from"]), int(c["to"])
+        want += [f"v{i:03d}" for i in range(a, z + 1) if f"{i:03d}" in d["shots"]]
+    want = sorted(set(want)) + [f"cover_{c['name']}" for c in sorted(cuts, key=lambda c: c["name"])]
+    added = [k for k in want if k not in d["shots"]]
+    for k in added:
+        d["shots"][k] = {"state": "todo", "tries": 0, "why": ""}
+    dropped = [k for k, s in list(d["shots"].items()) if CUT_KEY.match(k) and k not in want and s["state"] == "todo"]
+    for k in dropped:
+        del d["shots"][k]
+    save(d)
+    nv = sum(1 for k in want if k.startswith("v"))
+    print(f"the vertical cuts: {nv} portrait redraws + {len(cuts)} covers in the ledger ({len(added)} new"
+          + (f", {len(dropped)} dropped" if dropped else "") + "): `pics.py next` names them after the film's shots;"
+          " ask each with placement instagram_story (9:16), its prompt from `pics.py prompt vNNN` / `cover_<cut>`, "
+          "save as pics/vNNN.png / pics/cover_<cut>.png, LOOK, done or redo")
 
 
 def lint() -> None:
@@ -509,6 +604,8 @@ def main() -> None:
         prompt(a[1])
     elif cmd == "lint":
         lint()
+    elif cmd == "vplan":
+        vplan()
     else:
         sys.exit(__doc__)
 

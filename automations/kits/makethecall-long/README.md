@@ -154,8 +154,10 @@ an «OK» without the checks done is a lie, the next role sends the work back). 
    decisions, the vote, shock shots, comic words, the FX lists (rain/neon/lamp only where the picture shows them), the
    music per chapter (it CHANGES with the story), an SFX cue on every on-screen event, the thumbnail, AND **`cuts`**
    (ENGINE_README «Cuts»: the reel 55–90 s that stands alone and ends on the episode's open question, three promos
-   20–50 s that each end on a cliffhanger only the episode answers; each a hook ≤ 6 words, a title, a caption, a
-   cover shot). In NOTES.md: the PROPS table (prop → the only shots that name it) and the performance note of every
+   20–50 s that each end on a cliffhanger only the episode answers; each a hook of 2–6 words that MEANS something
+   alone, a title, a caption, and its cover: `cover_picture` (a vertical PICTURE line: one big face + the stake),
+   `cover_title` (2–4 words) and `cover_hook` (one line ≤ 48 characters); then `pics.py vplan`: every shot of the cuts
+   is redrawn as a 9:16 portrait, owner 12-05: a cut is NEVER the 16:9 film letterboxed on blur). In NOTES.md: the PROPS table (prop → the only shots that name it) and the performance note of every
    line (emotion, for the voices). ⟶ SIGN-OFF DIRECTOR, CINEMATOGRAPHER (sizes vary, eyelines, light), PRODUCTION
    DESIGNER (places, props table, wardrobe), COMPOSER (the score per chapter), EDITOR (the cuts' ranges).
 4. **Cast — THE SHEET GATE**: YOU is always the main sheet. Returning characters: their ids in SERIES/CAST.md (and
@@ -192,6 +194,10 @@ an «OK» without the checks done is a lie, the next role sends the work back). 
      and no STOP, your holder, your work), and writes `pics.py sent NNN <CR-ref>` in YOUR ledger. Those are your
      calls: their pictures come into in/ as yours do; look at each and mark it done or redo, as always. It never
      asks a redo, never marks anything, and never while your turn runs (off: `pic_feeder` in flows_off).
+   - **The vertical cuts' pictures** (owner 2026-12-05): after the film's shots, `pics.py next` names `vNNN` (a 9:16
+     portrait redraw of shot NNN for the cuts) and `cover_<cut>`: the same call with **placement instagram_story**,
+     the prompt from `pics.py prompt vNNN` / `cover_<cut>`, saved as `pics/vNNN.png` / `pics/cover_<cut>.png`, looked
+     at as every picture (the face out of the bottom third: the captions and the phone's buttons live there).
    - When a picture comes back: save the creative's OWN file (1672×941) as `build/pics/NNN.png`, LOOK at it (faces
      and clothes as the sheets, hands not broken, no letters/numbers/logos, faces not at an edge nor in the bottom
      fifth, the place and the light of the story) and write its CONTINUITY row in NOTES.md (who, wardrobe, WHAT EACH
@@ -226,8 +232,10 @@ an «OK» without the checks done is a lie, the next role sends the work back). 
    random times + every decision, case file and the vote card + ffprobe/ebur128 (−14 ±0.5 LUFS, TP ≤ −1) + the mix
    ASR check (every line, in order) + qc/voice_clicks.json empty + the thumbnail at 160 px + LISTEN to every character
    line + WATCH the first 60 s, every chapter boundary and the last 60 s as a stranger (would you stay?). The cuts:
-   qc/cuts_sheet.jpg + WATCH each of the four whole (the hook in frame 0, captions readable, no frame cut mid-word,
-   the end card, the cover at 160 px: one readable hook, the face, the money). Score hook, story, clarity, pacing,
+   qc/cuts_sheet.jpg + qc/cuts_covers.jpg + WATCH each of the four whole in a phone-sized window (true 9:16: no
+   letterbox, no blur bar, the hook means something, captions readable and clear of the bottom 20 % and the right
+   edge, the decision and end cards readable at a glance, no frame cut mid-word; the cover whole, inside the 3:4 grid
+   crop and at 160 px: a meaningful title, the hook bar, the face) ⟶ SIGN-OFF VERTICAL (ENGINE_README «Cuts»). Score hook, story, clarity, pacing,
    characters, pictures, continuity (props!), motion, captions, sound, voice acting, music, end/vote,
    title/thumbnail promise, each cut. ⟶ SIGN-OFF EDITOR, SOUND DESIGNER, COMPOSER, COLORIST, VOICE DIRECTOR,
    SCRIPT SUPERVISOR/QC (each with its score). Anything below 9/10 → fix (build/ files, a picture redo, a voice
@@ -238,7 +246,8 @@ an «OK» without the checks done is a lie, the next role sends the work back). 
    **`video.mp4` LAST, as a hard link** (`ln -f build/out/long_1440.mp4 out/video.mp4`, a copy only if the link is
    refused: a 27-minute film is ~2.9 GB and the disk is shared; the 1080p long.mp4 only if the 1440 encode failed). The
    cuts stay in the work folder's `cuts/` (NEVER in out/: out/ is the long's package): `cuts.json` + reel.mp4,
-   promo1–3.mp4 and their `_cover.jpg` — every `ok`. Then update SERIES/LONGS.md (this long's block: logline, world,
+   promo1–3.mp4 and their `_cover.jpg` — every `ok`, every one vertical (cuts.json `vertical`), SIGN-OFF VERTICAL
+   in NOTES.md. Then update SERIES/LONGS.md (this long's block: logline, world,
    twist, decisions, case files, vote words, the two branches of its Part 2, «Up next», the cuts' hooks) and
    SERIES/CAST.md. Last `order.progress`: title, length, review rounds, scores, pictures by Tehran day, the cuts.
    The hub closes the session when video.mp4 and caption.txt are in out/. Before video.mp4 goes in:

@@ -78,32 +78,60 @@ source with 0.6 s fades (no bed under the whole video); the score changes per ch
 voice; risers into the title, each decision and the vote; an SFX on every on-screen event; the red-phone RING at the
 title, each decision and the end; −14 LUFS integrated, true peak ≤ −1 dBTP. `check_mix_asr.py` must pass.
 
-## Cuts (owner 2026-12-04: one reel/Short + three promo Shorts from every long) — `cuts.py`, after the full render
-direction.json `cuts` (exactly these four names):
+## Cuts (owner 2026-12-04: one reel/Short + three promo Shorts from every long; ⟨2026-12-05⟩ TRUE VERTICAL) — `cuts.py`, after the full render
+**The owner, 12-05 (Long 02): the reel, the promos and their covers were the 16:9 film letterboxed on a blurred copy
+of itself — 60 % of the phone screen blur, the picture small, the cards and the end unreadable, the hook «FROM THE NEXT
+MOTHER» meaningless: «not fit for Instagram or Shorts». From now on a cut is NEVER a letterboxed 16:9 frame and never
+has blur bars.** direction.json `cuts` (exactly these four names):
 ```json
 "cuts": [
-  {"name": "reel",   "from": 1,  "to": 17, "hook": "YOUR BOSS IS A FRAUD", "cover_shot": 3,
-   "title": "Your boss pays 4% a month. Then you see the second ledger.",
-   "caption": "You found the second ledger. Do you talk, or do you run?\nThe full story is on the channel."},
-  {"name": "promo1", "from": 31, "to": 37, "hook": "TWO LEDGERS", "cover_shot": 32, "title": "…", "caption": "…"},
-  {"name": "promo2", "from": 55, "to": 61, "hook": "…", "cover_shot": 57, "title": "…", "caption": "…"},
-  {"name": "promo3", "from": 88, "to": 94, "hook": "…", "cover_shot": 90, "title": "…", "caption": "…"}
+  {"name": "reel",   "from": 33, "to": 43, "hook": "NEW MONEY PAYS OLD MONEY",
+   "title": "Where does a fund get 4% a month? The bookkeeper finally tells you.",
+   "caption": "Six years of cooked books. …",
+   "cover_picture": "ARCHIVE ROOM: close-up of YOU, shocked, eyes wide, half in the green lamp light, WALT blurred behind",
+   "cover_title": "THE 4% LIE", "cover_hook": "Your mom just put her house in.", "crop": {}},
+  {"name": "promo1", "from": 1, "to": 4, "hook": "…", "cover_picture": "…", "cover_title": "…", "cover_hook": "…", …},
+  {"name": "promo2", …}, {"name": "promo3", …}
 ]
 ```
 - **reel** 55–90 s: the cold open and the set-up as ONE arc that stands alone (it is the Instagram reel too), ending on
   the episode's open question. **promo1–3** 20–50 s each: one scene with its own hook in frame 0 that ends on a
   cliffhanger only the episode answers (never the twist, never the vote's answer). Ranges are whole shots: the cut
   starts at the first shot's voice and ends 0.7 s after the last shot's line (never into the next line).
-- `hook` ≤ 6 words, big on the top band and the cover; `title` ≤ 90 characters (the Short's YouTube title, honest,
-  second person; « #Shorts» is added by the hub); `caption` = the Short's description and the reel's Instagram
-  caption (the hub adds the episode's link); `cover_shot` = the cover's picture (a face + the money/the object).
-- What it makes (in the work folder's `cuts/`, NEVER out/): `<name>.mp4` 1080×1920 30 fps (the film's own frames
-  re-rendered with the HUD hidden: a 4:3 window of the picture on its blurred copy; shots under a full-width card —
-  decisions, the vote — show the whole 16:9 frame), the brand band + hook on top, the end card (promos «FULL STORY · ON
-  THE CHANNEL @MAKETHECALLS»; the reel «THE FULL STORY · ON YOUTUBE»; no «tap the video below»: the Related-video
-  link cannot be set by the hub's Editor account, 12-04) with the red phone's
-  ring; `<name>_cover.jpg` (1080×1920 ≤ 2 MB, the hook huge); `cuts.json`; `qc/cuts_sheet.jpg`.
-- **Its gates (the same as the long's: a failed gate = no file):** the audio is the FINAL mix's (already through the
+- `hook` 2–6 words on the top of every frame: a line that MEANS something to a stranger who saw nothing else («NEW
+  MONEY PAYS OLD MONEY», «YOU APPROVED EVERY WIRE»), never a fragment of a line («FROM THE NEXT MOTHER»); or "-" for
+  none. `title` ≤ 90 characters (the Short's YouTube title, honest, second person; « #Shorts» is added by the hub);
+  `caption` = the Short's description and the reel's Instagram caption (the hub adds the episode's link).
+- **The pictures: every shot of a cut is a 9:16 PORTRAIT redraw.** `cd build && python3 -I KIT/tools/pics.py vplan`
+  (after `cuts` is written; again after a range changes) puts `vNNN` (every shot of every cut) and `cover_<cut>` in
+  the ledger; `pics.py next` names them after the film's own shots (the hub's picture feeder asks them too while
+  your turn waits). Each: `substitute.call` seat creative, kind image, **placement instagram_story**, player gpt,
+  prompt + file_ids = `pics.py prompt vNNN` / `pics.py prompt cover_<cut>` (the same moment and sheets, the frame
+  sentences of a phone screen; a cover = ONE big face in the upper-middle + the stake, the lower third calm for the
+  title). Save `pics/vNNN.png` / `pics/cover_<cut>.png`, LOOK (faces and clothes as the sheets, hands, props as the
+  line, no text, the face out of the bottom third), `pics.py done|redo`. The budget: fmt.py «the vertical cuts».
+  Only where a redraw is impossible after the redos, and only after you LOOKED that the subject fills a 9:16 window
+  of the 16:9 picture and stays sharp: `"crop": {"NNN": 0.62}` (the window's x-centre, 0..1) for that shot.
+- **The 9:16 layout (cuts.py draws every frame itself; no browser, no letterbox):** each portrait full-bleed with a
+  slow push-in; the small MAKE THE CALL label + the hook on top (y 150–330); the captions = the film's own word timing,
+  big (Estedad Black 74 px, the spoken word yellow) in x 70–930 (clear of the right-side buttons) and y 1230–1450
+  (clear of the bottom 20 %: the app's title, caption and buttons); a decision or the vote inside a cut = a full-width
+  9:16 card (DECISION n, PAUSE. PICK ONE., the two choices stacked, huge); the last 1.8 s = the end card, full screen
+  («FULL STORY» / «THE FULL STORY», ON YOUTUBE, @MAKETHECALLS) with the red phone's ring.
+- **The cover** (`<name>_cover.jpg`, every Short's custom thumbnail; the reel's = the Instagram cover): its own
+  vertical picture full-bleed, the small label, `cover_title` (2–4 words that mean something alone: «THE 4% LIE») huge,
+  the red bar `cover_hook` (one line ≤ 48 characters from the caption's hook) — every word and the face inside the
+  Instagram profile grid's centre 3:4 (y 240–1680). `$PY -I cuts.py --covers [--only reel]` remakes the covers alone.
+- What it makes (in the work folder's `cuts/`, NEVER out/): `<name>.mp4` 1080×1920 30 fps, `<name>_cover.jpg`,
+  `cuts.json`, `qc/cuts_sheet.jpg` (8 frames a cut) and `qc/cuts_covers.jpg` (each cover whole, its 3:4 grid crop, at
+  160 px).
+- **Its gates (a failed gate = no file):** every shot has its portrait (or a named crop), the cover its vertical
+  picture, a 2–4 word title and a one-line hook; the hook 2–6 words; the audio is the FINAL mix's (already through the
   crackle gates), faded at both ends; then no noise burst at any line end (voice_clean.scan_mix), no hard cut
   (voice_clean.hard_cuts), no silence over 0.6 s, −14 ±0.5 LUFS, TP ≤ −1 dBTP, the length window, h264 1080×1920 at the
   audio's length, the cover ≤ 2 MB. `$PY -I cuts.py --only promo2` remakes one.
+- **⟶ SIGN-OFF VERTICAL (before the cuts are delivered):** qc/cuts_sheet.jpg and qc/cuts_covers.jpg looked at, and each
+  cut WATCHED whole in a phone-sized window: no letterbox, no blur bar, no frame where the picture is small; every
+  face matches its sheet; the captions readable and clear of the bottom 20 % and the right edge; the hook means
+  something; the decision and end cards readable at a glance; the cover readable at 160 px with its title and hook
+  inside the 3:4 crop. `SIGN-OFF VERTICAL: OK — <line>` in NOTES.md, or fix and run again.

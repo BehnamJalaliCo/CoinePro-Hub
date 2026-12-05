@@ -29,6 +29,9 @@ One pass:
     pic_feeder.py              one pass (the timer)
     pic_feeder.py --dry-run    steps 1-2 only: print what would be asked; nothing placed, nothing written
     pic_feeder.py --only W-001603   limit the pass to one long
+    pic_feeder.py --work W-001562   ⟨2026-12-05⟩ an owner's order for ONE long, whatever its work's status (its
+                                    closed long's vertical cuts): its next shots (`pics.py next`, up to its BATCH)
+                                    placed now through domain/pic_feeder.place_for, recorded in its ledger
 Never prints a cookie, a token or a password.
 """
 from __future__ import annotations
@@ -52,7 +55,9 @@ OFF_KEY = "pic_feeder"
 LONG_KEY = "makethecall_long"
 LOW = 6  # (domain/flow_pull.LOW: the hub's own check decides; this only spares an idle pass the api call)
 PER_LONG = LOW  # the shots prepared per long a pass (the hub places at most the room of all of them)
-SHOT = re.compile(r"^\d{3}$")
+FILM = re.compile(r"^\d{3}$")  # a film shot
+# ⟨2026-12-05⟩ and the vertical cuts' pictures (pics.py vplan): a portrait redraw vNNN, a cut's cover cover_<cut>
+SHOT = re.compile(r"^(?:v?\d{3}|cover_(?:reel|promo[1-3]))$")
 REF = re.compile(r"^W-\d{6,12}$")
 CR = re.compile(r"^CR-\d{4,}$")
 
@@ -79,7 +84,10 @@ async def main():
     from hq_api.config import Settings
     hub, _ = await build(Settings())
     try:
-        out = await PF.place(hub, asks)
+        if asks and asks[0].get("order"):
+            out = await PF.place_for(hub, asks[0]["ref"], asks[0]["shots"])
+        else:
+            out = await PF.place(hub, asks)
     finally:
         if hub.bus is not None:
             await hub.bus.close()
@@ -140,7 +148,7 @@ def ledger(cwd: Path) -> dict | None:
 
 def started(d: dict) -> bool:
     """The session asked one of its shots itself: its cast, sheets and prompts are ready (a sheet call is not one)."""
-    return any(SHOT.match(str(c.get("shot") or "")) for c in d.get("calls") or [] if isinstance(c, dict))
+    return any(FILM.match(str(c.get("shot") or "")) for c in d.get("calls") or [] if isinstance(c, dict))
 
 
 def askable(d: dict, n: str) -> bool:
@@ -173,7 +181,7 @@ def prompt_of(cwd: Path, n: str) -> tuple[dict | None, str]:
     return {"shot": n, "prompt": p["prompt"], "file_ids": [str(f) for f in p.get("file_ids") or []]}, ""
 
 
-def prepare(ref: str) -> tuple[Path | None, list[dict], list[str]]:
+def prepare(ref: str, limit: int = PER_LONG) -> tuple[Path | None, list[dict], list[str]]:
     """(the long's folder, its shots ready to ask, the notes of what was left and why)."""
     notes: list[str] = []
     cwd = folder(ref)
@@ -191,7 +199,7 @@ def prepare(ref: str) -> tuple[Path | None, list[dict], list[str]]:
         return cwd, [], ["next: " + tail(r.stderr or r.stdout, 1)[:120]]
     shots: list[dict] = []
     for n in next_shots(r.stdout.decode()):
-        if len(shots) >= PER_LONG:
+        if len(shots) >= limit:
             break
         if not askable(d, n):
             continue
@@ -267,10 +275,39 @@ def one_pass(dry: bool, only: str | None) -> int:
     return 0
 
 
+def order_pass(ref: str, dry: bool) -> int:
+    """The owner's order for ONE long (any status): its next shots placed now and recorded."""
+    if not REF.match(ref):
+        log(f"not a work ref: {ref}")
+        return 1
+    cwd, shots, notes = prepare(ref, limit=30)
+    if notes:
+        log(f"{ref}: " + "; ".join(notes[:8]))
+    if cwd is None or not shots:
+        return 0
+    if dry:
+        log(f"DRY {ref}: would ask {' '.join(s['shot'] for s in shots)}")
+        return 0
+    out = place([{"ref": ref, "shots": shots, "order": True}])
+    if out.get("why"):
+        log(f"{ref}: nothing placed: {out['why']}")
+        return 1
+    got = []
+    for p in out.get("placed") or []:
+        shot, cr = str(p.get("shot")), str(p.get("creative"))
+        if p.get("ref") == ref and SHOT.match(shot) and CR.match(cr) and record(cwd, shot, cr):
+            got.append(f"{shot}={cr}")
+    log(f"{ref}: placed {len(got)} (the owner's order): {' '.join(got)}")
+    for s in out.get("skipped") or []:
+        log(f"{ref} shot {s.get('shot')}: not placed ({s.get('why')})")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only")
+    ap.add_argument("--work")
     a = ap.parse_args()
     HOME.mkdir(parents=True, exist_ok=True)
     with open(LOCK, "w") as fh:
@@ -279,7 +316,7 @@ def main() -> int:
         except OSError:
             return 0  # (the last pass still runs)
         try:
-            return one_pass(a.dry_run, a.only)
+            return order_pass(a.work, a.dry_run) if a.work else one_pass(a.dry_run, a.only)
         except Exception as exc:  # noqa: BLE001 - one line in the journal; the next pass tries again
             log(f"the pass failed: {type(exc).__name__}: {str(exc)[:300]}")
             return 1

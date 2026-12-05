@@ -18,6 +18,8 @@ class Feeder(unittest.TestCase):
         self.assertEqual(F.next_shots("ASK 004 005 011\n"), ["004", "005", "011"])
         self.assertEqual(F.next_shots("NONE now: 20 calls are still waiting: look at what came back first\n"), [])
         self.assertEqual(F.next_shots(""), [])
+        # ⟨2026-12-05⟩ the vertical cuts' pictures go too (9:16: the hub gives them placement instagram_story)
+        self.assertEqual(F.next_shots("ASK 176 v033 cover_reel cover_x\n"), ["176", "v033", "cover_reel"])
 
     def test_only_a_never_asked_shot_or_one_the_hubs_day_cap_refused(self) -> None:
         d = {"shots": {"001": {"state": "todo"}, "002": {"state": "redo", "why": "hands"},
@@ -29,6 +31,7 @@ class Feeder(unittest.TestCase):
         self.assertFalse(F.started({"calls": []}))
         self.assertFalse(F.started({"calls": [{"shot": "sheet:MAYA", "ref": "CR-0001"}]}))
         self.assertTrue(F.started({"calls": [{"shot": "sheet:MAYA"}, {"shot": "001", "ref": "CR-0002"}]}))
+        self.assertFalse(F.started({"calls": [{"shot": "v033", "ref": "CR-0003"}]}))
 
 
 if __name__ == "__main__":

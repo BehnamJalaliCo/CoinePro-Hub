@@ -33,6 +33,24 @@ NOW = datetime(2026, 12, 5, 6, 0, tzinfo=UTC)
 READY = FP.Seat(ready=True, waiting=0, today=100, cap=700, claude=True, open_longs=())
 
 
+def test_a_cuts_pictures_are_tall_and_the_films_are_wide() -> None:
+    assert [PF.placement_of(n) for n in ("001", "v033", "cover_promo2")] == [
+        "banner",
+        "instagram_story",
+        "instagram_story",
+    ]
+    assert [
+        bool(PF.SHOT.match(n)) for n in ("001", "v033", "cover_reel", "cover_x", "v33", "x001")
+    ] == [
+        True,
+        True,
+        True,
+        False,
+        False,
+        False,
+    ]
+
+
 def test_the_seat_gives_the_feeder_room_only_up_to_low_and_inside_the_days_share() -> None:
     assert PF.held(READY) is None and PF.room(READY) == PF.LOW
     assert (
@@ -153,6 +171,23 @@ async def test_the_feeder_places_a_waiting_longs_next_pictures_as_its_session_wo
                 "room": FP.LOW,
                 "longs": [{"ref": s["root"], "day": "2026-12-07"}],
             }
+            # ⟨2026-12-05⟩ a vertical cut's portrait redraw and a cut's cover: 9:16 (instagram_story), never a banner
+            tall = await PF.place(
+                hub,
+                [
+                    {
+                        "ref": s["root"],
+                        "shots": [shot("v034", "a"), shot("cover_reel", "b"), shot("cover_x", "c")],
+                    }
+                ],
+            )
+            assert [p["shot"] for p in tall["placed"]] == ["v034", "cover_reel"]
+            assert tall["skipped"] == [{"ref": s["root"], "shot": "cover_x", "why": "bad_shot"}]
+            for p in tall["placed"]:
+                row = await placed(p["creative"])
+                assert (row["placement"], row["work_id"]) == ("instagram_story", s["root_id"])
+            await _settle(su)
+            await _settle(su)
             # the owner's switch
             await su.execute(
                 "UPDATE owner.settings SET flows_off = array_append(coalesce(flows_off, '{}'), $1) WHERE id = 1",
@@ -208,6 +243,14 @@ async def test_the_feeder_places_a_waiting_longs_next_pictures_as_its_session_wo
                 "SELECT count(*) FROM substitutes.creatives WHERE prompt_md LIKE $1", f"%{refused}%"
             )
             assert left == 0
+            # the owner's order for ONE long, its work closed (Long 02's vertical cuts): placed all the same
+            await per_day(su, "gpt", "creative", 10)
+            await su.execute("UPDATE work.work SET status = 'cancelled' WHERE ref = $1", s["root"])
+            gone = await PF.place(hub, [{"ref": s["root"], "shots": [shot("v035", "x")]}])
+            assert gone["placed"] == []
+            ordered = await PF.place_for(hub, s["root"], [shot("v035", "x"), shot("v036", "y")])
+            assert [p["shot"] for p in ordered["placed"]] == ["v035", "v036"]
+            assert (await PF.place_for(hub, "W-999999999", [shot("v035", "x")]))["why"] == "no_long"
     finally:
         await _settle(su)
         await refuse_queued(su, s["root"])
