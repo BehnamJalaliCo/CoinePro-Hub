@@ -36,6 +36,14 @@ RATE = re.compile(r"rate=(\d{4,6})")
 NEXT_KEY_CODES = frozenset({"quota", "billing_off", "bad_key", "no_model_access"})
 SPENT: dict[str, float] = {}  # a key's sha256 (never the key) -> when it may be asked again
 GOOGLE_DAY = ZoneInfo("America/Los_Angeles")
+# speech models tried in this order once the asked one is spent (all answered 200 on 12-05)
+SPEECH_FALLBACK = (
+    "gemini-3.8-flash-lite-tts",
+    "gemini-3.1-flash-tts-preview",
+    "gemini-2.5-pro-preview-tts",
+    "gemini-2.5-flash-preview-tts",
+)
+FALLBACK_ON = True  # False = the old wait for midnight Pacific
 
 
 class Egress(Protocol):
@@ -101,7 +109,9 @@ async def keys_of(hub: Any, provider: str) -> list[str]:
             except SecretNotFound:
                 more = []
             except OpenBaoError:
-                log.warning("openbao could not be read for the spare voice keys", extra={"list": suffix})
+                log.warning(
+                    "openbao could not be read for the spare voice keys", extra={"list": suffix}
+                )
                 more = []
             for k in more if isinstance(more, list) else []:
                 k = str(k or "").strip()
@@ -113,8 +123,9 @@ async def keys_of(hub: Any, provider: str) -> list[str]:
 TURN = [0]  # ⟨2026-12-01⟩ the owner: every key in turn («همشون به نوبت استفاده بشوند»)
 
 
-def _mark(key: str) -> str:
-    return hashlib.sha256(key.encode()).hexdigest()
+def _mark(key: str, model: str = "") -> str:
+    """A key's day per model (Google counts a project's quota per model)."""
+    return hashlib.sha256(f"{model}|{key}".encode()).hexdigest()
 
 
 def next_turn(now: float) -> float:
@@ -143,34 +154,50 @@ async def run(hub: Any, op: str, args: dict[str, Any]) -> dict[str, Any]:
     if not keys:
         return _fail("no_key")
     now = time.time()
-    # a spent key waits for its day to turn; when all are spent, all are asked (a day may turn early)
-    fresh = [k for k in keys if SPENT.get(_mark(k), 0.0) <= now] or keys
-    # each call starts at the next key, so the day's requests spread over all of them
-    start = TURN[0] % len(fresh)
-    TURN[0] += 1
-    fresh = fresh[start:] + fresh[:start]
+    model0 = str(args.get("model") or "")
+    # ⟨2026-12-05⟩ owner: «منتظر ۱۱:۳۰ نباش … وقتی کلید هستش … بزن تمومش کن». Google's speech quota is
+    # PER PROJECT PER MODEL (100 requests/day on Tier 1, proven from its 429 body) and the owner's keys
+    # share one project: when every key is spent on the asked model, the call goes on with the next
+    # speech model (each has its own day quota) instead of waiting for midnight Pacific.
+    more = [m for m in SPEECH_FALLBACK if m != model0] if op == "speak" and FALLBACK_ON else []
+    models = [model0, *more]
     out: dict[str, Any] = {"outcome": "error", "code": "no_key", "data": None}
-    for n, key in enumerate(fresh, 1):
-        body: dict[str, Any] = {
-            "channel": CHANNEL,
-            "op": op,
-            "model": str(args.get("model") or ""),
-            "key": key,
-        }
-        if op == "speak":
-            body |= {"voice": args.get("voice"), "text": args.get("text")}
-        out = await egress().call(hub, body)
-        del body
-        code = out.get("code")
-        if out.get("outcome") == "ok":
-            SPENT.pop(_mark(key), None)
+    for mi, model in enumerate(models):
+        last_model = mi == len(models) - 1
+        live = [k for k in keys if SPENT.get(_mark(k, model), 0.0) <= now]
+        if not live:
+            if not last_model:
+                continue  # this model's day is spent on every key: the next model
+            live = keys  # all spent everywhere: all are asked (a day may turn early)
+        # each call starts at the next key, so the day's requests spread over all of them
+        start = TURN[0] % len(live)
+        TURN[0] += 1
+        live = live[start:] + live[:start]
+        moved = False
+        for n, key in enumerate(live, 1):
+            body: dict[str, Any] = {"channel": CHANNEL, "op": op, "model": model, "key": key}
+            if op == "speak":
+                body |= {"voice": args.get("voice"), "text": args.get("text")}
+            out = await egress().call(hub, body)
+            del body
+            code = out.get("code")
+            if out.get("outcome") == "ok":
+                SPENT.pop(_mark(key, model), None)
+                if model != model0:
+                    log.info("speech made by a fallback model", extra={"model": model})
+                break
+            if code == "quota":
+                SPENT[_mark(key, model)] = next_turn(now)
+            if code not in NEXT_KEY_CODES:
+                break
+            if n == len(live):
+                moved = code == "quota" and not last_model
+                break
+            log.info("voice key refused; the next key is asked", extra={"code": code, "key_n": n})
+        if out.get("outcome") == "ok" or not moved:
             break
-        if code == "quota":
-            SPENT[_mark(key)] = next_turn(now)
-        if code not in NEXT_KEY_CODES or n == len(fresh):
-            break
-        log.info("voice key refused; the next key is asked", extra={"code": code, "key_n": n})
-    del key, keys, fresh
+        log.info("every key spent on this speech model; the next model", extra={"model": model})
+    del keys
     if out.get("outcome") != "ok":
         return {"outcome": out.get("outcome", "error"), "code": out.get("code"), "data": None}
     if op != "speak":

@@ -158,10 +158,12 @@ async def voice(hub: Hub, su: Any) -> AsyncIterator[SimpleNamespace]:
     transport.OVERRIDE, remote.OVERRIDE = local, egress
     voice_engines.OVERRIDE["piper"] = piper  # type: ignore[assignment]
     S.OVERRIDE = None
+    remote.FALLBACK_ON = False  # the model fallback (12-05) has its own test
     yield SimpleNamespace(bao=bao, egress=egress, local=local, piper=piper)
     await jobs.drain()
     hub.bao = old_bao
     transport.OVERRIDE = remote.OVERRIDE = None
+    remote.FALLBACK_ON = True
     voice_engines.OVERRIDE.clear()
     await su.execute("UPDATE owner.settings SET voice = '{}'::jsonb WHERE id = 1")
 
@@ -1422,6 +1424,7 @@ async def test_a_spent_key_hands_the_call_to_the_next_spare_key(
     # a code no other key can mend (a bad request) is not handed on
     spent.clear()
     remote.SPENT.clear()
+    remote.TURN[0] = 0  # the turn moved on with every call above (12-01): start at the first key
     q.keys.clear()
     voice.egress.fail["speak"] = "bad_request"
     assert (await remote.run(hub, "speak", args))["code"] == "bad_request"
@@ -1467,3 +1470,40 @@ async def test_every_key_takes_its_turn_and_the_pool_joins_the_spares(
     for _ in range(5):
         assert (await remote.run(hub, "speak", args))["outcome"] == "ok"
     assert seen.keys == [KEY, spare, p1, p2, KEY]
+
+
+async def test_a_spent_speech_model_hands_the_call_to_the_next_model(
+    hub: Hub, voice: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """⟨2026-12-05⟩ Google's speech quota is per project per model and the owner's keys share one
+    project: when every key is spent on the asked model, the next speech model is asked (its own
+    day), and the spent model is skipped until Google's day turns. Only for speech."""
+    voice.bao.data[PATH] = KEY
+    monkeypatch.setattr(remote, "SPENT", {})
+    monkeypatch.setattr(remote, "TURN", [0])
+    monkeypatch.setattr(remote, "FALLBACK_ON", True)
+    first, second = remote.SPEECH_FALLBACK[0], remote.SPEECH_FALLBACK[1]
+
+    class PerModel:
+        def __init__(self) -> None:
+            self.models: list[str] = []
+
+        async def call(self, hub: Any, body: dict[str, Any]) -> dict[str, Any]:
+            self.models.append(body["model"])
+            if body["model"] in (FLASH, first):
+                return {"outcome": "error", "code": "quota", "data": None}
+            return await voice.egress.call(hub, {**body, "model": FLASH})
+
+    q = PerModel()
+    remote.OVERRIDE = q  # type: ignore[assignment]
+    args = {"provider": "google", "model": FLASH, "voice": "Kore", "text": "سلام"}
+    assert (await remote.run(hub, "speak", args))["outcome"] == "ok"
+    assert q.models == [FLASH, first, second]
+    q.models.clear()
+    assert (await remote.run(hub, "speak", args))["outcome"] == "ok"
+    assert q.models == [second]  # the spent models wait for their day
+    q.models.clear()
+    monkeypatch.setattr(remote, "SPENT", {})
+    got = await remote.run(hub, "models_get", {"provider": "google", "model": FLASH})
+    assert got["code"] == "quota"
+    assert q.models == [FLASH]  # never for anything but speech
