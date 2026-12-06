@@ -23,6 +23,13 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
 - **آموزشی (educational):** KIT/bank/ideas.json — the first idea not used yet whose pillar differs
   from the page's last reel: `topic.claim` «دات‌کوین: <title>» (refused = the next one). Used up:
   invent one in the same spirit, claim it the same way. Teach ONE thing so a beginner gets it.
+- **مقایسه (X vs Y; ⟨2026-12-06⟩ a kind of the educational lane, every other day in `dotcoin_reels`):** the
+  page's best reels were all comparisons (coin vs token 4.6k views and 139 saves, exchange vs your own wallet
+  2.6k, hot vs cold wallet 1.3k). KIT/bank/versus.json — the first pair not used yet: `topic.claim` «دات‌کوین
+  مقایسه: <X> یا <Y>» (refused = the next). The reel: the hook asks the choice the viewer faces («بیت‌کوین
+  «کوین»ه، ولی تتر «توکن»؛ فرقشون چیه؟») → X in one line → Y in one line → a side-by-side table built on screen
+  (3–4 rows: what it is, the risk, the cost, who it suits) → the one-line rule «اگه … X، اگه … Y» → the comment
+  word. Teach ONE difference so a beginner gets it; both sides honest (no exchange or coin promoted).
 - **اطلاع‌رسانی (informational):** `python3 -I /home/studio/kits/zaribsad-noon/tools/news_today.py
   qc/news.json` (prices, dominance, fear & greed, the day's headlines). Pick the ONE real story of
   the day that matters to a Persian crypto learner; what happened, why it matters, what it means
