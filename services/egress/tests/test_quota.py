@@ -30,6 +30,9 @@ SEEN = [
     # 12-06 (the new GPT-6.2 page): «will be available again at»
     ("I could not create the pawnshop illustration. Image generation reached its usage limit and will be "
      "available again at about 14:31 UTC on December 5.", RESET + timedelta(minutes=24)),
+    # 12-06 13:02Z failure screenshot (the reset a day on: December 6)
+    ("The image generation limit blocked the request. It resets at 14:08 UTC on December 6. "
+     "No image was created.", RESET + timedelta(days=1, minutes=1)),
     ("The image generation limit blocked the jury-room illustration. The limit resets in about 46 "
      "minutes.", NOW + timedelta(minutes=46)),
     ("I could not create the illustration because the image generation limit was reached. The service "
