@@ -71,7 +71,7 @@
 # (`quota`, matched by hq_egress.quota): the picture waits end at once on it, and the job answers `quota`
 # with the reset time the page said; the hub holds ChatGPT until then and the call waits in its queue.
 key: chatgpt-web
-version: "2026-12-06.1"
+version: "2026-12-06.2"
 site: chatgpt.com
 # A temporary chat: nothing of the job stays in the account's history.
 start_url: "https://chatgpt.com/?temporary-chat=true"
@@ -115,6 +115,9 @@ tasks:
     timeout_s: 240
     steps:
       - {do: goto, url: "{start_url}"}
+      # 2026-12-06.2: the page can open in «کار» (Work) mode, whose own quota ran out (send greyed out,
+      # «سهمیه استفاده از Work شما تمام شده است»): every task goes back to «چت» first
+      - {do: click, selector: "button:text-is('چت'), [role=tab]:text-is('چت'), [role=radio]:text-is('چت'), button:text-is('Chat'), [role=tab]:text-is('Chat')", optional: true}
       - {do: wait, selector: "div[contenteditable=true]", timeout_s: 30}
       - {do: fill, selector: "div[contenteditable=true]", text: "{prompt}"}
       - {do: press, selector: "div[contenteditable=true]", key: Enter}
@@ -141,6 +144,9 @@ tasks:
     timeout_s: 180
     steps:
       - {do: goto, url: "https://chatgpt.com/"}
+      # 2026-12-06.2: the page can open in «کار» (Work) mode, whose own quota ran out (send greyed out,
+      # «سهمیه استفاده از Work شما تمام شده است»): every task goes back to «چت» first
+      - {do: click, selector: "button:text-is('چت'), [role=tab]:text-is('چت'), [role=radio]:text-is('چت'), button:text-is('Chat'), [role=tab]:text-is('Chat')", optional: true}
       - {do: wait, selector: "div[contenteditable=true]", timeout_s: 30}
       - {do: fill, selector: "div[contenteditable=true]", text: "{prompt}"}
       - {do: press, selector: "div[contenteditable=true]", key: Enter}
@@ -172,6 +178,9 @@ tasks:
     timeout_s: 300
     steps:
       - {do: goto, url: "https://chatgpt.com/"}
+      # 2026-12-06.2: the page can open in «کار» (Work) mode, whose own quota ran out (send greyed out,
+      # «سهمیه استفاده از Work شما تمام شده است»): every task goes back to «چت» first
+      - {do: click, selector: "button:text-is('چت'), [role=tab]:text-is('چت'), [role=radio]:text-is('چت'), button:text-is('Chat'), [role=tab]:text-is('Chat')", optional: true}
       - {do: wait, selector: "div[contenteditable=true]", timeout_s: 30}
       - {do: attach, selector: "input[type=file]"}
       - {do: pause, ms: 3000}
@@ -207,6 +216,9 @@ tasks:
     timeout_s: 1500
     steps:
       - {do: goto, url: "https://chatgpt.com/"}
+      # 2026-12-06.2: the page can open in «کار» (Work) mode, whose own quota ran out (send greyed out,
+      # «سهمیه استفاده از Work شما تمام شده است»): every task goes back to «چت» first
+      - {do: click, selector: "button:text-is('چت'), [role=tab]:text-is('چت'), [role=radio]:text-is('چت'), button:text-is('Chat'), [role=tab]:text-is('Chat')", optional: true}
       - {do: wait, selector: "div[contenteditable=true]:visible", timeout_s: 30}
       - {do: attach, selector: "input[type=file]", optional: true}
       - {do: pause, ms: 3000}
