@@ -39,7 +39,7 @@ instead of writing a second one.
 | 20 | `day-trading` | دی تریدینگ چیست | ترید روزانه ارز دیجیتال | info | market | scalping, swing-trading | P2 | candidate |
 | 21 | `trading-plan` | پلن معاملاتی چیست | نوشتن پلن معاملاتی | how-to | market | risk-management, trading-psychology (video) | P2 | candidate |
 | 22 | `risk-reward` | ریسک به ریوارد چیست | نسبت ریسک به ریوارد، ریسک به ریوارد چگونه محاسبه میشود، ریسک به ریوارد در ارز دیجیتال، جدول ریسک به ریوارد و وین ریت، ریسک به ریوارد ۱ به ۲، بهترین ریسک به ریوارد | info | market | crypto-signal, margin-trading, price-action, spot-vs-futures, open-interest, pump-and-dump, /vip/, /exchanges/ (links in: crypto-signal, margin-trading, price-action, glossary risk-reward, win-rate) | P2 | live:2026-12-03 |
-| 23 | `stablecoin-depeg` | دی پگ استیبل کوین | چرا استیبل کوین دی پگ می شود | info | basics | stablecoin, terra-luna-collapse (video) | P2 | candidate |
+| 23 | `stablecoin-depeg` | دی پگ شدن چیست | دی پگ چیست، دی پگ شدن تتر، دی پگ به چه وضعیتی گفته میشود، معنی دی پگ، دی پگ شدن یعنی چه | info | basics | stablecoin, tether, usdc, usdt-networks, decentralized-finance, cex-vs-dex, market-cap (links in: stablecoin, usdc, tether); terra-luna-collapse (video) stays one sentence | P2 | live:2026-12-06 (suggest «دی پگ» 8/9 on-topic, --deep 14) |
 | 24 | `layer-1` | لایه یک بلاک چین چیست | لایه اول، شبکه لایه یک | info | defi | layer-2, blockchain-trilemma (video) | P2 | candidate |
 | 25 | `rollup` | رول آپ چیست | zk rollup، optimistic rollup | info | defi | layer-2, zero-knowledge-proof (video) | P2 | candidate |
 | 26 | `sidechain` | ساید چین چیست | زنجیره جانبی | info | defi | layer-2, crypto-bridge | P3 | candidate |

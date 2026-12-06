@@ -376,3 +376,39 @@ the next day's input pack (applied.json); the session copies the outcome here th
 - **Measure (2026-12-19):** exp-2026-12-05-01…03. First judgements due 2026-12-06 (exp-2026-11-22-*).
 - **For the hub:** two days without a deploy (12-03 deployed:false, 12-04 review -1). If today's package is refused for
   the same reason, the cause is in the hub's deploy/review step, not in content (our build + audit + review are clean).
+
+## 2026-12-06 — the daily session (F-0471)
+- **Yesterday (applied.json):** 2026-12-05 (W-001579) status done, 11 files applied, commit 273e66b, but **deployed: false**:
+  /learn/bollinger-bands/ live false, «Request indexing» failed (step 10 wait TimeoutError 180 s). Same as 12-03
+  (W-001491). 12-04 (W-001542) blocked «review -1». Live today: sitemap 58 URLs, newest lastmod 2026-12-02; 404 for
+  risk-reward, bollinger-bands, market-vs-limit-order, /topics/basics/. **No deploy since 2026-12-02** (the hub's deploy
+  step). Read errors today: none.
+- **Data (Search Console, 28 days to the 2026-12-05 export):** 36 impressions, 1 click, CTR 2.8%, position 41.8; daily
+  rows 11-22…12-03 = 0 except 11-29 = 1. No striking-distance or CTR row, no new queries. Index: 31 of 58 seen;
+  Search Console page report (30/11): not indexed 19 (robots 9 = /go/ hops, crawled-not-indexed 6, discovered 4).
+  Indexing phase.
+- **Experiments judged (due 2026-12-06):** exp-2026-11-22-01…05 all **keep** (too little data, under 50 impressions).
+  Index since: referral-code, metamask-guide, tether-reserves-sp-warning now on Google; bitcoin-mining and coin-vs-token
+  still crawled-not-indexed → next time links from strong indexed pages, not more words.
+- **Health:** build + audit 0 errors / 0 warnings (69 pages with today's); live_check 0 FAIL (/vip/, /go/vip-*, robots);
+  Lighthouse mobile /exchanges/lbank/ 99/100/100/92, /learn/open-interest/ 99/100/100/92, /vip/ 97/100/100/92
+  (robots Content-Signal, known §8).
+- **New page:** /learn/stablecoin-depeg/ «دی‌پگ شدن چیست؟ معنی دی‌پگ استیبل‌کوین و تتر به زبان ساده» (TOPIC_MAP #23).
+  Evidence: suggest «دی پگ» 8/9 on-topic, --deep 14 (چیست، یعنی چه، به چه معناست، به چه وضعیتی گفته میشود، دی پگ
+  شدن تتر). Rejected today: کانال سیگنال (platform/brand names), قیمت لیکوئید (cosmetics), لایه یک (0), ارز دیجیتال یا
+  بورس (2), صرافی ارز دیجیتال چیست (brands/best), پلن معاملاتی (teachers/pdf), هانی پات (cyber-security mix).
+  Top Persian results define the word only; ours: the token-booth example, the two conditions of a real depeg, both
+  directions (premium), primary vs secondary market (Fed note), Tether's 100,000-USD minimum and fee → an arbitrage
+  table (why small gaps stay), causes, a three-type table, USDC in Esfand 1401 (Circle: 3.3B at SVB, ~8%; Fed: DAI
+  followed, USDT premium), «تتر به تومان ≠ دی‌پگ» table, four checks, 6 FAQ. 2,031 words, no price numbers. UST one
+  sentence (terra-luna-collapse is a long video's). Glossary: + peg, depeg, arbitrage.
+- **Changes (link additions; no `updated:`):**
+  - /learn/stablecoin/ «پگ چطور سر جایش می‌ماند» depeg line: +1 sentence → /learn/stablecoin-depeg/ (exp-01).
+  - /learn/usdc/ SVB paragraph: +1 clause → /learn/stablecoin-depeg/ (exp-01).
+  - /learn/tether/ «پشتوانه تتر چیست؟» last paragraph: +1 sentence → /learn/stablecoin-depeg/ (exp-01).
+  - /learn/cold-wallet/ after «عادت‌های خوب» list: +1 sentence → /learn/wallet-security-mistakes/ (not on Google; exp-02).
+  - /learn/crypto-wallet/ «ارسال» paragraph: +1 sentence → /learn/block-explorer-guide/ (not on Google; exp-03).
+- **Index requests first:** /learn/stablecoin-depeg/, /learn/bollinger-bands/, /learn/risk-reward/ (never deployed).
+- **Measure (2026-12-20):** exp-2026-12-06-01…03; exp-2026-11-22-* again at +28 with impressions.
+- **For the hub:** three packages (12-03, 12-05, and 12-04 refused) never reached the live site; the cause is the hub's
+  deploy/review step, not content (our build + audit + review are clean).

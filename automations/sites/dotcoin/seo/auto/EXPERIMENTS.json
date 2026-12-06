@@ -14,7 +14,11 @@
   },
   "opened": "2026-11-22",
   "judge_on": "2026-12-06",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-06",
+   "result": "keep",
+   "note": "too little data (site 36 impressions in 28 days; page 0); index: now on Google. Link additions are kept; next judged with impressions at +28 (2026-12-20)."
+  }
  },
  {
   "id": "exp-2026-11-22-02",
@@ -28,7 +32,11 @@
   },
   "opened": "2026-11-22",
   "judge_on": "2026-12-06",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-06",
+   "result": "keep",
+   "note": "too little data (site 36 impressions in 28 days; page 0); index: still not on Google (crawled 2026-11-19, not indexed). Link additions are kept; next judged with impressions at +28 (2026-12-20)."
+  }
  },
  {
   "id": "exp-2026-11-22-03",
@@ -42,7 +50,11 @@
   },
   "opened": "2026-11-22",
   "judge_on": "2026-12-06",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-06",
+   "result": "keep",
+   "note": "too little data (site 36 impressions in 28 days; page 0); index: now on Google. Link additions are kept; next judged with impressions at +28 (2026-12-20)."
+  }
  },
  {
   "id": "exp-2026-11-22-04",
@@ -56,7 +68,11 @@
   },
   "opened": "2026-11-22",
   "judge_on": "2026-12-06",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-06",
+   "result": "keep",
+   "note": "too little data (site 36 impressions in 28 days; page 0); index: still not on Google (crawled 2026-11-22, not indexed). Link additions are kept; next judged with impressions at +28 (2026-12-20)."
+  }
  },
  {
   "id": "exp-2026-11-22-05",
@@ -70,7 +86,11 @@
   },
   "opened": "2026-11-22",
   "judge_on": "2026-12-06",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-06",
+   "result": "keep",
+   "note": "too little data (site 36 impressions in 28 days; page 0); index: now on Google. Link additions are kept; next judged with impressions at +28 (2026-12-20)."
+  }
  },
  {
   "id": "exp-2026-11-24-01",
@@ -599,6 +619,46 @@
   },
   "opened": "2026-12-05",
   "judge_on": "2026-12-19",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-06-01",
+  "page": "/learn/stablecoin-depeg/",
+  "query": "دی پگ شدن چیست",
+  "change": "new page (TOPIC_MAP #23) + contextual links in from /learn/stablecoin/ (پگ section, depeg line), /learn/usdc/ (SVB paragraph), /learn/tether/ (پشتوانه تتر section)",
+  "baseline": {
+   "index": "new (not in sitemap yet)",
+   "impressions": 0,
+   "clicks": 0
+  },
+  "opened": "2026-12-06",
+  "judge_on": "2026-12-20",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-06-02",
+  "page": "/learn/wallet-security-mistakes/",
+  "query": null,
+  "change": "contextual link in from /learn/cold-wallet/ (after the «عادت‌های خوب» list, anchor «اشتباه‌های رایج امنیت کیف پول»)",
+  "baseline": {
+   "index": "URL is not on Google (inspected 2026-12-03)",
+   "impressions": 0
+  },
+  "opened": "2026-12-06",
+  "judge_on": "2026-12-20",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-06-03",
+  "page": "/learn/block-explorer-guide/",
+  "query": null,
+  "change": "contextual link in from /learn/crypto-wallet/ («ارسال» paragraph, anchor «بلاک اکسپلورر»)",
+  "baseline": {
+   "index": "URL is not on Google (inspected 2026-12-01)",
+   "impressions": 0
+  },
+  "opened": "2026-12-06",
+  "judge_on": "2026-12-20",
   "verdict": null
  }
 ]

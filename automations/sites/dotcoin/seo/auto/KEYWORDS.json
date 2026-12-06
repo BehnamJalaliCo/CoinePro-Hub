@@ -805,6 +805,62 @@
    "suggest": "suggest «استاپ لیمیت» 9 (exchange-brand how-tos; «بای/سل استاپ لیمیت چیست») (2026-12-05)",
    "gsc": null,
    "updated": "2026-12-05"
+  },
+  "دی پگ شدن چیست": {
+   "page": "/learn/stablecoin-depeg/",
+   "cluster": "stablecoin-depeg",
+   "suggest": "suggest «دی پگ» #1, --deep 14 (2026-12-06)",
+   "gsc": null,
+   "updated": "2026-12-06"
+  },
+  "دی پگ چیست": {
+   "page": "/learn/stablecoin-depeg/",
+   "cluster": "stablecoin-depeg",
+   "suggest": "suggest «دی پگ» (2026-12-06)",
+   "gsc": null,
+   "updated": "2026-12-06"
+  },
+  "دی پگ شدن تتر": {
+   "page": "/learn/stablecoin-depeg/",
+   "cluster": "stablecoin-depeg",
+   "suggest": "suggest «دی پگ» (2026-12-06)",
+   "gsc": null,
+   "updated": "2026-12-06"
+  },
+  "دی پگ شدن تتر چیست": {
+   "page": "/learn/stablecoin-depeg/",
+   "cluster": "stablecoin-depeg",
+   "suggest": "suggest «دی پگ» (2026-12-06)",
+   "gsc": null,
+   "updated": "2026-12-06"
+  },
+  "دی پگ به چه وضعیتی گفته میشود": {
+   "page": "/learn/stablecoin-depeg/",
+   "cluster": "stablecoin-depeg",
+   "suggest": "suggest «دی پگ» (2026-12-06)",
+   "gsc": null,
+   "updated": "2026-12-06"
+  },
+  "دی پگ شدن یعنی چه": {
+   "page": "/learn/stablecoin-depeg/",
+   "cluster": "stablecoin-depeg",
+   "suggest": "suggest «دی پگ» --deep (2026-12-06)",
+   "gsc": null,
+   "updated": "2026-12-06"
+  },
+  "معنی دی پگ": {
+   "page": "/learn/stablecoin-depeg/",
+   "cluster": "stablecoin-depeg",
+   "suggest": "suggest «دی پگ» --deep (2026-12-06)",
+   "gsc": null,
+   "updated": "2026-12-06"
+  },
+  "پلن معاملاتی چیست": {
+   "page": null,
+   "cluster": null,
+   "suggest": "suggest «پلن معاملاتی» 9: teachers/pdf/forex noise — 2026-12-06",
+   "gsc": null,
+   "updated": "2026-12-06"
   }
  }
 }
