@@ -26,7 +26,7 @@ import tempfile
 SSH = [
     "ssh", "-4", "-p", "1367", "-i", "/home/Hub/.config/ig-hub/id_ed25519",
     "-o", "IdentitiesOnly=yes", "-o", "UserKnownHostsFile=/home/Hub/.config/ig-hub/known_hosts",
-    "-o", "ConnectTimeout=20", "-o", "BatchMode=yes", "ighub@91.107.166.193",
+    "-o", "ConnectTimeout=20", "-o", "BatchMode=yes", "ighub@10.10.1.5",
 ]  # fmt: skip
 ADMIN = (
     'sudo -u igapp bash -c "set -a; . /etc/ig-hub/ig-hub.env; set +a; cd /srv/ig-hub/backend;'
