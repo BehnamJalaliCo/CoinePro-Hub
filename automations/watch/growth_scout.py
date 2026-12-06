@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -72,10 +73,14 @@ def pack() -> str:
     flows = sql_hub("SELECT key, account, state, kind, schedule->'hours' AS hours, "
                     "jsonb_array_length(coalesce(schedule->'stories','[]')) AS stories, cycle "
                     "FROM automations.flows WHERE state <> 'off' ORDER BY account, key")
+    mtc = subprocess.run(["sh", "-c", "for d in /home/Hub/makethecall/reels/*/; do echo \"$(basename $d): $(ls $d | tr '\\n' ' ') $(grep -ho 'https://youtu.be/[A-Za-z0-9_-]*' $d*/caption.txt 2>/dev/null | sort -u | tr '\\n' ' ')\"; done"],
+                         capture_output=True, text=True, timeout=30).stdout
     yt = sql_hub("SELECT to_char(at,'MM-DD HH24:MI') AS at, channel, account, outcome, url FROM media.publish_log "
                  "WHERE at > now() - interval '7 days' AND channel ILIKE '%youtube%' ORDER BY at DESC LIMIT 40")
     return (f"# Data pack {datetime.now(UTC):%Y-%m-%d %H:%M} UTC\n\n{ig}\n\n## The hub's flows (what each page "
-            f"posts; hours in Tehran)\n{flows}\n\n## YouTube publishes, 7 days\n{yt}\n")
+            f"posts; hours in Tehran)\n{flows}\n\n## YouTube publishes logged by the hub, 7 days (Make The Call, DotCoin "
+            f"and bjtech longs publish through host uploaders NOT logged here)\n{yt}\n\n## Make The Call reels/Shorts "
+            f"made per day (the owner posts the IG reels himself; the long's YouTube link)\n{mtc}\n")
 
 
 def tokens() -> list[str]:
@@ -125,9 +130,8 @@ Do this run:
    change in the content/pipeline (hook pattern, format, edit style, topic series, CTA/comment word, hour, volume
    step, cover) → why (evidence) → how to measure next run. Include at least one genuinely NEW idea (innovation)
    per run. Mark anything that needs the owner (money, his face/voice, accounts) as OWNER.
-4. Append to the journal {journal}: date, the brief's items in one line each (so the next run can follow up).
-   Use the Bash tool ONLY to append to that journal (cat >> ...); never run anything else.
-Your final message = the BRIEF only.
+Your final message = the BRIEF only (the runner files each item's title line in your journal itself; write each
+item's first line as **N. pages → change**).
 """
 
 
@@ -137,7 +141,7 @@ def run_model(pack_path: Path) -> str:
         try:
             r = subprocess.run(
                 ["claude", "-p", prompt, "--model", MODEL, "--max-turns", str(MAX_TURNS),
-                 "--allowedTools", "Read,Grep,Glob,WebSearch,WebFetch,Bash(cat >> /home/Hub/growth-scout/JOURNAL.md:*)",
+                 "--allowedTools", "Read,Grep,Glob,WebSearch,WebFetch",
                  "--add-dir", str(HOME), "--add-dir", KITS, "--output-format", "text"],
                 capture_output=True, timeout=TIMEOUT_S, cwd=str(HOME),
                 env=dict(os.environ, CLAUDE_CODE_OAUTH_TOKEN=tok))
@@ -177,6 +181,9 @@ def main() -> int:
         print("no brief (model unavailable)")
         return 1
     (HOME / f"brief-{stamp}.md").write_text(brief)
+    titles = [ln.strip() for ln in brief.splitlines() if re.match(r"^\*\*\d+\.", ln.strip())]
+    with JOURNAL.open("a") as j:
+        j.write(f"\n## {stamp} (brief-{stamp}.md)\n" + "\n".join(f"- {t}" for t in titles) + "\n")
     msg = (f"[SCOUT {stamp} — growth & innovation scout's brief, not the owner] {brief} | file: "
            f"{HOME}/brief-{stamp}.md. Decide, apply what is right, tell the owner in short Persian what changed.")
     print("told lead:", tell_lead(msg))
