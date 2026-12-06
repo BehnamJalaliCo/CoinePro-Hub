@@ -24,8 +24,23 @@ FATYPE = /home/studio/kits/fa-type (the Persian typography gate; read its README
 - Caption out/caption.txt Persian, 3–5 hashtags (#فارکس always; #fxbyfx), comment.txt in Persian.
 - Cover: COMMON/cover/COVER_SYSTEM.md (its own system, not DotCoin's).
 
-## Kinds (the order names one; none = by the day: macro, skill, case, psychology)
+## Kinds (the order names one; none = by the day: macro, skill, case, psychology; formula on the 22:00 flow)
 - **macro** — central banks, CPI/NFP, rates, the dollar, gold: what it means for a trader, today's real
   numbers. **skill** — sizing in lots/pips, R:R, sessions, correlations, carry, spreads/swaps, reading the
   calendar. **case** — a famous FX event (Black Wednesday, SNB 2015, yen interventions, the 2008 carry
   unwind…). **psychology** — a trader mind trap and its fix.
+
+- **formula** (⟨2026-12-06⟩, the 22:00 flow `fxbyfx_r4`; the series «داری اشتباه انجامش می‌دی + یک فرمول»): the
+  page's own numbers — the ATR stop (1.9k views, 26 comments), the breakeven win rate (1.5k), the lot formula
+  (1.35k) took the page from ~140 views to 1.3–1.9k on 12-03; macro reels stayed at ~140 (NFP 139, Fed 145, gold
+  139). Every formula reel: the hook names the common mistake to the viewer's face («حد ضررت رو بیست پیپ می‌ذاری
+  چون عدد رُندیه؟», «اول حجم رو انتخاب می‌کنی بعد حد ضرر؟ دقیقاً برعکسه») → why it costs him → THE ONE FORMULA,
+  big on screen, one line («حجم (لات) = ریسک دلاری ÷ (حد ضرر به پیپ × ارزش هر پیپ)») → a worked example with
+  real numbers, step by step → the takeaway → CTA: «کلمه‌ی «فرمول» رو کامنت کن تا ماشین‌حساب این فرمول رو برات
+  دایرکت کنم». Topics, one formula each, never a repeat (topic.claim «FXbyFX فرمول: <title>»): ATR stop, lot
+  size, breakeven win rate, R:R and expectancy, pip value per pair, margin and leverage, drawdown recovery
+  («۵۰٪ ضرر = ۱۰۰٪ سود لازم»), correlation double-risk, swap cost of a hold, spread as a share of the stop, the
+  risk of ruin, Kelly fraction (and why half), daily ATR target, the position split for scaling out.
+  `out/comment.txt`: `keyword: فرمول, فرمولش`; `reply:` lines = the calculator in text: the formula, then
+  «۱) … رو بنویس ۲) … ۳) …» with blanks for the viewer's own numbers and one filled example (no link in a
+  reply line; no broker, ever); ten `public:` lines. Cover: the mistake in 3–5 words + the formula chip.
