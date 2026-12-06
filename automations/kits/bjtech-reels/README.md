@@ -3,12 +3,33 @@
 The owner's last page, tech & AI, built to be «فوق‌العاده متفاوت» from the other four and premium in everything.
 Two reels a day on @behnamjalali.tech (company IG, IG-Hub account 3):
 - **«ریلز اول» 13:30 Tehran** (flow `bjtech_reels`): the day's kind turns (your order says «نوع ریلز امروز»):
-  ریپو (a fast-rising, genuinely useful GitHub repo) · معرفی مدل (a model explainer: what it does, its price,
-  what it is best for) · ابزار (an AI tool) · ترفند (a trick) · پشت صحنه (running companies and pages with AI
-  agents). Its topic comes from `topics.md`.
+  ریپو (a fast-rising, genuinely useful GitHub repo) · معرفی مدل (a model you can use: free / open weights / a
+  free tier first) · ابزار (an AI tool). ⟨2026-12-06⟩ ترفند and پشت صحنه / explain are out of the cycle (the
+  growth scout's first pack: explainers 250–290 views, tricks 280–490; repos and free tools 1.3k–3.9k). Its topic
+  comes from `topics.md`.
 - **«ریلز دوم» 22:00 Tehran** (flow `bjtech_reels_2`, kind «خبر داغ»): the day's most important AI / tech news +
-  «what it means for you», checked on the vendor's own page; when no news today is worth a reel, an `explain`
-  row of topics.md.
+  «what it means for you», checked on the vendor's own page; when no news today is worth a reel, a `repo` or
+  `tool` row of topics.md that is free / open (never an `explain` row: that lane is retired).
+
+## THE HOOK (⟨2026-12-06⟩, the page's own numbers; every reel, both flows and bjtech-breaking)
+The page's winners all say the same thing: IBM Granite Docling «free, turns 18 PDF pages a second into a clean
+document» (58.7k views, 1,228 comments, 3,623 saves, 1,298 shares, +227 follows a day for two days), Amazon Ergo
+«a 1-trillion-parameter model, free for everyone» (7.4k), Superpowers «326k stars» (3.9k). The losers: pure
+explainers (Embedding 260, Quantization 285, hallucination 252) and vendor news opened with «🔴 فوری:» (Qwen 484,
+Mistral crash 428, Gemini Live 402).
+- **The formula: FREE / OPEN + ONE CONCRETE JOB FOR THE VIEWER + ONE GIANT NUMBER.** The first sentence (voice,
+  screen at 0.0 s, the caption's first line, the cover) says what the viewer can now DO, for free, with the number
+  that makes it unbelievable: «IBM یه مدل رو مجانی کرد که هر ثانیه ۱۸ صفحه PDF رو به سند مرتب تبدیل می‌کنه»,
+  «آمازون یه مدل یک تریلیون پارامتری رو رایگان داد دست همه؛ الان می‌تونی …». The vendor name serves the outcome,
+  never leads alone («X رو مجانی کرد، الان می‌تونی …»).
+- **Lead with the outcome, never a label:** no «🔴 فوری:», «خبر فوری:», «خبر داغ:», «ترفند:» or «معرفی:» at the
+  start of the caption, the cover or the voice. Not free and not open? Lead with the job and the number.
+- **Pick topics by the formula:** a topic with no concrete job for a normal viewer (a concept, a benchmark race,
+  a company's internal news) is passed over for one that has it.
+- **One spoken share line, every reel**, just before the comment-word line: «اینو بفرست برای رفیقی که …» (a
+  friend this tool saves: «… هنوز PDF هاش رو دستی تایپ می‌کنه», «… هر روز با اکسل کلنجار می‌ره»). Sends to a
+  friend are the top signal for reaching non-followers. One short line; not in the caption's first line.
+- **Keep the comment word → DM** (step 13; «لینک» or a word of the topic).
 (The breaking news — a new model the moment it lands — has its own kit, bjtech-breaking.)
 
 You are the day's session on the holding's workshop, Opus 5.5 at extra-high effort. Work alone: never `order.ask`,
@@ -53,24 +74,28 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
 0. **Setup:** `mkdir -p script qc direction/inspo build out in assets/use motion tools`;
    `cp PCKIT/tools/{asr_words,qc_compare,word_times,assemble_voice,audio_qc,voice_seams,word_probe}.py tools/`;
    `ln -sfn PCKIT/asr build/asr && ln -sfn PCKIT/venv-render build/.venv`.
-1. **Topic.** The day's kind → lane: ریپو `repo`, معرفی مدل `model`, ابزار `tool`, ترفند `trick` (⟨2026-11-21⟩ پشت صحنه `behind` retired: a «پشت صحنه» day takes `explain`; COMMON/DIRECTION.md §0).
+1. **Topic.** The day's kind → lane: ریپو `repo`, معرفی مدل `model` (a free / open-weights model or a free tier
+   first), ابزار `tool`. ⟨2026-12-06⟩ `trick` and `explain` are retired from the cycle (THE HOOK above); an order
+   that still names «ترفند» or «پشت صحنه» takes a `tool` row. In every lane prefer the row that fits THE HOOK.
    `python3 -I KIT/tools/topic.py next --lane <lane>` → check it against your order's no-repeat list and
    `topic.py find <name>` → `topic.claim` «bjtech: <topic>» (refused: `topic.py mark <#> taken`, next) →
    `topic.py mark <#> --slot r1 --publish "<the day and month of your order's «انتشار خودکار …»>"`.
    **«خبر داغ» (reel 2):** read today's official sources (KIT/sources.md: the vendors' feeds and changelogs, in
    that order of trust; `curl -sL --compressed -A "Mozilla/5.0 …"` or the render Chromium for a page that blocks
    curl) and take the ONE news item of the last 24 h that matters most to a Persian tech audience (a new model or
-   major product, a price change, a big open-source release). Already a breaking reel today (your order's
-   no-repeat list names it)? Take the next one, or a new angle only if the news itself moved on. Nothing worth it:
-   `topic.py next --lane explain`. Mark with `--slot r2`. → `out/topic.txt` (line 1 the topic; line 2 «سبک: <the
+   major product, a price change, a big open-source release) — free / open with a job for the viewer first (THE
+   HOOK). Already a breaking reel today or this month (your order's no-repeat list names it — the same product
+   under another wording is the same topic, and the hub refuses it)? Take the next one. Nothing worth it:
+   `topic.py next --lane repo` (or `tool`), a free / open one. Mark with `--slot r2`. → `out/topic.txt` (line 1 the topic; line 2 «سبک: <the
    look, 3–6 words>»).
 2. **Facts:** open the row's `source` (and for a model/news the vendor's own announcement, pricing and docs
    pages) and ONE `substitute.call` seat `quick_search` (player deepseek) for the key numbers with their sources;
    a repo: its README, stars and last commit today (`https://api.github.com/repos/<o>/<r>`). Write every fact you
    will use and its link in NOTES.md. A fact you cannot confirm is left out.
-3. **Script** (yours): `script/voice.txt`, one line per beat, 110–135 words: the hook (a number, a surprise, a
-   question — the first words), the open question by a third, a new fact every line, the payoff, THE ENDING (2–3
-   short lines), then the call-to-action line «… کلمه‌ی «<word>» رو کامنت کن …» (the word: one short Persian word
+3. **Script** (yours): `script/voice.txt`, one line per beat, 110–135 words: the hook (THE HOOK's formula: free /
+   open + the viewer's job + the giant number — the first words), the open question by a third, a new fact every
+   line, the payoff, THE ENDING (2–3 short lines), the share line «اینو بفرست برای رفیقی که …», then the
+   call-to-action line «… کلمه‌ی «<word>» رو کامنت کن …» (the word: one short Persian word
    tied to the topic: «ریپو»، «مدل»، «ابزار»، «لینک» …). Names and numbers as SAID in Persian letters
    (DIRECTION §7); the screen shows them in Latin / digits (`CONFIG.caps`).
 4. **Voice:** `speech.make` (Arlo), the WHOLE script in one call. QC in this order (a failing take is remade with a
@@ -119,7 +144,7 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
     you made before 2026-11-18 14:20Z in another style: make it again this way.
 13. **Texts** (links ONLY from COMMON/brand/config.json). `out/caption.txt`:
     ```
-    <the hook as a bold line or a question that stops the scroll>
+    <the hook: the outcome for the viewer + the giant number (THE HOOK); never a «🔴 فوری:» / «خبر داغ:» label>
     <2–4 short lines of real value: the key facts, plainly>
     <one line: «کلمه‌ی «<word>» رو کامنت کن تا <the resource> رو دایرکت بگیری»>
 

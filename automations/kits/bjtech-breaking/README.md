@@ -25,7 +25,8 @@ Open the item's link (curl with a browser User-Agent; a page that blocks curl: t
 SITE, dated today or yesterday, and announce a new model, a new major version or a major product (not a blog
 essay, a partnership, an event, a minor SDK patch, a price-only footnote). Not real, not new or not big:
 `out/skip.txt` with one line why, `order.progress` «رد شد: <why>», and stop. (The hub closes a skipped run.)
-Already covered (your order's no-repeat list holds this release): skip the same way.
+Already covered (your order's no-repeat list holds this release, under any wording — the hub refuses a reel whose
+topic words or caption opening match the page's last 30 days): skip the same way.
 
 ## A. The flash story (flow bjtech_flash)
 ⟨2026-12-03⟩ The words follow COMMON/DIRECTION.md §7.1 (HARD, the owner: our story words were «بی‌سروته»): the
@@ -53,15 +54,20 @@ render, cover, texts, deliver) with these differences:
   scores 8+.
 - **Facts:** the vendor's announcement, its docs / pricing / model card, and — when the page compares — its own
   benchmark table (name the benchmark, the numbers, the date). Third-party claims only as «به گفته‌ی …».
-- **Structure:** the hook = the news in one line with its biggest number or capability; what it is; what is new
+- **Structure:** the hook = THE HOOK of REELS/README.md (⟨2026-12-06⟩): what the viewer can now DO, free / open
+  first, with the release's giant number — the outcome, never «فوری» or the vendor's name alone («گوگل مدلی رو
+  رایگان کرد که …، الان می‌تونی …»); what it is; what is new
   vs the previous version (the page's own comparison); the price / availability (who can use it, where, from
   when); **what it means for you** (a Persian user: can I use it, for what, does it replace what I use);
-  THE ENDING (where it stands today + one closing line); the call to action (word «خبر» or the product's short
-  name).
+  THE ENDING (where it stands today + one closing line); the share line «اینو بفرست برای رفیقی که …»; the call
+  to action (word «لینک», «خبر» or the product's short name).
 - **Look:** pillar `news`, `CONFIG.look.mood` 3 (breaking), the official image as the hero of shot 2 labelled
-  «تصویر رسمی <vendor>», a red «فوری» chip as the kicker for the first 3 s.
+  «تصویر رسمی <vendor>»; the kicker for the first 3 s is the vendor's name or «رایگان» / «متن‌باز» when true —
+  ⟨2026-12-06⟩ no «فوری» chip (the outcome is the hook; «فوری» reels were the page's weakest).
 - **Mark the bank:** nothing (news is never banked); NOTES.md keeps the item's id and link.
-- **Texts:** caption starts with «🔴 فوری:»; the DM's text names the news (no link in it); its buttons: the official
+- **Texts:** ⟨2026-12-06⟩ the caption starts with the outcome for the viewer + the giant number (THE HOOK), NEVER
+  «🔴 فوری:» or «خبر فوری:» (the page's numbers: such openings got 400–480 views); `out/topic.txt` is the product
+  and what it does («Muse Charm، دستگاه جیبی متا»), no lane label; the DM's text names the news (no link in it); its buttons: the official
   announcement (+ the model page or pricing, optional), then the Telegram channel last (at most three).
 Deliver: out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, topic.txt (video.mp4 last).
 
