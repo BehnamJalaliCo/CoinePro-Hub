@@ -43,36 +43,17 @@ it; copy what you change into your own folder).
 - Cover: template «الف» (mustard block on top, black title), made by YOU with KIT/tools/cover2.py,
   exactly like KIT/examples/day1/cover.jpg (owner: the Pro-Chart cover is Opus's, same look every day).
 
-## A trading concept first, Pro-Chart as the short demo at the end (⟨2026-12-06⟩, the page's own numbers)
-The growth scout's first pack: the concept reels win (valid trendline 3.6k, MACD 2.4k, EURUSD 2.2k, spot vs
-futures 1.76k); the standalone app-feature reels flop (gestures 199, alerts 224, no-VPN 210, order book 230,
-NamaScript 141). So, every reel:
-- **The topic is a TRADING CONCEPT** the viewer can use on any chart: a bank title of the series `edu`, `ind`,
-  `ind2`, `mkt`, `pat`, `cnd`, `draw`, `mis`, `risk`, `myth`. **No more standalone feature reels:** a title of the
-  series `intro`, `tool`, `howto`, `tip`, `view`, `lab`, `ai`, `scn`, `more`, `faq` or `cmp` is NOT a day's topic
-  (skip it, take the next concept title); its feature lives on as the closing demo of a concept it serves.
-- **The structure:** the hook and the whole lesson are the concept (what it is, the mistake, the right way, a
-  worked example on a chart, the takeaway) — the character, the motion and the voice all on the concept;
-  Pro-Chart is not named before the demo. **The last 5–8 s (before the slogan) are the demo:** the voice says
-  «در پرو چارت این‌جوری…» and the screen shows the ONE Pro-Chart feature that does today's concept (the
-  indicator added in two taps, the alert on the trendline, the replay of a real breakout, the screener filter,
-  NamaScript's three lines) — from KIT/bank/site_features.md and KIT/examples, true to the app.
-- The comment word, the DM, the caption, the cover and the slogan stay as below; the cover and caption name the
-  concept, not the feature.
-
 ## The day, step by step
 0. **Setup** (in your folder):
    `mkdir -p script qc direction build out in && cp -r KIT/motion KIT/tools ./ && cp KIT/direction/edit_template.py direction/edit.py`
    `ln -sfn KIT/asr build/asr && ln -sfn KIT/venv-render build/.venv`
 1. **Topic:** take the next title of KIT/bank/bank.json (day, series, title, angle, anchor), in FILE
-   order, that is not used AND is a trading concept (the section above: a feature series = skip it):
-   `topic.claim` it (the hub refuses a repeat: take the next). The page makes
+   order, that is not used: `topic.claim` it (the hub refuses a repeat: take the next). The page makes
    two reels a day (owner, 2026-11-15): the bank's 730 topics alternate a first-year and a second-year
    kind, so the day's two reels are never of one kind. Write `out/topic.txt` (the title).
 2. **Script** (ChatGPT in the loop when it answers; if it is down, write it yourself and go on):
    `substitute.call` with player gpt, ONE ask for: a 140–160 word casual
-   script for 60–75 s on the topic (the trading concept first; the angle; Pro-Chart only in the last 5–8 s
-   as «در پرو چارت این‌جوری…» with the feature that does it, the anchor), the comment keyword said in the
+   script for 60–75 s on the topic (with the angle and the anchor), the comment keyword said in the
    video (one word, e.g. «بازپخش»), the caption (≤5 hashtags), the DM reply (≤600 chars, warm, emoji,
    steps), 10 public replies under a comment (short, warm, each with an emoji, all different).
    Its answer comes later (queued): do the setup and the inspiration meanwhile; don't poll.
