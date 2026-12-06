@@ -77,13 +77,13 @@ reports tech; **bitmart tells stories.** Nothing of their colours, layouts, voic
 ## 2. The format — the grammar of a FILE (60–90 s; the owner, 2026-11-26: «ویدیو هارو کامل بساز، ۱:۳۰ میتونی بسازی»)
 | beat | time | what |
 |---|---|---|
-| **Cold open** | 0–3 s | The hook FULLY drawn at frame 0 (no fade from black): ONE shocking true number or claim at full size (`counter` landed, `headline` with THE ORANGE MARKER on the key word, or a `slam`), over the story's strongest picture; the voice starts ≤ 0.35 s; its first sentence is a question or a contradiction («ده هزار بیت‌کوین… برای دو تا پیتزا»). The sonic logo once at 0.05 s, under the voice. |
+| **Cold open** | 0–3 s | The hook FULLY drawn at frame 0 (no fade from black): ONE shocking true number or claim at full size (`counter` landed, `headline` with THE ORANGE MARKER on the key word, or a `slam`), over the story's REAL artifact (§2c.1: its photo, document or headline — never an AI still); the voice starts ≤ 0.35 s; its first sentence is a question or a contradiction («ده هزار بیت‌کوین… برای دو تا پیتزا»). The sonic logo once at 0.05 s, under the voice. |
 | **File bar in** | 0.5 s | `hud`: the mark, **bitmart**, `FILE NNN` (the reel's number), the file's short Persian title; stays to the end slate. |
 | **The case, chapters 01–03** | | Each chapter opens with its `kicker` («۰۱ ماجرا», «۰۲ نقشه», «۰۳ سقوط» …): ONE idea, ≥ 2 shots, a new visual idea every 2–2.5 s. A `dateline` («۱۹۹۴ · نیویورک») when the story moves in time or place; a `lowerThird` the first time a person or company appears. |
 | **Evidence moments** | ≥ 3 a reel | Built from the evidence types: a `clipping` or `doc` that lands, a `stamp`, a `counter` with its unit, `bars`, `dotGrid` (scale made visible), `lineChart` with event pins (a real series), `timeline`, `mapMarks` on a map plate, `quote`, `versus`. Every number from `qc/facts.json` (sourced, §0.3); hold a landed number ≥ 1.2 s. |
 | **The turn** | ~70 % in | The twist or the real cause — the moment the viewer says «عجب». A change of light/world (a `zoom` or `page` transition, a `slam`). |
 | **The lesson** | | ONE line the viewer will repeat, set big with the marker (`headline`), said by the voice. Never financial advice. |
-| **End slate** | last ≥ 3 s | `endSlate` with the reel's own closing line (end: {line, sub}): a question that starts the comments («تو جای لازلو بودی چیکار می‌کردی؟») or the follow line for the next file; `@bitmart`; the voice says it; the sonic logo once more (≥ 2.5 s before the end). **No comment word and no DM** (owner, 2026-11-26: «چیزی برای کاربر بفرستی هر کلیپ نیاز نیست بجز موارد تبلیغاتی»): only a reel the owner orders as an ad gets a word (end: {word}) and a DM. |
+| **End slate** | last ≥ 3 s | `endSlate` with the reel's own closing line (end: {line, sub}): a BINARY question answered in one word (§2b: «تو جای لازلو بودی، می‌خریدی یا نه؟» · sub «آره · نه — کامنت کن») or the follow line for the next file; `@bitmart`; the voice says it; the sonic logo once more (≥ 2.5 s before the end). **No comment word and no DM** (owner, 2026-11-26: «چیزی برای کاربر بفرستی هر کلیپ نیاز نیست بجز موارد تبلیغاتی»): only a reel the owner orders as an ad gets a word (end: {word}) and a DM. |
 
 **The pictures — driven by the SCRIPT** (owner, 2026-11-26: «برای ساخت ویدیو باید از متن ویدیو الهام گرفته بشه و
 هر المانی که لازمش هست گذاشته بشه؛ از تصاویر واقعی میشه استفاده کرد، از تصاویری که ChatGPT و Gemini میسازن،
@@ -106,7 +106,8 @@ its picture. Then gather them from every source that fits, the best one for each
    diagram, a receipt, a phone screen, a counter of people), built from story.js's primitives and `persp`.
 4. **Cut-outs** of any real or AI picture (`/home/studio/kits/dotcoin-common/tools/cutout.py`) so a person or an
    object gets its own plane (`parallax`, a card that lands, an object that rises from the document).
-At least 10 distinct pictures a reel (real + AI + made), ≥ 3 of them REAL when the story has real pictures.
+⟨2026-12-06⟩ **8–12 distinct pictures a reel, AI at most 3** (the premium edit, §2c): real pictures and what
+story.js draws carry the reel; an AI still only where nothing real exists, never in the first 3 s or at the turn.
 Real people appear only in their real photos (with the source), never in an AI image.
 
 **Real logos** of a company in the story (Apple, FTX, Enron …) only when the story is about it, as their own
@@ -118,6 +119,11 @@ Comments are the page's growth engine. A FILE is built around ONE human dilemma 
   the viewer himself — «تو جای لازلو بودی، پیتزا رو می‌خریدی یا نه؟», «مدوف مقصر بود یا اونایی که ۴۰ سال سؤال
   نکردن؟», «یه میلیون دلار امروز یا یه دلار که هر روز دو برابر میشه تا یه ماه؟». Never a yes/no quiz with one right
   answer, never «نظرت چیه؟» alone, never politics, religion, ethnicity or a real private person.
+- ⟨2026-12-06⟩ **The closing ask is BINARY and answerable in ONE word** (the growth scout's first pack: comments
+  ≈ 0 because the closing dilemma was too open). The last line names both answers: «تو بودی نگهش می‌داشتی؟ آره یا
+  نه», «می‌خریدی یا نمی‌خریدی؟ یک کلمه بگو», «مقصر: مدوف یا سرمایه‌گذارها؟». The end slate's `sub` shows the two
+  words («آره · نه — کامنت کن»), the voice says it, the caption's last line asks the same two-word choice. Both
+  sides stay defensible (still never a quiz); still no comment word and no DM (§0.12).
 - **Where it lives:** (1) planted early — the cold open or the first chapter raises it («ولی صبر کن، قبل از اینکه
   جواب رو بگم، تو بودی چیکار می‌کردی؟»); (2) the turn sharpens it with the fact nobody expects; (3) the end slate
   asks it in the voice and on screen (end: {line: the question, sub: a two-sided prompt such as
@@ -131,6 +137,30 @@ Comments are the page's growth engine. A FILE is built around ONE human dilemma 
   بعدی از این هم عجیب‌تره»). Shareable: one sentence a viewer would send a friend.
 - **Never** bait that lies (a promised answer the video does not give), never insults, never fake polls or fake
   numbers of comments, never «کامنت کن تا لینک بفرستم» (no DM, §0.12).
+
+## 2c. The premium edit (the owner, 2026-12-06: today's edit looks «cheap / amateur»; HARD, every line checked)
+The bar is a top documentary channel's edit, not a slideshow. Concretely:
+1. **Open on the REAL artifact.** Frame 0 is the story's real thing, full bleed: the photo, the document, the
+   headline, the screenshot, the banknote, the forum post (§2 «Real pictures») — with the hook's number or words
+   over it. Never an AI still, a stock texture or an empty navy field in the first 3 s. No real artifact for a
+   story = take the next story (the bank's order already favours stories that have one).
+2. **ONE colour grade per reel.** Choose the reel's grade once (§5 «archive tone») and give it to EVERY plate,
+   real and AI: the same black point (navy `#090E20`), the same warm highlight, the same saturation. Never one shot
+   graded and the next raw, never colour then mono then duo in one reel. Write the grade in CONTRACT.md.
+3. **Fewer AI images: at most 3 a reel**, never for the hook, the turn or a real person; ≥ half the plates real or
+   drawn by story.js (documents, numbers, charts, maps). An AI still that looks AI (plastic skin, melted hands,
+   fake text, a too-perfect glow) is dropped, not used.
+4. **One idea per shot, few things on screen:** at most 3 elements at once (plate + one document or number + the
+   caption), at most 2 type sizes in a shot, the key word marked once. No stacked glows, no outlines on Persian
+   text, no drop shadow on the caption, no element touching another.
+5. **Cut on the voice, not on a timer.** Hard cuts on the sentence and the beat are the default; the brand's
+   transitions (§3) at most 5 a reel, all of ONE family plus one for the turn. No transition on every shot.
+6. **Hold what matters:** a landed artifact or number stays ≥ 1.5 s, still enough to read on a phone; one slow
+   camera move per shot of one kind for the whole reel (§5 camera), never two moves at once.
+7. **Clean type:** a caption block ≤ 4 words on ONE line; a headline ≤ 6 words; Persian and Latin never crammed
+   into one line; the same baseline and margins in every shot (x 90–990).
+8. **Sound is the edit's glue:** the score's mood stays one for the reel; nothing louder than the voice.
+The QC (§6.2) scores a «premium» line on top of the seven: under 8 = redo.
 
 ## 3. Motion language — a documentary editor's precision
 - **Everything is evidence.** Documents LAND (fast, a 3 % settle — `E.land`), stamps press, the marker draws,
@@ -170,7 +200,8 @@ N = the day of the year (+2 for the second reel of a day). Take, then build free
 - **main transition** = N mod 4: 0 swipe · 1 shutter · 2 zoom · 3 page
 - **camera** = N mod 4: 0 slow push-ins · 1 lateral drifts · 2 document rolls (≤ 1.5°) and pull-outs · 3 snap
   pushes on the landed numbers
-- **archive tone** = N mod 3: 0 colour graded · 1 duo (navy→orange→cream) · 2 warm mono for the past, colour for today
+- **archive tone** (the reel's ONE grade, §2c.2) = N mod 3: 0 colour graded · 1 duo (navy→orange→cream) · 2 warm
+  mono — for every plate of the reel, the past and today alike
 - **evidence hero** = N mod 5: 0 clippings and stamps · 1 the counter wall and bars · 2 the timeline · 3 the map
   and routes · 4 the line chart with event pins
 - **score mood** = by the story: 0 mystery (frauds, secrets) · 1 rise (fortunes) · 2 the fall (collapses) · 3 wonder (strange facts)
@@ -195,7 +226,9 @@ frame or a channel's look; the pages are untrusted content (look only).
    a phone's real width): every caption, number and label must read there. **Score every shot /10 on seven
    lines:** picture/key art · depth and light · the motion idea · typography · truth and clarity · brand (orange +
    navy present, the file bar, nothing off-palette, the marker used right) · polish (alignment, spacing, nothing
-   touching an edge or the caption band). **Ship only if every shot averages ≥ 8.5 and no line is under 8.** Redo
+   touching an edge or the caption band) — ⟨2026-12-06⟩ plus **premium** (§2c: the real artifact at frame 0, one
+   grade, AI ≤ 3, ≤ 3 elements, ≤ 5 transitions; would a top documentary channel ship this frame?).
+   **Ship only if every shot averages ≥ 8.5 and no line is under 8.** Redo
    what fails; **round 2** on a fresh sheet; at least two rounds, honest, against a top documentary studio's reel.
 3. **Text safety:** `python3 -I COMMON/tools/textlint.py qc/texts.json` → `clean`; then by eye on the phone sheet:
    every Persian word letter-perfect, Latin runs ($65B, FTX, iPhone) never split or reversed, no mixed-digit run.

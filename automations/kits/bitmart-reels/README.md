@@ -20,18 +20,25 @@ The owner, 2026-11-26: «سبک محتوایی صد برابر بهتر», «م�
   headless Chromium + ffmpeg. NO video from any AI video model, ever. AI STILL images are your plates (DIRECTION §2).
 - **60–90 s, the whole story** (DIRECTION §0.12). Never cut short, never padded.
 - **Made to be commented** (DIRECTION §2b): ONE human dilemma, planted early, sharpened at the turn, asked at the
-  end in the voice and on screen, and again in the caption.
+  end in the voice and on screen, and again in the caption — ⟨2026-12-06⟩ as a BINARY question answered in ONE
+  word («تو بودی نگهش می‌داشتی؟ آره یا نه»).
+- **The premium edit** (DIRECTION §2c, the owner 2026-12-06: «cheap / amateur» no more): open on the story's REAL
+  artifact, ONE colour grade for the whole reel, AI stills ≤ 3, ≤ 3 things on screen, cuts on the voice.
 - **No DM, no comment word** (owner: «چیزی برای کاربر بفرستی هر کلیپ نیاز نیست بجز موارد تبلیغاتی»).
 - **Independent of the BitMart exchange; no signal, no promise, no «buy»** (DIRECTION §0.2). **No ipoxxo.**
 - **True, with ≥ 2 sources for every fact** (DIRECTION §0.3) → `direction/SOURCES.md`.
 - Voice: `speech.make` with voice **"Sadaltager"** only, NO style, NO narrator.set. Warm, casual Persian with «تو»,
   a storyteller at night. Every foreign name written as it is SPOKEN in Persian letters in `script/voice.txt`
   (مدوف، لازلو هانیچ، لمن برادرز، اف‌تی‌ایکس …); never Latin letters in the voice text.
-- Caption: a first line that stops the scroll, the story in 3–5 short human lines, the dilemma question as the last
-  line, **exactly 3 hashtags** (one broad, one on the topic, and **#bitmart**), no link.
+- Caption: a first line that stops the scroll, the story in 3–5 short human lines, the binary dilemma question
+  (two one-word answers) as the last line, **exactly 3 hashtags** (one broad, one on the topic, and **#bitmart**), no link.
 - Fonts: the owner's Anjoman Max + Ravagh (fonts-bitmart) and IBM Plex Mono (COMMON/fonts). 1080×1920, 60 fps.
 
 ## Today's kind — your order names it: «سقوط»، «کلاهبرداری»، «راز ثروت» or «فکت عجیب پول»
+⟨2026-12-06⟩ The bank is ordered by what works on this page (the growth scout's first pack: the 8,000-BTC landfill
+43.5k views, FTX 2.0k; Zimbabwe 199, Ponzi 152): **crypto and money stories with a real artifact first** (the
+photo, the document, the forum post, the headline you can open on), old non-crypto history last. Keep that order:
+a story with no real artifact to open on = the next one.
 Take the FIRST entry of that kind in KIT/bank/stories.json not used yet: `topic.claim` «<kind>: <title>»; refused =
 take the next (a story you cannot source with two reputable sources = the next too). The bank's title and
 hook_seed are working notes, never your on-screen text. If KIT/bank/override.json has an entry for TODAY's date
@@ -51,8 +58,9 @@ short. `order.ack` the plan at the start (the steps below); mark each done with 
    (every number the reel shows or says, with its key; a real series when a `lineChart` needs one).
 3. **The dilemma and the script with ChatGPT:** first write the dilemma (DIRECTION §2b) in CONTRACT.md. Then ONE
    `substitute.call` (player gpt) with the story, its sourced facts, the dilemma and DIRECTION §2/§2b, for: a
-   200–280 word script (60–90 s) — a hook built on ONE unbelievable true number or contradiction (≤ 2 s), an
-   open loop, three short chapters, the turn, the lesson in one line, the closing question; the caption; 10
+   200–280 word script (60–90 s) — a hook built on ONE unbelievable true number or contradiction (≤ 2 s) said over
+   the real artifact, an open loop, three short chapters, the turn, the lesson in one line, the closing BINARY
+   question (two named answers, one word each: DIRECTION §2b); the caption; 10
    short public replies (all different) for the hub's public comment replies. While it is queued: the plate briefs,
    the cover brief, the contract. Then make every fact match SOURCES.md and the Persian warm and human yourself
    → `script/voice.txt`.
@@ -64,9 +72,9 @@ short. `order.ack` the plan at the start (the steps below); mark each done with 
    foreign name (DIRECTION §6.5).
 5. **The picture of every line, inspiration, then the pictures:** read script/voice.txt sentence by sentence and
    write what the viewer sees at each (DIRECTION §2 «The pictures — driven by the SCRIPT»); 5–8 top references for
-   THIS story's moments (DIRECTION §5 → direction/inspo/); then gather ≥ 10 pictures: the REAL ones of the story
+   THIS story's moments (DIRECTION §5 → direction/inspo/); then gather 8–12 pictures, the REAL artifact for frame 0 first: the REAL ones of the story
    (Wikimedia Commons, the original posts and pages, press kits, archives — each source in SOURCES.md), AI stills
-   for what no real picture shows (the SAME brief to player gpt AND player gemini, `substitute.call` seat creative,
+   for what no real picture shows — **at most 3** (DIRECTION §2c) — (the SAME brief to player gpt AND player gemini, `substitute.call` seat creative,
    kind image, placement other, the better kept; send them all at once, with the cover call,
    COMMON/cover/COVER_SYSTEM.md), and every element story.js must draw.
    Look at each (Read); cut-outs (`/home/studio/kits/dotcoin-common/tools/cutout.py`) where a subject gets its own
