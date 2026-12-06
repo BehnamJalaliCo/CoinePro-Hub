@@ -28,6 +28,13 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
   the day that matters to a Persian crypto learner; what happened, why it matters, what it means
   for them — facts only from the file (say «در لحظه‌ی ساخت این ویدیو» for any price). `topic.claim`
   «دات‌کوین خبر: <headline> <date>».
+- **کمپین صرافی (an exchange's campaign; owner 2026-12-06: 1–2 a week, like Zarib×100):** the bank
+  /home/studio/kits/zaribsad-noon/bank/campaigns.json — WEEX, then LBank, then Ourbit, turning (the one
+  after this page's last campaign); open its `info` and `official` pages (curl) for today's REAL terms (amounts,
+  dates, conditions; never invent; after its end date the referral sign-up itself is the offer). `topic.claim`
+  «دات‌کوین کمپین: <exchange> <date>». Teach while you offer: what the bonus/offer is, who it suits, the honest
+  catch, how to join in 3 steps. In DotCoin's own look (never Zarib×100's). The comment word sends the steps + the
+  bank's referral `link`/`button` in the DM. Cover tag «کمپین · <exchange>», the exchange's real logo or a gift box.
 - **Length:** 30–50 s, the length the idea needs (a pilot: what its order says). 1080×1920, 60 fps.
 - **Call to action — the comment word (the owner, 2026-11-17: «کامنت ها جواب دایرکت بگیرند»):**
   - Every reel has ONE Persian word tied to its topic («بلاک‌چین», «کیف‌پول», «هاوینگ» …; a news reel:
