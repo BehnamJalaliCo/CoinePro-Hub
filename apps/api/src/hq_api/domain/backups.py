@@ -195,10 +195,16 @@ async def _more_alerts(tx: Tx, holding: Any, hourly: dict[str, Any] | None) -> l
     return rows
 
 
+OFF_MARK = "backups-off"  # in the status dir: the owner switched backups off
+
+
 async def ingest(hub: Any, now: datetime | None = None) -> dict[str, Any]:
     """Read the status files into backup.*, emit the events, raise the alerts."""
     now = now or datetime.now(UTC)
     root = Path(hub.settings.hub_status_dir)
+    if (root / OFF_MARK).exists():
+        # ⟨2026-12-06⟩ the owner cancelled every backup: no rows, no alerts
+        return {"runs": 0, "restore_tests": 0, "alerts": 0, "off": True}
     hourly = _read(root / "hourly.json")
     snaps = _read(root / "snapshots.json")
     weekly = _read(root / "restore-weekly.json")
