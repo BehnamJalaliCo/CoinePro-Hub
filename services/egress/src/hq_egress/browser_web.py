@@ -233,10 +233,14 @@ class QuotaHit(Exception):
 # waits
 QUOTA_POLL_MS = 3000.0
 # the last texts of each `quota` place (the newest answer, a notice), never the user's own message
+# ⟨2026-12-06⟩ ChatGPT's new page (GPT-6.2) no longer marks its answers the old way: the limit answer of 12-06
+# ("Image generation reached its usage limit and will be available again at about 14:31 UTC on December 6.")
+# was missed and every call waited its 10 minutes out (`7:wait`). A long text (the whole thread, `main`) is read
+# by its END (the newest answer is last), a short one whole.
 QUOTA_JS = """(els) => els
   .filter((e) => !e.closest('[data-message-author-role="user"]'))
   .slice(-2)
-  .map((e) => (e.innerText || '').slice(0, 3000))"""
+  .map((e) => { const t = (e.innerText || ''); return t.length > 3000 ? t.slice(-700) : t; })"""
 
 
 async def quota_seen(page: Page, rule: dict[str, Any] | None) -> str | None:

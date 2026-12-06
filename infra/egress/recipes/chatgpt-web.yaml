@@ -71,7 +71,7 @@
 # (`quota`, matched by hq_egress.quota): the picture waits end at once on it, and the job answers `quota`
 # with the reset time the page said; the hub holds ChatGPT until then and the call waits in its queue.
 key: chatgpt-web
-version: "2026-12-05.1"
+version: "2026-12-06.1"
 site: chatgpt.com
 # A temporary chat: nothing of the job stays in the account's history.
 start_url: "https://chatgpt.com/?temporary-chat=true"
@@ -108,6 +108,8 @@ quota:
     - "[data-message-author-role=assistant]"
     - "div.markdown"
     - "[role=alert]"
+    # 2026-12-06.1: the new page (GPT-6.2) marks no answer: the thread's END (browser_web reads a long text's tail)
+    - "main"
 tasks:
   text:
     timeout_s: 240
