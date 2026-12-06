@@ -772,12 +772,17 @@ async def test_a_page_never_says_one_topic_twice_across_its_days_and_its_twin_fl
     """⟨2026-11-24⟩ each flow's day is a session with a ledger of its own, so @theprochart's two
     daily reels (prochart_reels, prochart_reels_2) both said «۴۴ الگو، دو خانواده» and the next
     day's was set to say it a third time. A day's topic is checked against every other day of the
-    same page and family (the key without its trailing number); another family is its own."""
+    same page and family (the key without its trailing number). ⟨2026-12-06⟩ and, for 30 days,
+    against the page's other flows that make the same thing (bjtech_breaking's «Muse Charm» was
+    bjtech_reels_2's two days later); the page's stories are their own."""
+    import dataclasses
+
     from .conftest import agent_headers
 
     pc = await new_company()
     fk = f"t{uuid.uuid4().hex[:8]}"
-    flows = {k: a_flow(pc["code"], k) for k in (fk, f"{fk}_2", f"{fk}x")}
+    flows = {k: a_flow(pc["code"], k) for k in (fk, f"{fk}_2", f"{fk}x", f"{fk}s")}
+    flows[f"{fk}s"] = dataclasses.replace(flows[f"{fk}s"], stories=("10:00", "12:00"))
     monkeypatch.setattr(FL, "FLOWS", flows)
     base = datetime.now(ZoneInfo(FL.TEHRAN)).date() + timedelta(days=5)
     works = {}
@@ -808,8 +813,13 @@ async def test_a_page_never_says_one_topic_twice_across_its_days_and_its_twin_fl
     assert "۴۴ الگو" in r.json()["fields"]["recent"]
     r = await claim(f"{fk}_2", "دوئل با گذشته")
     assert r.status_code == 201, r.text
-    # another family of the same page is its own (a story of the day's news is not a repeat)
-    r = await claim(f"{fk}x", "۴۴ الگو، دو خانواده")
+    # another lane of the page's reels: the same topic, its lane's label and more words, is taken
+    r = await claim(f"{fk}x", "خبر فوری: ۴۴ الگو، دو خانواده‌ی شمعی")
+    assert r.status_code == 409 and r.json()["code"] == "topic_taken", r.text
+    r = await claim(f"{fk}x", "سقف‌ها و کف‌های بالاتر")
+    assert r.status_code == 201, r.text
+    # the page's stories are another thing (a story of the day's news is not a repeat)
+    r = await claim(f"{fk}s", "۴۴ الگو، دو خانواده")
     assert r.status_code == 201, r.text
 
 
@@ -917,6 +927,61 @@ async def test_a_reel_on_a_topic_its_page_already_has_is_not_sent(
     said["topic"] = "دوئل با گذشته"
     assert await FL.after_delivered(hub, wid) != "repeat"
     assert sent == ["reel"]
+
+
+async def test_the_last_gate_sees_a_topic_in_other_words_and_a_twin_caption_for_30_days(
+    hub: Hub, new_company: Callable[..., Any], su: Any
+) -> None:
+    """⟨2026-12-06⟩ the growth scout's pack: @behnamjalali.tech said «Muse Charm» on 12-03
+    («خبر فوری: متا دستگاه Muse Charm», bjtech_breaking) and on 12-05 («خبر داغ: Muse Charm، دستگاه
+    جیبی متا …», bjtech_reels_2): the last gate compared whole topics only. Within 30 days the
+    page's reel of the same words (lane and kind labels dropped) or of a caption opening with the
+    same 60 letters is a repeat; past 30 days only the very same topic is; a trial copy, a
+    cancelled reel, this work's own and another page's are not."""
+    pc = await new_company()
+    page = f"dup.{uuid.uuid4().hex[:8]}"
+    now = datetime.now(UTC)
+    cap = (
+        "🔴 فوری: Meta یه دستگاه ۲۹۹ دلاری ساخت که فقط یه کار می‌کنه؛ حرف زدن با دستیار هوش مصنوعیت"
+    )
+    pub = """INSERT INTO media.publications (company_id, account, kind, state, title_fa, topic_fa,
+                 caption, published_at, chain, source)
+             VALUES ($1, $2, 'reel', $3, $4, $4, $5, $6, ARRAY[gen_random_uuid()], $7)"""
+    for state, account, topic, caption, ago, src in (
+        ("published", page, "خبر فوری: متا دستگاه Muse Charm", cap, 3, '{"work": "W-1"}'),
+        ("published", page, "فکت عجیب پول: پیتزای بیت‌کوینی", "", 5, '{"work": "W-2"}'),
+        ("published", page, "خبر فوری: Gemini 4 Neon گوگل، مدل میانی بین Carbon و Pro", "", 20,
+         '{"work": "W-3"}'),
+        ("published", page, "Structured Outputs، قالب اجباری JSON", "", 45, '{"work": "W-4"}'),
+        ("cancelled", page, "ریپو Docling، PDF به سند مرتب", "", 2, '{"work": "W-5"}'),
+        ("published", page, "Sora 2 خاموش شد", "", 2, '{"work": "W-6", "trial_of": "P-1"}'),
+        ("published", "other.page", "سقف‌ها و کف‌های بالاتر", "", 1, '{"work": "W-7"}'),
+    ):  # fmt: skip
+        await su.execute(pub, pc["id"], account, state, topic, caption,
+                         now - timedelta(days=ago), src)  # fmt: skip
+    labels = frozenset({"فکتعجیبپول", "خبرداغ"})
+
+    async def seen(topic: str, caption: str = "", work: str = "W-9") -> Any:
+        async with hub.db.tx(await hub.companies.ids()) as tx:
+            return await FL.repeat_of(tx, page, topic, work, caption=caption, labels=labels)
+
+    got = await seen("bjtech: خبر داغ: Muse Charm، دستگاه جیبی متا برای دستیار Muse")
+    assert got is not None and got["why"] == "similar" and got["work"] == "W-1"
+    got = await seen("دستیار تازه‌ی متا", caption="فوری: Meta یه دستگاه ۲۹۹ دلاری ساخت که فقط یه کار"
+                     " می‌کنه؛ حرف زدن با دستیار هوش مصنوعی خودت")  # fmt: skip
+    assert got is not None and got["why"] == "caption"
+    # the same topic, however long ago; the same words only for 30 days
+    got = await seen("Structured Outputs: قالب اجباری JSON!")
+    assert got is not None and got["why"] == "topic"
+    assert await seen("قالب اجباری JSON با Structured Outputs در Claude") is None
+    # a kind's label shared, a model of the same family: another topic
+    assert await seen("فکت عجیب پول: هارد دیسک بیت‌کوینی در زباله‌دانی") is None
+    assert await seen("bjtech: Gemini 4 Carbon، قوی‌ترین مدل گوگل") is None
+    # cancelled, a trial copy, this work's own, another page's: no repeat
+    assert await seen("ریپو Docling، PDF به سند مرتب") is None
+    assert await seen("Sora 2 خاموش شد") is None
+    assert await seen("خبر فوری: متا دستگاه Muse Charm", work="W-1") is None
+    assert await seen("سقف‌ها و کف‌های بالاتر") is None
 
 
 async def test_a_days_plan_never_closes_it_unsent_and_the_keeper_sends_a_whole_package(

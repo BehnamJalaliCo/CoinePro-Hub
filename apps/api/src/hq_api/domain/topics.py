@@ -41,6 +41,8 @@ Source = Literal["claim", "package", "owner"]
 TITLE_MAX = 300
 URL_MAX = 2000
 SAME = 0.8  # the share of words two titles have in common from which they are one topic
+CONTAINED_MIN = 3  # the fewest words of a shorter title found whole inside a longer one
+RECENT_DAYS = 30  # ⟨2026-12-06⟩ the window in which a page's other lanes count too
 SCAN = 5000  # rows of one ledger read to compare (a daily group fills 365 a year)
 BRIEF_TOPICS = 40
 BRIEF_REFERENCES = 10
@@ -61,6 +63,10 @@ _MARKS = re.compile("[\u064b-\u065f\u0670\u06d6-\u06ed]")
 _WORD = re.compile(r"[^\W_]+", re.UNICODE)
 # the «ی» / «ای» that ties a word to the next after a half-space («مقایسه‌ی پروچارت»)
 _EZAFE = re.compile("\u200c(?:ای|ی|ي)(?![^\\W_])")
+# ⟨2026-12-06⟩ lane labels before a topic, as label_key has them
+LANE_LABELS = frozenset({"bjtech", "خبرفوری", "خبرداغ", "فوری", "breaking", "news"})
+# ⟨2026-12-06⟩ a caption's leading marks and lane labels («🔴 فوری:», «خبر داغ:», «bjtech:»)
+_LEAD = re.compile(r"^(?:[\W_]*(?:خبر\s*فوری|خبر\s*داغ|فوری|bjtech|breaking)\s*[:：-])*[\W_]*")
 # words that carry no topic: «آموزش اندیکاتور RSI» and «معرفی اندیکاتور RSI» are one reel
 FILLER = frozenset(
     {
@@ -70,6 +76,9 @@ FILLER = frozenset(
         "ویدیو", "ویدیوی", "ریلز", "درباره", "مورد", "نگاهی", "the", "a", "an", "of", "to",
         "in", "on", "for", "and", "or", "with", "is", "are", "how", "what", "why", "this",
         "that", "video", "reel",
+        # ⟨2026-12-06⟩ a lane's own label says nothing of the topic: @behnamjalali.tech said «Muse Charm»
+        # on 12-03 as «خبر فوری: …» (bjtech_breaking) and on 12-05 as «bjtech: خبر داغ: …» (bjtech_reels_2)
+        "خبر", "فوری", "داغ", "bjtech", "breaking", "news",
     }
 )  # fmt: skip
 
@@ -110,6 +119,12 @@ async def brand_of(tx: Tx, company_id: UUID) -> frozenset[str]:
     return frozenset(w for w in out if len(w) >= 2)
 
 
+def unfilled(tokens: Any) -> list[str]:
+    """A stored row's words without the ones FILLER has learnt since it was written."""
+    got = [str(t) for t in tokens or []]
+    return [t for t in got if t not in FILLER] or got
+
+
 def norm_of(tokens: list[str]) -> str:
     """The key one topic has however its words are ordered."""
     return " ".join(sorted(set(tokens)))[:400]
@@ -143,7 +158,39 @@ def same(a: list[str], b: list[str]) -> bool:
         return False
     if sa == sb or "".join(a) == "".join(b):
         return True
+    # ⟨2026-12-06⟩ one title inside a longer one («متا دستگاه Muse Charm» in «Muse Charm، دستگاه جیبی
+    # متا برای دستیار»): every word of the shorter one (three at least) is the same topic
+    if min(len(sa), len(sb)) >= CONTAINED_MIN and (sa <= sb or sb <= sa):
+        return True
     return len(sa & sb) / len(sa | sb) >= SAME
+
+
+def unlabel(text: str, labels: frozenset[str] = frozenset()) -> str:
+    """⟨2026-12-06⟩ A topic without the labels a lane or a day's kind puts before it («bjtech:»,
+    «خبر فوری:», «فکت عجیب پول:»): `labels` are such labels' letters (label_key)."""
+    t = " ".join(str(text or "").split())
+    for _ in range(4):
+        head, sep, rest = t.partition(":")
+        if not sep:
+            head, sep, rest = t.partition("：")
+        if not sep or label_key(head) not in LANE_LABELS | labels:
+            break
+        t = rest.strip()
+    return t
+
+
+def label_key(text: str) -> str:
+    s = unicodedata.normalize("NFKC", text or "").translate(_MAP).casefold()
+    return "".join(ch for ch in _MARKS.sub("", s) if ch.isalnum())
+
+
+def caption_key(text: str, n: int = 60) -> str:
+    """⟨2026-12-06⟩ The opening of a caption as code compares it: letters unified, marks, emoji,
+    spaces and punctuation gone, a lane's label («🔴 فوری:», «خبر داغ:») dropped; its first `n`
+    letters."""
+    s = unicodedata.normalize("NFKC", text or "").translate(_MAP)
+    s = _LEAD.sub("", _MARKS.sub("", s).casefold())
+    return "".join(ch for ch in s if ch.isalnum())[:n]
 
 
 # ------------------------------------------------------------------ shapes --
@@ -203,13 +250,30 @@ async def scope_of_work(tx: Tx, w: dict[str, Any]) -> dict[str, Any]:
              "order_ref": order_ref}  # fmt: skip
     page = await tx.first(PAGE_SQL, w=str(w["id"]), o=order_ref)
     if page is not None and page["account"] and page["family"]:
-        scope["page"] = {"account": page["account"], "family": page["family"]}
+        scope["page"] = {"account": page["account"], "family": page["family"],
+                         "keys": await lanes_of(tx, str(page["account"]), str(page["key"] or ""))}  # fmt: skip
     return scope
+
+
+async def lanes_of(tx: Tx, account: str, key: str) -> list[str]:
+    """⟨2026-12-06⟩ The flows of a page that make what this flow makes (its reels: bjtech_reels,
+    bjtech_reels_2 and bjtech_breaking are one page's reels; its stories are another thing)."""
+    from hq_api.domain import flows as FL
+
+    every = await FL.active_flows(tx)
+    me = every.get(key)
+    if me is None:
+        return [key] if key else []
+
+    def made(f: Any) -> str:
+        return "stories" if f.stories else str(f.kind or "reel")
+
+    return sorted(k for k, f in every.items() if f.account == account and made(f) == made(me))
 
 
 # ⟨2026-11-24⟩ the page of a flow's day: its account and its family (the flow's key without a
 # trailing number: prochart_reels and prochart_reels_2 are one family)
-PAGE_SQL = """SELECT w.run_meta -> 'flow' ->> 'account' AS account,
+PAGE_SQL = """SELECT w.run_meta -> 'flow' ->> 'account' AS account, w.run_meta -> 'flow' ->> 'key' AS key,
        regexp_replace(w.run_meta -> 'flow' ->> 'key', '_[0-9]+$', '') AS family
 FROM work.work w
 WHERE w.run_meta ? 'flow'
@@ -219,8 +283,10 @@ WHERE w.run_meta ? 'flow'
 ORDER BY w.created_at LIMIT 1"""
 # what the other days of the same page and family named (each day is a session of its own, so
 # its own ledger is empty: on 11-24 @theprochart's two daily reels both said «۴۴ الگو، دو
-# خانواده» and the next day's was set to say it a third time)
-PAGE_SCAN_SQL = """SELECT DISTINCT ON (t.id) t.id, t.title_fa, t.url, t.norm, t.tokens, t.run_id,
+# خانواده» and the next day's was set to say it a third time). ⟨2026-12-06⟩ and, for RECENT_DAYS,
+# what the page's other flows of the same output named: bjtech_breaking's «Muse Charm» of 12-03
+# was bjtech_reels_2's again on 12-05 (two families, two ledgers)
+PAGE_SCAN_SQL = f"""SELECT DISTINCT ON (t.id) t.id, t.title_fa, t.url, t.norm, t.tokens, t.run_id,
        t.created_at
 FROM growth.topics t
 JOIN owner.order_reports r ON r.ref = t.order_ref
@@ -228,8 +294,10 @@ JOIN work.work w ON w.ref = ANY(r.work_refs) AND w.run_meta ? 'flow'
 WHERE t.company_id = :co AND t.kind = :k AND t.state = 'said' AND t.group_id IS NULL
   AND t.order_ref <> CAST(:o AS text)
   AND w.run_meta -> 'flow' ->> 'account' = :acct
-  AND regexp_replace(w.run_meta -> 'flow' ->> 'key', '_[0-9]+$', '') = :fam
-ORDER BY t.id LIMIT :n"""
+  AND (regexp_replace(w.run_meta -> 'flow' ->> 'key', '_[0-9]+$', '') = :fam
+       OR (w.run_meta -> 'flow' ->> 'key' = ANY(CAST(:keys AS text[]))
+           AND t.created_at > now() - interval '{RECENT_DAYS} days'))
+ORDER BY t.id LIMIT :n"""  # noqa: S608 - module constants only
 
 
 WHERE = """company_id = :co AND kind = :k AND state = 'said'
@@ -261,14 +329,14 @@ async def taken_by(
     if kind == "topic" and page and scope.get("order_ref"):
         rows = [*rows, *await tx.all(
             PAGE_SCAN_SQL, co=scope["company_id"], k=kind, o=scope["order_ref"],
-            acct=page["account"], fam=page["family"], n=SCAN,
+            acct=page["account"], fam=page["family"], keys=list(page.get("keys") or []), n=SCAN,
         )]  # fmt: skip
     for r in rows:
         if but_run is not None and r["run_id"] == but_run:
             continue
         if r["norm"] == norm:
             return dict(r)
-        if kind == "topic" and not exact and same(tokens, list(r["tokens"] or [])):
+        if kind == "topic" and not exact and same(tokens, unfilled(r["tokens"])):
             return dict(r)
     return None
 
@@ -353,7 +421,7 @@ async def claim(
             said += [str(r["title_fa"]) for r in await tx.all(
                 f"SELECT title_fa FROM ({PAGE_SCAN_SQL}) x ORDER BY created_at DESC LIMIT 12",  # noqa: S608
                 co=scope["company_id"], k=kind, o=scope["order_ref"], acct=page["account"],
-                fam=page["family"], n=SCAN,
+                fam=page["family"], keys=list(page.get("keys") or []), n=SCAN,
             )]  # fmt: skip
         raise taken_error(hit, said)
     try:

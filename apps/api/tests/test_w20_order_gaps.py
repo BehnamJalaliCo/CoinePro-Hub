@@ -65,6 +65,21 @@ def test_two_titles_that_say_the_same_are_one_topic() -> None:
     assert not TP.same(w("مقایسه پروچارت با TradingView"), w("مقایسه پروچارت با CoinMarketCap"))
     assert not TP.same(w("واگرایی در اندیکاتور RSI"), w("اندیکاتور RSI"))  # a part of it is new
     assert not TP.same([], w("طلا"))
+    # ⟨2026-12-06⟩ a lane's label says nothing; a short title found whole in a longer one is it
+    assert TP.same(w("خبر فوری: متا دستگاه Muse Charm"),
+                   w("bjtech: خبر داغ: Muse Charm، دستگاه جیبی متا برای دستیار"))  # fmt: skip
+    assert not TP.same(w("Gemini 4 Carbon، قوی‌ترین مدل گوگل"),
+                       w("خبر فوری: Gemini 4 Neon گوگل، مدل میانی بین Carbon و Pro"))  # fmt: skip
+    assert TP.unfilled(["خبر", "فوری", "muse"]) == ["muse"] and TP.unfilled(["خبر"]) == ["خبر"]
+    labels = frozenset({TP.label_key("فکت عجیب پول")})
+    assert TP.unlabel("bjtech: خبر داغ: Muse Charm") == "Muse Charm"
+    assert TP.unlabel("فکت عجیب پول: پیتزای بیت‌کوینی", labels) == "پیتزای بیت‌کوینی"
+    assert TP.unlabel("SMA یا EMA: فرقشون") == "SMA یا EMA: فرقشون"  # a topic's own colon stays
+    # a caption's opening: emoji, a lane's label, spaces and letter forms do not make it new
+    assert TP.caption_key("🔴 فوری: مدل ۶۷۱ میلیارد پارامتری که") == TP.caption_key(
+        "مدل 671 ميليارد پارامتری، که"
+    )
+    assert len(TP.caption_key("ا" * 100)) == 60
     # a title of nothing but filler still has its words
     assert w("آموزش و معرفی") == ["اموزش", "و", "معرفی"]
     # a reference is its address: a pin by its number, whatever the country or the query

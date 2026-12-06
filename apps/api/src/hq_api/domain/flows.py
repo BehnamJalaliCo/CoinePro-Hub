@@ -1478,20 +1478,34 @@ async def _ask_for_cover(tx: Tx, w: dict[str, Any]) -> bool:
 # this is the gate behind it: a reel whose topic (topic.txt, its first line) the page already has
 # out or set, by any flow or day, is not sent. Its session is woken to make the day again on a new
 # topic, REPEAT_WAKES times at most; past that the day waits (a step on its report says why).
+# ⟨2026-12-06⟩ the growth scout's first pack: @behnamjalali.tech said «Muse Charm» on 12-03
+# (bjtech_breaking: «خبر فوری: متا دستگاه Muse Charm») and again on 12-05 (bjtech_reels_2: «خبر داغ:
+# Muse Charm، دستگاه جیبی متا …»): the gate compared whole topics letter by letter. Now, besides the
+# same topic ever, a reel is not sent when in the last REPEAT_DAYS the page had (any flow, any
+# lane) a topic of the same words (topics.same, lane labels dropped) or a caption that opens with
+# the same CAPTION_CHARS letters (topics.caption_key).
 REPEAT_WAKES = 2
 REPEAT_SCAN = 500
-REPEAT_SQL = """SELECT topic_fa, coalesce(published_at, scheduled_at, created_at) AS at,
+REPEAT_DAYS = 30
+CAPTION_CHARS = 60
+CAPTION_MIN = 30  # a caption key shorter than this (a one-line caption) says too little to compare
+REPEAT_SQL = """SELECT topic_fa, title_fa, caption, coalesce(published_at, scheduled_at, created_at) AS at,
        coalesce(source ->> 'work', '') AS work
   FROM media.publications
  WHERE account = :a AND kind = 'reel' AND state NOT IN ('cancelled', 'failed')
-   AND coalesce(topic_fa, '') <> '' AND coalesce(source ->> 'work', '') <> :w
+   AND coalesce(source ->> 'work', '') <> :w
    AND NOT source ? 'trial_of'
  ORDER BY created_at DESC LIMIT :n"""
 TOPIC_REPEAT_FA = (
-    "موضوع این ریلز («{topic}») پیش از این در همین پیج رفته است ({at}). تکرار ممنوع است (دستور "
+    "موضوع این ریلز («{topic}») پیش از این در همین پیج رفته است ({at}){why}. تکرار ممنوع است (دستور "
     "مالک): منتشر نشد. یک موضوع تازه بردار (ثبت موضوع) و ریلز، کپشن، کاور و فایل موضوعِ تازه را "
     "دوباره بساز و تحویل بده."
 )
+REPEAT_WHY_FA = {
+    "topic": "",
+    "similar": "؛ با موضوع «{seen}»، همان موضوع با کلمه‌های دیگر",
+    "caption": "؛ کپشنش با همان جمله‌ی کپشن «{seen}» شروع می‌شود",
+}
 TOPIC_REPEAT_HELD_FA = (
     "موضوع این ریلز («{topic}») باز هم تکراری بود؛ این روز منتشر نمیشود تا موضوع تازه برسد."
 )
@@ -1509,13 +1523,45 @@ def topic_key(text: str) -> str:
     return "".join(ch for ch in t if ch.isalnum())
 
 
-async def repeat_of(tx: Tx, account: str, topic: str, work_ref: str) -> dict[str, Any] | None:
-    """The page's reel (another work's, out or set) on the same topic, if any."""
+async def page_labels(tx: Tx, account: str) -> frozenset[str]:
+    """The day kinds of a page's flows (their cycles, «فکت عجیب پول», «خبر داغ»), as labels."""
+    from hq_api.domain import topics as TP
+
+    every = await active_flows(tx)
+    return frozenset(
+        TP.label_key(c) for f in every.values() if f.account == account for c in f.cycle
+    ) - {""}
+
+
+async def repeat_of(
+    tx: Tx, account: str, topic: str, work_ref: str, *, caption: str = "",
+    brand: frozenset[str] = frozenset(), labels: frozenset[str] = frozenset(),
+    now: datetime | None = None,
+) -> dict[str, Any] | None:  # fmt: skip
+    """The page's reel (another work's, out or set) on the same topic, if any (`why`: `topic` the
+    same topic ever, `similar` its words or `caption` its caption's opening in REPEAT_DAYS).
+    `labels`: the page's day kinds (flows' cycles), dropped before a topic's words are compared."""
+    from hq_api.domain import topics as TP
+
     key = topic_key(topic)
-    if not key:
+    toks = TP.words(TP.unlabel(topic, labels), brand) if key else []
+    cap = TP.caption_key(caption, CAPTION_CHARS)
+    cap = cap if len(cap) >= CAPTION_MIN else ""
+    if not key and not cap:
         return None
+    since = (now or datetime.now(UTC)) - timedelta(days=REPEAT_DAYS)
     rows = await tx.all(REPEAT_SQL, a=account, w=work_ref, n=REPEAT_SCAN)
-    return next((dict(r) for r in rows if topic_key(r["topic_fa"]) == key), None)
+    for r in rows:
+        theirs = str(r["topic_fa"] or "")
+        if key and theirs and topic_key(theirs) == key:
+            return {**dict(r), "why": "topic", "seen": theirs}
+        if r["at"] is None or r["at"] < since:
+            continue
+        if toks and theirs and TP.same(toks, TP.words(TP.unlabel(theirs, labels), brand)):
+            return {**dict(r), "why": "similar", "seen": theirs}
+        if cap and TP.caption_key(str(r["caption"] or ""), CAPTION_CHARS) == cap:
+            return {**dict(r), "why": "caption", "seen": " ".join(str(r["caption"]).split())[:60]}
+    return None
 
 
 async def _hold_repeat(
@@ -1534,8 +1580,11 @@ async def _hold_repeat(
     )
     order = str(meta.get("order") or "")
     at = seen.get("at")
+    why = REPEAT_WHY_FA.get(str(seen.get("why") or "topic"), "").format(
+        seen=str(seen.get("seen") or "")[:120]
+    )
     said = (
-        TOPIC_REPEAT_FA.format(topic=topic[:120], at=at_fa(at) if at else "—")
+        TOPIC_REPEAT_FA.format(topic=topic[:120], at=at_fa(at) if at else "—", why=why)
         if asked < REPEAT_WAKES
         else TOPIC_REPEAT_HELD_FA.format(topic=topic[:120])
     )
@@ -1545,7 +1594,8 @@ async def _hold_repeat(
     await audit.record(
         tx, FLOW, company_id=w["company_id"], action="flow.topic_repeat", action_class="A1",
         target_kind="work", target_ref=str(w["ref"]),
-        summary=f"{meta.get('account')}: «{topic[:120]}» again (first {seen.get('work')})",
+        summary=f"{meta.get('account')}: «{topic[:120]}» again ({seen.get('why') or 'topic'}; "
+        f"first {seen.get('work')})",
     )  # fmt: skip
     if asked < REPEAT_WAKES:
         await tx.scalar(
@@ -1768,8 +1818,17 @@ async def _publish(tx: Tx, hub: Any, work_id: UUID) -> str | None:
         if topic_d
         else []
     )
-    if topic and (seen := await repeat_of(tx, account, topic[0], str(w["ref"]))) is not None:
-        return await _hold_repeat(tx, w, meta, topic[0], seen)
+    if topic or caption:
+        from hq_api.domain import topics as TP
+
+        seen = await repeat_of(
+            tx, account, topic[0] if topic else "", str(w["ref"]), caption=caption,
+            brand=await TP.brand_of(tx, w["company_id"]), labels=await page_labels(tx, account),
+        )  # fmt: skip
+        if seen is not None:
+            return await _hold_repeat(
+                tx, w, meta, topic[0] if topic else caption.splitlines()[0][:120], seen
+            )
     at = datetime.fromisoformat(str(meta["publish_at"]))
     when = at if at > datetime.now(UTC) + timedelta(minutes=2) else None
     order = str(meta.get("order") or "") or None
