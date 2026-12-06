@@ -130,11 +130,10 @@ services:
       - log_parameter_max_length=0
       - -c
       - log_parameter_max_length_on_error=0
-      # Continuous WAL archiving (prompt 07 §1): every segment to /wal through
-      # WAL-G, and a segment at least every minute, so point-in-time recovery
-      # reaches any minute the base backups still cover.
+      # Continuous WAL archiving (prompt 07 §1) is OFF: the owner cancelled every
+      # backup on 2026-12-06 (the hourly job that also pruned /wal is off too).
       - -c
-      - archive_mode=on
+      - archive_mode=off
       - -c
       - archive_command=/usr/local/bin/wal-g wal-push %p
       - -c
