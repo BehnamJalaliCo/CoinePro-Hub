@@ -21,6 +21,9 @@ The chain (in build/, every step nice'd; the render holds the workspace's render
   render    engine.py --render-full --clean   out/long.mp4, out/long_1440.mp4, chapters, thumbnail, qc/sheet.jpg
   cuts      cuts.py                     ../cuts/: the reel + 3 promo Shorts (9:16) with covers + their gates
 A failed step stops the chain; its log says why (a gate's own words). Fix, then `--detach --from <step>`.
+⟨2026-12-06⟩ THE PICTURE QC GATE (owner: hands in odd places reached a published long): `--detach` first runs
+`pics.py qc --gate film` (prep/episode/render) or `--gate all` (the cuts too) and refuses to start while a picture the
+build needs failed the hub's QC or was not looked at yet. Redo the failed ones; never build around them.
 """
 from __future__ import annotations
 
@@ -185,6 +188,15 @@ def main() -> int:
         if any(s not in NAMES for s in steps):
             print(f"steps: {' '.join(NAMES)}", file=sys.stderr)
             return 2
+        film = any(s in ("asr", "prep", "episode", "audio", "mixcheck", "render") for s in steps)
+        scope = "all" if "cuts" in steps else ("film" if film else "")
+        if scope:
+            g = subprocess.run([sys.executable, "-I", str(Path(__file__).resolve().parent / "pics.py"), "qc",
+                                "--gate", scope], capture_output=True, text=True)
+            print((g.stdout or "").strip()[-1500:])
+            if g.returncode:
+                print("NOT STARTED: the picture QC gate is closed (above).", file=sys.stderr)
+                return 2
         return detach(steps)
     print(__doc__)
     return 2

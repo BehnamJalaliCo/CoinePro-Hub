@@ -19,7 +19,12 @@ THE SHEET GATE (owner 12-04): a shot that names a character whose sheet still ho
     pics.py skipped NNN per_day   the hub's day cap refused it (wait for 00:00 Tehran = 20:30 UTC)
     pics.py skipped NNN limited   ChatGPT itself is limited (see KIT/README.md «The half rule»)
     pics.py player gemini         the WHOLE long moves to Gemini (only by the half rule): every shot again
-    pics.py status                the day's count, waiting, done, missing, the half point
+    pics.py status                the day's count, waiting, done, missing, the half point, the QC failures
+    pics.py qc [--gate film|all]  ⟨2026-12-06⟩ THE PICTURE QC (owner: hands in odd places reached a published long):
+                                  the hub's second eyes (makethecall-pic-qc, every 3 min) look at every picture the
+                                  moment it lands and write build/pics_qc.json; a failed picture is marked redo
+                                  («QC: …»), `done` refuses it, and `--gate` (build.py runs it) exits 1 while any
+                                  picture the build needs is unchecked or failed
     pics.py prompt NNN            THE prompt + file_ids for shot NNN (JSON): PROMPT_STYLE (with its PROPS sentence)
                                   + each NAMED character's look (case-insensitive, props stripped out of looks) + the
                                   place carried from the last named LOCATION + the SHOT. Use it for every call.
@@ -35,6 +40,7 @@ names a character whose CAST.md sheet is not registered there with the same file
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -52,6 +58,7 @@ CHARACTERS_FROM = "2026-12-08"          # the first publish day whose prompts ne
 REDOS = 2           # more tries of one shot after the first
 TEHRAN = timezone(timedelta(hours=3, minutes=30))  # (Iran keeps no summer time since 2022)
 LEDGER = Path("build/pics.json")
+QC_FILE = Path("build/pics_qc.json")  # ⟨2026-12-06⟩ the hub's picture QC verdicts (pic_qc.py), bound to each file's sha
 SHOT_ID = re.compile(r"^\d{3}$")  # a film shot's key (the vertical cuts' keys: vNNN, cover_<cut>)
 SHOT = re.compile(r"^(\d{3})\s*\|\s*([A-Z]):\s*(.+?)\s*\|\s*(.+)$")
 
@@ -162,6 +169,48 @@ def nxt() -> None:
     print("ASK " + " ".join(want[:room]) if want else "NONE: every shot is asked or done")
 
 
+def qc_of(n: str) -> tuple[str, list[str]]:
+    """The hub's QC verdict on pics/<n>.png as it is now: ("ok"|"failed"|"unchecked"|"missing", problems)."""
+    f = Path("pics") / f"{n}.png"
+    if not f.exists():
+        return "missing", []
+    try:
+        v = (json.loads(QC_FILE.read_text("utf-8")) if QC_FILE.exists() else {}).get(n) or {}
+    except ValueError:
+        v = {}
+    if v.get("sha") != hashlib.sha256(f.read_bytes()).hexdigest():
+        return "unchecked", []
+    return ("ok", []) if v.get("ok") else ("failed", list(v.get("problems") or []))
+
+
+def qc_cmd(a: list[str]) -> int:
+    """`pics.py qc` the table; `--gate film|all` exit 1 while a picture the build needs is unchecked or failed."""
+    d = load()
+    scope = a[a.index("--gate") + 1] if "--gate" in a and a.index("--gate") + 1 < len(a) else ""
+    names = sorted(n for n in d["shots"] if scope != "film" or SHOT_ID.match(n))
+    by: dict[str, list[str]] = {}
+    for n in names:
+        st, probs = qc_of(n)
+        by.setdefault(st, []).append(n)
+        if st == "failed":
+            print(f"QC FAILED {n}: {'; '.join(probs)[:300]}")
+    print("QC: " + " · ".join(f"{k} {len(v)}" for k, v in sorted(by.items())))
+    if by.get("unchecked"):
+        print(f"unchecked: {' '.join(by['unchecked'])}")
+    if scope:
+        bad = by.get("failed", []) + by.get("unchecked", [])
+        if Path("build/QC_OVERRIDE").exists():
+            print("QC gate: OVERRIDDEN by build/QC_OVERRIDE (the owner's word only)")
+            return 0
+        if bad:
+            print(f"QC GATE CLOSED: {len(bad)} picture(s) failed or not looked at yet ({' '.join(bad[:40])}). Redo the "
+                  "failed ones (`pics.py redo NNN \"<fix>\"` + ask again); the unchecked ones are looked at within "
+                  "minutes (makethecall-pic-qc, every 3 min): end the turn and build next turn.")
+            return 1
+        print("QC GATE OPEN: every picture the build needs passed")
+    return 0
+
+
 def mark(n: str, state: str, extra: str = "") -> None:
     d = load()
     if n.startswith("sheet:"):
@@ -172,6 +221,11 @@ def mark(n: str, state: str, extra: str = "") -> None:
     if n not in d["shots"]:
         sys.exit(f"no shot {n}")
     s = d["shots"][n]
+    if state == "done":
+        st, probs = qc_of(n)
+        if st == "failed":
+            sys.exit(f"STOP: the hub's picture QC failed pics/{n}.png: {'; '.join(probs)[:400]} — "
+                     f"`pics.py redo {n} \"<the fix>\"` and ask again")
     if state == "asked":
         if today_calls(d) >= day_cap(d):
             sys.exit(f"STOP: {today_calls(d)} calls today already (cap {day_cap(d)}); wait for 00:00 Tehran")
@@ -226,6 +280,9 @@ def status() -> None:
     for st in ("asked", "redo", "skipped", "todo"):
         if by.get(st):
             print(f"{st}: {' '.join(by[st])}")
+    qcf = [n for n in sorted(d["shots"]) if qc_of(n)[0] == "failed"]
+    qcu = [n for n in sorted(d["shots"]) if qc_of(n)[0] == "unchecked"]
+    print(f"picture QC: {len(qcf)} failed{' (' + ' '.join(qcf) + ')' if qcf else ''} · {len(qcu)} not looked at yet")
     if done == total:
         print("ALL DONE: every picture is in and looked at")
     if vert:
@@ -602,6 +659,8 @@ def main() -> None:
         status()
     elif cmd == "prompt" and len(a) >= 2:
         prompt(a[1])
+    elif cmd == "qc":
+        sys.exit(qc_cmd(a[1:]))
     elif cmd == "lint":
         lint()
     elif cmd == "vplan":
