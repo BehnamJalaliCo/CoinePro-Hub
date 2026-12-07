@@ -1,0 +1,13 @@
+[Unit]
+Description=@behnamjalali.tech: the page's reels of the last 14 days with views (IG-Hub, read only) -> /home/studio/kits/bjtech-reels/stats.json for the 22:00 reel's «viral sequel» rule (page_stats.py)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=Hub
+Group=Hub
+WorkingDirectory=/home/Hub
+ExecStart=/usr/bin/python3 -I /home/Hub/CoinePro-Hub/automations/sites/bjtech/page_stats.py --account behnamjalali.tech --kit bjtech-reels
+TimeoutStartSec=300
+Nice=10

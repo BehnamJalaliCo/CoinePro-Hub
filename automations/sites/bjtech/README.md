@@ -26,6 +26,14 @@
   /home/Hub/sites/bjtech-shorts.json. `youtube.py --dry-run` prints what it would upload; `test_youtube.py` (stdlib)
   checks its rules.
 
+- `page_stats.py` — the page's reel numbers for its workshop session (growth scout, 2026-12-07: the «viral sequel»
+  rule of bjtech-reels). Every 2 hours (`systemd/bjtech-stats.timer`, as Hub) ONE read-only SELECT on IG-Hub's
+  account_posts (ssh, the growth scout's path) → `/home/studio/kits/bjtech-reels/stats.json` (written as studio via
+  sudo: the workshop cannot ssh; sync.sh never overwrites it, kits_sync_ws2.sh carries it to workshop 2): the last
+  14 days' reels with views, saves, shares, watch time, the 14-day median (reels ≥ 24 h old), the 5× line and
+  `sequel` (a reel seen over the line while ≤ 24 h old → due 48 h, closed by a later reel opening «پارت <n>»).
+  Crossings are kept in /home/Hub/sites/page-stats/<account>.json. `page_stats.py --print` shows it, writes nothing.
+
 Install (once, as root): `cp systemd/*.service systemd/*.timer /etc/systemd/system/ && systemctl daemon-reload &&
 systemctl enable --now bjtech-breaking.timer` (and `bjtech-longform.timer` and `bjtech-shorts.timer` once the
-channel is reachable).
+channel is reachable; `bjtech-stats.timer` since 2026-12-07).

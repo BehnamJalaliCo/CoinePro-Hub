@@ -1,0 +1,11 @@
+[Unit]
+Description=@behnamjalali.tech: reel stats for the workshop every 2 hours
+
+[Timer]
+OnBootSec=11min
+OnUnitActiveSec=2h
+AccuracySec=1min
+Unit=bjtech-stats.service
+
+[Install]
+WantedBy=timers.target

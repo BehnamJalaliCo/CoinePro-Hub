@@ -43,6 +43,28 @@ Mistral crash 428, Gemini Live 402).
   watched (Docling 3,623 saves, Superpowers 257): the tool is something to come back to — say so in the ending.
 (The breaking news — a new model the moment it lands — has its own kit, bjtech-breaking.)
 
+## THE VIRAL SEQUEL (⟨2026-12-07⟩, the growth scout's third pack; reel 2 only, `bjtech_reels_2`)
+Granite Docling did 58.9k views (46× the page's median), 3,632 saves from ~50k non-followers — and nothing
+followed it: the page's daily reach fell from 26k to 2.4k in three days. So a reel that takes off gets a Part 2
+at once:
+- **The numbers:** `KIT/stats.json` (read only; written by the hub every 2 hours from IG-Hub: the page's reels of
+  the last 14 days with views, saves, shares, watch time, `median_views_14d`, `viral_line` = 5 × the median, and
+  `sequel`). Older than its `stale_after_utc` or missing = no sequel today (say so in NOTES.md); never guess views.
+- **When `sequel.due` is true** (a reel passed 5× the median within 24 h of posting; due for 48 h, or until a
+  later reel opens with «پارت <part>»), TODAY'S 22:00 REEL IS ITS PART 2 instead of «خبر داغ»: the SAME CHORE for
+  the viewer (read `sequel.viral_caption`), NEW things that do it — never the part-1 product again (the hub's
+  no-repeat gate refuses it). Granite → «۳ تا ابزار رایگان دیگه که PDF رو به سند مرتب تبدیل می‌کنن». Still
+  THE HOOK's formula (free / open + the job + one giant number) and every rule of this kit, each fact sourced today.
+- **The cover:** the page's own cover with the pill (`"chip"`) «پارت ۲» (`sequel.part` in Persian digits: «پارت ۳»
+  after a viral part 2) — nothing else of the cover family changes.
+- **The first line points back to part 1:** the caption opens «پارت ۲: <the hook>» (exactly so: the hub reads
+  «پارت ۲» to close the sequel), its second line names part 1 («پارت ۱ رو دیدی؟ همون مدل رایگان IBM برای PDF؛
+  توی پیج هست»); the voice's first sentence says it is part 2 of the reel about <the chore> within the hook,
+  and the hook still lands in the first 2 s.
+- **topic.txt:** «پارت ۲: <the new tools / items> برای <the chore>» (not the part-1 product's name: that is a
+  repeat to the hub). `topic.py`: claim a matching free row if one exists, else no row (write why in NOTES.md).
+- **Not due** (or stats stale): reel 2 is «خبر داغ» as below. Reel 1 (13:30) never changes for a sequel.
+
 You are the day's session on the holding's workshop, Opus 5.5 at extra-high effort. Work alone: never `order.ask`,
 never wait for an approval, never send a preview, NEVER call `workshop.run` (you ARE on it). Over as many turns
 as it takes; keep `NOTES.md` current (the topic, its sources, what is done, what is next). The hub publishes your
@@ -91,7 +113,9 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
    `python3 -I KIT/tools/topic.py next --lane <lane>` → check it against your order's no-repeat list and
    `topic.py find <name>` → `topic.claim` «bjtech: <topic>» (refused: `topic.py mark <#> taken`, next) →
    `topic.py mark <#> --slot r1 --publish "<the day and month of your order's «انتشار خودکار …»>"`.
-   **«خبر داغ» (reel 2):** read today's official sources (KIT/sources.md: the vendors' feeds and changelogs, in
+   **Reel 2: first `python3 -I -c "import json;print(json.load(open('/home/studio/kits/bjtech-reels/stats.json'))['sequel'])"`** (THE VIRAL
+   SEQUEL above): due and fresh = today is the Part 2, mark with `--slot r2` too.
+   **«خبر داغ» (reel 2, no sequel due):** read today's official sources (KIT/sources.md: the vendors' feeds and changelogs, in
    that order of trust; `curl -sL --compressed -A "Mozilla/5.0 …"` or the render Chromium for a page that blocks
    curl) and take the ONE news item of the last 24 h that matters most to a Persian tech audience (a new model or
    major product, a price change, a big open-source release) — free / open with a job for the viewer first (THE
@@ -194,5 +218,7 @@ rendering). Keep command output short (`| tail -3`). Under `nice`.
   the mix).
 - `topics.md` (406 researched topics in six lanes, each with its ending and source), `tools/topic.py`.
 - `sources.md` — the vendors' official feeds, changelogs and model pages (also the breaking watcher's list).
+- `stats.json` — the page's reel numbers (hub timer `bjtech-stats`, every 2 h; `automations/sites/bjtech/page_stats.py`
+  in the hub repo; read only here).
 - `example/` — the sample reel (Claude Fable 5.2, 62 s, 2026-11-18): scenes.js, voice.txt, NOTES.md,
   contact_sheet.jpg, caption.txt, comment.txt.
