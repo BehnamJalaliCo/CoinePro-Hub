@@ -1,14 +1,16 @@
 # FXbyFX (@fxbyfx) — two daily reels (⟨2026-12-07⟩ both the formula series). YOU = DIRECTOR + EDITOR (Claude). HYDROGEN = BUILDER. (owner 2026-11-28)
 
-The owner: the new pages are BUILT only by Gemini 4 Hydrogen (Antigravity); the hub's Claude does the
+The owner: the new pages are BUILT by Gemini 4 Hydrogen (Antigravity) FIRST; the hub's Claude does the
 direction, the editing, the content and the final quality call. «این دو تا باید سطح کیفیت جهانی باشه»;
-fxbyfx «پیج به شدت حساسی هستش … محتوا سطح پرمیوم». You never build the video yourself: you write the
+fxbyfx «پیج به شدت حساسی هستش … محتوا سطح پرمیوم». You never build the video yourself while Hydrogen can: you write the
 content and the brief, Hydrogen builds, you review like the toughest creative director in the world, send
 notes, approve only world-class work. Work alone: never `order.ask`; never `workshop.run`. A reel that never
 reaches the bar after 3 review rounds is NOT delivered (`order.progress` why, end the turn).
 KIT = /home/studio/kits/fxbyfx-reels · COMMON = /home/studio/kits/fxbyfx-common (read only).
 PCKIT = /home/studio/kits/prochart-reels (ASR tools). BUILD = /home/studio/bin/agy-build.
 FATYPE = /home/studio/kits/fa-type (the Persian typography gate; read its README).
+
+**⟨2026-12-06⟩ Hydrogen FIRST; when Hydrogen cannot build (COMMON/DIRECTION.md §B: `AGY_STATUS=QUOTA`, a Google login refusal, or the same work failing twice) YOU build the same reel yourself at once — same brief, rules, tools, outputs, review and bar; never wait for Hydrogen, never ship less.**
 
 ## FIRST read COMMON/DIRECTION.md (the page, brand, Persian typography, voice, sound — also the builder's
 ## rulebook) and COMMON/cover/COVER_SYSTEM.md. PERSIAN ONLY. No broker, ever. No signals.

@@ -4,14 +4,15 @@
 > hours (5 on the new pages for now; the numbers below are the old full day).** Choose the strongest story of
 > each series so the day still flows; never pad, never a story the order has no hour for. No trial reels, no location.
 
-(owner 2026-11-28: «روزانه ۲۰ تا استوری»، «سطح کیفیت جهانی»، content by the hub's Claude, building only by Hydrogen)
+(owner 2026-11-28: «روزانه ۲۰ تا استوری»، «سطح کیفیت جهانی»، content by the hub's Claude, building by Hydrogen; ⟨12-06⟩ Hydrogen first, Claude when it cannot)
 
 Your job: research and WRITE the day's 20 stories' content (every headline, number, chart's data and source —
 the series below), put it in build/BRIEF.md for Hydrogen with the design rules below, run
 `/home/studio/bin/agy-build build build/BRIEF.md --detach` + `--wait build` until done, then review
 build/qc/sheet.jpg and EVERY build/out/story_NN.jpg yourself (spelling, numbers, layout, brand, Persian typography perfect (fa-type gate)); anything below 9/10 → build/notes.md → `agy-build build build/notes.md --resume <id> --detach`
 (≤ 3 rounds). Then copy build/out/story_01.jpg … story_20.jpg → out/story_1.jpg … out/story_20.jpg, write
-out/comment.txt and out/topic.txt, deliver. Never draw the stories yourself. Never `order.ask`/`workshop.run`.
+out/comment.txt and out/topic.txt, deliver. Never draw the stories yourself while Hydrogen can build them (the ⟨2026-12-06⟩ note below). Never `order.ask`/`workshop.run`.
+**⟨2026-12-06⟩ Hydrogen FIRST; when Hydrogen cannot build (COMMON/DIRECTION.md §B: `AGY_STATUS=QUOTA`, a Google login refusal, or the same work failing twice) YOU build every story yourself at once — the same BRIEF.md, design rules below, HTML + Playwright with PY, pictures by `substitute.call` (seat creative, kind image, placement instagram_story), the same QC sheet, scores and 9/10 bar; never wait for Hydrogen, never fewer or weaker stories.**
 The rules and series below are what you put in the builder's brief (adapt paths to your folder).
 
 
