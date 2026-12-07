@@ -64,12 +64,20 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
   a loss; every real condition on screen in a readable card; the comment word → DM stays.
 - **Length:** 30–50 s, the length the idea needs (a pilot: what its order says). 1080×1920, 60 fps.
 - **Call to action — the comment word (the owner, 2026-11-17: «کامنت ها جواب دایرکت بگیرند»):**
-  - Every reel has ONE Persian word tied to its topic («بلاک‌چین», «کیف‌پول», «هاوینگ» …; a news reel:
-    «خبر» plus a word of the story, e.g. «ای‌تی‌اف»), never the word of the page's last reel.
-  - Arlo's last line asks for it: «کلمه‌ی «…» رو کامنت کن تا خلاصه‌ش رو برات دایرکت کنم». The end
-    card shows it, together with follow @dot.coin.me (the Instagram page; the site stays dotcoin.me). The cover's pill says «کلمه‌ی «…» رو کامنت کن».
-  - Every comment with the word gets the summary in a DM (comment.txt); the DM ends with a button
-    to the reel's article on dotcoin.me (step 12b), both kinds.
+  - ⟨2026-12-07⟩ **THE CHECKLIST (the growth scout's 4th pack): the DM promises a tool the viewer USES after the
+    video, never «the summary».** Coin vs token (4,597 views) promised «the summary» and got 8 comments (1.7 per
+    1,000 views); the pages whose DM is a tool get 14–21 per 1,000. So every non-campaign reel (آموزشی, مقایسه,
+    اطلاع‌رسانی) asks for **«چک‌لیست»** and the DM is a 3–5 step checklist the viewer can follow today, plus the
+    article's button. **A campaign reel keeps its own word and the referral button** (below).
+  - **The word = «چک‌لیست» + ONE short word of the topic** («چک‌لیست کیف‌پول», «چک‌لیست استیبل‌کوین», a news
+    reel «چک‌لیست ای‌تی‌اف»): the topic never repeats, so the word is never the word of the page's last reel.
+    `keyword:` in comment.txt lists that phrase, the same with a ZWNJ instead of the space, and plain «چک‌لیست»
+    and «چکلیست» (a comment rule holds on its own post only; this page's reels make no story rule).
+  - Arlo's LAST line asks for it: «کلمه‌ی «چک‌لیست …» رو کامنت کن تا چک‌لیستش رو برات دایرکت کنم». The end
+    card shows it, together with follow @dot.coin.me (the Instagram page; the site stays dotcoin.me). The
+    cover's pill says «کلمه‌ی «چک‌لیست …» رو کامنت کن».
+  - Every comment with the word gets the checklist in a DM (comment.txt, step 13); the DM ends with the button
+    to the reel's article on dotcoin.me (step 12b).
 
 ## Render safely
 At most 2 Chromium workers (the workshop has 4 GB); close Chromium after each use:
@@ -120,7 +128,8 @@ mark each step done with `order.progress`.
     colour shifted (the mustard too).
 11. **Cover — the owner's cover system (COMMON/cover/COVER_SYSTEM.md):** ChatGPT makes the WHOLE
     cover from his folder (his six photos + his two covers, the eight files) and your precise brief
-    (style, layout, his suit and accessories, the exact text; the pill «کلمه‌ی «<word>» رو کامنت کن»
+    (style, layout, his suit and accessories, the exact text; the pill «کلمه‌ی «<word>» رو کامنت کن» (a
+    non-campaign reel: «چک‌لیست …»)
     with the word in mustard); check his face and every letter; → `out/cover.jpg`. Send all
     eight file_ids (the hub takes up to ten).
     **ONE FAMILY — HARD (the owner, 2026-11-19; COVER_SYSTEM.md «ONE FAMILY»):** every DotCoin cover,
@@ -131,7 +140,8 @@ mark each step done with `order.progress`.
     qc/cover_sheet.jpg` (the new cover beside the last 4) and Read the sheet; `ground WRONG`, cut
     legs, or a cover that does not sit in that row = ask ChatGPT again (≤ 2 more), never deliver it.
 12. **Caption** `out/caption.txt`: a first line that stops the scroll, 2–4 short lines of the
-    lesson or the news, «کلمه‌ی «<word>» رو کامنت کن تا خلاصه‌ش برات بیاد», **3 to 5 hashtags**
+    lesson or the news, «کلمه‌ی «<word>» رو کامنت کن تا چک‌لیستش برات بیاد» (a campaign: what its DM
+    sends), **3 to 5 hashtags**
     (#دات_کوین always, then the topic's).
 12b. **Article — both kinds** (`out/article.md`; the owner, 2026-11-17). Every reel gets its article
     on https://dotcoin.me/learn/<slug>/, written by you from THIS reel: the same topic, the same
@@ -169,9 +179,11 @@ mark each step done with `order.progress`.
 13. **comment.txt** `out/comment.txt` (the DM every comment with the word gets; the hub makes the
     rule), one `label: value` a line:
     ```
-    keyword: <the reel's word>
+    keyword: <چک‌لیست …>, <the same with a ZWNJ>, چک‌لیست, چکلیست      (a campaign: its own word)
     reply: <a warm one-line hello tied to the reel>
-    reply: <the lesson (or the news and what it means) in 4–6 short lines, 1️⃣ 2️⃣ 3️⃣ …>
+    reply: <«✅ چک‌لیست <the topic>:» then 3–5 steps, one line each, ✅ ۱) ۲) ۳) …: actions the viewer DOES
+           today (check, set, compare, avoid), drawn from this reel's lesson; a news reel: what to check or do
+           now because of the story; never a recap of the video>
     reply: <«برای درس‌های بیشتر @dot.coin.me رو فالو کن»>
     reply: <the last line points to the button, e.g. «مقاله‌ی کامل این درس، با ویدیو و پرسش‌های پرتکرار، روی سایت دات‌کوین 👇» (news: «… این خبر …»)>
     public: <a short public answer, e.g. «دایرکتت رو ببین 📩»>   (ten different ones)
@@ -179,7 +191,7 @@ mark each step done with `order.progress`.
     button: مقاله‌ی کامل                       (≤ 20 characters)
     ```
     ≤ 900 characters for the reply, no hashtags, no link inside the reply text (the link is the
-    button).
+    button). A campaign reel: the steps + the bank's referral `link`/`button` instead of the article's.
 14. **Deliver:** out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, topic.txt and
     article.md (allowed, though the order's list predates it) (a pilot:
     what its order says). `order.progress` done: the topic, the look and its pin links, the shot
