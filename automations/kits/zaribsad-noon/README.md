@@ -63,11 +63,26 @@ title, and use its exchange. Otherwise, today's kind below.
     is paid (trading bonus vs withdrawable) — held ≥ 2.5 s, readable at phone size; the voice names the main one.
   - **The comment word → DM stays** (the steps + the referral `button`; promotional, the owner allows it).
 - **خبر و بازار (news and the market):** `python3 -I KIT/tools/news_today.py qc/news.json` (BTC, ETH, total
-  market, dominance, fear & greed, Cointelegraph's headlines, TradeYar's own Persian news channel). Pick the ONE
-  story of the day that matters to a Persian crypto trader (or the market's mood itself), explain what happened,
-  why, and what to watch — facts only from the file, said as «در لحظه‌ی ساخت این ویدیو». `topic.claim` «خبر:
-  <headline> <date>». Call to action: a comment word → the DM sends a short read + a fitting link (a guide, or the
-  free VIP path). Cover tag `MARKET · …` or `NEWS · …`. For a coin's real series: `KIT/tools/coin_facts.py`.
+  market, dominance, `shock` = BTC's 24 h move with `big_move` at ±5 %, Cointelegraph's headlines, TradeYar's own
+  Persian news channel; the fear & greed index is context only). ⟨2026-12-07⟩ **THE SHOCK + ONE MECHANISM RULE**
+  (the growth scout's third pack — the page's own numbers: BTC dominance 3.5k views, the liquidation reel on a
+  −12 % day 2.4k, ETF outflows 1.4k; the fear-index mood reels 362 and 160):
+  - **Never a mood reel.** No reel about the fear & greed index, «the market's mood», «ترس یا طمع», or a general
+    «what happened in the market today» tour. The index may appear as one supporting number, never the topic.
+  - **Open on the day's SHOCK NUMBER**, drawn huge at 0.0 s, said in the voice's first words, the caption's first
+    line and the cover: **when `shock.big_move` is true (BTC ±5 % or more in 24 h) THAT move is the hook**
+    («بیت‌کوین توی ۲۴ ساعت ۶٪ رفت بالا»); otherwise the single most striking true number of the day's story (a
+    liquidation total, a dominance level, a day's ETF flow, a record), each from a source you open today.
+  - **Then teach the ONE mechanism behind it — only one**, so a beginner gets it and a trader saves it:
+    **liquidations** (why leveraged positions force a cascade), **dominance** (what BTC's share of the market says
+    about the altcoins), or **ETF flows** (how money into or out of the spot ETFs moves the price). Draw it as a
+    DESK instrument with the real numbers, the common mistake, then «what to watch next» (The Play). A number the
+    file does not carry (a liquidation total, an ETF flow) comes from ≥ 2 sources found today (`substitute.call`
+    seat quick_search, then the sources' pages) and goes in NOTES.md with its links; unconfirmed = left out.
+  - `topic.claim` «خبر: <the shock number + the mechanism> <date>» (e.g. «خبر: بیت‌کوین ۶٪ بالا، لیکوئیدیشن
+    شورت‌ها ۱۴۰۵-۰۹-۱۶»). Facts said as «در لحظه‌ی ساخت این ویدیو». Call to action: a comment word → the DM sends a
+    short read of the mechanism + a fitting link (a guide, or the free VIP path). Cover tag `MARKET · <THE
+    MECHANISM>` with the shock number as the title's key. For a coin's real series: `KIT/tools/coin_facts.py`.
 
 ## Render safely
 At most 2 Chromium workers (the workshop has 4 GB); desk_engine.py closes its browsers itself. Keep command

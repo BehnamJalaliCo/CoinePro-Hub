@@ -1,7 +1,8 @@
 """Today's market and news, fetched at the moment of making (public sources, no key):
 CoinGecko global + BTC/ETH, the fear & greed index, Cointelegraph's feed, TradeYar's own Persian
 news channel (@TradeYarNews, public preview). Usage: python3 -I tools/news_today.py out.json
-Every number in the reel comes from this file («در لحظه‌ی ساخت این ویدیو»)."""
+Every number in the reel comes from this file («در لحظه‌ی ساخت این ویدیو»). `shock`: BTC's 24 h
+move, `big_move` at ±5 % (2026-12-07). The fear & greed index stays in the file as context only: never a reel's topic."""
 
 import html
 import json
@@ -36,6 +37,19 @@ def market() -> dict:
             "btc": p["bitcoin"], "eth": p["ethereum"]}
 
 
+def btc_move(m: dict) -> dict:
+    """⟨2026-12-07⟩ The day's shock number (growth scout's third pack): BTC's 24 h move; ±5 % or more
+    = `big_move`, and that move is the reel's hook."""
+    if not isinstance(m, dict) or "btc" not in m:
+        return {"error": "no market data"}
+    pct = float(m["btc"].get("usd_24h_change") or 0.0)
+    return {"btc_usd": m["btc"].get("usd"), "btc_24h_pct": round(pct, 2), "big_move": abs(pct) >= 5.0,
+            "direction": "up" if pct > 0 else "down" if pct < 0 else "flat",
+            "eth_24h_pct": round(float(m.get("eth", {}).get("usd_24h_change") or 0.0), 2),
+            "mcap_24h_pct": round(float(m.get("mcap_change_24h_pct") or 0.0), 2),
+            "btc_dominance_pct": round(float(m.get("btc_dominance_pct") or 0.0), 2)}
+
+
 def fear_greed() -> dict:
     d = json.loads(get("https://api.alternative.me/fng/?limit=2"))["data"]
     return {"today": d[0]["value"], "label": d[0]["value_classification"],
@@ -64,10 +78,11 @@ def main() -> None:
     out = {"at_utc": datetime.now(UTC).isoformat(timespec="minutes"), "market": safe(market),
            "fear_greed": safe(fear_greed), "cointelegraph": safe(cointelegraph),
            "tradeyar_news": safe(tradeyar_news)}
+    out["shock"] = btc_move(out["market"])
     with open(sys.argv[1], "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     m = out["market"]
-    print(json.dumps({"btc": m.get("btc"), "fng": out["fear_greed"],
+    print(json.dumps({"btc": m.get("btc"), "shock": out["shock"],
                       "headlines": len(out["cointelegraph"]) if isinstance(out["cointelegraph"], list) else 0,
                       "ty_posts": len(out["tradeyar_news"]) if isinstance(out["tradeyar_news"], list) else 0},
                      ensure_ascii=False))
