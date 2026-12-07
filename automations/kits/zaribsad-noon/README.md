@@ -59,14 +59,42 @@ comes first; a campaign waits for its next turn):
   liquidation total for the market (long liquidations in 24 h) only from ≥ 2 sources found today, with their times
   and links in NOTES.md; unconfirmed = left out. On screen and in the voice every price carries its time
   («ساعت ۱۶:۳۰ به وقت تهران»), and the reel says «در لحظه‌ی ساخت این ویدیو» for any price of today.
-- Cover tag `MARKET · LIQUIDATION` with the drop as the title's key. The call to action: a comment word → the DM works the day's numbers through.
+- Cover tag `MARKET · LIQUIDATION` with the drop as the title's key. The call to action = THE CALCULATOR DM below.
+
+## ⟨2026-12-07⟩ THE CALCULATOR DM — every non-campaign reel (آموزش, خبر و بازار, the crash day)
+The growth scout's 4th pack: a DM that promises «the summary» gets 1–2 comments per 1,000 views; one that
+promises a tool the viewer can use gets 14–21 (fxbyfx's formula calculator 13.8). So the word is «حساب» and the
+DM is a calculator. **Campaign reels keep their own word and the referral button** (THE CAMPAIGN RULE).
+- **The word = «حساب» + ONE short word of the topic, joined with a ZWNJ** («حساب‌استاپ», «حساب‌حجم»,
+  «حساب‌کف»): every reel's word is new, so it is never the word of the page's last reel. NEVER «حساب» alone and
+  never a taken word inside it: the reel's word is also its story's reply rule (the hub makes it when story.mp4 goes
+  out), and IG-Hub answers a story reply with the OLDEST rule whose word the reply CONTAINS — a plain «حساب» would
+  catch every later «حساب‌…», and «حساب‌اهرم» would be answered by the old «اهرم» rule. Check the whole word with
+  the spaces and ZWNJ removed against KIT/bank/story_words.txt (the page's taken reply words) and your order's topic
+  list: no taken word may appear inside it.
+- **Where the word goes:** the cover's pill («کلمه‌ی «حساب‌…» رو کامنت کن»), the end slate's mint chip, the
+  caption's ask line, and the LAST line the voice says: «کلمه‌ی «حساب‌…» رو کامنت کن تا ماشین‌حساب
+  <لیکوئید / حجم پوزیشن> رو با عددهای همین ویدیو برات دایرکت کنم».
+- **The DM is a plain-text calculator** (`reply:` lines, ≤ 950 characters, no hashtags, no link in the text, Persian
+  digits), like fxbyfx's formula DM:
+  1. a warm one-line hello tied to the reel;
+  2. «🧮 قیمت لیکوئید (ایزوله):» «لانگ ≈ ورود × (۱ − ۱/اهرم + مارجین نگهداری)» «شورت ≈ ورود × (۱ + ۱/اهرم −
+     مارجین نگهداری)»;
+  3. «📐 حجم پوزیشن = ریسک دلاری ÷ (فاصله‌ی حد ضرر ÷ قیمت ورود)»;
+  4. «مثال همین ویدیو:» the reel's OWN numbers worked through step by step (the entry, the leverage, the
+     liquidation, the stop, the risk, the size), each step one short line, the maths checked in qc/facts.md;
+  5. «حالا با عددهای خودت:» «۱) ورود = … ۲) اهرم = … ۳) …» with blanks for the viewer's numbers;
+  6. one line «برای بریف‌های هر روز @Zarib100x رو فالو کن».
+  The formula the reel taught comes first and carries the reel's numbers; the other one gets a short filled
+  example. The `link`/`button` stay (a fitting TradeYar guide with utm, or the free VIP path).
+- **comment.txt:** `keyword: <حساب‌…>, <the same without the ZWNJ>, <the same with a space>`.
 
 ## Today's kind — your order names it: «آموزش», «کمپین صرافی» or «خبر و بازار»
 - **آموزش (education):** the first entry of KIT/bank/education.json not used yet (`topic.claim`
   «آموزش: <title>»; refused = take the next). Teach ONE idea so well that a beginner gets it and a trader saves
   it: a hook, the idea through a scene or a metaphor, one concrete example with numbers (drawn as a DESK
-  instrument), the common mistake, the takeaway (The Play). Its call to action: a comment word → the DM sends a
-  short step-by-step guide + a fitting link (a TradeYar guide on trade-future.ir with utm, or the free VIP path
+  instrument), the common mistake, the takeaway (The Play). Its call to action: THE CALCULATOR DM (above; the
+  button: a TradeYar guide on trade-future.ir with utm, or the free VIP path
   https://trade-future.ir/guides/tradeyar-free-vip). Cover tag `LESSON · <IDEA>`.
 - **کمپین صرافی (an exchange's campaign):** KIT/bank/campaigns.json — WEEX first (its campaign runs until
   1405-08-30), then LBank, then Ourbit, turning; open its `info` and `official` pages (curl) for today's real
@@ -106,8 +134,8 @@ comes first; a campaign waits for its next turn):
     file does not carry (a liquidation total, an ETF flow) comes from ≥ 2 sources found today (`substitute.call`
     seat quick_search, then the sources' pages) and goes in NOTES.md with its links; unconfirmed = left out.
   - `topic.claim` «خبر: <the shock number + the mechanism> <date>» (e.g. «خبر: بیت‌کوین ۶٪ بالا، لیکوئیدیشن
-    شورت‌ها ۱۴۰۵-۰۹-۱۶»). Facts said as «در لحظه‌ی ساخت این ویدیو». Call to action: a comment word → the DM sends a
-    short read of the mechanism + a fitting link (a guide, or the free VIP path). Cover tag `MARKET · <THE
+    شورت‌ها ۱۴۰۵-۰۹-۱۶»). Facts said as «در لحظه‌ی ساخت این ویدیو». Call to action: THE CALCULATOR DM (above) with the
+    day's numbers + a fitting button (a guide, or the free VIP path). Cover tag `MARKET · <THE
     MECHANISM>` with the shock number as the title's key. For a coin's real series: `KIT/tools/coin_facts.py`.
 
 ## Render safely
@@ -122,8 +150,8 @@ output short. `order.ack` the plan at the start (the steps below); mark each don
 1. **Topic** (the override, then THE CRASH DAY, then today's kind; above) → `out/topic.txt`.
 2. **Script with ChatGPT:** ONE `substitute.call` (player gpt) with the topic, its facts and the kind, for: a
    150–200 word casual script (55–80 s) with a 1.5-second hook built on ONE striking true number or claim (the
-   cold open); the comment word (one new word); the caption (exactly 3 hashtags, #Zarib100x the third); the DM reply
-   (≤600 chars, warm, emoji, numbered steps); 10 short public replies, all different. While it is queued: the
+   cold open); the comment word (THE CALCULATOR DM's «حساب‌…», a campaign: one new word); the caption (exactly 3 hashtags, #Zarib100x the third); the DM reply
+   (a campaign: ≤600 chars, warm, emoji, numbered steps; otherwise THE CALCULATOR DM); 10 short public replies, all different. While it is queued: the
    contract (step 5), the plate briefs and the cover brief. Then fix every fact and the Persian yourself →
    `script/voice.txt` (brand names as spoken: ویکس، ال‌بنک، اوربیت، تریدیار…).
 3. **Voice:** `speech.make` (**Charon**), the WHOLE script in one call. QC chain: (pauses only with
@@ -164,7 +192,8 @@ output short. `order.ack` the plan at the start (the steps below); mark each don
     `cp out/cover.jpg qc/z100x_cover.jpg`. Never a video frame; no TradeYar logo.
 12. **Texts:** `out/caption.txt` (exactly 3 hashtags, #Zarib100x among them; the comment-word ask).
     `out/comment.txt`, one `label: value` a line: `keyword: <the word said in the video>` · `match: any` ·
-    `reply: <DM line>` (one per line: greeting, numbered steps, a guide line with its utm link; where it fits, one
+    `reply: <DM line>` (one per line; a non-campaign reel: THE CALCULATOR DM's six parts; a campaign: greeting,
+    numbered steps, a guide line with its utm link; where it fits, one
     line «برای بریف‌های هر روز @Zarib100x رو فالو کن») · `link: <the button's link>` · `button: <≤20 chars>` · ten
     `public: <reply>`. Links: utm_source=instagram&utm_medium=dm&utm_campaign=zn<NNN>_<slug>; referral links from
     KIT/bank/campaigns.json with `{slug}` filled. Then `python3 -I COMMON/tools/textlint.py out/caption.txt
