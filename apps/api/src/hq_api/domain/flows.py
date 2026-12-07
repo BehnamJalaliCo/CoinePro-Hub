@@ -1396,7 +1396,7 @@ async def package(tx: Tx, w: dict[str, Any], *, need_cover: bool = True) -> dict
     ):
         return _telegram_package(newest)
     if flow is not None and flow.stories:
-        return _stories_package(flow, newest)
+        return _stories_package(flow, newest, delivered=str(w.get("status") or "") in ("delivered", "done"))
     if (w.get("flow") or {}).get("kind") == "article" or (
         flow is not None and flow.kind == "article"
     ):
@@ -1698,12 +1698,21 @@ PICTURE_EXT = (".jpg", ".jpeg", ".png", ".webp")
 
 
 def _stories_package(
-    flow: Flow, newest: dict[str, tuple[dict[str, Any], dict[str, Any]]]
+    flow: Flow, newest: dict[str, tuple[dict[str, Any], dict[str, Any]]], *, delivered: bool = False
 ) -> dict[str, Any] | None:
     """⟨2026-11-15⟩ A stories flow's day: `story_1` … `story_N` (pictures) and `comment.txt`, each
-    with the output it came in. None until every one is there."""
+    with the output it came in. None until every one is there.
+    ⟨2026-12-07⟩ A day the session DELIVERED counts the stories it made (story_1 … story_k, k ≥ 1):
+    when the flow's story hours change after the day was ordered (12-06 volume plan: dotcoin 5 → 6),
+    the day it built for the old count was never "complete" and never went out (W-001731)."""
+    n = len(flow.stories)
+    if delivered:
+        k = 0
+        while any(f"story_{k + 1}{e}" in newest for e in PICTURE_EXT):
+            k += 1
+        n = min(n, k) if k else n
     pics = []
-    for i in range(1, len(flow.stories) + 1):
+    for i in range(1, n + 1):
         got = next(
             (newest[f"story_{i}{e}"] for e in PICTURE_EXT if f"story_{i}{e}" in newest), None
         )
