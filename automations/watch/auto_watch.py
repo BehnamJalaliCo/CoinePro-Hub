@@ -18,7 +18,7 @@ import subprocess
 import sys
 import time
 import urllib.request
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from pathlib import Path
 
 PG = "coinepro-hq-postgres-1"
@@ -30,7 +30,6 @@ MODEL = "claude-haiku-5-5"
 BAO = "http://127.0.0.1:8200/v1/kv/data/claude-runtime/"
 BAO_TOKEN = Path("/home/Hub/.secrets/openbao-admin.token")
 ACCOUNTS = ("oauth-2", "oauth")
-TEHRAN = timedelta(hours=3, minutes=30)
 URLS = {
     "hq": "https://hq.coinepro.com/",
     "tradeyar_public_api": "https://tradeyar.trade-future.ir/api/v1/public/performance/summary?window=all",
@@ -136,10 +135,6 @@ def facts() -> dict[str, list]:
     du = subprocess.run(["df", "--output=pcent", "/"], capture_output=True, text=True).stdout.split()[-1]
     if int(du.rstrip("%")) >= 85:
         f["disk_full"] = [["/", du]]
-    # Make The Call: today's reels folder must reach the owner (the lead sends them)
-    day = (datetime.now(UTC) + TEHRAN).date().isoformat()
-    reels = Path("/home/Hub/makethecall/reels") / day
-    f["mtc_reels_today"] = [[p.name] for p in sorted(reels.glob("*"))] if reels.exists() else []
     return f
 
 
@@ -165,7 +160,7 @@ def tokens() -> list[str]:
 def triage(problems: dict) -> str:
     prompt = (
         "You are the watchman of a content-automation hub (Instagram reels/stories, YouTube longs, "
-        "Telegram, Make The Call cartoon videos, TradeYar/Pro-Chart sites). Below are FACTS gathered now "
+        "Telegram, TradeYar/Pro-Chart sites). Below are FACTS gathered now "
         f"(UTC {datetime.now(UTC):%Y-%m-%d %H:%M}, Tehran = UTC+3:30). Write a SHORT triage in English for "
         "the engineer who fixes things: at most 8 lines, most urgent first, each line = what is wrong + "
         "the likely cause from the facts + where to look. No preamble, no advice to the owner. Facts:\n"

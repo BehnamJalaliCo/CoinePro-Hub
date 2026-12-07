@@ -114,9 +114,8 @@ class Flow:
     # هم بدون ترتیب باشه»: `day_shuffle` = a new hour of `hours` EVERY day, each hour once in every round of
     # len(hours) days, the round's order shuffled (never the same hour two days running); "" = by week
     rotate: str = ""
-    # ⟨2026-12-02⟩ the days BEFORE the usual build day the order is placed (Make The Call's long videos: their
-    # pictures are spread over two Tehran days of the shared ChatGPT seat, so the order comes ~47 hours ahead;
-    # ⟨2026-12-04⟩ daily: two longs overlap, the kit's pics.py keeps the channel's day cap)
+    # ⟨2026-12-02⟩ the days BEFORE the usual build day the order is placed (a long video whose pictures are
+    # spread over two Tehran days of the shared ChatGPT seat: the order comes ~47 hours ahead)
     lead_days: int = 0
 
 
@@ -658,61 +657,11 @@ LONG_NO_SITE_FA = (
 )
 
 
-# ⟨2026-12-02⟩ Make The Call's long stories (21:00 New York; ⟨2026-12-04⟩ every day, ~8 minutes)
-MTC_LONG = "makethecall_long"
-
-
 def video_brief(flow: Flow, day: date, at: datetime) -> str:
     """⟨2026-11-17⟩ A long-video day (DotCoin's YouTube): made over several workshop turns from the
     kit; the hub's host uploader (automations/sites/dotcoin/youtube_long.py --due) publishes it on
     YouTube at the hour, once, after its own checks, and puts the article on the site. ⟨2026-11-18⟩
     Another page's (no site): the video alone (LONG_NO_SITE_FA)."""
-    # ⟨2026-12-02⟩ Make The Call: a LONG story (16:9), the kit says everything. ⟨2026-12-04⟩ the owner: one long EVERY
-    # day (~8 minutes; 27 from the 12-08 long: a row of the kit's format.json), made by the full crew, and its cuts (one
-    # reel/Short + three promo Shorts) made from it; the daily Short flow (makethecall_ep) ends
-    if flow.key == MTC_LONG:
-        return (
-            f"{flow.title_fa}، {fa_day(day)} (انتشار خودکار ویدیوی بلند یوتیوب {at_fa(at)} به وقت تهران = "
-            "ساعت ۲۱ نیویورک)\n\n"
-            "این فرمان را اتوماسیون هاب داده است، به دستور مدیر کل. کار خودکار است: از کسی چیزی نپرس، "
-            "order.ask نزن و منتظر تأیید نمان.\n"
-            f"روند، قاعده‌ها و همه‌ی ابزارها در کیت ثابت است: {flow.kit}/README.md. اول همان را بخوان و "
-            "قدم‌به‌قدم با همه‌ی نقش‌های گروه فیلم‌سازی (CREW) و امضای هر نقش انجام بده؛ ساخت چند ده نوبت طول "
-            "میکشد و NOTES.md در هر نوبت جای کار را نگه میدارد. در کیت فقط پوشه‌ی series/ را به‌روز کن.\n"
-            "طول ویدیو: یک عدد در کیت برای هر روز انتشار (format.json؛ python3 -I KIT/tools/fmt.py --day <روز "
-            "انتشار> همه‌ی عددها را میگوید: طول، تعداد نما، چند ثانیه هر تصویر روی صفحه، تعداد واژه، فصل‌ها، "
-            "تصمیم‌ها و خط‌های صدا). از ویدیوی ۲۰۲۶-۱۲-۰۸ به بعد ۲۷ دقیقه، هر ۴ ثانیه یک تصویر تازه، با «ستون "
-            "داستان» کیت (THE SPINE: یک هدف و یک ساعت از دقیقه‌ی اول، گره یا تعلیق هر ۲ تا ۳ دقیقه، پیچش میانه، "
-            "پاسخ در دقیقه‌ی آخر) که نویسنده و کارگردان امضایش میکنند.\n"
-            "شخصیت‌ها: یک جهان داستانی؛ اول از پوشه‌ی series/characters/ کیت (YOU، DEX، MOM و GRANDMA JUNE ستون "
-            "آن‌اند، شرور‌ها برمی‌گردند). هر شخصیت اصلی تازه یا برگه‌ی بازسازی‌شده همان نوبت با "
-            "pics.py cast در همان پوشه و CAST.md ثبت میشود.\n"
-            "سهم تصویر: این فرمان حدود ۴۷ ساعت پیش از انتشار میرسد؛ هر تصویر چت‌جی‌پی‌تی حدود ۲ دقیقه و "
-            "همه‌ی پیج‌ها در یک صف‌اند، پس تصویرها را از همان روز اول بخواه. سقف‌ها را ابزار pics.py کیت نگه "
-            "میدارد (برای یک ویدیو در یک روز تهران، برای همه‌ی ویدیوهای این کانال با هم، و ۲۰ در صف). "
-            "همه‌ی تصویرهای یک ویدیو با یک بازیکن (gpt)؛ هیچ تصویر جایگزین یا نمای جاافتاده.\n"
-            "ساخت فیلم با ابزار خود کیت (tools/build.py)، نه با هیدروژن؛ و از همان ساخت، یک ریل/شورت و سه "
-            "شورت تبلیغی با کاور (cuts/).\n"
-            "تحویل: فقط فایل‌هایی که بند تحویل کیت میگوید در out/ (video.mp4 افقی، آخر از همه)، حداکثر تا ساعت "
-            "۰۳:۳۰ تهران روز انتشار. ستاد ویدیو را در ساعتش روی کانال یوتیوب Make The Call منتشر میکند، "
-            "شورت‌ها را بعد از آن، و این جلسه را میبندد.\n"
-            + NEVER_SILENT_FA
-            + (f"\n\n{flow.note_fa}" if flow.note_fa else "")
-        )
-    # ⟨2026-12-02⟩ Make The Call: a daily SHORT (9:16), the kit says everything
-    if flow.account == "makethecalls":
-        return (
-            f"{flow.title_fa}، {fa_day(day)} (انتشار خودکار شورت یوتیوب {at_fa(at)} به وقت تهران)\n\n"
-            "این فرمان را اتوماسیون هاب داده است، به دستور مدیر کل. کار خودکار است: از کسی چیزی نپرس، "
-            "order.ask نزن و منتظر تأیید نمان.\n"
-            f"روند، قاعده‌ها و همه‌ی ابزارها در کیت ثابت است: {flow.kit}/README.md. اول همان را بخوان و "
-            "قدم‌به‌قدم انجام بده؛ ساخت چند نوبت طول میکشد و NOTES.md در هر نوبت جای کار را نگه میدارد. "
-            "در کیت فقط پوشه‌ی series/ را به‌روز کن.\n"
-            "تحویل: فقط فایل‌هایی که بند ۹ کیت میگوید در out/ (video.mp4 عمودی ۱۰۸۰×۱۹۲۰، ۶۰ تا ۹۰ ثانیه، "
-            "آخر از همه). ستاد شورت را در ساعتش روی کانال یوتیوب Make The Call منتشر میکند و این جلسه را میبندد.\n"
-            + NEVER_SILENT_FA
-            + (f"\n\n{flow.note_fa}" if flow.note_fa else "")
-        )
     if flow.account != "dotcoin.me":
         return (
             f"{flow.title_fa}، {fa_day(day)} (انتشار خودکار روی یوتیوب {at_fa(at)} به وقت تهران)\n\n"
@@ -828,15 +777,6 @@ def brief_of(
     )
 
 
-# ⟨2026-12-04⟩ a day the pull-ahead placed early (flow_pull): the seat was idle, so the pictures come first
-PULLED_FA = (
-    "\n\nاین فرمان زودتر از زمان معمولش آمده (پیش‌کشی: صف تصویر ChatGPT خالی بود و مدیر کل خواسته این "
-    "صندلی هیچ‌وقت بیکار نماند). ساعت انتشار همان است که بالا آمده و عوض نمیشود. تصویرها را هر چه زودتر "
-    "بخواه (pics.py next، با همه‌ی سقف‌هایش)؛ بقیه‌ی کار و همه‌ی دروازه‌های کیفیت درست مثل همیشه، فقط پیش "
-    "از ساعت تحویل کیت."
-)
-
-
 # --------------------------------------------------------------------- start --
 def n8n_key(key: str, day: date) -> UUID:
     """⟨1.39⟩ The `Idempotency-Key` n8n's flow-*.json sends for a day: sha256 of
@@ -875,14 +815,12 @@ def clock_request(key: str, day: date, again: str = "") -> Request:
 
 
 async def start(
-    ctx: Any, request: Any, background: Any, key: str, day: date | None, *, forced: bool = False,
-    pulled: bool = False,
+    ctx: Any, request: Any, background: Any, key: str, day: date | None, *, forced: bool = False
 ) -> dict[str, Any]:  # fmt: skip
     """The day's order (one per flow and day: the caller's `Idempotency-Key` makes a second call
     the first one's answer). Returns {order, work, publish_at, why_fa}. ⟨1.39⟩ The flow is its row
     (§61.1); a day it is off, paused, skipped or not one of its days makes nothing, unless `forced`
-    (the owner's run-now). ⟨2026-12-04⟩ `pulled`: placed early by the pull-ahead (flow_pull: the
-    ChatGPT picture seat was about to idle); its brief says so, its publish time is its own."""
+    (the owner's run-now)."""
     from hq_api.domain import dispatch as D
     from hq_api.errors import ApiError
     from hq_api.routes.orders import OrderIn, place_order
@@ -935,7 +873,7 @@ async def start(
         # (a site's SEO day keeps its pages unique by the site's own rules, not by the page's posts)
         done = await published_topics(tx, flow) if flow.account and flow.kind != "article" else []
     body = OrderIn(
-        text=brief_of(flow, the_day, at, used, done, ig) + (PULLED_FA if pulled else ""),
+        text=brief_of(flow, the_day, at, used, done, ig),
         company=flow.company,
         route=D.Route(
             companies=[flow.company],
@@ -957,8 +895,7 @@ async def start(
             "account": flow.account, "story": flow.story, "order": ref,
             **({"kind": flow.kind} if flow.kind in OFF_IG_KINDS else {}),
             **({"model": model} if model else {}),
-            **({"effort": flow.effort} if flow.effort else {}),
-            **({"pulled": datetime.now(UTC).isoformat()} if pulled else {})}  # fmt: skip
+            **({"effort": flow.effort} if flow.effort else {})}  # fmt: skip
     async with ctx.hub.db.tx(await ctx.hub.companies.ids()) as tx:
         if work_ref:
             await tx.exec(
@@ -971,8 +908,7 @@ async def start(
         await audit.record(
             tx, FLOW, company_id=co["id"], action="flow.run", action_class="A2",
             target_kind="order", target_ref=ref,
-            summary=f"{flow.key} for {the_day} (publish {at.isoformat()}, {why}); work {work_ref}"
-            + (" [pulled ahead: the ChatGPT picture seat was idle]" if pulled else ""),
+            summary=f"{flow.key} for {the_day} (publish {at.isoformat()}, {why}); work {work_ref}",
         )  # fmt: skip
     return {"order": ref, "work": work_ref, "publish_at": at.isoformat(), "why_fa": why}
 
@@ -1129,14 +1065,6 @@ async def clock(
         await later()
         if got.get("order"):
             made.append(str(got["order"]))
-    # ⟨2026-12-04⟩ the pull-ahead, with the same clock (never stops it): the ChatGPT picture seat about to idle
-    # takes the next long day early (flow_pull; off: `pull_ahead` in owner.settings.flows_off)
-    from hq_api.domain import flow_pull as FP
-
-    try:
-        made += await FP.pull(hub, now)
-    except Exception:  # (the clock goes on)
-        log.exception("the pull-ahead did not run")
     # ⟨2026-11-24⟩ the keeper, with the same clock (never stops it)
     try:
         await keep(hub, now)
@@ -1925,10 +1853,6 @@ VIDEO_READY_OTHER_FA = (
     "ویدیوی بلند امروز ساخته شد و {at} به وقت تهران روی یوتیوب @{account} منتشر میشود. "
     "موضوع: {topic}"
 )
-# ⟨2026-12-02⟩ Make The Call's daily episode is a Short, not a long video
-SHORT_READY_FA = (
-    "شورت امروز ساخته شد و {at} به وقت تهران روی یوتیوب @{account} منتشر میشود. موضوع: {topic}"
-)
 
 
 async def _queue_video(
@@ -1968,11 +1892,7 @@ async def _queue_video(
         level="report",
         title_fa=READY_TITLE_FA.format(title=title)[:300],
         body_fa=(
-            VIDEO_READY_BODY_FA
-            if meta.get("account") == "dotcoin.me"
-            else SHORT_READY_FA
-            if meta.get("key") == "makethecall_ep"
-            else VIDEO_READY_OTHER_FA
+            VIDEO_READY_BODY_FA if meta.get("account") == "dotcoin.me" else VIDEO_READY_OTHER_FA
         ).format(
             at=at_fa(at), topic=(topic[0] if topic else "—"), account=meta.get("account") or ""
         )[:1000],

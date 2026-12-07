@@ -63,7 +63,6 @@ ACCOUNTS = (
     "pinterest-web",
     "youtube-web",
     "youtube-bj",
-    "youtube-mtc",
 )
 SANDBOX = os.environ.get("BROWSER_SANDBOX", "1") != "0"
 # 2026-10-29 (the owner): jobs in a real window on the image's Xvfb, as the
@@ -125,9 +124,6 @@ LOGIN_PAGES = {
     "youtube-web": "https://studio.youtube.com/",
     # ⟨2026-11-18⟩ @behnamjalali-tech's Studio (its own Google account, never youtube-web's)
     "youtube-bj": "https://studio.youtube.com/",
-    # ⟨2026-12-02⟩ Make The Call's Studio (@MakeTheCalls; its own Google account makethecall.tv,
-    # its own profile and lock: no PROFILE_OF entry)
-    "youtube-mtc": "https://studio.youtube.com/",
 }
 Account = Literal[
     "chatgpt-web",
@@ -137,7 +133,6 @@ Account = Literal[
     "pinterest-web",
     "youtube-web",
     "youtube-bj",
-    "youtube-mtc",
 ]
 B64_JS = """async (u) => {
   const r = await fetch(u);
@@ -271,9 +266,7 @@ def quota_failed(said: str, tag: str) -> dict[str, Any]:
 # automated use (3 times on 11-21); dotcoin.me, signed in since 11-17 in youtube-web and never
 # signed out, is now an EDITOR of that channel (owner's choice, 11-21). Both recipes name their
 # channel by its id in every Studio route: one job can never reach the other channel.
-# ⟨2026-12-03⟩ youtube-mtc (@MakeTheCalls): Google put the makethecall.tv sign-in behind a captcha + an SMS
-# from the owner's phone; on the owner's word dotcoin.me is now an EDITOR of that channel too (accepted 12-03).
-PROFILE_OF = {"youtube-bj": "youtube-web", "youtube-mtc": "youtube-web"}
+PROFILE_OF = {"youtube-bj": "youtube-web"}
 
 STALE_LOCK_S = 20 * 60
 # ⟨2026-11-17⟩ until when the profile is open (epoch seconds), written by whoever opens it (a job

@@ -61,9 +61,6 @@ SHORTS_DAYS = 30  # the Shorts mirrors only look at reels of the last 30 days (R
 SHORTS = {"behnamjalali.tech": SITES / "bjtech-shorts.json",
           **{a: SITES / "dotcoin-youtube.json" for a in ("dotcoin.me", "dotcoinme", "dot.coin.me")}}
 LONG_STATES = ((SITES / "bjtech-youtube.json", "runs"), (SITES / "dotcoin-youtube.json", "long_runs"))
-# ⟨2026-12-04⟩ Make The Call's daily long (automations/sites/makethecall/youtube.py): its uploads are keyed by work,
-# its cuts (reel + 3 promo Shorts, the work folder's cuts/) are copied to the hub once queued
-MTC_STATE = SITES / "makethecall-youtube.json"
 LONG_TMPS = (SITES / "bjtech-longform-tmp", SITES / "longform-tmp")
 ACTIVE_WORK = ("cancelled", "delivered", "done")  # the terminal ones; anything else is still running
 EMERGENCY_PCT = 90
@@ -182,21 +179,9 @@ SHORTS_CUT_H = 48
 
 
 def shorts_cut(ref: str) -> bool:
-    """⟨2026-11-30⟩ long_shorts.py has cut (or given up on) the Shorts of this long video. ⟨2026-12-04⟩ Make The Call:
-    its cuts were copied to the hub (or it had none)."""
+    """⟨2026-11-30⟩ long_shorts.py has cut (or given up on) the Shorts of this long video."""
     vids = load(LONG_SHORTS).get("videos") or {}
-    if any(v.get("ref") == ref and v.get("status") in ("cut", "failed") for v in vids.values()):
-        return True
-    return ((load(MTC_STATE).get("cuts") or {}).get(ref) or {}).get("status") in ("copied", "none", "failed")
-
-
-MTC_HELD_H = 96
-
-
-def mtc_held(ref: str) -> bool:
-    """⟨2026-12-05⟩ One of this Make The Call long's Shorts waits for a re-made (vertical) cut from its folder."""
-    rec = (load(MTC_STATE).get("cuts") or {}).get(ref) or {}
-    return any(isinstance(x, dict) and x.get("status") == "held" for x in rec.get("shorts") or [])
+    return any(v.get("ref") == ref and v.get("status") in ("cut", "failed") for v in vids.values())
 
 
 def long_done(ref: str) -> str | None:
@@ -205,9 +190,6 @@ def long_done(ref: str) -> str | None:
         run = (load(path).get(key) or {}).get(ref) or {}
         if run.get("status") == "done":
             return str(run.get("url") or "done")
-    up = (load(MTC_STATE).get("uploads") or {}).get(f"youtube:@MakeTheCalls|work:{ref}") or {}
-    if up.get("status") in ("done", "exists"):  # (the long, or a daily Short of the retired makethecall_ep)
-        return str(up.get("url") or "done")
     return None
 
 
@@ -454,11 +436,6 @@ def workshop() -> None:
         # ⟨2026-11-30⟩ the Shorts of a long video are cut from its out/video.mp4 (long_shorts.py): the folder
         # stays until that cut is over (cut or given up), at most SHORTS_CUT_H quiet hours
         if url and big_out and long_kind and not shorts_cut(ref) and not quiet_for(d, SHORTS_CUT_H * 60):
-            continue
-        # ⟨2026-12-05⟩ W-001562 was removed here 07:45Z (5 GB) while its 4 Shorts were `held` for vertical redraws
-        # (owner: letterboxed cuts are not fit for Shorts/Instagram): the redraws need its build/ (pics, audio,
-        # direction). A Make The Call long's folder stays while one of its cuts is held, at most MTC_HELD_H quiet hours.
-        if mtc_held(ref) and not quiet_for(d, MTC_HELD_H * 60):
             continue
         note(
             "workshop folder",

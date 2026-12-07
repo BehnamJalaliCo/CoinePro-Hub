@@ -108,7 +108,7 @@ HOST_BOUND_FLOWS = frozenset(
 # fence lets its studio user reach only DNS and the hub, never Google, so their days, and any day of a
 # flow on a Hydrogen model, stay on the first workshop. ⟨2026-11-29⟩ also Paniz's coinetrade (its kit
 # builds with agy-build too).
-HOST_BOUND_PREFIXES = ("fxbyfx_", "coinetrade_", "makethecall_")
+HOST_BOUND_PREFIXES = ("fxbyfx_", "coinetrade_")
 
 
 def host_bound(w: dict[str, Any] | None) -> bool:

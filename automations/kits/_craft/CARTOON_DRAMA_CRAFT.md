@@ -420,12 +420,12 @@ a defect found after the render costs the whole build. So every picture is looke
      its script/voices, the NEXT day of a pull-enabled flow is placed early (≤ 3 days before its order time; publish
      time unchanged; at most N open episodes; never when ChatGPT is limited/signed out, the seat's day is within its
      reserve, or no Claude account has room). The order says «pulled ahead»: pictures first, claim the story in the
-     ledger in turn 1. Off switch `pull_ahead` in flows_off.
+     ledger in turn 1. It had an owner off switch (`pull_ahead` in flows_off); removed with the series, rebuild generically.
   3. *The picture feeder:* the session's turns sat QUEUED for hours behind the workshop's few Claude slots, so nobody
      asked pictures. While a session is NOT running, a host pass asks its next `todo` shots exactly as the session
      would (`pics.py next` → `pics.py prompt NNN` with no warning/STOP → one call as the session's own, recorded
      `pics.py sent NNN CR-…` in ITS ledger). It never asks a redo, never marks done, never runs during the session's
-     turn; the session still LOOKS at every picture. Off switch `pic_feeder`.
+     turn; the session still LOOKS at every picture. Off switch was `pic_feeder`; removed with the series.
 - **Gemini web pictures:** an «I encountered an error» answer ends the wait at once; a picture-less answer is that
   call's refusal, never a 6 h hold of the whole player (two refused covers once blocked all Gemini pictures 12 h). An
   evening Gemini picture may take 3–7 min.

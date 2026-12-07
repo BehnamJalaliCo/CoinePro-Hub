@@ -73,14 +73,11 @@ def pack() -> str:
     flows = sql_hub("SELECT key, account, state, kind, schedule->'hours' AS hours, "
                     "jsonb_array_length(coalesce(schedule->'stories','[]')) AS stories, cycle "
                     "FROM automations.flows WHERE state <> 'off' ORDER BY account, key")
-    mtc = subprocess.run(["sh", "-c", "for d in /home/Hub/makethecall/reels/*/; do echo \"$(basename $d): $(ls $d | tr '\\n' ' ') $(grep -ho 'https://youtu.be/[A-Za-z0-9_-]*' $d*/caption.txt 2>/dev/null | sort -u | tr '\\n' ' ')\"; done"],
-                         capture_output=True, text=True, timeout=30).stdout
     yt = sql_hub("SELECT to_char(at,'MM-DD HH24:MI') AS at, channel, account, outcome, url FROM media.publish_log "
                  "WHERE at > now() - interval '7 days' AND channel ILIKE '%youtube%' ORDER BY at DESC LIMIT 40")
     return (f"# Data pack {datetime.now(UTC):%Y-%m-%d %H:%M} UTC\n\n{ig}\n\n## The hub's flows (what each page "
-            f"posts; hours in Tehran)\n{flows}\n\n## YouTube publishes logged by the hub, 7 days (Make The Call, DotCoin "
-            f"and bjtech longs publish through host uploaders NOT logged here)\n{yt}\n\n## Make The Call reels/Shorts "
-            f"made per day (the owner posts the IG reels himself; the long's YouTube link)\n{mtc}\n")
+            f"posts; hours in Tehran)\n{flows}\n\n## YouTube publishes logged by the hub, 7 days (DotCoin "
+            f"and bjtech longs publish through host uploaders NOT logged here)\n{yt}\n")
 
 
 def tokens() -> list[str]:
@@ -98,7 +95,7 @@ def tokens() -> list[str]:
 
 
 BRIEF = """You are the holding's GROWTH & INNOVATION ENGINEER for its Instagram pages and YouTube channels (crypto,
-trading, forex, tech/AI, a cartoon drama series "Make The Call"). The owner's goal: fast ORGANIC follower growth
+trading, forex, tech/AI). The owner's goal: fast ORGANIC follower growth
 with few reels — take the market from competitors. You are the "eye of God" over every page: you know who wins
 what in the market, why, and what our pages must do next. You advise ONLY the lead engineer (who builds the
 content pipelines and decides); you change nothing yourself.
@@ -110,13 +107,12 @@ under {kits}/<page>-*/README.md and */DIRECTION.md when you need how a page's co
 Pages (IG username → language/audience): behnamjalali.tech (fa, tech & AI news; its strength = innovation),
 theprochart (fa, trading charts → pro-chart.com), bitmart (fa, money facts/stories), dot.coin.me (fa, crypto
 education → dotcoin.me), zarib100x (fa, crypto trading, exchange campaigns), fxbyfx (fa, forex).
-Make The Call = English cartoon YouTube channel (+IG reels).
 Exchange campaigns (WEEX, LBank, Ourbit referral offers) run 1–2 a week on zarib100x and dot.coin.me.
 The owner's experience: on his old page, an excited, slightly exaggerated face-to-camera "this exchange gives you
 $100 bonus right now, no conditions" got 100k comments — hooks, energy, a concrete offer and a comment trigger win.
 The owner's taste: bitmart's topics are good but its edit looks cheap and amateur; quality must look premium.
 Rules you never break: no fake claims or invented numbers about exchanges; no mass-produced/duplicate content
-(YouTube inauthentic-content policy); no night posting 00:00–08:10 Tehran except Make The Call (US hours); pages are
+(YouTube inauthentic-content policy); no night posting 00:00–08:10 Tehran; pages are
 young and were suspended once for volume — volume rises step by step (≤ ~1.5–2x a week).
 The owner's standing decisions (2026-12-06/07; never advise against them, never re-raise them as OWNER items):
 - theprochart's video making is OWNER-LOCKED: never advise changing its reels, hooks, covers, kit or flows; report

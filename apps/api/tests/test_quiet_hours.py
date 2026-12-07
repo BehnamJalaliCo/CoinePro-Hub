@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
+import pytest
+
 from hq_api.domain import flow_events as EV
 from hq_api.domain import flows as FL
 from hq_api.domain import quiet_hours as QH
@@ -39,9 +41,14 @@ def test_a_breaking_reel_never_goes_out_in_the_night() -> None:
     assert EV.publish_at(flow, at(10, 0), 100) == at(11, 40)
 
 
-def test_pages_for_audiences_abroad_are_free_of_the_tehran_night() -> None:
-    """⟨2026-12-01⟩ makethecalls publishes at its audience's hours."""
+def test_pages_for_audiences_abroad_are_free_of_the_tehran_night(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """⟨2026-12-01⟩ a page on NIGHT_FREE publishes at its audience's hours. ⟨2026-12-07⟩ the list is empty now."""
     night = at(1, 30)  # 01:30 Tehran
+    assert not QH.NIGHT_FREE
     assert QH.is_quiet(night) and QH.is_quiet(night, "zarib100x")
-    for page in ("@makethecalls", "MakeTheCalls"):
+    monkeypatch.setattr(QH, "NIGHT_FREE", frozenset({"abroadpage"}))
+    for page in ("@abroadpage", "AbroadPage"):
         assert not QH.is_quiet(night, page)
+    assert QH.is_quiet(night, "zarib100x")

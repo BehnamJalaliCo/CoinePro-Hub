@@ -24,7 +24,6 @@ LOGIN_PAGES = {  # browser_web.LOGIN_PAGES (that module needs Playwright)
     "gemini-web": "https://gemini.google.com/app",
     "deepseek-web": "https://chat.deepseek.com/",
     "youtube-bj": "https://studio.youtube.com/",
-    "youtube-mtc": "https://studio.youtube.com/",
 }
 ACCOUNTS = tuple(LOGIN_PAGES)
 BASH = shutil.which("bash") or "/bin/bash"
@@ -57,9 +56,7 @@ def test_google_accounts_sign_in_through_the_jobs_own_launch() -> None:
     minted through browser_web login (the jobs' own Playwright launch) held. Others stay plain."""
     script = SCRIPT.read_text()
     assert 'python3 -m hq_egress.browser_web login "$account"' in script
-    assert (
-        "gemini-web | aistudio-web | youtube-web | youtube-bj | youtube-mtc) google=true" in script
-    )
+    assert "gemini-web | aistudio-web | youtube-web | youtube-bj) google=true" in script
     assert "HQ_WEB_LOGIN_RAW:-0" in script
 
 

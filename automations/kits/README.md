@@ -50,9 +50,8 @@ ChatGPT/Gemini or any step fails, nothing is drawn in its place: the real path i
 and fixed, then the day is made (late is fine). deliver_check.py refuses a set the gate did not pass or that
 is not ChatGPT's own; the hub refuses a stories day without its ChatGPT pictures (flows.ART_FROM).
 
-makethecall-common + makethecall-episodes + makethecall-long (2026-12-01/02): the owner's English channel Make The Call
-(@MakeTheCalls; «سبک سیوو» motion comics, second person, the comments vote). makethecall-episodes = the daily Short
-(flow makethecall_ep); makethecall-long = four long stories a week (flow makethecall_long, 10–13 min, 16:9, ordered
-~47 h ahead so its ~120 ChatGPT pictures spread over two Tehran days, ≤ 80 a day; engine = Long 01's Hydrogen engine
-made data-driven by direction.json). Everything goes out at 21:00 New York (automations/sites/makethecall/youtube.py).
-Their series/ folders are kept by sync.sh (the sessions write them).
+_craft (2026-12-07): CARTOON_DRAMA_CRAFT.md (how to make an animated story series people watch to the end: the
+crew and its sign-offs, story spine, votes, voice acting, picture QC, vertical cuts, every hard-won fix) and tools/
+(the neutral motion-comic engine, picture ledger, build chain, voice and picture QC), kept from the first cartoon
+series when it was purged (owner). Its cast sheets: /home/Hub/cartoon-characters/. A kit's series/ folder (written
+by the sessions) is kept by sync.sh.

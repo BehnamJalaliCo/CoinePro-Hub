@@ -99,7 +99,6 @@ def test_the_flow_key_is_read_from_the_work() -> None:
     assert HANDS.flow_key_of({"run_meta": None}) is None
     assert HANDS.flow_key_of(None) is None
     assert HANDS.host_bound({"run_meta": {"flow": {"key": "fxbyfx_r2"}}})
-    assert HANDS.host_bound({"run_meta": {"flow": {"key": "makethecall_long"}}})
     assert HANDS.host_bound({"run_meta": {"flow": {"key": "coinetrade_stories"}}})
     assert HANDS.host_bound(
         {"run_meta": json.dumps({"flow": {"key": "x", "model": "gemini-4-hydrogen-high"}})}

@@ -30,9 +30,6 @@ ACCOUNTS = (
     "youtube-web",
     # ⟨2026-11-18⟩ @behnamjalali-tech's YouTube Studio: its own Google account and profile
     "youtube-bj",
-    # ⟨2026-12-02⟩ Make The Call's YouTube Studio (@MakeTheCalls, English): its own Google account
-    # (makethecall.tv) and its own profile
-    "youtube-mtc",
 )
 Account = Literal[
     "chatgpt-web",
@@ -42,7 +39,6 @@ Account = Literal[
     "pinterest-web",
     "youtube-web",
     "youtube-bj",
-    "youtube-mtc",
 ]
 # prompt 22 (production lines): `tts` (speech in AI Studio: the audio file), `search`
 # (Pinterest, read only: the pins as JSON text) and `cover` (an image made from the files the
@@ -141,7 +137,7 @@ TASK_CAP_S = {"text": 300, "image": 420, "video": 600, "tts": 300, "search": 120
               "post_poll": 180, "comment_pin": 180}  # fmt: skip
 # ⟨2026-11-17⟩ the largest file a task's job carries, where it is over egress's web_file_bytes
 # (a Short's video: about 6 Mbit/s for up to two minutes; a long video: spooled, ⟨2026-12-04⟩
-# up to 3 GiB: Make The Call's 27-30 minute long at ~13-16 Mbit/s 1440p, YouTube's own advice
+# up to 3 GiB: a 27-30 minute long at ~13-16 Mbit/s 1440p, YouTube's own advice
 # for 1440p30; the browser reads the spooled file from disk and the upload is not
 # intercepted, so no memory grows with it)
 TASK_FILE_BYTES = {"upload": 96 * 1024 * 1024, "upload_long": 3 * 1024 * 1024 * 1024}
