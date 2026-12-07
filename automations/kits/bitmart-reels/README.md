@@ -25,6 +25,8 @@ The owner, 2026-11-26: «سبک محتوایی صد برابر بهتر», «م�
 - **The premium edit** (DIRECTION §2c, the owner 2026-12-06: «cheap / amateur» no more): open on the story's REAL
   artifact, ONE colour grade for the whole reel, AI stills ≤ 3, ≤ 3 things on screen, cuts on the voice.
 - **No DM, no comment word** (owner: «چیزی برای کاربر بفرستی هر کلیپ نیاز نیست بجز موارد تبلیغاتی»).
+- ⟨2026-12-07⟩ **The page's own first comment carries the two answers** (DIRECTION §2b; `out/first_comment.txt`,
+  step 12): commenting becomes one tap. (Pinning it is not possible through the API: never ask for it.)
 - **Independent of the BitMart exchange; no signal, no promise, no «buy»** (DIRECTION §0.2). **No ipoxxo.**
 - **True, with ≥ 2 sources for every fact** (DIRECTION §0.3) → `direction/SOURCES.md`.
 - Voice: `speech.make` with voice **"Sadaltager"** only, NO style, NO narrator.set. Warm, casual Persian with «تو»,
@@ -46,6 +48,14 @@ DONE — never again, under any wording. The binary question stays («تو بو�
 43.5k views, FTX 2.0k; Zimbabwe 199, Ponzi 152): **crypto and money stories with a real artifact first** (the
 photo, the document, the forum post, the headline you can open on), old non-crypto history last. Keep that order:
 a story with no real artifact to open on = the next one.
+⟨2026-12-07⟩ **At least HALF of the page's reels touch crypto or a brand everyone knows** (the growth scout's third
+pack: the landfill drive 44.2k, Lehman 3.7k, the Eiffel Tower 2.3k; Ponzi 158, Zimbabwe 201). Each bank entry has
+`anchor`: «crypto», «brand» (a company, product or landmark everyone knows) or empty; within each kind the anchored
+ones come first. Count the page's last 4 reels in your order's topic list: fewer than 2 touched crypto or a known
+brand → today's story MUST be anchored (skip the empty-anchor entries).
+**Frame 0's number is tied to an OBJECT the viewer can picture** (DIRECTION §2c.9): «یه هارد دیسک توی زباله‌دونی
+با ۸۰۰۰ بیت‌کوین», «برج ایفل… دو بار فروخته شد», «بانکی که ۱۵۸ سال دوام آورد». Never an abstract big number
+alone («۲۷ هزار کوپن», «۱۶۰ میلیون», «۱۰۰ تریلیون»): no picturable object for the hook = the next story.
 Take the FIRST entry of that kind in KIT/bank/stories.json not used yet: `topic.claim` «<kind>: <title>»; refused =
 take the next (a story you cannot source with two reputable sources = the next too). The bank's title and
 hook_seed are working notes, never your on-screen text. If KIT/bank/override.json has an entry for TODAY's date
@@ -106,8 +116,17 @@ short. `order.ack` the plan at the start (the steps below); mark each done with 
     qc/cover_sheet.jpg` → ground ok, words ok, read the row; `cp out/cover.jpg qc/bitmart_cover.jpg`.
 12. **Texts:** `out/caption.txt` (exactly 3 hashtags, #bitmart among them; the dilemma question as its last line
     before the hashtags; no link). `out/comment.txt`: ten `public: <reply>` lines only (warm, human, each different,
-    never a DM promise) — no keyword, no reply, no link: the page sends nothing in private. Then
-    `python3 -I COMMON/tools/textlint.py out/caption.txt out/comment.txt out/topic.txt` → clean.
-13. **Deliver:** out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, topic.txt. `order.progress` done,
+    never a DM promise) — no keyword, no reply, no link: the page sends nothing in private.
+    ⟨2026-12-07⟩ `out/first_comment.txt`: the page's OWN first comment under the reel (the hub sends it as the
+    publish job's `first_comment`; IG-Hub posts it as soon as the reel is out). Exactly two lines, the closing
+    question's two one-word answers, each with «👈» and a short human tail, the same two words as the end slate's
+    `sub` and the caption's last line:
+    ```
+    آره 👈 اگه تو هم بودی باز دنبالش می‌گشتی، همین‌جا بنویس
+    نه 👈 اگه تو بودی بی‌خیالش می‌شدی، اینجا بنویس
+    ```
+    No link, no hashtag, no comment word, no DM promise, no @mention, ≤ 200 characters. Then
+    `python3 -I COMMON/tools/textlint.py out/caption.txt out/comment.txt out/first_comment.txt out/topic.txt` → clean.
+13. **Deliver:** out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, first_comment.txt, topic.txt. `order.progress` done,
     with the topic, the dilemma, the day's look and the shot scores (min / average, two rounds) in one short
     Persian line.

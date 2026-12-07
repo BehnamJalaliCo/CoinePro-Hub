@@ -1,622 +1,722 @@
 {
- "_how": "the day's kind = the flow's cycle word; take the FIRST entry of that kind not used yet (topic.claim refuses a repeat: take the next). Verify every fact with ≥ 2 sources (DIRECTION §0.3); a story you cannot source = the next. A title here is a working title, never the on-screen text. ⟨2026-12-06⟩ Ordered by what works on this page (growth scout, first pack: the 8,000-BTC landfill 43.5k views, FTX 2.0k; Zimbabwe 199, Ponzi 152): crypto and money stories with a REAL artifact to open on first (`artifact` names one where known), old non-crypto history last. A story with no real artifact for frame 0 = the next. ⟨2026-12-07⟩ The kind «گنج گمشده‌ی کریپتو» (lost crypto fortunes; the series the growth scout's second pack asked for — the 8,000-BTC landfill reel did 44.2k views, 12× the rest): ~2 a week by the flow's cycle; every story a REAL, checkable case with a real artifact for frame 0 (the article, the court or regulator document, the GitHub issue, the block explorer page). James Howells' landfill drive is DONE (11-29) and never repeated, under any wording. Used up: find another real case of the same kind (≥ 2 sources) and claim it the same way.",
+ "_how": "the day's kind = the flow's cycle word; take the FIRST entry of that kind not used yet (topic.claim refuses a repeat: take the next). Verify every fact with ≥ 2 sources (DIRECTION §0.3); a story you cannot source = the next. A title here is a working title, never the on-screen text. ⟨2026-12-06⟩ Ordered by what works on this page (growth scout, first pack: the 8,000-BTC landfill 43.5k views, FTX 2.0k; Zimbabwe 199, Ponzi 152): crypto and money stories with a REAL artifact to open on first (`artifact` names one where known), old non-crypto history last. A story with no real artifact for frame 0 = the next. ⟨2026-12-07⟩ The kind «گنج گمشده‌ی کریپتو» (lost crypto fortunes; the series the growth scout's second pack asked for — the 8,000-BTC landfill reel did 44.2k views, 12× the rest): ~2 a week by the flow's cycle; every story a REAL, checkable case with a real artifact for frame 0 (the article, the court or regulator document, the GitHub issue, the block explorer page). James Howells' landfill drive is DONE (11-29) and never repeated, under any wording. Used up: find another real case of the same kind (≥ 2 sources) and claim it the same way. ⟨2026-12-07⟩ `anchor` (growth scout's third pack): «crypto» = the story touches crypto, «brand» = a company, product or landmark everyone knows (Lehman, Apple, the Eiffel Tower), empty = neither. Within each kind the anchored stories come first. At least HALF of the page's reels touch crypto or a known brand (README «Today's kind»): an empty-anchor story only when the page's last 4 reels already had 2 or more anchored ones.",
  "stories": [
   {
    "kind": "سقوط",
    "key": "FTX",
    "title": "سقوط FTX در ۷ روز",
-   "hook_seed": "صرافی ۳۲ میلیارد دلاری در یک هفته صفر شد"
-  },
-  {
-   "kind": "سقوط",
-   "key": "Lehman Brothers",
-   "title": "ورشکستگی لمن برادرز",
-   "hook_seed": "بانکی که ۱۵۸ سال دوام آورد و در یک آخر هفته افتاد"
-  },
-  {
-   "kind": "سقوط",
-   "key": "Enron",
-   "title": "دروغ بزرگ انرون",
-   "hook_seed": "هفتمین شرکت بزرگ آمریکا روی کاغذ پولدار بود"
+   "hook_seed": "صرافی ۳۲ میلیارد دلاری در یک هفته صفر شد",
+   "anchor": "crypto"
   },
   {
    "kind": "سقوط",
    "key": "Terra Luna",
    "title": "سقوط لونا و UST",
-   "hook_seed": "۴۰ میلیارد دلار در سه روز دود شد"
+   "hook_seed": "۴۰ میلیارد دلار در سه روز دود شد",
+   "anchor": "crypto"
   },
   {
    "kind": "سقوط",
    "key": "Celsius",
    "title": "سلسیوس: بانکی که سود نجومی میداد",
-   "hook_seed": "قول ۱۸ درصد سود سالانه داد"
+   "hook_seed": "قول ۱۸ درصد سود سالانه داد",
+   "anchor": "crypto"
   },
   {
    "kind": "سقوط",
    "key": "Ronin bridge hack",
    "title": "هک پل رونین: ۶۲۵ میلیون دلار و شش روز بی‌خبری",
    "hook_seed": "بزرگ‌ترین دزدی کریپتو تا اون روز، شش روز کسی نفهمید",
-   "artifact": "Sky Mavis / Ronin official post-mortem, the attacker address on Etherscan"
+   "artifact": "Sky Mavis / Ronin official post-mortem, the attacker address on Etherscan",
+   "anchor": "crypto"
   },
   {
    "kind": "سقوط",
    "key": "The DAO",
    "title": "دائو: صندوقی که اتریوم رو دو تکه کرد",
    "hook_seed": "یه باگ، یه سوم پول یه صندوق، و یه بلاک‌چین که دوتا شد",
-   "artifact": "the DAO's own page on archive.org, the hard-fork announcement on blog.ethereum.org"
+   "artifact": "the DAO's own page on archive.org, the hard-fork announcement on blog.ethereum.org",
+   "anchor": "crypto"
+  },
+  {
+   "kind": "سقوط",
+   "key": "Lehman Brothers",
+   "title": "ورشکستگی لمن برادرز",
+   "hook_seed": "بانکی که ۱۵۸ سال دوام آورد و در یک آخر هفته افتاد",
+   "anchor": "brand"
+  },
+  {
+   "kind": "سقوط",
+   "key": "Enron",
+   "title": "دروغ بزرگ انرون",
+   "hook_seed": "هفتمین شرکت بزرگ آمریکا روی کاغذ پولدار بود",
+   "anchor": "brand"
   },
   {
    "kind": "سقوط",
    "key": "Silicon Valley Bank",
    "title": "سقوط بانک سیلیکون ولی در ۴۸ ساعت",
-   "hook_seed": "یک توییت و ۴۲ میلیارد دلار برداشت در یک روز"
+   "hook_seed": "یک توییت و ۴۲ میلیارد دلار برداشت در یک روز",
+   "anchor": "brand"
   },
   {
    "kind": "سقوط",
    "key": "Archegos",
    "title": "آرکگوس: ۲۰ میلیارد دلار در دو روز",
-   "hook_seed": "مردی که پنهانی یکی از بزرگ‌ترین موقعیت‌های بازار رو داشت"
-  },
-  {
-   "kind": "سقوط",
-   "key": "Wirecard",
-   "title": "وایرکارت و ۱٫۹ میلیارد یوروی ناموجود",
-   "hook_seed": "پولی که هیچ‌وقت وجود نداشت"
-  },
-  {
-   "kind": "سقوط",
-   "key": "Theranos collapse",
-   "title": "ترانوس: یک قطره خون، ۹ میلیارد دلار",
-   "hook_seed": "دستگاهی که هیچ‌وقت کار نکرد"
+   "hook_seed": "مردی که پنهانی یکی از بزرگ‌ترین موقعیت‌های بازار رو داشت",
+   "anchor": "brand"
   },
   {
    "kind": "سقوط",
    "key": "Evergrande",
    "title": "اورگرند و ۳۰۰ میلیارد دلار بدهی",
-   "hook_seed": "بزرگ‌ترین بدهکار ساختمانی دنیا"
+   "hook_seed": "بزرگ‌ترین بدهکار ساختمانی دنیا",
+   "anchor": "brand"
   },
   {
    "kind": "سقوط",
    "key": "WeWork",
    "title": "وی‌ورک: از ۴۷ میلیارد تا ورشکستگی",
-   "hook_seed": "اجاره‌دهنده‌ای که خودش رو شرکت تکنولوژی می‌دونست"
-  },
-  {
-   "kind": "سقوط",
-   "key": "Long-Term Capital Management",
-   "title": "صندوق نابغه‌ها",
-   "hook_seed": "دو برنده‌ی نوبل اقتصاد صندوقی ساختند که نزدیک بود وال‌استریت رو ببره"
-  },
-  {
-   "kind": "سقوط",
-   "key": "Black Monday 1987",
-   "title": "دوشنبه‌ی سیاه ۱۹۸۷",
-   "hook_seed": "بازار در یک روز ۲۲ درصد ریخت"
-  },
-  {
-   "kind": "سقوط",
-   "key": "Dot-com bubble",
-   "title": "حباب دات‌کام",
-   "hook_seed": "شرکت‌هایی که سود نداشتند میلیاردها ارزش داشتند"
+   "hook_seed": "اجاره‌دهنده‌ای که خودش رو شرکت تکنولوژی می‌دونست",
+   "anchor": "brand"
   },
   {
    "kind": "سقوط",
    "key": "Pets.com",
    "title": "Pets.com و عروسکش",
-   "hook_seed": "از عرضه‌ی سهام تا ورشکستگی در ۲۶۸ روز"
+   "hook_seed": "از عرضه‌ی سهام تا ورشکستگی در ۲۶۸ روز",
+   "anchor": "brand"
   },
   {
    "kind": "سقوط",
    "key": "Nokia",
    "title": "نوکیا چطور باخت",
-   "hook_seed": "صاحب ۴۰ درصد بازار موبایل جهان بود"
+   "hook_seed": "صاحب ۴۰ درصد بازار موبایل جهان بود",
+   "anchor": "brand"
   },
   {
    "kind": "سقوط",
    "key": "Kodak",
    "title": "کداکی که دوربین دیجیتال رو اختراع کرد و باخت",
-   "hook_seed": "اولین دوربین دیجیتال رو خودش ساخت و قایمش کرد"
+   "hook_seed": "اولین دوربین دیجیتال رو خودش ساخت و قایمش کرد",
+   "anchor": "brand"
   },
   {
    "kind": "سقوط",
    "key": "Blockbuster",
    "title": "بلاک‌باستری که نتفلیکس رو نخرید",
-   "hook_seed": "پیشنهاد خرید نتفلیکس با ۵۰ میلیون دلار رو رد کرد"
+   "hook_seed": "پیشنهاد خرید نتفلیکس با ۵۰ میلیون دلار رو رد کرد",
+   "anchor": "brand"
   },
   {
    "kind": "سقوط",
    "key": "BlackBerry",
    "title": "بلک‌بری که کیبورد رو ول نکرد",
-   "hook_seed": "نصف بازار گوشی هوشمند آمریکا مال او بود"
+   "hook_seed": "نصف بازار گوشی هوشمند آمریکا مال او بود",
+   "anchor": "brand"
   },
   {
    "kind": "سقوط",
    "key": "Yahoo",
    "title": "یاهو که گوگل و فیسبوک رو نخرید",
-   "hook_seed": "یک زمانی می‌تونست گوگل رو با یک میلیون دلار بخره"
+   "hook_seed": "یک زمانی می‌تونست گوگل رو با یک میلیون دلار بخره",
+   "anchor": "brand"
   },
   {
    "kind": "سقوط",
    "key": "Toys R Us",
    "title": "تویز آر آس و قرضی که کشتش",
-   "hook_seed": "فروشگاه محبوب بچه‌ها رو بدهی خودش خورد"
+   "hook_seed": "فروشگاه محبوب بچه‌ها رو بدهی خودش خورد",
+   "anchor": "brand"
+  },
+  {
+   "kind": "سقوط",
+   "key": "Wirecard",
+   "title": "وایرکارت و ۱٫۹ میلیارد یوروی ناموجود",
+   "hook_seed": "پولی که هیچ‌وقت وجود نداشت",
+   "anchor": ""
+  },
+  {
+   "kind": "سقوط",
+   "key": "Theranos collapse",
+   "title": "ترانوس: یک قطره خون، ۹ میلیارد دلار",
+   "hook_seed": "دستگاهی که هیچ‌وقت کار نکرد",
+   "anchor": ""
+  },
+  {
+   "kind": "سقوط",
+   "key": "Long-Term Capital Management",
+   "title": "صندوق نابغه‌ها",
+   "hook_seed": "دو برنده‌ی نوبل اقتصاد صندوقی ساختند که نزدیک بود وال‌استریت رو ببره",
+   "anchor": ""
+  },
+  {
+   "kind": "سقوط",
+   "key": "Black Monday 1987",
+   "title": "دوشنبه‌ی سیاه ۱۹۸۷",
+   "hook_seed": "بازار در یک روز ۲۲ درصد ریخت",
+   "anchor": ""
+  },
+  {
+   "kind": "سقوط",
+   "key": "Dot-com bubble",
+   "title": "حباب دات‌کام",
+   "hook_seed": "شرکت‌هایی که سود نداشتند میلیاردها ارزش داشتند",
+   "anchor": ""
   },
   {
    "kind": "سقوط",
    "key": "Barings Bank",
    "title": "بانکی که یک نفر ورشکستش کرد",
-   "hook_seed": "یک معامله‌گر ۲۸ ساله قدیمی‌ترین بانک تجاری انگلیس رو زمین زد"
+   "hook_seed": "یک معامله‌گر ۲۸ ساله قدیمی‌ترین بانک تجاری انگلیس رو زمین زد",
+   "anchor": ""
   },
   {
    "kind": "سقوط",
    "key": "1929 crash",
    "title": "سقوط بزرگ ۱۹۲۹",
-   "hook_seed": "در یک روز ۱۴ میلیارد دلار از بازار رفت"
+   "hook_seed": "در یک روز ۱۴ میلیارد دلار از بازار رفت",
+   "anchor": ""
   },
   {
    "kind": "سقوط",
    "key": "Tulip mania",
    "title": "جنون لاله‌ی هلند",
-   "hook_seed": "یک پیاز گل به قیمت یک خونه"
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Bernie Madoff",
-   "title": "مدوف: ۶۵ میلیارد دلار و ۴۰ سال",
-   "hook_seed": "بزرگ‌ترین پانزی تاریخ رو یک رئیس سابق نزدک ساخت"
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Victor Lustig",
-   "title": "مردی که برج ایفل رو دو بار فروخت",
-   "hook_seed": "واقعاً دو بار فروختش"
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Charles Ponzi",
-   "title": "خود آقای پانزی",
-   "hook_seed": "اسمش شد اسم یک نوع کلاهبرداری"
+   "hook_seed": "یک پیاز گل به قیمت یک خونه",
+   "anchor": ""
   },
   {
    "kind": "کلاهبرداری",
    "key": "OneCoin",
    "title": "وان‌کوین و ملکه‌ی کریپتو",
-   "hook_seed": "ارز دیجیتالی که بلاک‌چین نداشت"
+   "hook_seed": "ارز دیجیتالی که بلاک‌چین نداشت",
+   "anchor": "crypto"
   },
   {
    "kind": "کلاهبرداری",
    "key": "Bitconnect",
    "title": "بیت‌کانکت و فریاد معروف",
-   "hook_seed": "پلتفرمی که روزی ۱ درصد سود قول میداد"
+   "hook_seed": "پلتفرمی که روزی ۱ درصد سود قول میداد",
+   "anchor": "crypto"
   },
   {
    "kind": "کلاهبرداری",
    "key": "Bitfinex hack couple",
    "title": "زوجی که ۱۱۹ هزار بیت‌کوین دزدیده رو نگه داشتن",
    "hook_seed": "۴ میلیارد دلار بیت‌کوین دزدی، شش سال تو یه کیف پول",
-   "artifact": "the US Department of Justice press release of 2022-02-08"
+   "artifact": "the US Department of Justice press release of 2022-02-08",
+   "anchor": "crypto"
   },
   {
    "kind": "کلاهبرداری",
    "key": "PlusToken",
    "title": "پلاس‌توکن: ۲ میلیارد دلار کریپتو",
-   "hook_seed": "کیف پولی که قول سود داد"
+   "hook_seed": "کیف پولی که قول سود داد",
+   "anchor": "crypto"
   },
   {
    "kind": "کلاهبرداری",
    "key": "Squid Game token",
    "title": "توکن اسکوئید گیم",
-   "hook_seed": "قیمتش ۲۳۰۰۰ درصد رفت بالا و بعد هیچ‌کس نمی‌تونست بفروشه"
+   "hook_seed": "قیمتش ۲۳۰۰۰ درصد رفت بالا و بعد هیچ‌کس نمی‌تونست بفروشه",
+   "anchor": "crypto"
   },
   {
    "kind": "کلاهبرداری",
    "key": "Africrypt",
    "title": "آفریکریپت و برادرانی که غیب شدند",
-   "hook_seed": "۳٫۶ میلیارد دلار بیت‌کوین و یک ادعای هک"
+   "hook_seed": "۳٫۶ میلیارد دلار بیت‌کوین و یک ادعای هک",
+   "anchor": "crypto"
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Victor Lustig",
+   "title": "مردی که برج ایفل رو دو بار فروخت",
+   "hook_seed": "واقعاً دو بار فروختش",
+   "anchor": "brand"
   },
   {
    "kind": "کلاهبرداری",
    "key": "Elizabeth Holmes",
    "title": "الیزابت هولمز و یقه‌ی اسکی سیاه",
-   "hook_seed": "جوان‌ترین میلیاردر خودساخته‌ی زن، تا اینکه نبود"
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Jordan Belfort",
-   "title": "گرگ وال‌استریت واقعی",
-   "hook_seed": "سهام بی‌ارزش رو با تلفن می‌فروخت"
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Nick Leeson",
-   "title": "نیک لیسون و حساب ۸۸۸۸۸",
-   "hook_seed": "یک حساب پنهان که یک بانک رو برد"
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Allen Stanford",
-   "title": "استنفورد و بانک جزیره‌ای",
-   "hook_seed": "۷ میلیارد دلار گواهی سپرده‌ی خیالی"
+   "hook_seed": "جوان‌ترین میلیاردر خودساخته‌ی زن، تا اینکه نبود",
+   "anchor": "brand"
   },
   {
    "kind": "کلاهبرداری",
    "key": "Fyre Festival",
    "title": "جشنواره‌ی فایر",
-   "hook_seed": "بلیت ۱۲ هزار دلاری برای یک ساندویچ پنیر"
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Anna Sorokin",
-   "title": "آنا دلوی: وارث قلابی",
-   "hook_seed": "نیویورک رو با یک ارث خیالی گول زد"
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Bre-X",
-   "title": "بری‌اکس و معدن طلای خیالی",
-   "hook_seed": "بزرگ‌ترین معدن طلای قرن، با نمونه‌های دستکاری‌شده"
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Lou Pearlman",
-   "title": "مدیر بک‌استریت‌بویز و پانزی‌اش",
-   "hook_seed": "مردی که گروه‌های پاپ رو ساخت و یک شرکت خیالی هم"
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Frank Abagnale",
-   "title": "کپی کن اگه می‌تونی",
-   "hook_seed": "میلیون‌ها دلار چک جعلی قبل از ۲۱ سالگی"
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Ivar Kreuger",
-   "title": "پادشاه کبریت",
-   "hook_seed": "مردی که نصف کبریت‌های دنیا رو می‌ساخت"
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Salad Oil Scandal",
-   "title": "رسوایی روغن سالاد",
-   "hook_seed": "مخزن‌هایی که روشون آب بود و زیرش روغن"
+   "hook_seed": "بلیت ۱۲ هزار دلاری برای یک ساندویچ پنیر",
+   "anchor": "brand"
   },
   {
    "kind": "کلاهبرداری",
    "key": "George Parker",
    "title": "مردی که پل بروکلین رو فروخت",
-   "hook_seed": "بارها فروختش"
+   "hook_seed": "بارها فروختش",
+   "anchor": "brand"
   },
   {
-   "kind": "راز ثروت",
-   "key": "Rolex",
-   "title": "چرا رولکس عمداً کم میسازه",
-   "hook_seed": "پولدارترین برند ساعت دنیا مال یک بنیاد خیریه است"
+   "kind": "کلاهبرداری",
+   "key": "Bernie Madoff",
+   "title": "مدوف: ۶۵ میلیارد دلار و ۴۰ سال",
+   "hook_seed": "بزرگ‌ترین پانزی تاریخ رو یک رئیس سابق نزدک ساخت",
+   "anchor": ""
   },
   {
-   "kind": "راز ثروت",
-   "key": "Warren Buffett",
-   "title": "۹۹ درصد ثروت بافت بعد از ۵۰ سالگی",
-   "hook_seed": "راز ثروتش بیشتر زمانه تا هوش"
+   "kind": "کلاهبرداری",
+   "key": "Charles Ponzi",
+   "title": "خود آقای پانزی",
+   "hook_seed": "اسمش شد اسم یک نوع کلاهبرداری",
+   "anchor": ""
   },
   {
-   "kind": "راز ثروت",
-   "key": "Apple near bankruptcy 1997",
-   "title": "اپلی که ۹۰ روز تا ورشکستگی فاصله داشت",
-   "hook_seed": "رقیبش مایکروسافت نجاتش داد"
+   "kind": "کلاهبرداری",
+   "key": "Jordan Belfort",
+   "title": "گرگ وال‌استریت واقعی",
+   "hook_seed": "سهام بی‌ارزش رو با تلفن می‌فروخت",
+   "anchor": ""
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Nick Leeson",
+   "title": "نیک لیسون و حساب ۸۸۸۸۸",
+   "hook_seed": "یک حساب پنهان که یک بانک رو برد",
+   "anchor": ""
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Allen Stanford",
+   "title": "استنفورد و بانک جزیره‌ای",
+   "hook_seed": "۷ میلیارد دلار گواهی سپرده‌ی خیالی",
+   "anchor": ""
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Anna Sorokin",
+   "title": "آنا دلوی: وارث قلابی",
+   "hook_seed": "نیویورک رو با یک ارث خیالی گول زد",
+   "anchor": ""
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Bre-X",
+   "title": "بری‌اکس و معدن طلای خیالی",
+   "hook_seed": "بزرگ‌ترین معدن طلای قرن، با نمونه‌های دستکاری‌شده",
+   "anchor": ""
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Lou Pearlman",
+   "title": "مدیر بک‌استریت‌بویز و پانزی‌اش",
+   "hook_seed": "مردی که گروه‌های پاپ رو ساخت و یک شرکت خیالی هم",
+   "anchor": ""
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Frank Abagnale",
+   "title": "کپی کن اگه می‌تونی",
+   "hook_seed": "میلیون‌ها دلار چک جعلی قبل از ۲۱ سالگی",
+   "anchor": ""
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Ivar Kreuger",
+   "title": "پادشاه کبریت",
+   "hook_seed": "مردی که نصف کبریت‌های دنیا رو می‌ساخت",
+   "anchor": ""
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Salad Oil Scandal",
+   "title": "رسوایی روغن سالاد",
+   "hook_seed": "مخزن‌هایی که روشون آب بود و زیرش روغن",
+   "anchor": ""
   },
   {
    "kind": "راز ثروت",
    "key": "Satoshi Nakamoto",
    "title": "ساتوشی و یک میلیون بیت‌کوین دست‌نخورده",
-   "hook_seed": "سازنده‌ی بیت‌کوین هیچ‌وقت خرجشون نکرد"
+   "hook_seed": "سازنده‌ی بیت‌کوین هیچ‌وقت خرجشون نکرد",
+   "anchor": "crypto"
   },
   {
    "kind": "راز ثروت",
    "key": "Winklevoss twins",
    "title": "دوقلوهایی که از فیسبوک باختن و با بیت‌کوین بردن",
    "hook_seed": "با پول دعوای فیسبوک بیت‌کوین خریدن",
-   "artifact": "their 2013 bitcoin-holdings interviews, the Gemini exchange's founding page"
+   "artifact": "their 2013 bitcoin-holdings interviews, the Gemini exchange's founding page",
+   "anchor": "crypto"
   },
   {
    "kind": "راز ثروت",
-   "key": "Visa/Mastercard model",
-   "title": "کارت بانکی و ۲ درصدی که نمی‌بینی",
-   "hook_seed": "از هر خرید تو سهم می‌برن"
+   "key": "Rolex",
+   "title": "چرا رولکس عمداً کم میسازه",
+   "hook_seed": "پولدارترین برند ساعت دنیا مال یک بنیاد خیریه است",
+   "anchor": "brand"
   },
   {
    "kind": "راز ثروت",
-   "key": "Lottery winners",
-   "title": "برنده‌های لاتاری چرا فقیر میشن",
-   "hook_seed": "پول بادآورده چطور رفت"
-  },
-  {
-   "kind": "راز ثروت",
-   "key": "Compound interest Einstein myth",
-   "title": "معجزه‌ی بهره‌ی مرکب",
-   "hook_seed": "یک دلار که هر روز دو برابر میشه"
+   "key": "Apple near bankruptcy 1997",
+   "title": "اپلی که ۹۰ روز تا ورشکستگی فاصله داشت",
+   "hook_seed": "رقیبش مایکروسافت نجاتش داد",
+   "anchor": "brand"
   },
   {
    "kind": "راز ثروت",
    "key": "Jeff Bezos garage",
    "title": "آمازون از یک گاراژ",
-   "hook_seed": "اولین فروش آمازون یک کتاب بود"
+   "hook_seed": "اولین فروش آمازون یک کتاب بود",
+   "anchor": "brand"
   },
   {
    "kind": "راز ثروت",
    "key": "McDonald's real estate",
    "title": "مک‌دونالد در واقع کار ملکه",
-   "hook_seed": "پول اصلیش از همبرگر نیست"
+   "hook_seed": "پول اصلیش از همبرگر نیست",
+   "anchor": "brand"
   },
   {
    "kind": "راز ثروت",
    "key": "Hermès Birkin",
    "title": "کیف بیرکین: سرمایه‌گذاری بهتر از طلا",
-   "hook_seed": "کیفی که از فروشگاه نمیشه خرید"
+   "hook_seed": "کیفی که از فروشگاه نمیشه خرید",
+   "anchor": "brand"
   },
   {
    "kind": "راز ثروت",
    "key": "De Beers",
    "title": "الماس و بزرگ‌ترین تبلیغ تاریخ",
-   "hook_seed": "جمله‌ی «الماس ابدیه» یک تبلیغ بود"
+   "hook_seed": "جمله‌ی «الماس ابدیه» یک تبلیغ بود",
+   "anchor": "brand"
   },
   {
    "kind": "راز ثروت",
    "key": "Ferrari",
    "title": "فراری و ماشینی که نمی‌فروشه",
-   "hook_seed": "باید منتظر بمونی تا بهت بفروشن"
+   "hook_seed": "باید منتظر بمونی تا بهت بفروشن",
+   "anchor": "brand"
   },
   {
    "kind": "راز ثروت",
    "key": "IKEA",
    "title": "ایکیا و میلیاردری که با اتوبوس میرفت",
-   "hook_seed": "مؤسسش ماشین ۲۰ ساله سوار میشد"
+   "hook_seed": "مؤسسش ماشین ۲۰ ساله سوار میشد",
+   "anchor": "brand"
   },
   {
    "kind": "راز ثروت",
    "key": "Nike",
    "title": "نایکی و اسم ۳۵ دلاری",
-   "hook_seed": "لوگوی نایکی ۳۵ دلار خریده شد"
+   "hook_seed": "لوگوی نایکی ۳۵ دلار خریده شد",
+   "anchor": "brand"
   },
   {
    "kind": "راز ثروت",
    "key": "Starbucks",
    "title": "استارباکس قهوه نمی‌فروشه",
-   "hook_seed": "یک بانک هم هست: میلیاردها دلار پول کارت‌های هدیه"
+   "hook_seed": "یک بانک هم هست: میلیاردها دلار پول کارت‌های هدیه",
+   "anchor": "brand"
   },
   {
    "kind": "راز ثروت",
    "key": "Zara",
    "title": "زارا و لباسی که دو هفته‌ای ساخته میشه",
-   "hook_seed": "چرا هیچ‌وقت تبلیغ تلویزیونی نمی‌کنه"
+   "hook_seed": "چرا هیچ‌وقت تبلیغ تلویزیونی نمی‌کنه",
+   "anchor": "brand"
   },
   {
    "kind": "راز ثروت",
    "key": "LEGO comeback",
    "title": "لگو از ورشکستگی تا بزرگ‌ترین",
-   "hook_seed": "۲۰۰۳ تقریباً ورشکست بود"
+   "hook_seed": "۲۰۰۳ تقریباً ورشکست بود",
+   "anchor": "brand"
   },
   {
    "kind": "راز ثروت",
    "key": "Coca-Cola formula",
    "title": "فرمولی که در گاوصندوق نگه می‌دارن",
-   "hook_seed": "دستور کوکاکولا ۱۰۰ ساله مخفیه"
+   "hook_seed": "دستور کوکاکولا ۱۰۰ ساله مخفیه",
+   "anchor": "brand"
+  },
+  {
+   "kind": "راز ثروت",
+   "key": "Warren Buffett",
+   "title": "۹۹ درصد ثروت بافت بعد از ۵۰ سالگی",
+   "hook_seed": "راز ثروتش بیشتر زمانه تا هوش",
+   "anchor": ""
+  },
+  {
+   "kind": "راز ثروت",
+   "key": "Visa/Mastercard model",
+   "title": "کارت بانکی و ۲ درصدی که نمی‌بینی",
+   "hook_seed": "از هر خرید تو سهم می‌برن",
+   "anchor": ""
+  },
+  {
+   "kind": "راز ثروت",
+   "key": "Lottery winners",
+   "title": "برنده‌های لاتاری چرا فقیر میشن",
+   "hook_seed": "پول بادآورده چطور رفت",
+   "anchor": ""
+  },
+  {
+   "kind": "راز ثروت",
+   "key": "Compound interest Einstein myth",
+   "title": "معجزه‌ی بهره‌ی مرکب",
+   "hook_seed": "یک دلار که هر روز دو برابر میشه",
+   "anchor": ""
   },
   {
    "kind": "راز ثروت",
    "key": "Rockefeller",
    "title": "راکفلر و نفت",
-   "hook_seed": "ثروتش از ثروت امروز بزرگ‌ترها بیشتر بود"
+   "hook_seed": "ثروتش از ثروت امروز بزرگ‌ترها بیشتر بود",
+   "anchor": ""
   },
   {
    "kind": "راز ثروت",
    "key": "Mansa Musa",
    "title": "مانسا موسی: پولدارترین آدم تاریخ",
-   "hook_seed": "سفرش به مکه قیمت طلا رو در مصر پایین آورد"
+   "hook_seed": "سفرش به مکه قیمت طلا رو در مصر پایین آورد",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Bitcoin Pizza Day",
    "title": "پیتزای بیت‌کوینی",
-   "hook_seed": "ده هزار بیت‌کوین برای دو تا پیتزا"
+   "hook_seed": "ده هزار بیت‌کوین برای دو تا پیتزا",
+   "anchor": "crypto"
   },
   {
    "kind": "فکت عجیب پول",
    "key": "James Howells hard drive",
    "title": "هارد دیسکی که در زباله‌دونیه",
-   "hook_seed": "۸۰۰۰ بیت‌کوین در یک زباله‌دانی ولز"
-  },
-  {
-   "kind": "فکت عجیب پول",
-   "key": "Zimbabwe 100 trillion",
-   "title": "اسکناس ۱۰۰ تریلیون دلاری",
-   "hook_seed": "پولی که با کاغذش نمی‌شد نون خرید"
+   "hook_seed": "۸۰۰۰ بیت‌کوین در یک زباله‌دانی ولز",
+   "anchor": "crypto"
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Genesis block headline",
    "title": "تیتر روزنامه‌ای که توی اولین بلاک بیت‌کوین قایم شد",
    "hook_seed": "اولین بلاک بیت‌کوین یه تیتر روزنامه با خودش داره",
-   "artifact": "The Times front page of 2009-01-03, block 0 on a block explorer"
+   "artifact": "The Times front page of 2009-01-03, block 0 on a block explorer",
+   "anchor": "crypto"
   },
   {
    "kind": "فکت عجیب پول",
    "key": "184 billion bitcoin bug",
    "title": "روزی که ۱۸۴ میلیارد بیت‌کوین از هیچ ساخته شد",
    "hook_seed": "سقف بیت‌کوین ۲۱ میلیونه… ولی یه روز ۱۸۴ میلیارد ساخته شد",
-   "artifact": "block 74638 on a block explorer, the bitcointalk thread of 2010-08-15, CVE-2010-5139"
+   "artifact": "block 74638 on a block explorer, the bitcointalk thread of 2010-08-15, CVE-2010-5139",
+   "anchor": "crypto"
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Most expensive NFT/Beeple",
    "title": "عکس ۶۹ میلیون دلاری",
-   "hook_seed": "یک فایل دیجیتال در حراجی کریستیز"
+   "hook_seed": "یک فایل دیجیتال در حراجی کریستیز",
+   "anchor": "crypto"
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Dogecoin",
    "title": "دوج‌کوینی که شوخی بود",
-   "hook_seed": "یک شوخی که ۸۰ میلیارد دلار ارزش گرفت"
+   "hook_seed": "یک شوخی که ۸۰ میلیارد دلار ارزش گرفت",
+   "anchor": "crypto"
+  },
+  {
+   "kind": "فکت عجیب پول",
+   "key": "Zimbabwe 100 trillion",
+   "title": "اسکناس ۱۰۰ تریلیون دلاری",
+   "hook_seed": "پولی که با کاغذش نمی‌شد نون خرید",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Most money is digital",
    "title": "بیشتر پول دنیا وجود نداره",
-   "hook_seed": "فقط درصد کمی از پول دنیا اسکناس و سکه است"
+   "hook_seed": "فقط درصد کمی از پول دنیا اسکناس و سکه است",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Penny costs more",
    "title": "سکه‌ای که ساختنش گرون‌تر از ارزششه",
-   "hook_seed": "هر سنت آمریکا بیشتر از یک سنت خرج داره"
+   "hook_seed": "هر سنت آمریکا بیشتر از یک سنت خرج داره",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Gold all ever mined",
    "title": "همه‌ی طلای دنیا",
-   "hook_seed": "کل طلای استخراج‌شده‌ی تاریخ در چند استخر المپیک جا میشه"
+   "hook_seed": "کل طلای استخراج‌شده‌ی تاریخ در چند استخر المپیک جا میشه",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Cocoa/chocolate price",
    "title": "چرا شکلات گرون شد",
-   "hook_seed": "قیمت کاکائو در یک سال چند برابر شد"
+   "hook_seed": "قیمت کاکائو در یک سال چند برابر شد",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Beanie Babies",
    "title": "عروسک‌هایی که مردم خونه‌شون رو براش گرو گذاشتن",
-   "hook_seed": "حباب عروسک‌های پارچه‌ای"
+   "hook_seed": "حباب عروسک‌های پارچه‌ای",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Swiss bank secrecy end",
    "title": "پایان راز بانک‌های سوئیس",
-   "hook_seed": "حساب‌های شماره‌دار دیگه مخفی نیستن"
+   "hook_seed": "حساب‌های شماره‌دار دیگه مخفی نیستن",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Mr. Monopoly",
    "title": "منوپولی ضدسرمایه‌داری بود",
-   "hook_seed": "بازی پولدار شدن برای انتقاد از پولدارها ساخته شد"
+   "hook_seed": "بازی پولدار شدن برای انتقاد از پولدارها ساخته شد",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Hungary pengő",
    "title": "بدترین تورم تاریخ",
-   "hook_seed": "قیمت‌ها هر ۱۵ ساعت دو برابر می‌شد"
+   "hook_seed": "قیمت‌ها هر ۱۵ ساعت دو برابر می‌شد",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Yap stone money",
    "title": "پول سنگی جزیره‌ی یاپ",
-   "hook_seed": "سنگی که ته دریاست و هنوز پوله"
+   "hook_seed": "سنگی که ته دریاست و هنوز پوله",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Tally sticks",
    "title": "چوبی که پول بود و پارلمان انگلیس رو آتیش زد",
-   "hook_seed": "سوزوندن چوب‌های حساب، ساختمان پارلمان رو سوزوند"
+   "hook_seed": "سوزوندن چوب‌های حساب، ساختمان پارلمان رو سوزوند",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "First stock exchange",
    "title": "اولین سهام دنیا",
-   "hook_seed": "سهام کمپانی هند شرقی هلند ۱۶۰۲"
+   "hook_seed": "سهام کمپانی هند شرقی هلند ۱۶۰۲",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Salt salary",
    "title": "حقوقی که نمک بود",
-   "hook_seed": "ریشه‌ی کلمه‌ی salary"
+   "hook_seed": "ریشه‌ی کلمه‌ی salary",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Money smell",
    "title": "اسکناس‌هایی که بو دارن",
-   "hook_seed": "بیشتر اسکناس‌ها آثار کوکائین دارن"
+   "hook_seed": "بیشتر اسکناس‌ها آثار کوکائین دارن",
+   "anchor": ""
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Coin in Fontana di Trevi",
    "title": "سکه‌های فواره‌ی تروی",
-   "hook_seed": "سالی بیش از یک میلیون یورو"
+   "hook_seed": "سالی بیش از یک میلیون یورو",
+   "anchor": ""
   },
   {
    "kind": "گنج گمشده‌ی کریپتو",
    "key": "Stefan Thomas IronKey",
    "title": "استفان توماس: ۷۰۰۲ بیت‌کوین پشت یه IronKey با دو حدس رمز",
    "hook_seed": "از ده بار حدس رمز، هشت تاش رو زده؛ دو بار دیگه اشتباه = ۷۰۰۲ بیت‌کوین برای همیشه قفل",
-   "artifact": "The New York Times, 2021-01-12 «Lost Passwords Lock Millionaires Out of Their Bitcoin Fortunes»; Thomas's own posts; an IronKey photo (Wikimedia/press)"
+   "artifact": "The New York Times, 2021-01-12 «Lost Passwords Lock Millionaires Out of Their Bitcoin Fortunes»; Thomas's own posts; an IronKey photo (Wikimedia/press)",
+   "anchor": "crypto"
   },
   {
    "kind": "گنج گمشده‌ی کریپتو",
    "key": "QuadrigaCX",
    "title": "کوادریگا: مدیری که مرد و رمز کیف پول‌ها با او رفت",
    "hook_seed": "۱۹۰ میلیون دلار کاربرها فقط تو لپ‌تاپ یه نفر بود",
-   "artifact": "the Ontario Securities Commission's 2020 report (PDF), the court filings"
+   "artifact": "the Ontario Securities Commission's 2020 report (PDF), the court filings",
+   "anchor": "crypto"
   },
   {
    "kind": "گنج گمشده‌ی کریپتو",
    "key": "Popcorn tin (James Zhong)",
    "title": "قوطی پاپ‌کورن با ۵۰ هزار بیت‌کوین زیر کف حموم",
    "hook_seed": "پلیس ۵۰٬۶۷۶ بیت‌کوین رو توی یه قوطی پاپ‌کورن پیدا کرد",
-   "artifact": "the US DOJ (SDNY) press release, 2022-11-07, with the photo of the popcorn tin and the circuit board"
+   "artifact": "the US DOJ (SDNY) press release, 2022-11-07, with the photo of the popcorn tin and the circuit board",
+   "anchor": "crypto"
   },
   {
    "kind": "گنج گمشده‌ی کریپتو",
    "key": "Mt. Gox",
    "title": "مت‌گاکس و ۸۵۰ هزار بیت‌کوین گم‌شده",
    "hook_seed": "بزرگ‌ترین صرافی بیت‌کوین دنیا یک روز صبح در رو بست؛ بعد ۲۰۰ هزار تاش توی یه کیف پول قدیمی پیدا شد",
-   "artifact": "Mt.Gox's 2014 notices and the trustee's site (mtgox.com), the 2014 Tokyo press conference photos"
+   "artifact": "Mt.Gox's 2014 notices and the trustee's site (mtgox.com), the 2014 Tokyo press conference photos",
+   "anchor": "crypto"
   },
   {
    "kind": "گنج گمشده‌ی کریپتو",
    "key": "Parity multisig freeze",
    "title": "کاربری که «تصادفاً» ۵۱۳ هزار اتر رو برای همیشه قفل کرد",
    "hook_seed": "یه نفر نوشت «I accidentally killed it» و نیم میلیون اتر یخ زد",
-   "artifact": "the GitHub issue openethereum/parity #6995 «anyone can kill your contract» (2017-11-06) and Parity's own post-mortem"
+   "artifact": "the GitHub issue openethereum/parity #6995 «anyone can kill your contract» (2017-11-06) and Parity's own post-mortem",
+   "anchor": "crypto"
   },
   {
    "kind": "گنج گمشده‌ی کریپتو",
    "key": "Clifton Collins fishing rod",
    "title": "۶۰۰۰ بیت‌کوین توی جعبه‌ی چوب ماهیگیری که صاحبخونه انداخت دور",
    "hook_seed": "کد ۶۰۰۰ بیت‌کوین روی یه کاغذ، توی قاب چوب ماهیگیری، توی زباله‌های ایرلند",
-   "artifact": "The Irish Times, 2020-02-22, and the Irish High Court / CAB reports"
+   "artifact": "The Irish Times, 2020-02-22, and the Irish High Court / CAB reports",
+   "anchor": "crypto"
   },
   {
    "kind": "گنج گمشده‌ی کریپتو",
    "key": "Mark Frauenfelder Trezor PIN",
    "title": "پین یادش رفت: ۷٫۴ بیت‌کوین و پنج ماه کابوس",
    "hook_seed": "هر حدس اشتباه، زمان انتظار رو دو برابر می‌کرد",
-   "artifact": "Wired, 2017-10-29 «I Forgot My PIN: An Epic Tale of Losing $30,000 in Bitcoin» (by Frauenfelder himself)"
+   "artifact": "Wired, 2017-10-29 «I Forgot My PIN: An Epic Tale of Losing $30,000 in Bitcoin» (by Frauenfelder himself)",
+   "anchor": "crypto"
   },
   {
    "kind": "گنج گمشده‌ی کریپتو",
    "key": "Joe Grand RoboForm 43.6 BTC",
    "title": "هکری که رمز ۱۱ ساله رو با برگردوندن زمان پیدا کرد: ۴۳٫۶ بیت‌کوین",
    "hook_seed": "رمز سال ۲۰۱۳ ساخته شده بود؛ هکر ساعت برنامه رو برگردوند به همون روز",
-   "artifact": "Joe Grand's own YouTube video (2024) and Wired / The Verge, 2024-05"
+   "artifact": "Joe Grand's own YouTube video (2024) and Wired / The Verge, 2024-05",
+   "anchor": "crypto"
   },
   {
    "kind": "گنج گمشده‌ی کریپتو",
    "key": "Akutars locked ETH",
    "title": "یه خط کد و ۳۴ میلیون دلار اتر که برای همیشه قفل شد",
    "hook_seed": "۱۱٬۵۳۹ اتر توی قراردادی که حتی سازنده‌اش هم نمی‌تونه بازش کنه",
-   "artifact": "the Akutars contract on Etherscan and the team's own posts (2022-04)"
+   "artifact": "the Akutars contract on Etherscan and the team's own posts (2022-04)",
+   "anchor": "crypto"
   },
   {
    "kind": "گنج گمشده‌ی کریپتو",
    "key": "Genesis block 50 BTC",
    "title": "۵۰ بیت‌کوینی که حتی ساتوشی هم نمی‌تونه خرج کنه",
    "hook_seed": "اولین ۵۰ بیت‌کوین دنیا از روز اول غیرقابل خرج بوده",
-   "artifact": "the genesis block (block 0) on a block explorer, its coinbase output and the address's later gifts"
+   "artifact": "the genesis block (block 0) on a block explorer, its coinbase output and the address's later gifts",
+   "anchor": "crypto"
   },
   {
    "kind": "گنج گمشده‌ی کریپتو",
    "key": "Lost Bitcoin",
    "title": "بیت‌کوین‌هایی که برای همیشه گم شدن",
    "hook_seed": "حدود ۳٫۷ میلیون بیت‌کوین (تقریباً یک‌پنجم) دیگه هیچ‌وقت خرج نمیشن",
-   "artifact": "Chainalysis's 2020 lost-bitcoin estimate (blog/report)"
+   "artifact": "Chainalysis's 2020 lost-bitcoin estimate (blog/report)",
+   "anchor": "crypto"
   }
  ]
 }

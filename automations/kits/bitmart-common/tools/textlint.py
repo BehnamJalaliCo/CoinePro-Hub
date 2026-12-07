@@ -96,6 +96,15 @@ def main() -> int:
             for ln in txt.splitlines():
                 if ln.startswith("button:") and len(ln.split("|")[0][7:].strip()) > 20:
                     problems.append(f"comment.txt: button title over 20 characters: {ln[:50]}")
+        if p.name == "first_comment.txt":  # ⟨2026-12-07⟩ the page's own comment: the two one-word answers
+            txt = p.read_text(encoding="utf-8").strip()
+            lines = [ln for ln in txt.splitlines() if ln.strip()]
+            if len(lines) != 2 or not all("👈" in ln for ln in lines):
+                problems.append("first_comment.txt: exactly two lines, «<answer> 👈 …» each")
+            if re.search(r"https?://|www\.|#|@", txt):
+                problems.append("first_comment.txt: no link, hashtag or @mention")
+            if len(txt) > 200:
+                problems.append(f"first_comment.txt: {len(txt)} characters — at most 200")
     for x in problems:
         print(x)
     print("textlint:", "clean" if not problems else f"{len(problems)} problem(s)")

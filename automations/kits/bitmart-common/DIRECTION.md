@@ -124,6 +124,10 @@ Comments are the page's growth engine. A FILE is built around ONE human dilemma 
   نه», «می‌خریدی یا نمی‌خریدی؟ یک کلمه بگو», «مقصر: مدوف یا سرمایه‌گذارها؟». The end slate's `sub` shows the two
   words («آره · نه — کامنت کن»), the voice says it, the caption's last line asks the same two-word choice. Both
   sides stay defensible (still never a quiz); still no comment word and no DM (§0.12).
+- ⟨2026-12-07⟩ **The page answers first: its own first comment holds the two answers** (the growth scout's third
+  pack: 44k views brought 5 comments; the spoken binary question alone brought 0). `out/first_comment.txt`, two
+  lines, one per answer: «آره 👈 …» / «نه 👈 …» (the same two words as the end slate and the caption), so a viewer
+  replies or likes in one tap. Not a comment word, not a DM (§0.12); it cannot be pinned through the API.
 - **Where it lives:** (1) planted early — the cold open or the first chapter raises it («ولی صبر کن، قبل از اینکه
   جواب رو بگم، تو بودی چیکار می‌کردی؟»); (2) the turn sharpens it with the fact nobody expects; (3) the end slate
   asks it in the voice and on screen (end: {line: the question, sub: a two-sided prompt such as
@@ -160,6 +164,11 @@ The bar is a top documentary channel's edit, not a slideshow. Concretely:
 7. **Clean type:** a caption block ≤ 4 words on ONE line; a headline ≤ 6 words; Persian and Latin never crammed
    into one line; the same baseline and margins in every shot (x 90–990).
 8. **Sound is the edit's glue:** the score's mood stays one for the reel; nothing louder than the voice.
+9. ⟨2026-12-07⟩ **The frame-0 number lives in an OBJECT the viewer can picture** (the growth scout's third pack:
+   a hard drive in a landfill 44.2k, the Eiffel Tower 2.3k, a 158-year-old bank 3.7k; «۲۷ هزار کوپن / ۱۶۰
+   میلیون» 158 and «۱۰۰ تریلیون» 201). The number is said and drawn ON its object — the drive, the tower, the
+   bank's door, the pizza box, the banknote in a wheelbarrow — never a big number floating alone on a field. Make
+   it concrete by scale («۸۰۰۰ بیت‌کوین… توی یه هارد به اندازه‌ی کف دستت»), not by more zeros.
 The QC (§6.2) scores a «premium» line on top of the seven: under 8 = redo.
 
 ## 3. Motion language — a documentary editor's precision
