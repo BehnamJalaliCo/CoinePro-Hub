@@ -53,6 +53,8 @@ SEEN = [
     ("You have reached the daily limit for image creation. Try again tomorrow at 9:30 AM.",
      datetime(2026, 12, 6, 9, 30, tzinfo=UTC)),
     ("به محدودیت روزانه‌ی ساخت تصویر رسیده‌اید. لطفاً بعداً دوباره امتحان کنید.", None),
+    # 12-07 03:07Z (Persian page): «سهمیه», not «محدودیت»
+    ("سهمیهٔ شما برای ساخت تصاویر تمام شده است. فعلاً سهمیهٔ ساخت تصویرتان تمام شده است.", None),
 ]  # fmt: skip
 
 

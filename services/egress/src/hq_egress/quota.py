@@ -53,7 +53,7 @@ _STATE = re.compile(
     re.I,
 )
 # Persian (the profile's interface language): «محدودیت/سقف … تصویر/استفاده/روزانه … رسید/بازنشانی …»
-_FA_LIMIT = re.compile(r"(?:محدودیت|سقف)")
+_FA_LIMIT = re.compile(r"(?:محدودیت|سقف|سهمیه)")
 _FA_WHAT = re.compile(r"(?:تصویر|عکس|استفاده|روزانه)")
 _FA_STATE = re.compile(r"(?:رسیده|رسید|پر\s*شده|تمام\s*شده|بازنشانی|دوباره\s*امتحان)")
 
