@@ -25,6 +25,10 @@ Open the item's link (curl with a browser User-Agent; a page that blocks curl: t
 SITE, dated today or yesterday, and announce a new model, a new major version or a major product (not a blog
 essay, a partnership, an event, a minor SDK patch, a price-only footnote). Not real, not new or not big:
 `out/skip.txt` with one line why, `order.progress` «رد شد: <why>», and stop. (The hub closes a skipped run.)
+⟨2026-12-07⟩ A gadget / device (glasses, a pin, a phone, a chip) or an image / video GENERATION model is a reel
+here ONLY when it is HUGE (a top lab's flagship that every Persian tech viewer will hear about this week, with a
+giant concrete number); otherwise skip it («رد شد: گجت/مدل تصویر، نه در حد خبر بزرگ») — those reels got 220–310
+views (Muse Charm, Nano Banana, GPT-Image 2.6, Molmo) and the regular reels never cover them.
 Already covered (your order's no-repeat list holds this release, under any wording — the hub refuses a reel whose
 topic words or caption opening match the page's last 30 days): skip the same way.
 
@@ -69,6 +73,8 @@ render, cover, texts, deliver) with these differences:
   «🔴 فوری:» or «خبر فوری:» (the page's numbers: such openings got 400–480 views); `out/topic.txt` is the product
   and what it does («Muse Charm، دستگاه جیبی متا»), no lane label; the DM's text names the news (no link in it); its buttons: the official
   announcement (+ the model page or pricing, optional), then the Telegram channel last (at most three).
+- **The last frame asks for the save** (⟨2026-12-07⟩, REELS/README.md THE HOOK): the stage's end card draws
+  «سیوش کن» (`CONFIG.save`, never null on a reel).
 Deliver: out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, topic.txt (video.mp4 last).
 
 ## Never

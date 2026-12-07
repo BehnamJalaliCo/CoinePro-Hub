@@ -54,7 +54,9 @@
    word card from `at`), end {at} (the end card: the page's mark, the handle, Telegram; the last 2.6 s by
    default), edge [[from, to], …] (when the spectral edge glows; default: the first 1.2 s and the end card),
    tail (s after the last word, default 2.6), progress (true: the thin spectral progress line on top),
-   endCard (false: no end card, e.g. a long video's chapter but the last), captions (default: on for a reel,
+   endCard (false: no end card, e.g. a long video's chapter but the last), save (⟨2026-12-07⟩ the save prompt
+   on the end card, big, above the logo: default «سیوش کن» on a reel, none on a wide video; a fuller line that
+   STARTS with «سیوش کن» is fine, ≤ 26 characters, e.g. «سیوش کن، لازمت می‌شه»; null = none), captions (default: on for a reel,
    off for a long video, whose words go to YouTube as Persian subtitles), chapter {n, of, title} (a long video:
    the chip «فصل n از of» top right). CHAPTER(s, n, of, title, hook) draws a chapter's opening card.
    The stage draws on top of the shots: the grade and grain, the brand mark, the captions, the gap chip, the
@@ -82,7 +84,8 @@ const PILLAR_FA = {repo: 'ریپوی روز', model: 'معرفی مدل', news: 
 const TR_FAMILY = ['scan', 'zoom', 'slide', 'iris', 'dissolve'];
 const CFG = {pillar: 'model', look: {tr: 0, bg: 0, mood: 0}, kicker: '', caps: {}, noCaps: [], capY: WIDE ? H - 150 : 1440,
              gap: null, cta: null, end: null, edge: null, tail: 2.6, progress: true, handle: 'behnamjalali.tech',
-             telegram: 't.me/behnamjalali_tech', endCard: true, captions: !WIDE, chapter: null};
+             telegram: 't.me/behnamjalali_tech', endCard: true, captions: !WIDE, chapter: null,
+             save: WIDE ? null : 'سیوش کن'};
 let ACC = PILLARS.model;
 const SH = [], BEATS = [];
 const IM = {};
@@ -701,6 +704,14 @@ function ctaCard(t) {
   T([...word].slice(0, typed).join(''), W / 2, y + (WIDE ? 140 : 180) + px * 1.45, px * 1.25, {f: 'fa', w: 900, spec: true});
   X.restore();
 }
+function BOOKMARK(x, y, h) {  // a save (bookmark) glyph drawn in code, h = its height
+  const w = h * .72;
+  X.save(); X.beginPath();
+  X.moveTo(x - w / 2, y - h / 2); X.lineTo(x + w / 2, y - h / 2); X.lineTo(x + w / 2, y + h / 2);
+  X.lineTo(x, y + h * .2); X.lineTo(x - w / 2, y + h / 2); X.closePath();
+  X.lineJoin = 'round'; X.lineWidth = h * .09; X.strokeStyle = TEXT; X.shadowColor = ACC; X.shadowBlur = 24; X.stroke();
+  X.restore();
+}
 function endCard(t) {
   const e = CFG.end; if (!e) return;
   const a = E.o5(pr(t, e.at, e.at + .6));
@@ -715,6 +726,14 @@ function endCard(t) {
   else { X.beginPath(); X.arc(W / 2, cy, r, 0, 7); X.fillStyle = INK2; X.fill(); T('BJ', W / 2, cy + r * .3, r * .8, {f: 'en', w: 900, spec: true}); }
   T('Behnam Jalali', W / 2, cy + r + (WIDE ? 90 : 120), WIDE ? 58 : 76, {f: 'en', w: 800, col: TEXT});
   T('@' + CFG.handle, W / 2, cy + r + (WIDE ? 145 : 190), WIDE ? 32 : 40, {f: 'mono', w: 500, col: MUTED});
+  if (CFG.save) {  // ⟨2026-12-07⟩ the growth scout: saves are the page's strongest signal; the last frame asks for one
+    const sa = E.o5(pr(t, e.at + .25, e.at + .85));
+    X.globalAlpha = a * sa;
+    const sy = cy - r - (WIDE ? 120 : 190) + (1 - sa) * 24;
+    BOOKMARK(W / 2, sy - (WIDE ? 100 : 140), WIDE ? 44 : 62);
+    T(CFG.save, W / 2, sy, WIDE ? 58 : 84, {f: 'fa', w: 900, spec: true});
+    X.globalAlpha = a;
+  }
   const tg = CFG.telegram;
   if (tg) {
     const y = cy + r + (WIDE ? 230 : 300);

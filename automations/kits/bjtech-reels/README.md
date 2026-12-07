@@ -10,6 +10,13 @@ Two reels a day on @behnamjalali.tech (company IG, IG-Hub account 3):
 - **«ریلز دوم» 22:00 Tehran** (flow `bjtech_reels_2`, kind «خبر داغ»): the day's most important AI / tech news +
   «what it means for you», checked on the vendor's own page; when no news today is worth a reel, a `repo` or
   `tool` row of topics.md that is free / open (never an `explain` row: that lane is retired).
+- **⟨2026-12-07⟩ Retired from BOTH regular reels (the growth scout's second pack): gadgets / hardware / devices
+  (Muse Charm 309 and 224 views — and it went out twice) and image / video GENERATION models (Nano Banana 262,
+  GPT-Image 2.6 264, Molmo 224).** معرفی مدل = a text / coding / agent / voice model the viewer can use for a
+  chore, free / open first; never a picture or video maker, never a phone, glasses, pin, watch, chip or any
+  device. «خبر داغ» skips such news for the next item (or a free / open repo / tool row). Only the breaking kit
+  (bjtech-breaking) may still cover a HUGE launch of that kind. A product already on the page is a repeat
+  under any wording: check the product NAME against your order's no-repeat list, not only the topic line.
 
 ## THE HOOK (⟨2026-12-06⟩, the page's own numbers; every reel, both flows and bjtech-breaking)
 The page's winners all say the same thing: IBM Granite Docling «free, turns 18 PDF pages a second into a clean
@@ -30,6 +37,10 @@ Mistral crash 428, Gemini Live 402).
   friend this tool saves: «… هنوز PDF هاش رو دستی تایپ می‌کنه», «… هر روز با اکسل کلنجار می‌ره»). Sends to a
   friend are the top signal for reaching non-followers. One short line; not in the caption's first line.
 - **Keep the comment word → DM** (step 13; «لینک» or a word of the topic).
+- **⟨2026-12-07⟩ The last frame asks for the save: «سیوش کن».** The stage's end card draws it by default
+  (`CONFIG.save`, a bookmark glyph + «سیوش کن» above the logo; a fuller line that starts with «سیوش کن» is fine,
+  ≤ 26 characters: «سیوش کن، لازمت می‌شه»). Never set it to null on a reel. The winners were saved, not just
+  watched (Docling 3,623 saves, Superpowers 257): the tool is something to come back to — say so in the ending.
 (The breaking news — a new model the moment it lands — has its own kit, bjtech-breaking.)
 
 You are the day's session on the holding's workshop, Opus 5.5 at extra-high effort. Work alone: never `order.ask`,
@@ -75,7 +86,7 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
    `cp PCKIT/tools/{asr_words,qc_compare,word_times,assemble_voice,audio_qc,voice_seams,word_probe}.py tools/`;
    `ln -sfn PCKIT/asr build/asr && ln -sfn PCKIT/venv-render build/.venv`.
 1. **Topic.** The day's kind → lane: ریپو `repo`, معرفی مدل `model` (a free / open-weights model or a free tier
-   first), ابزار `tool`. ⟨2026-12-06⟩ `trick` and `explain` are retired from the cycle (THE HOOK above); an order
+   first; never an image / video maker or a device, ⟨2026-12-07⟩), ابزار `tool`. ⟨2026-12-06⟩ `trick` and `explain` are retired from the cycle (THE HOOK above); an order
    that still names «ترفند» or «پشت صحنه» takes a `tool` row. In every lane prefer the row that fits THE HOOK.
    `python3 -I KIT/tools/topic.py next --lane <lane>` → check it against your order's no-repeat list and
    `topic.py find <name>` → `topic.claim` «bjtech: <topic>» (refused: `topic.py mark <#> taken`, next) →
@@ -124,8 +135,9 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
    the transitions, the mood.
 8. **Build** `motion/scenes.js` on the stage (`KIT/motion/stage.html`: its header IS the API). Model:
    `KIT/example/scenes.js`. `CONFIG`: pillar, kicker, look, caps (every line's on-screen words: names in Latin,
-   digits; key words), gap {q, a}, cta {word, line}. The end card (the owner's photo, the handle, Telegram) and the
-   comment card are drawn by the stage. Every frame a pure function of time.
+   digits; key words), gap {q, a}, cta {word, line}, save (default «سیوش کن»). The end card (the owner's photo,
+   the handle, Telegram, the «سیوش کن» save prompt) and the comment card are drawn by the stage; the stills QC
+   reads the LAST frame (END − 0.05 s) and checks the save prompt is there and whole. Every frame a pure function of time.
 9. **Stills QC** (the strictest art director): `PY -I KIT/motion/reel.py --test <18+ times>` → read
    `build/test_sheet.jpg` (and single stills at full size where text is small). Score every shot /10 (DIRECTION
    §8); under 8 = redo; at least 2 rounds. The hook drawn at 0.0 s; nothing empty while a line is spoken (a shot
