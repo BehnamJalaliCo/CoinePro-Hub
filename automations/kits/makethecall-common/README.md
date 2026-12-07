@@ -69,7 +69,9 @@ Working folders with the made pictures/voices/renders: `/home/Hub/makethecall/` 
 ## Owner decisions (keep)
 - Quality bar: clearly above @saveo.house — premium writer, director, editor, set designer (owner 12-01).
 - Pictures: ChatGPT (the hub's `gpt` player, the owner's account) first, at its emptiest hours; Gemini Pro
-  accounts 4 and 5 coming (owner, by 2026-12-02). Building/assembly: Hydrogen (agy-build). Story, storyboard
+  accounts 4 and 5 coming (owner, by 2026-12-02). Building/assembly: Hydrogen (agy-build) FIRST; ⟨2026-12-06⟩ when Hydrogen cannot build (agy-build QUOTA, a
+  Google login refusal, or failing twice — makethecall-long/README.md step 8) the session's Claude builds the same
+  thing itself, same brief, rules, tools and bar, never waiting for Hydrogen. Story, storyboard
   and final review: Claude.
 - **Cadence (owner 2026-12-04): ONE LONG EVERY DAY** (~8 minutes, like DotCoin and bjtech; flow makethecall_long, every
   day from 2026-12-06 at 21:00 New York), made by the full crew, and from each long ONE reel/Short (the owner posts

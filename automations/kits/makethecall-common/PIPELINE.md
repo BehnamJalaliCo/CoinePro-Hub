@@ -18,7 +18,8 @@
    (`/home/studio/mtc-<ep>/` with pics/ and voice/), then
    `sudo -u studio bash -lc 'AGY_ALLOW_HIGH=1 /home/studio/bin/agy-build --detach --model gemini-4-hydrogen-high
    --timeout 10800 <dir> <dir>/brief.md'`; follow with `agy-build --wait <dir>`. The brief demands an
-   episode.json so the next episode is data, not code.
+   episode.json so the next episode is data, not code. ⟨2026-12-06⟩ Hydrogen cannot = `agy-build --wait` / build/.agy/log.txt ends `AGY_STATUS=QUOTA` («every Google account's Hydrogen quota is used up …»), or `AGY_STATUS=ERROR` with a Google login refusal in the log («Eligibility check failed», «Verify your account», «not currently available in your location», sign in / 401) or exit 127, or the same work fails twice → the session's Claude builds
+   the same thing itself at once (same brief, tools, outputs and review), never waiting for Hydrogen.
 6. **Review** (Claude): the contact sheet + spot frames; no blur, no cropped faces, captions in sync, HUD
    readable, sound levels. Then the owner sees the video.
 7. **Publish** — ⟨2026-12-04⟩ the long at 21:00 New York; its reel + 3 promos as YouTube Shorts the next New York day

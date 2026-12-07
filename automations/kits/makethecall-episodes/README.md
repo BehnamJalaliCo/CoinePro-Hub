@@ -62,6 +62,8 @@ OK|FIX — <line>` in NOTES.md; a step starts only after its gate). Gates: «⟶
    line), qc/sheet.jpg (20 stills), qc/scores.json; one render at a time
    (`flock /home/studio/hq-workspace/.render.lock`), 1 render worker, nice, frames streamed (the host has little RAM).
    `BUILD build build/BRIEF.md --detach`, then `BUILD --wait build` until exit 0 (exit 3 = still running).
+   ⟨2026-12-06⟩ Hydrogen cannot = `agy-build --wait` / build/.agy/log.txt ends `AGY_STATUS=QUOTA` («every Google account's Hydrogen quota is used up …»), or `AGY_STATUS=ERROR` with a Google login refusal in the log («Eligibility check failed», «Verify your account», «not currently available in your location», sign in / 401) or exit 127, or the same work fails twice → YOU build the episode yourself at once with the same engine (KIT/engine, its
+   ENGINE_README), the same brief, AUDIO EDIT rules, outputs and review; never wait for Hydrogen, never less.
 7. **AUDIO EDIT (owner 2026-12-02: «صدا هارو درست و دقیق تدوین بکن» and the rain under the whole episode was
    «اذیت کننده»)**: line edges by KIT/engine/voice_clean.py ONLY (owner 2026-12-03: «a crackle like lightning at the end
    of words» = Gemini TTS's white-noise bursts after the last word; build_audio.py cuts every line where its speech

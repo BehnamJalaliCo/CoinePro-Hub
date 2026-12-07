@@ -227,7 +227,9 @@ an «OK» without the checks done is a lie, the next role sends the work back). 
    promos, their covers, their own gates, qc/cuts_sheet.jpg). A failed step names its fix; then `--detach --from
    <step>`. Hydrogen ONLY if the ENGINE itself must change (a new effect no direction field gives): `agy-build ...
    --model gemini-4-hydrogen-medium`, one run, its tokens written in NOTES.md (pro3 is the only account: ~22 M tokens
-   a week for ALL pages).
+   a week for ALL pages). **⟨2026-12-06⟩ owner: when Hydrogen cannot build, YOU make that engine change yourself at
+   once** (Hydrogen cannot = `agy-build --wait` / build/.agy/log.txt ends `AGY_STATUS=QUOTA` («every Google account's Hydrogen quota is used up …»), or `AGY_STATUS=ERROR` with a Google login refusal in the log («Eligibility check failed», «Verify your account», «not currently available in your location», sign in / 401) or exit 127, or the same work fails twice): the same change in build/ (engine files, its ENGINE_README line), the same direction, gates
+   and bar; never wait for Hydrogen, never a lesser effect; NOTES.md «engine change: Claude (Hydrogen: QUOTA|LOGIN|FAILED×2)».
 9. **Review (you are the editor AND a stranger watching)** — the long: qc/sheet.jpg + 10 frames you pull yourself at
    random times + every decision, case file and the vote card + ffprobe/ebur128 (−14 ±0.5 LUFS, TP ≤ −1) + the mix
    ASR check (every line, in order) + qc/voice_clicks.json empty + the thumbnail at 160 px + LISTEN to every character
