@@ -30,6 +30,23 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
   «کوین»ه، ولی تتر «توکن»؛ فرقشون چیه؟») → X in one line → Y in one line → a side-by-side table built on screen
   (3–4 rows: what it is, the risk, the cost, who it suits) → the one-line rule «اگه … X، اگه … Y» → the comment
   word. Teach ONE difference so a beginner gets it; both sides honest (no exchange or coin promoted).
+  **⟨2026-12-07⟩ A numbered series «فرقشون چیه؟ #n»** (the growth scout's second pack: coin vs token 4,588 views
+  and 139 saves, exchange vs wallet 2,634, hot vs cold 1,338 — keep it, make it a series people follow):
+  - **n** = 6 + the number of «دات‌کوین مقایسه:» topics in your order's list of the page's topics (five were out
+    before the series got its name: exchange vs own wallet, CEX vs DEX, coin vs token, market vs limit, hot vs
+    cold). Persian digits on screen and cover («#۶»), the same n in the caption and the article.
+  - **The video:** «فرقشون چیه؟ #n» on screen from 0.0 s (a small fixed label over the hook, top of the frame,
+    the same place every episode) while the hook asks the choice.
+  - **The series cover — FIXED, inside ONE FAMILY (rule 1 stays: mustard ground, the black English words, him,
+    the chip, the pill, the arrow):** the English words at the top are «<X> vs <Y>» in English (e.g. «COIN vs
+    TOKEN»); him in the CENTRE, waist up, both hands out like weighing two things; the ONE element split in two
+    halves, X's half on his right, Y's on his left; the Persian title in two lines under him — «<X> یا <Y>؟» big,
+    then «فرقشون چیه؟» with **«#n» in the black chip** (mustard digits). Every episode keeps exactly this layout
+    (new suit and accessory each time, as the system asks) so the series reads as one row on the grid; say so in
+    the ChatGPT brief and check it on `cover_sheet.py`'s row.
+  - **The caption:** first line «فرقشون چیه؟ #n | <X> یا <Y>؟», then the lesson lines, then ONE either/or question
+    to the viewer that is answered in one word («تو الان پولت رو کجا نگه می‌داری: صرافی یا کیف پول خودت؟»), then
+    the comment-word line and the hashtags. The topic.claim stays «دات‌کوین مقایسه: <X> یا <Y>».
 - **اطلاع‌رسانی (informational):** `python3 -I /home/studio/kits/zaribsad-noon/tools/news_today.py
   qc/news.json` (prices, dominance, fear & greed, the day's headlines). Pick the ONE real story of
   the day that matters to a Persian crypto learner; what happened, why it matters, what it means
