@@ -14,8 +14,9 @@ Two reels a day on @behnamjalali.tech (company IG, IG-Hub account 3):
   (Muse Charm 309 and 224 views — and it went out twice) and image / video GENERATION models (Nano Banana 262,
   GPT-Image 2.6 264, Molmo 224).** معرفی مدل = a text / coding / agent / voice model the viewer can use for a
   chore, free / open first; never a picture or video maker, never a phone, glasses, pin, watch, chip or any
-  device. «خبر داغ» skips such news for the next item (or a free / open repo / tool row). Only the breaking kit
-  (bjtech-breaking) may still cover a HUGE launch of that kind. A product already on the page is a repeat
+  device. «خبر داغ» skips such news for the next item (or a free / open repo / tool row). No reel covers them,
+  however big (the breaking kit neither, ⟨2026-12-07⟩ 0b): such launches reach the page as the flash story and
+  the Telegram post only. A product already on the page is a repeat
   under any wording: check the product NAME against your order's no-repeat list, not only the topic line.
 
 ## THE HOOK (⟨2026-12-06⟩, the page's own numbers; every reel, both flows and bjtech-breaking)

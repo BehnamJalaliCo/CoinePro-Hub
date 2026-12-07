@@ -25,12 +25,22 @@ Open the item's link (curl with a browser User-Agent; a page that blocks curl: t
 SITE, dated today or yesterday, and announce a new model, a new major version or a major product (not a blog
 essay, a partnership, an event, a minor SDK patch, a price-only footnote). Not real, not new or not big:
 `out/skip.txt` with one line why, `order.progress` «رد شد: <why>», and stop. (The hub closes a skipped run.)
-⟨2026-12-07⟩ A gadget / device (glasses, a pin, a phone, a chip) or an image / video GENERATION model is a reel
-here ONLY when it is HUGE (a top lab's flagship that every Persian tech viewer will hear about this week, with a
-giant concrete number); otherwise skip it («رد شد: گجت/مدل تصویر، نه در حد خبر بزرگ») — those reels got 220–310
-views (Muse Charm, Nano Banana, GPT-Image 2.6, Molmo) and the regular reels never cover them.
 Already covered (your order's no-repeat list holds this release, under any wording — the hub refuses a reel whose
 topic words or caption opening match the page's last 30 days): skip the same way.
+
+## 0b. The reel only: a FREE / OPEN TOOL people can use TODAY (⟨2026-12-07⟩, the growth scout's 4th pack)
+The seven «فوری» reels had a median of 497 views against the page's 1.28k; free tools hold 1.2k–58.9k. So the
+breaking news reaches people through the flash story and the Telegram post (their own sessions, started with
+yours by the watcher, keep step 0's bar), and **a breaking REEL is made only when the release is a free or open
+tool a normal viewer can use today**: open weights or open source he can run, or a free tier / free web app he can
+open now without a waitlist, an invite, a paid plan or a region lock — with a concrete job for him (THE HOOK).
+Everything else is skipped by the reel session: `out/skip.txt` «فقط استوری و تلگرام: <why>», `order.progress`
+«رد شد: <why>», stop — a paid-only or API-only model, «coming soon» / a waitlist / a rollout to some users, a
+benchmark or research result, a company's news, a price change. **Never a reel, however big (HARD):** a gadget /
+device / hardware (glasses, a pin, a phone, a watch, a chip, a robot) and an image / video GENERATION model or its
+update (Muse Charm 310 and 228, Sico-GUI 317; Sora 205, Nano Banana 262, Images 2.6 264 views). The flash story
+and the Telegram post still cover them when step 0 holds. Unsure whether it is free / usable today: open its
+pricing or its sign-up page; not shown on the vendor's own page = not a reel.
 
 ## A. The flash story (flow bjtech_flash)
 ⟨2026-12-03⟩ The words follow COMMON/DIRECTION.md §7.1 (HARD, the owner: our story words were «بی‌سروته»): the
@@ -51,8 +61,9 @@ title a whole plain sentence with who did what; the body says what it is and wha
    Deliver: out/ holds ONLY story_1.jpg, comment.txt, topic.txt. `order.progress` done.
 
 ## B. The breaking reel (flow bjtech_breaking)
-Exactly REELS/README.md's day (setup, facts, script, voice, look, pictures, contract, build, stills QC, sound,
-render, cover, texts, deliver) with these differences:
+Only after 0b. Exactly REELS/README.md's day (setup, facts, script, voice, look, pictures, the «I ran it» proof
+shot when it fits the 90 minutes, else the official demo footage, contract, build, stills QC, sound, render, cover,
+texts, deliver) with these differences:
 - **Voice:** **ZERO TOLERANCE (the owner, 2026-11-18): EVERY voice file passes audio_qc 0/0/0 — the raw take, qc/voice_raw.wav AND qc/voice_final.wav, not only the mix. Any click, cut or burst flag, however small (0.5 dB over, on a real word, a «detector edge»), = a NEW `speech.make` of the WHOLE script (a long video: of that chapter). Never judged, never kept because the mix passes, never patched by hand.** Speed never excuses a flagged take.
 - **Speed:** aim to deliver within 90 minutes. 35–55 s, 90–120 words. One still round may suffice if every shot
   scores 8+.
