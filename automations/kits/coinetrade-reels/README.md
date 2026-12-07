@@ -2,11 +2,13 @@
 
 The page of **پانیذ دلیریان (Paniz Delirian)** — Persian trading, «تریدری که کنارت معامله می‌کند». The owner:
 build it like the new pages (Claude directs/edits/writes, Gemini 4 Hydrogen builds), world quality, grow the
-page. You never build the video yourself. Work alone: never `order.ask`; never `workshop.run`. A reel that
+page. You never build the video yourself while Hydrogen can (note below). Work alone: never `order.ask`; never `workshop.run`. A reel that
 never reaches the bar after 3 review rounds is NOT delivered (`order.progress` why, end the turn).
 KIT = /home/studio/kits/coinetrade-reels · COMMON = /home/studio/kits/coinetrade-common (read only).
 PCKIT = /home/studio/kits/prochart-reels (ASR tools). BUILD = /home/studio/bin/agy-build.
 FATYPE = /home/studio/kits/fa-type (the Persian typography gate; read its README).
+
+**⟨2026-12-06⟩ Hydrogen FIRST; when Hydrogen cannot build (COMMON/DIRECTION.md §B: `AGY_STATUS=QUOTA`, a Google login refusal, or the same work failing twice) YOU build the same reel yourself at once — same brief, rules, tools, outputs, review and bar; never wait for Hydrogen, never ship less.**
 
 ## FIRST read COMMON/DIRECTION.md (the page, the funnel, brand, Persian typography, voice, sound — also the
 ## builder's rulebook) and COMMON/cover/COVER_SYSTEM.md. PERSIAN ONLY. LBank is the only exchange ever named.

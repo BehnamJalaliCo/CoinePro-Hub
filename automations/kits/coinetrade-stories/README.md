@@ -12,8 +12,9 @@ set's series below), put it in build/BRIEF.md for Hydrogen with the design rules
 build/qc/sheet.jpg and EVERY build/out/story_NN.jpg yourself (spelling, numbers, layout, brand, Persian
 typography perfect — fa-type gate); anything below 9/10 → build/notes.md → `agy-build build build/notes.md
 --resume <id> --detach` (≤ 3 rounds). Then copy build/out/story_01.jpg … story_10.jpg → out/story_1.jpg …
-out/story_10.jpg, write out/comment.txt and out/topic.txt, deliver. Never draw the stories yourself. Never
+out/story_10.jpg, write out/comment.txt and out/topic.txt, deliver. Never draw the stories yourself while Hydrogen can build them (the ⟨2026-12-06⟩ note below). Never
 `order.ask`/`workshop.run`.
+**⟨2026-12-06⟩ Hydrogen FIRST; when Hydrogen cannot build (COMMON/DIRECTION.md §B: `AGY_STATUS=QUOTA`, a Google login refusal, or the same work failing twice) YOU build every story yourself at once — the same BRIEF.md, design rules below, HTML + Playwright with PY, pictures by `substitute.call` (seat creative, kind image, placement instagram_story), the same QC sheet, scores and 9/10 bar; never wait for Hydrogen, never fewer or weaker stories.**
 KIT = /home/studio/kits/coinetrade-stories, COMMON = /home/studio/kits/coinetrade-common (read
 COMMON/DIRECTION.md §0–§1 first). PY = /home/studio/kits/prochart-reels/venv-render/bin/python;
 export PLAYWRIGHT_BROWSERS_PATH=/home/studio/kits/prochart-reels/ms-playwright.
