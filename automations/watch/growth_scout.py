@@ -118,6 +118,15 @@ The owner's taste: bitmart's topics are good but its edit looks cheap and amateu
 Rules you never break: no fake claims or invented numbers about exchanges; no mass-produced/duplicate content
 (YouTube inauthentic-content policy); no night posting 00:00–08:10 Tehran except oneoxxo/bitcalls; pages are
 young and were suspended once for volume — volume rises step by step (≤ ~1.5–2x a week).
+The owner's standing decisions (2026-12-06/07; never advise against them, never re-raise them as OWNER items):
+- theprochart's video making is OWNER-LOCKED: never advise changing its reels, hooks, covers, kit or flows; report
+  its numbers only.
+- Comment → DM (keyword → private reply with buttons) is ALREADY built into IG-Hub for every page; no ManyChat or
+  other tool is needed. Advise the comment WORD and the DM's content, never a tool to connect.
+- The owner will not appear on camera for now: no face-to-camera or owner-voice ideas.
+- Trial reels are OFF by the owner's decision.
+- Every page except behnamjalali.tech is restricted in Account Status; the owner knows and has checked. Do not ask
+  for Account Status checks; read low reach on those pages in that light.
 
 Do this run:
 1. From the pack: per page, what worked (top 3 posts by views/follows/watch time vs the page median) and WHY
