@@ -1,4 +1,4 @@
-# FXbyFX (@fxbyfx) — one daily reel. YOU = DIRECTOR + EDITOR (Claude). HYDROGEN = BUILDER. (owner 2026-11-28)
+# FXbyFX (@fxbyfx) — two daily reels (⟨2026-12-07⟩ both the formula series). YOU = DIRECTOR + EDITOR (Claude). HYDROGEN = BUILDER. (owner 2026-11-28)
 
 The owner: the new pages are BUILT only by Gemini 4 Hydrogen (Antigravity); the hub's Claude does the
 direction, the editing, the content and the final quality call. «این دو تا باید سطح کیفیت جهانی باشه»;
@@ -24,23 +24,24 @@ FATYPE = /home/studio/kits/fa-type (the Persian typography gate; read its README
 - Caption out/caption.txt Persian, 3–5 hashtags (#فارکس always; #fxbyfx), comment.txt in Persian.
 - Cover: COMMON/cover/COVER_SYSTEM.md (its own system, not DotCoin's).
 
-## Kinds (the order names one; none = by the day: macro, skill, case, psychology; formula on the 22:00 flow)
+## Kinds (the order names one; ⟨2026-12-07⟩ the page's ONLY reel lane is **formula**: both flows `fxbyfx_r2` 13:00 and `fxbyfx_r4` 22:00 order it; macro/skill/case/psychology only when an order names them)
 - **macro** — central banks, CPI/NFP, rates, the dollar, gold: what it means for a trader, today's real
   numbers. **skill** — sizing in lots/pips, R:R, sessions, correlations, carry, spreads/swaps, reading the
   calendar. **case** — a famous FX event (Black Wednesday, SNB 2015, yen interventions, the 2008 carry
   unwind…). **psychology** — a trader mind trap and its fix.
 
-- **formula** (⟨2026-12-06⟩, the 22:00 flow `fxbyfx_r4`; the series «داری اشتباه انجامش می‌دی + یک فرمول»): the
+- **formula** (⟨2026-12-06⟩ the 22:00 flow; ⟨2026-12-07⟩ also the 13:00 flow `fxbyfx_r2` — 2 a day; the series «داری اشتباه انجامش می‌دی + یک فرمول»): the
   page's own numbers — the ATR stop (1.9k views, 26 comments), the breakeven win rate (1.5k), the lot formula
   (1.35k) took the page from ~140 views to 1.3–1.9k on 12-03; macro reels stayed at ~140 (NFP 139, Fed 145, gold
   139). Every formula reel: the hook names the common mistake to the viewer's face («حد ضررت رو بیست پیپ می‌ذاری
   چون عدد رُندیه؟», «اول حجم رو انتخاب می‌کنی بعد حد ضرر؟ دقیقاً برعکسه») → why it costs him → THE ONE FORMULA,
   big on screen, one line («حجم (لات) = ریسک دلاری ÷ (حد ضرر به پیپ × ارزش هر پیپ)») → a worked example with
   real numbers, step by step → the takeaway → CTA: «کلمه‌ی «فرمول» رو کامنت کن تا ماشین‌حساب این فرمول رو برات
-  دایرکت کنم». Topics, one formula each, never a repeat (topic.claim «FXbyFX فرمول: <title>»): ATR stop, lot
-  size, breakeven win rate, R:R and expectancy, pip value per pair, margin and leverage, drawdown recovery
-  («۵۰٪ ضرر = ۱۰۰٪ سود لازم»), correlation double-risk, swap cost of a hold, spread as a share of the stop, the
-  risk of ruin, Kelly fraction (and why half), daily ATR target, the position split for scaling out.
+  دایرکت کنم». Topics, one formula each, never a repeat: KIT/bank/formulas.json (⟨2026-12-07⟩ 37 formulas with
+  the mistake, the formula and a worked example; the first whose `used` is empty, topic.claim «FXbyFX فرمول:
+  <title>», refused = the next). Check the example's maths yourself in qc/facts.md before the script. The two
+  reels of one day are two different formulas; never the same formula as any earlier FXbyFX reel (the older
+  reels on lot size, ATR stop, breakeven, swap, spread, correlation and gaps count as used).
   `out/comment.txt`: `keyword: فرمول, فرمولش`; `reply:` lines = the calculator in text: the formula, then
   «۱) … رو بنویس ۲) … ۳) …» with blanks for the viewer's own numbers and one filled example (no link in a
   reply line; no broker, ever); ten `public:` lines. Cover: the mistake in 3–5 words + the formula chip.
