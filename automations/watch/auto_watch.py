@@ -203,6 +203,11 @@ def main() -> int:
     # ⟨2026-12-07⟩ self-heal: browser-web's Playwright driver dies now and then («Assertion error»,
     # «Invalid InterceptionId») and every picture call answers browser_unavailable until a restart
     dead = [r for r in f.get("picture_calls_failing_3h", []) if len(r) > 1 and r[1] == "browser_unavailable"]
+    # only while it is still down: a call that finished well after the last browser_unavailable means the
+    # browser came back by itself (12-07 17:04: 69 queued calls failed in one second, then all went well)
+    if dead and sql("""SELECT 1 FROM substitutes.calls WHERE player = 'gpt' AND state = 'done' AND finished_at >
+            (SELECT max(finished_at) FROM substitutes.calls WHERE player = 'gpt' AND state_reason = 'browser_unavailable')"""):
+        dead = []
     healed = STATE / "browser_restart"
     if dead and not dry and (not healed.exists() or time.time() - healed.stat().st_mtime > 3600):
         rc = subprocess.run(["docker", "restart", "coinepro-hq-browser-web-1"], capture_output=True).returncode
