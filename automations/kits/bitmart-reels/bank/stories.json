@@ -1,5 +1,5 @@
 {
- "_how": "the day's kind = the flow's cycle word; take the FIRST entry of that kind not used yet (topic.claim refuses a repeat: take the next). Verify every fact with ≥ 2 sources (DIRECTION §0.3); a story you cannot source = the next. A title here is a working title, never the on-screen text. ⟨2026-12-06⟩ Ordered by what works on this page (growth scout, first pack: the 8,000-BTC landfill 43.5k views, FTX 2.0k; Zimbabwe 199, Ponzi 152): crypto and money stories with a REAL artifact to open on first (`artifact` names one where known), old non-crypto history last. A story with no real artifact for frame 0 = the next.",
+ "_how": "the day's kind = the flow's cycle word; take the FIRST entry of that kind not used yet (topic.claim refuses a repeat: take the next). Verify every fact with ≥ 2 sources (DIRECTION §0.3); a story you cannot source = the next. A title here is a working title, never the on-screen text. ⟨2026-12-06⟩ Ordered by what works on this page (growth scout, first pack: the 8,000-BTC landfill 43.5k views, FTX 2.0k; Zimbabwe 199, Ponzi 152): crypto and money stories with a REAL artifact to open on first (`artifact` names one where known), old non-crypto history last. A story with no real artifact for frame 0 = the next. ⟨2026-12-07⟩ The kind «گنج گمشده‌ی کریپتو» (lost crypto fortunes; the series the growth scout's second pack asked for — the 8,000-BTC landfill reel did 44.2k views, 12× the rest): ~2 a week by the flow's cycle; every story a REAL, checkable case with a real artifact for frame 0 (the article, the court or regulator document, the GitHub issue, the block explorer page). James Howells' landfill drive is DONE (11-29) and never repeated, under any wording. Used up: find another real case of the same kind (≥ 2 sources) and claim it the same way.",
  "stories": [
   {
    "kind": "سقوط",
@@ -24,12 +24,6 @@
    "key": "Terra Luna",
    "title": "سقوط لونا و UST",
    "hook_seed": "۴۰ میلیارد دلار در سه روز دود شد"
-  },
-  {
-   "kind": "سقوط",
-   "key": "Mt. Gox",
-   "title": "مت‌گاکس و ۸۵۰ هزار بیت‌کوین گم‌شده",
-   "hook_seed": "بزرگ‌ترین صرافی بیت‌کوین دنیا یک روز صبح در رو بست"
   },
   {
    "kind": "سقوط",
@@ -188,13 +182,6 @@
    "key": "OneCoin",
    "title": "وان‌کوین و ملکه‌ی کریپتو",
    "hook_seed": "ارز دیجیتالی که بلاک‌چین نداشت"
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "QuadrigaCX",
-   "title": "کوادریگا: مدیری که مرد و رمز کیف پول‌ها با او رفت",
-   "hook_seed": "۱۹۰ میلیون دلار کاربرها فقط تو لپ‌تاپ یه نفر بود",
-   "artifact": "the Ontario Securities Commission's 2020 report (PDF), the court filings"
   },
   {
    "kind": "کلاهبرداری",
@@ -446,12 +433,6 @@
   },
   {
    "kind": "فکت عجیب پول",
-   "key": "Lost Bitcoin",
-   "title": "بیت‌کوین‌هایی که برای همیشه گم شدن",
-   "hook_seed": "میلیون‌ها بیت‌کوین دیگه هیچ‌وقت خرج نمیشن"
-  },
-  {
-   "kind": "فکت عجیب پول",
    "key": "Genesis block headline",
    "title": "تیتر روزنامه‌ای که توی اولین بلاک بیت‌کوین قایم شد",
    "hook_seed": "اولین بلاک بیت‌کوین یه تیتر روزنامه با خودش داره",
@@ -559,6 +540,83 @@
    "key": "Coin in Fontana di Trevi",
    "title": "سکه‌های فواره‌ی تروی",
    "hook_seed": "سالی بیش از یک میلیون یورو"
+  },
+  {
+   "kind": "گنج گمشده‌ی کریپتو",
+   "key": "Stefan Thomas IronKey",
+   "title": "استفان توماس: ۷۰۰۲ بیت‌کوین پشت یه IronKey با دو حدس رمز",
+   "hook_seed": "از ده بار حدس رمز، هشت تاش رو زده؛ دو بار دیگه اشتباه = ۷۰۰۲ بیت‌کوین برای همیشه قفل",
+   "artifact": "The New York Times, 2021-01-12 «Lost Passwords Lock Millionaires Out of Their Bitcoin Fortunes»; Thomas's own posts; an IronKey photo (Wikimedia/press)"
+  },
+  {
+   "kind": "گنج گمشده‌ی کریپتو",
+   "key": "QuadrigaCX",
+   "title": "کوادریگا: مدیری که مرد و رمز کیف پول‌ها با او رفت",
+   "hook_seed": "۱۹۰ میلیون دلار کاربرها فقط تو لپ‌تاپ یه نفر بود",
+   "artifact": "the Ontario Securities Commission's 2020 report (PDF), the court filings"
+  },
+  {
+   "kind": "گنج گمشده‌ی کریپتو",
+   "key": "Popcorn tin (James Zhong)",
+   "title": "قوطی پاپ‌کورن با ۵۰ هزار بیت‌کوین زیر کف حموم",
+   "hook_seed": "پلیس ۵۰٬۶۷۶ بیت‌کوین رو توی یه قوطی پاپ‌کورن پیدا کرد",
+   "artifact": "the US DOJ (SDNY) press release, 2022-11-07, with the photo of the popcorn tin and the circuit board"
+  },
+  {
+   "kind": "گنج گمشده‌ی کریپتو",
+   "key": "Mt. Gox",
+   "title": "مت‌گاکس و ۸۵۰ هزار بیت‌کوین گم‌شده",
+   "hook_seed": "بزرگ‌ترین صرافی بیت‌کوین دنیا یک روز صبح در رو بست؛ بعد ۲۰۰ هزار تاش توی یه کیف پول قدیمی پیدا شد",
+   "artifact": "Mt.Gox's 2014 notices and the trustee's site (mtgox.com), the 2014 Tokyo press conference photos"
+  },
+  {
+   "kind": "گنج گمشده‌ی کریپتو",
+   "key": "Parity multisig freeze",
+   "title": "کاربری که «تصادفاً» ۵۱۳ هزار اتر رو برای همیشه قفل کرد",
+   "hook_seed": "یه نفر نوشت «I accidentally killed it» و نیم میلیون اتر یخ زد",
+   "artifact": "the GitHub issue openethereum/parity #6995 «anyone can kill your contract» (2017-11-06) and Parity's own post-mortem"
+  },
+  {
+   "kind": "گنج گمشده‌ی کریپتو",
+   "key": "Clifton Collins fishing rod",
+   "title": "۶۰۰۰ بیت‌کوین توی جعبه‌ی چوب ماهیگیری که صاحبخونه انداخت دور",
+   "hook_seed": "کد ۶۰۰۰ بیت‌کوین روی یه کاغذ، توی قاب چوب ماهیگیری، توی زباله‌های ایرلند",
+   "artifact": "The Irish Times, 2020-02-22, and the Irish High Court / CAB reports"
+  },
+  {
+   "kind": "گنج گمشده‌ی کریپتو",
+   "key": "Mark Frauenfelder Trezor PIN",
+   "title": "پین یادش رفت: ۷٫۴ بیت‌کوین و پنج ماه کابوس",
+   "hook_seed": "هر حدس اشتباه، زمان انتظار رو دو برابر می‌کرد",
+   "artifact": "Wired, 2017-10-29 «I Forgot My PIN: An Epic Tale of Losing $30,000 in Bitcoin» (by Frauenfelder himself)"
+  },
+  {
+   "kind": "گنج گمشده‌ی کریپتو",
+   "key": "Joe Grand RoboForm 43.6 BTC",
+   "title": "هکری که رمز ۱۱ ساله رو با برگردوندن زمان پیدا کرد: ۴۳٫۶ بیت‌کوین",
+   "hook_seed": "رمز سال ۲۰۱۳ ساخته شده بود؛ هکر ساعت برنامه رو برگردوند به همون روز",
+   "artifact": "Joe Grand's own YouTube video (2024) and Wired / The Verge, 2024-05"
+  },
+  {
+   "kind": "گنج گمشده‌ی کریپتو",
+   "key": "Akutars locked ETH",
+   "title": "یه خط کد و ۳۴ میلیون دلار اتر که برای همیشه قفل شد",
+   "hook_seed": "۱۱٬۵۳۹ اتر توی قراردادی که حتی سازنده‌اش هم نمی‌تونه بازش کنه",
+   "artifact": "the Akutars contract on Etherscan and the team's own posts (2022-04)"
+  },
+  {
+   "kind": "گنج گمشده‌ی کریپتو",
+   "key": "Genesis block 50 BTC",
+   "title": "۵۰ بیت‌کوینی که حتی ساتوشی هم نمی‌تونه خرج کنه",
+   "hook_seed": "اولین ۵۰ بیت‌کوین دنیا از روز اول غیرقابل خرج بوده",
+   "artifact": "the genesis block (block 0) on a block explorer, its coinbase output and the address's later gifts"
+  },
+  {
+   "kind": "گنج گمشده‌ی کریپتو",
+   "key": "Lost Bitcoin",
+   "title": "بیت‌کوین‌هایی که برای همیشه گم شدن",
+   "hook_seed": "حدود ۳٫۷ میلیون بیت‌کوین (تقریباً یک‌پنجم) دیگه هیچ‌وقت خرج نمیشن",
+   "artifact": "Chainalysis's 2020 lost-bitcoin estimate (blog/report)"
   }
  ]
 }

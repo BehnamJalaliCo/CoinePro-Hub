@@ -34,7 +34,14 @@ The owner, 2026-11-26: «سبک محتوایی صد برابر بهتر», «م�
   (two one-word answers) as the last line, **exactly 3 hashtags** (one broad, one on the topic, and **#bitmart**), no link.
 - Fonts: the owner's Anjoman Max + Ravagh (fonts-bitmart) and IBM Plex Mono (COMMON/fonts). 1080×1920, 60 fps.
 
-## Today's kind — your order names it: «سقوط»، «کلاهبرداری»، «راز ثروت» or «فکت عجیب پول»
+## Today's kind — your order names it: «سقوط»، «کلاهبرداری»، «راز ثروت»، «فکت عجیب پول» or «گنج گمشده‌ی کریپتو»
+⟨2026-12-07⟩ **«گنج گمشده‌ی کریپتو» (lost crypto fortunes), about 2 a week by the flow's cycle:** the 8,000-BTC
+landfill reel did 44.2k views and 37.7 s watch, 12× everything else. A series: every reel ONE real, checkable case
+(Stefan Thomas's IronKey, QuadrigaCX, the popcorn tin, Mt.Gox, the Parity freeze …: the bank's order) opened on its
+REAL artifact (the article, the regulator's report, the GitHub issue, the block explorer page) with the fortune as
+one giant number at 0.0 s; the hud's title starts «گنج گمشده‌ی کریپتو #<n>» (n = this series' reels already out
++ 1: count the page's earlier «گنج گمشده‌ی کریپتو:» topics in your order's list). James Howells' landfill drive is
+DONE — never again, under any wording. The binary question stays («تو بودی باز هم دنبالش می‌گشتی؟ آره یا نه»).
 ⟨2026-12-06⟩ The bank is ordered by what works on this page (the growth scout's first pack: the 8,000-BTC landfill
 43.5k views, FTX 2.0k; Zimbabwe 199, Ponzi 152): **crypto and money stories with a real artifact first** (the
 photo, the document, the forum post, the headline you can open on), old non-crypto history last. Keep that order:
