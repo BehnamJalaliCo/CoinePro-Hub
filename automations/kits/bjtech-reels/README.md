@@ -44,6 +44,53 @@ Mistral crash 428, Gemini Live 402).
   watched (Docling 3,623 saves, Superpowers 257): the tool is something to come back to — say so in the ending.
 (The breaking news — a new model the moment it lands — has its own kit, bjtech-breaking.)
 
+## THE PROOF SHOT — «I ran it» (⟨2026-12-07⟩, the growth scout's 4th pack; every repo / model / tool reel, both flows and bjtech-breaking)
+Since April 2026 Instagram stops recommending to non-followers the accounts that mostly rework other people's
+announcements; a real demo is original footage no rival has. The winners held 14–22 s of watch time (the rest
+8–11 s), and Granite was saved 62 times per 1,000 views. So the MIDDLE 10–15 s of the reel (after the hook and
+what it is, before the ending) is **a real screen capture of the tool doing its job on a Persian example**, made
+by you in the day's folder (Granite turning a Persian PDF into a clean document, an agent tool running on a
+Persian task). The voice says what is on screen («اینجا خودم یه PDF فارسی بهش دادم…») — only what really happened.
+- **Can it be run here, safely? (decide in step 2, write the answer and why in NOTES.md)** Yes only when ALL hold:
+  free with no sign-in, no key, no card (a hosted free demo or web app without an account counts); runs on CPU in
+  the workshop's limits (≤ 2 GB to download, ≤ 3 GB RAM, ≤ 10 minutes); installs as plain user files inside the day's
+  folder (a venv / `npm install --ignore-scripts` / a release binary under build/proof/) — never sudo, apt, docker
+  or a system path; the source is the official repo / package / site from your facts (stars and recent commits, a
+  known org), and its install steps hold nothing suspicious (curl | sh from an unknown host, obfuscated or binary
+  blobs from elsewhere, a request for credentials or wide filesystem access). Run it ONLY through
+  `KIT/tools/proof_rec.py term` (a pty, a scrubbed environment with no token or key, a throwaway HOME, a time limit)
+  or `… web` (headless Chromium) — inside your own workshop session (the studio user, its Landlock wall, firewall
+  and memory cap: the workshop's sandbox), never anywhere else, never with a secret, never against a real account.
+  Never sign in to a page, never type a password, key or personal data, never upload anything but your own Persian
+  sample (a file you made under in/).
+- **How (in step 6, the same batch as the pictures):**
+  1. A Persian example worth seeing: a short real Persian text / PDF / question you write (in/), the kind of job the
+     hook promised. Output that is wrong or broken Persian is NOT hidden: it is the honest result — say so, or pick
+     the tool's other job; never fake or edit what the tool printed.
+  2. **A web tool / hosted demo:** `direction/proof_steps.json` (the url, a phone-shaped viewport e.g. [540, 700]
+     with dpr 2, the steps: type, click, upload, wait_for the result) → `PY -I KIT/tools/proof_rec.py web
+     direction/proof_steps.json build/proof.mp4` (Chrome's own screencast, a ring on every click; idle waits cut to
+     1.2 s). Persian shown as boxes = add `"fa_font": true`.
+     **A CLI / library:** install it under build/proof/ as above, then `python3 -I KIT/tools/proof_rec.py term
+     build/proof/run.cast --timeout 300 --cwd build/proof/work -- <the command on your Persian sample>` (never print
+     the environment) → `PY -I KIT/tools/proof_rec.py cast build/proof/run.cast build/proof.mp4 --title "<tool>"`
+     (a terminal window in Geist Mono + Estedad, the command typed, the real output with its pauses cut).
+  3. Watch it: `ffmpeg -v error -y -i build/proof.mp4 -vf "fps=1,scale=360:-2,tile=5x4" -frames:v 1
+     qc/proof_sheet.jpg` and read it (a frame a second) — the
+     job visibly happens, the Persian is readable at phone size, nothing private on screen. Keep the best 10–15 s
+     (`ffmpeg -ss <a> -t <d> … build/proof.mp4` again, re-encoded). Poster: `ffmpeg -v error -y -i build/proof.mp4
+     -frames:v 1 -q:v 1 assets/use/proof_poster.jpg`.
+  4. In scenes.js: `CONFIG({proof: {at, d, box: {x, y, w, h}, label: 'اجرای واقعی روی فارسی'}})` on the middle
+     shot's word times (`d` 10–15 s; one SHOT, or two with a BEAT, that calls `PROOFFRAME(s)`; the box clear of
+     the captions (bottom ≤ capY − 140) and of the brand mark, e.g. {x: 90, y: 330, w: 900, h: 1000}). `reel.py
+     --encode` lays the capture into the box (step 11). Captions keep running under it; a big `HEAD` over it is not
+     needed.
+- **Cannot run it safely** (a paid key or account, a GPU, too big, a waitlist, unsafe or unclear install): the
+  middle shows the **official demo footage** instead — the vendor's own demo video from its announcement / README
+  / model page (curl the file itself, its first 10–15 s that show the job) as `build/proof.mp4` with `label:
+  'دموی رسمی <vendor>'` and `credit: 'ویدیو: <vendor> · <domain>'`; no video = its official screenshots in IMG
+  panels, each captioned «تصویر رسمی <vendor>». The voice never says «I ran it» then. NOTES.md: why it could not run.
+
 ## THE VIRAL SEQUEL (⟨2026-12-07⟩, the growth scout's third pack; reel 2 only, `bjtech_reels_2`)
 Granite Docling did 58.9k views (46× the page's median), 3,632 saves from ~50k non-followers — and nothing
 followed it: the page's daily reach fell from 26k to 2.4k in three days. So a reel that takes off gets a Part 2
@@ -124,7 +171,7 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
    under another wording is the same topic, and the hub refuses it)? Take the next one. Nothing worth it:
    `topic.py next --lane repo` (or `tool`), a free / open one. Mark with `--slot r2`. → `out/topic.txt` (line 1 the topic; line 2 «سبک: <the
    look, 3–6 words>»).
-2. **Facts:** open the row's `source` (and for a model/news the vendor's own announcement, pricing and docs
+2. **Facts** (and THE PROOF SHOT's «can it be run here, safely?» answer in NOTES.md): open the row's `source` (and for a model/news the vendor's own announcement, pricing and docs
    pages) and ONE `substitute.call` seat `quick_search` (player deepseek) for the key numbers with their sources;
    a repo: its README, stars and last commit today (`https://api.github.com/repos/<o>/<r>`). Write every fact you
    will use and its link in NOTES.md. A fact you cannot confirm is left out.
@@ -152,7 +199,8 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
    image (a model, a product: the announcement page's `og:image`), a repo's social preview (its page's og:image),
    a tool's own hero; then 1–3 AI stills for what code cannot draw (`substitute.call` seat creative, kind image,
    placement other, the same brief once with player **gpt** and once with player **gemini**, DIRECTION §5: "no
-   text, no letters, no numbers, no logos"). Send them all at once and end the turn; read every picture next turn,
+   text, no letters, no numbers, no logos"). While they are made: THE PROOF SHOT (its capture, or the official
+   demo footage). Send them all at once and end the turn; read every picture next turn,
    keep the better of each pair, ask again for a wrong one (≤ 2 more). **In the same batch, the cover's element**
    (COMMON/cover/COVER_SYSTEM.md: one glowing neon-blue 3D icon of the topic on PURE BLACK, both players).
 7. **Contract:** `direction/CONTRACT.md` — the idea and why it holds to the last second, the look, the question
@@ -169,7 +217,8 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
    whose content arrives late shows its frame from the start); the ending has its own shots.
 10. **Sound:** `PY -I KIT/motion/reel.py --timeline` (longest ≤ 3.5 s, else add a BEAT or a shot) →
     `PY -I KIT/motion/sound.py` → `ASR -I tools/audio_qc.py build/mix.wav qc/mix.audioqc.json`: 0/0/0.
-11. **Render once:** `rm -rf build/seg; PY -I KIT/motion/reel.py --render --workers 2 --chunks 8 --fps 60`
+11. **Render once** (with CONFIG.proof, `--encode` re-encodes once to lay the capture in and prints «proof shot
+    laid in»; read the contact sheet's frames inside the proof window): `rm -rf build/seg; PY -I KIT/motion/reel.py --render --workers 2 --chunks 8 --fps 60`
     (resumable; about 3 minutes for 60 s) → `PY -I KIT/motion/reel.py --encode --audio build/mix.wav --out
     out/video.mp4` → `--sheet --step 2` (qc/contact_sheet.jpg: read it whole) → the file's own audio:
     `ffmpeg -v error -i out/video.mp4 -vn -ac 1 build/final_audio.wav` → audio_qc 0/0/0. Done: `rm -rf build/seg

@@ -59,6 +59,12 @@
    STARTS with «سیوش کن» is fine, ≤ 26 characters, e.g. «سیوش کن، لازمت می‌شه»; null = none), captions (default: on for a reel,
    off for a long video, whose words go to YouTube as Persian subtitles), chapter {n, of, title} (a long video:
    the chip «فصل n از of» top right). CHAPTER(s, n, of, title, hook) draws a chapter's opening card.
+   proof (⟨2026-12-07⟩ the «I ran it» shot, README «THE PROOF SHOT»): {at, d, box: {x, y, w, h}, src, label,
+   credit} — reel.py --encode lays the real screen capture `src` (default build/proof.mp4) into `box` from `at`
+   for `d` s, over everything the stage draws there (keep the box clear of the captions and the brand mark).
+   PROOFFRAME(s, {label, credit}) draws the window around the box (its bar, the label «اجرای واقعی» by default,
+   the credit line under it) and, inside, the still assets/use/proof_poster.jpg (the capture's first frame), so the
+   stills QC and the transitions show the shot; call it in the proof's SHOT.
    The stage draws on top of the shots: the grade and grain, the brand mark, the captions, the gap chip, the
    comment card, the end card and the edge glow. */
 const D = /*DATA*/;
@@ -85,7 +91,7 @@ const TR_FAMILY = ['scan', 'zoom', 'slide', 'iris', 'dissolve'];
 const CFG = {pillar: 'model', look: {tr: 0, bg: 0, mood: 0}, kicker: '', caps: {}, noCaps: [], capY: WIDE ? H - 150 : 1440,
              gap: null, cta: null, end: null, edge: null, tail: 2.6, progress: true, handle: 'behnamjalali.tech',
              telegram: 't.me/behnamjalali_tech', endCard: true, captions: !WIDE, chapter: null,
-             save: WIDE ? null : 'سیوش کن'};
+             save: WIDE ? null : 'سیوش کن', proof: null};
 let ACC = PILLARS.model;
 const SH = [], BEATS = [];
 const IM = {};
@@ -400,6 +406,25 @@ function IMG(name, x, y, w, h, o = {}) {
   X.restore();
   rr(x, y, w, h, r); X.lineWidth = o.ring ? 3 : 1.6;
   X.strokeStyle = o.ring ? specFill(x, y, x + w, y + h, NOW) : LINE; X.stroke();
+  X.restore();
+}
+function PROOFFRAME(s, o = {}) {
+  const P = CFG.proof; if (!P || !P.box) return;
+  const {x, y, w, h} = P.box, bar = 46, pad = 12;
+  X.save();
+  X.shadowColor = 'rgba(0,0,0,.65)'; X.shadowBlur = 60; X.shadowOffsetY = 24;
+  rr(x - pad, y - pad - bar, w + 2 * pad, h + 2 * pad + bar, 26); X.fillStyle = INK2; X.fill();
+  X.shadowBlur = 0; X.shadowOffsetY = 0;
+  rr(x - pad, y - pad - bar, w + 2 * pad, h + 2 * pad + bar, 26); X.lineWidth = 2.4;
+  X.strokeStyle = specFill(x, y, x + w, y + h, NOW); X.stroke();
+  ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, k) => { X.beginPath(); X.arc(x + 14 + k * 24, y - pad - bar / 2, 7, 0, 7); X.fillStyle = c; X.fill(); });
+  T(o.label || P.label || 'اجرای واقعی', x + w - 6, y - pad - bar / 2 + 9, 26, {w: 700, al: 'right', col: TEXT});
+  X.fillStyle = '#000'; X.fillRect(x, y, w, h);
+  const im = IM.proof_poster;
+  if (im) { const k = Math.min(w / im.width, h / im.height), iw = im.width * k, ih = im.height * k;
+            X.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); }
+  const cr = o.credit || P.credit;
+  if (cr) T(cr, x + w / 2, y + h + pad + 34, 24, {w: 500, al: 'center', col: MUTED});
   X.restore();
 }
 function ORB(x, y, r, s, o = {}) {
@@ -826,7 +851,7 @@ function timeline() {
   let longest = 0, where = 0;
   for (let k = 1; k < marks.length; k++) if (marks[k] - marks[k - 1] > longest) { longest = marks[k] - marks[k - 1]; where = marks[k - 1]; }
   return {end: END, size: D.size || 'reel', shots, beats: BEATS, longest, longest_at: where, mood: CFG.look.mood,
-          gap: CFG.gap, cta: CFG.cta, endcard: CFG.end, pillar: CFG.pillar,
+          gap: CFG.gap, cta: CFG.cta, endcard: CFG.end, pillar: CFG.pillar, proof: CFG.proof,
           lines: D.lines.map(l => ({n: l.n, s: l.s, e: l.e}))};
 }
 

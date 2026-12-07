@@ -286,11 +286,55 @@ def encode():
     out = arg("--out", os.path.join(ROOT, "out", "video.mp4"))
     end = plan["end"]
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    subprocess.run(["nice", "-n", "12", "ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", audio,
-                    "-filter_complex", f"[1:a]apad=whole_dur={end},atrim=0:{end},aformat=channel_layouts=stereo[a]",
-                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "384k" if WIDE else "192k",
-                    "-ar", "48000", "-t", f"{end:.3f}", "-movflags", "+faststart", out], check=True)
+    afilter = f"apad=whole_dur={end},atrim=0:{end},aformat=channel_layouts=stereo"
+    proof = proof_plan(plan)
+    if proof is None:
+        subprocess.run(["nice", "-n", "12", "ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", audio,
+                        "-filter_complex", f"[1:a]{afilter}[a]",
+                        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "384k" if WIDE else "192k",
+                        "-ar", "48000", "-t", f"{end:.3f}", "-movflags", "+faststart", out], check=True)
+    else:
+        # ⟨2026-12-07⟩ the «I ran it» shot: the real capture laid into the stage's window (README «THE PROOF SHOT»)
+        src, at, d, (x, y, w, h) = proof
+        fps = plan["fps"]
+        vf = (f"[1:v]setpts=PTS-STARTPTS,fps={fps},trim=duration={d:.3f},tpad=stop_mode=clone:stop_duration={d:.3f},"
+              f"trim=duration={d:.3f},scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos"
+              f":out_color_matrix=bt709:out_range=tv,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color=black,format=yuv420p,"
+              f"setpts=PTS+{at:.3f}/TB[p];"
+              f"[0:v][p]overlay={x}:{y}:enable='between(t,{at:.3f},{at + d:.3f})':eof_action=pass:format=yuv420,"
+              f"format=yuv420p[v];[2:a]{afilter}[a]")
+        subprocess.run(["nice", "-n", "12", "ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
+                        "-i", src, "-i", audio, "-filter_complex", vf, "-map", "[v]", "-map", "[a]",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p", "-profile:v", "high",
+                        "-level", "5.1", *vbv(), "-x264-params", "aq-mode=3", "-r", str(fps),
+                        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
+                        "-c:a", "aac", "-b:a", "384k" if WIDE else "192k", "-ar", "48000", "-t", f"{end:.3f}",
+                        "-movflags", "+faststart", out], check=True)
+        print(f"proof shot laid in: {os.path.relpath(src, ROOT)} at {at:.2f}s for {d:.2f}s in {w}x{h}+{x}+{y}")
     print("wrote", out, f"{end:.2f}s")
+
+
+def proof_plan(plan):
+    """CONFIG.proof from build/timeline.json (written by --render), checked; None when the reel has none."""
+    try:
+        tl = json.load(open(os.path.join(ROOT, "build", "timeline.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    p = tl.get("proof")
+    if not p:
+        return None
+    src = os.path.join(ROOT, p.get("src") or "build/proof.mp4")
+    if not os.path.exists(src):
+        raise SystemExit(f"CONFIG.proof is set but {src} is missing (make it with KIT/tools/proof_rec.py)")
+    b = p.get("box") or {}
+    even = lambda v: int(round(float(v) / 2)) * 2  # noqa: E731 - 4:2:0 needs even sizes and places
+    x, y, w, h = even(b.get("x", 0)), even(b.get("y", 0)), even(b.get("w", 0)), even(b.get("h", 0))
+    at, d = float(p.get("at", 0)), float(p.get("d", 0))
+    if w < 200 or h < 200 or x < 0 or y < 0 or x + w > W or y + h > H:
+        raise SystemExit(f"CONFIG.proof.box {b} is not inside the {W}x{H} frame")
+    if d < 3 or at < 0 or at + d > plan["end"]:
+        raise SystemExit(f"CONFIG.proof at {at} d {d} is not inside the video (0..{plan['end']:.2f})")
+    return src, at, d, (x, y, w, h)
 
 
 def video_frames(video, times):
