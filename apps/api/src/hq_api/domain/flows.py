@@ -1367,6 +1367,12 @@ async def flow_of_work(tx: Tx, work_id: UUID) -> dict[str, Any] | None:
     return {**dict(row), "flow": OR._j(row["flow"]) or {}}
 
 
+# ⟨2026-12-07⟩ the page's own first comment under a reel (growth scout's third pack: bitmart posts
+# the two one-word answers of its closing question as its own comment): `first_comment.txt` of the
+# package, sent as the publish job's `first_comment` (IG-Hub comments it once the reel is out)
+FIRST_COMMENT_NAME = "first_comment.txt"
+
+
 async def package(tx: Tx, w: dict[str, Any], *, need_cover: bool = True) -> dict[str, Any] | None:
     """The day's package from every finished output of its work, the newest file of each name (a
     session delivers it over several turns: F-0020 sent the cover and the texts first, the video and
@@ -1431,6 +1437,7 @@ async def package(tx: Tx, w: dict[str, Any], *, need_cover: bool = True) -> dict
         return None
     comment = next((newest[n] for n in SPB.COMMENT_NAMES if n in newest), None)
     topic = newest.get("topic.txt")
+    first = newest.get(FIRST_COMMENT_NAME)
     owner_of = {id(f): d for f, d in newest.values()}
     return {
         "d": owner_of[id(reel)],
@@ -1440,6 +1447,7 @@ async def package(tx: Tx, w: dict[str, Any], *, need_cover: bool = True) -> dict
         "caption_d": caption[1],
         "comment_d": comment[1] if comment else None,
         "topic_d": topic[1] if topic else None,
+        "first_d": first[1] if first else None,
     }
 
 
@@ -1823,6 +1831,10 @@ async def _publish(tx: Tx, hub: Any, work_id: UUID) -> str | None:
     d, reel, story = pkg["d"], pkg["reel"], pkg["story"]
     caption = (await SPB._text_of(tx, hub, pkg["caption_d"], SPB.CAPTION_NAMES) or "").strip()
     comment = await SPB.comment_of(tx, hub, pkg["comment_d"]) if pkg["comment_d"] else None
+    first_d = pkg.get("first_d")
+    first_comment = ""
+    if first_d:
+        first_comment = (await SPB._text_of(tx, hub, first_d, (FIRST_COMMENT_NAME,)) or "").strip()
     topic_d = pkg["topic_d"]
     topic = (
         (await SPB._text_of(tx, hub, topic_d, ("topic.txt",)) or "").strip().splitlines()
@@ -1859,6 +1871,7 @@ async def _publish(tx: Tx, hub: Any, work_id: UUID) -> str | None:
             hub=hub, what=what, account=account, caption=caption if what == "reel" else "",
             route=route, order=order, scheduled_at=when,
             comment=comment if what == "reel" else None,
+            first_comment=(first_comment or None) if what == "reel" else None,
             publication={"flow_key": meta.get("key"), "day": meta.get("day"),
                          "topic_fa": topic[0] if topic else None},
         )  # fmt: skip
