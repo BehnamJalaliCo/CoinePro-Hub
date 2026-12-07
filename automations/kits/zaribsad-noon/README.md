@@ -48,6 +48,20 @@ title, and use its exchange. Otherwise, today's kind below.
   `topic.claim` «کمپین: <exchange> <date>». Make the offer clear, honest and exciting; how to join in 3 steps (The
   Play). Call to action: a comment word → the DM sends the steps + the referral button (the bank's `link` and
   `button`). Cover tag `CAMPAIGN · <EXCHANGE>`, a gift box or the exchange's real logo as the cover's element.
+  **⟨2026-12-07⟩ THE CAMPAIGN RULE (the growth scout's second pack; also dotcoin-reels' «کمپین صرافی»):** the page's
+  own numbers — LBank «۵۰ تتر توی حساب خودت = VIP رایگان» 2,018 views and 70 saves; WEEX «اولین معامله‌ی فیوچرزت ضرر
+  داد؟ تا ۵۰ تتر برمی‌گرده» 168 views. Open on the GAIN, never on the loss:
+  - **Frame 0 = the offer as ONE BIG NUMBER** (the amount the viewer gets: «۵۰ تتر», «VIP رایگان», «تا ۴٬۲۱۰ تتر»),
+    drawn huge at 0.0 s and said in the first words of the voice, the caption's first line and the cover. Never
+    a loss, a liquidation, «ضرر کردی؟» or a refund-after-loss as the opening; a loss-back offer is told as what
+    you keep («معامله‌ی اولت بیمه‌ست: تا ۵۰ تتر») and only after the gain.
+  - **«پولت توی حساب خودت می‌مونه»** (when TRUE for the offer: a deposit that stays yours, a balance you can
+    withdraw) said in the first 3 s — that line carried the LBank reel. When the offer needs a deposit, a volume
+    or a futures trade, say so plainly; never imply free money.
+  - **The conditions honestly ON SCREEN**: a clear card (not a footnote) with every real condition from the
+    official page — the minimum deposit or volume, the end date, who qualifies (new users only…), how the bonus
+    is paid (trading bonus vs withdrawable) — held ≥ 2.5 s, readable at phone size; the voice names the main one.
+  - **The comment word → DM stays** (the steps + the referral `button`; promotional, the owner allows it).
 - **خبر و بازار (news and the market):** `python3 -I KIT/tools/news_today.py qc/news.json` (BTC, ETH, total
   market, dominance, fear & greed, Cointelegraph's headlines, TradeYar's own Persian news channel). Pick the ONE
   story of the day that matters to a Persian crypto trader (or the market's mood itself), explain what happened,

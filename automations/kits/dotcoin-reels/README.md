@@ -42,6 +42,9 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
   «دات‌کوین کمپین: <exchange> <date>». Teach while you offer: what the bonus/offer is, who it suits, the honest
   catch, how to join in 3 steps. In DotCoin's own look (never Zarib×100's). The comment word sends the steps + the
   bank's referral `link`/`button` in the DM. Cover tag «کمپین · <exchange>», the exchange's real logo or a gift box.
+  ⟨2026-12-07⟩ **Follow THE CAMPAIGN RULE in /home/studio/kits/zaribsad-noon/README.md («کمپین صرافی»)**: open on
+  the GAIN as one big number at frame 0 (and on the cover), «پولت توی حساب خودت می‌مونه» when true, never open on
+  a loss; every real condition on screen in a readable card; the comment word → DM stays.
 - **Length:** 30–50 s, the length the idea needs (a pilot: what its order says). 1080×1920, 60 fps.
 - **Call to action — the comment word (the owner, 2026-11-17: «کامنت ها جواب دایرکت بگیرند»):**
   - Every reel has ONE Persian word tied to its topic («بلاک‌چین», «کیف‌پول», «هاوینگ» …; a news reel:
