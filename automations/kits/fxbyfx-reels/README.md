@@ -15,7 +15,40 @@ FATYPE = /home/studio/kits/fa-type (the Persian typography gate; read its README
 ## FIRST read COMMON/DIRECTION.md (the page, brand, Persian typography, voice, sound — also the builder's
 ## rulebook) and COMMON/cover/COVER_SYSTEM.md. PERSIAN ONLY. No broker, ever. No signals.
 
-## Steps — exactly as /home/studio/kits/oneoxxo-reels/README.md «Steps» 1–9, with these differences:
+## Steps (`order.ack` the plan; `order.progress` each step) — the page's differences below override them
+1. **Topic + facts** (KIT kinds below; the order lists the page's published topics — never repeat;
+   `topic.claim` with the page's prefix below). Research with web tools; qc/facts.md with sources.
+2. **Script** script/voice.txt (length and language: the differences below): hook ≤ 10 words that stops
+   the scroll, ONE idea, a concrete example in real numbers, the takeaway, the CTA; numbers written as
+   words for the voice.
+3. **Voice:** `speech.make` with the page's voice (below), **NO style** (a style is spoken ALOUD by the TTS —
+   11-28 every day-1 voice began «Read the following Persian text aloud…»), the whole script in one call →
+   qc/voice.wav. Then transcribe it and compare with the script: any extra or missing words = make it
+   again. Never cut or speed it.
+   Word times: PCKIT/asr venv faster-whisper with the page's `language` → build/words.json
+   ([{w,s,e}] seconds; spelling fixed against the script).
+4. **Storyboard** build/BRIEF.md for Hydrogen: "FIRST read COMMON/DIRECTION.md" + the reel's folder
+   paths (voice, words.json, script) + a numbered shot list on the script's lines (what we see, the motion
+   idea, the on-screen text, the sound cue) + the end card + the output rules: out/video.mp4,
+   qc/sheet.jpg (16 stills), qc/scores.md, qc/audio.txt; one render at a time
+   (`flock /home/studio/hq-workspace/.render.lock`), Remotion/three.js or HTML+engine6
+   (PCKIT/motion/engine6.py, its --render/--encode settings: VF709, CRF 14, BT.709, AAC 192k).
+5. **Build:** `BUILD build build/BRIEF.md --detach`, then repeat `BUILD --wait build` (exit 3 = still
+   running; call again) until exit 0. Exit 1 = read build/.agy/log.txt, fix the brief, run again. `AGY_STATUS=QUOTA`, a login refusal or a second failure = COMMON/DIRECTION.md §B: build it yourself now.
+6. **Review (you are the editor):** Read build/qc/sheet.jpg and 8 frames you extract yourself from
+   build/out/video.mp4 (ffmpeg at random times) + check audio (ffprobe stream; loudnorm −14 ±1 LUFS).
+   Score: hook, clarity of the one idea, typography, motion design, brand, sound, pacing, CTA.
+   The bar: would a top global finance channel post this? Anything below 9/10 → build/notes.md with
+   exact, numbered notes (shot, time, what is wrong, what it must become) → `BUILD build build/notes.md
+   --resume <AGY_CONVERSATION_ID> --detach` → wait → review again (≤ 3 rounds).
+7. **Cover:** COMMON/cover/COVER_SYSTEM.md «How» → check face, every letter, the family → out/cover.jpg 1080×1920.
+8. **Caption** out/caption.txt, **comment.txt** out/comment.txt (`keyword:` / `reply:` ×4 / `public:` ×10;
+   no link inside the reply text) — their language and content: the differences below; out/topic.txt
+   (title + "style: …"). Copy build/out/video.mp4 → out/video.mp4.
+9. **Deliver:** out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, topic.txt. Last
+   `order.progress`: one line — topic, review rounds, final scores.
+
+## The page's differences (override the steps above)
 - Topic claim "FXbyFX: <title>"; topics: KIT kinds below; premium level (no 101).
 - Script: Persian, 90–110 words (≈ 40–50 s), «تو», numbers written as words for the voice; on-screen text
   uses Persian digits. CTA «کلمه‌ی «…» رو کامنت کن تا <…> رو برات دایرکت کنم».

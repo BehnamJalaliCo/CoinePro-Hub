@@ -33,7 +33,7 @@ Four series of five, in this order (each story must also make sense alone):
    to the viewer ("Which one is you? Reply 1, 2 or 3").
 4. **story_16–20 · DEEP DIVE / CASE**: a famous market event or a myth vs data, ending with the DM CTA.
 Every story has the bottom bar «DM "<WORD>" for the full cheat sheet» (the day's word, fresh, uppercase,
-tied to the lesson; never one already used — your order lists them) and the small ONEOXXO mark.
+tied to the lesson; never one already used — your order lists them) and the page's small mark.
 
 ## Design
 - Premium finance-media look (think Bloomberg × Apple keynote × a top trading creator): bold type,
@@ -56,7 +56,7 @@ tied to the lesson; never one already used — your order lists them) and the sm
   keyword: <WORD>
   reply: <hello tied to the lesson>
   reply: <the cheat sheet in 4–6 numbered lines with the real numbers>
-  reply: <«Follow @oneoxxo — one sharp trading lesson every day»>
+  reply: <«Follow the page — one sharp trading lesson every day»>
   ```
   ≤ 900 characters, no hashtags, no links.
 - out/topic.txt: one line, the lesson's title + "style: <look>".

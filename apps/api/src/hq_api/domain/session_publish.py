@@ -465,7 +465,7 @@ PUBLIC_POOL = (
     "دایرکتت رو باز کن، یه چیز خوب برات فرستادیم ✨",
 )
 # ⟨2026-12-01⟩ an Arabic or English page's replies are filled in its own language: the Persian pool
-# under an Arabic reel made IG-Hub refuse it (`persian_on_arabic_page`, bitcalls P-000812)
+# under an Arabic reel made IG-Hub refuse it (`persian_on_arabic_page`, P-000812)
 PUBLIC_POOL_AR = (
     "أرسلت لك التفاصيل في الخاص 📩",
     "تفقّد رسائلك الخاصة، أرسلتها لك ✅",
@@ -2383,8 +2383,8 @@ async def follow_up(hub: Any, now: datetime | None = None) -> int:
             due += CHECK_HELD if held else CHECK_EVERY if again else CHECK_AFTER
             if not ext.startswith(PENDING) or now < due:
                 continue
-            # ⟨2026-12-04⟩ IG-Hub's own quiet night holds every page till the morning (bitcalls
-            # P-001026: sent 22:0xZ, out after 04:40Z, the 6 h ended 04:12Z and the hub never
+            # ⟨2026-12-04⟩ IG-Hub's own quiet night holds every page till the morning
+            # (P-001026: sent 22:0xZ, out after 04:40Z, the 6 h ended 04:12Z and the hub never
             # heard of the post): the night's hours are not counted in the 6
             from hq_api.domain import quiet_hours as QH
 

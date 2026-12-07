@@ -40,8 +40,8 @@ def test_a_breaking_reel_never_goes_out_in_the_night() -> None:
 
 
 def test_pages_for_audiences_abroad_are_free_of_the_tehran_night() -> None:
-    """⟨2026-12-01⟩ oneoxxo, bitcalls and makethecalls publish at their audience's hours."""
+    """⟨2026-12-01⟩ makethecalls publishes at its audience's hours."""
     night = at(1, 30)  # 01:30 Tehran
     assert QH.is_quiet(night) and QH.is_quiet(night, "zarib100x")
-    for page in ("oneoxxo", "@bitcalls", "MakeTheCalls"):
+    for page in ("@makethecalls", "MakeTheCalls"):
         assert not QH.is_quiet(night, page)

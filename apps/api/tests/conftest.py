@@ -460,4 +460,4 @@ def _daytime(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) ->
         return
     from hq_api.domain import quiet_hours as QH
 
-    monkeypatch.setattr(QH, "is_quiet", lambda at: False)
+    monkeypatch.setattr(QH, "is_quiet", lambda at, account=None: False)

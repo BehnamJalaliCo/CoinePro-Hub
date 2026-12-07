@@ -68,7 +68,7 @@ def facts() -> dict[str, list]:
               AND (status NOT IN ('delivered','cancelled','done','closed')
                    OR (status = 'delivered' AND NOT (run_meta->'flow' ? 'sent')))
             ORDER BY run_meta->'flow'->>'publish_at'""")
-    # ⟨2026-12-07⟩ a flow that is ON but has sent nothing for 26 h (fxbyfx, oneoxxo_r4, bitcalls r1 went
+    # ⟨2026-12-07⟩ a flow that is ON but has sent nothing for 26 h (fxbyfx went
     # quiet for days unnoticed): its last sent day per flow
     f["flows_silent_26h"] = sql(
         """SELECT fl.key, coalesce(to_char(max((w.run_meta->'flow'->>'sent')::timestamptz),'MM-DD HH24:MI'),'never')

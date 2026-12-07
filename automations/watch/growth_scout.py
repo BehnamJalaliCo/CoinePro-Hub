@@ -109,14 +109,14 @@ under {kits}/<page>-*/README.md and */DIRECTION.md when you need how a page's co
 
 Pages (IG username → language/audience): behnamjalali.tech (fa, tech & AI news; its strength = innovation),
 theprochart (fa, trading charts → pro-chart.com), bitmart (fa, money facts/stories), dot.coin.me (fa, crypto
-education → dotcoin.me), zarib100x (fa, crypto trading, exchange campaigns), fxbyfx (fa, forex), oneoxxo (en, US,
-global crypto/WEEX), bitcalls (ar, Riyadh, futures). Make The Call = English cartoon YouTube channel (+IG reels).
+education → dotcoin.me), zarib100x (fa, crypto trading, exchange campaigns), fxbyfx (fa, forex).
+Make The Call = English cartoon YouTube channel (+IG reels).
 Exchange campaigns (WEEX, LBank, Ourbit referral offers) run 1–2 a week on zarib100x and dot.coin.me.
 The owner's experience: on his old page, an excited, slightly exaggerated face-to-camera "this exchange gives you
 $100 bonus right now, no conditions" got 100k comments — hooks, energy, a concrete offer and a comment trigger win.
 The owner's taste: bitmart's topics are good but its edit looks cheap and amateur; quality must look premium.
 Rules you never break: no fake claims or invented numbers about exchanges; no mass-produced/duplicate content
-(YouTube inauthentic-content policy); no night posting 00:00–08:10 Tehran except oneoxxo/bitcalls; pages are
+(YouTube inauthentic-content policy); no night posting 00:00–08:10 Tehran except Make The Call (US hours); pages are
 young and were suspended once for volume — volume rises step by step (≤ ~1.5–2x a week).
 The owner's standing decisions (2026-12-06/07; never advise against them, never re-raise them as OWNER items):
 - theprochart's video making is OWNER-LOCKED: never advise changing its reels, hooks, covers, kit or flows; report

@@ -2210,7 +2210,7 @@ async def create_creative(
                            message_fa="چند عکس در یک گفتگو فقط با ChatGPT ساخته می‌شود.")  # fmt: skip
         player = "gpt"
     if refs:
-        # ⟨2026-11-28⟩ the owner: the covers of @oneoxxo / @fxbyfx ONLY by Gemini, his face from his
+        # ⟨2026-11-28⟩ the owner: the covers of @fxbyfx ONLY by Gemini, his face from his
         # photos: Gemini's image task attaches the call's files too (gemini-web 2026-11-28.1);
         # a creative that names no player stays ChatGPT's
         if kind != "image" or player not in (None, "gpt", "gemini"):

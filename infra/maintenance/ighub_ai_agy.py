@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""IG-Hub's Gemini replies, the second writer (owner 2026-11-27: the new pages oneoxxo and fxbyfx
-answer comments and DMs with Google's Gemini only, never Claude).
+"""IG-Hub's Gemini replies, the second writer (owner 2026-11-27: the new page fxbyfx
+answers comments and DMs with Google's Gemini only, never Claude).
 
 IG-Hub writes each answer with Gemini's API itself (ighub/ai.py on IG-Hub). When the API gives no
 answer (both of the owner's keys, both models) a task waits there as `agy`; this script, run by

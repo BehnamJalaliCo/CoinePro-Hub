@@ -33,7 +33,7 @@ is tried once more under a new key (TRIES), never more. A page Meta does not let
 tried again every day (⟨2026-11-28⟩ the owner: «ریلز آزمایشی هر روز تست شود»; was every three
 days) with ONE trial a day, its probe, until Meta lets one through; its reels are never touched.
 
-⟨2026-11-28⟩ A page in PER_DAY (the owner: @oneoxxo 5 reels a day → 3 trials, @fxbyfx 4 → 2) gets
+⟨2026-11-28⟩ A page in PER_DAY (the owner: @fxbyfx 4 reels a day → 2 trials) gets
 that many trials a day, not one per reel: copies of that many of the day's reels (the reel's own
 Tehran day; out, scheduled or still planned by a flow), picked spread through the day (`spread`);
 a picked reel that gets none (no hour, its video gone) leaves its place to a later one. Such a page's
@@ -82,7 +82,7 @@ LOOK_BACK = timedelta(hours=40)  # a reel of yesterday evening still gets its tr
 TRIES = 2
 LOOK = 40  # reels read per tick (a capped page's reels without a trial stay among them)
 # ⟨2026-11-28⟩ the owner: trials a day for these pages (any other page: one per reel)
-PER_DAY: dict[str, int] = {"oneoxxo": 3, "fxbyfx": 2}
+PER_DAY: dict[str, int] = {"fxbyfx": 2}
 GAP_FEED_TIGHT = timedelta(hours=1)  # a PER_DAY page's full day: the last resort
 FEED_STATES = ("scheduled", "publishing", "published", "held")
 PROBE_LIMIT_S = 30.0

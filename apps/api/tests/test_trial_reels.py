@@ -151,8 +151,10 @@ class _Tx:
 def test_a_capped_page_gets_its_days_number_of_trials_spread_through_the_day(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """⟨2026-11-28⟩ @oneoxxo 5 reels → 3 trials, @fxbyfx 4 → 2; other pages one per reel."""
-    assert TR.PER_DAY == {"oneoxxo": 3, "fxbyfx": 2}
+    """⟨2026-11-28⟩ @fxbyfx 4 reels → 2 trials; other pages one per reel. A page capped at 3 of 5 (a test
+    page) shows the spread."""
+    assert TR.PER_DAY == {"fxbyfx": 2}
+    monkeypatch.setitem(TR.PER_DAY, "capped.page", 3)
     assert TR.spread(5, 3) == {0, 1, 3} and TR.spread(4, 2) == {0, 2}
     assert TR.spread(2, 3) == {0, 1} and TR.spread(0, 3) == set()
     day = datetime(2026, 12, 1, tzinfo=TEHRAN).date()
@@ -171,13 +173,13 @@ def test_a_capped_page_gets_its_days_number_of_trials_spread_through_the_day(
         return asyncio.run(TR._cap_ok(_Tx(used), row(account, h)))  # type: ignore[arg-type]
 
     # 5 reels, 3 a day: the 1st, 2nd and 4th (each looked at once the ones before have theirs)
-    got = [cap_ok("oneoxxo", 9, 0), cap_ok("oneoxxo", 12, 1), cap_ok("oneoxxo", 15, 2),
-           cap_ok("oneoxxo", 18, 2)]  # fmt: skip
+    got = [cap_ok("capped.page", 9, 0), cap_ok("capped.page", 12, 1), cap_ok("capped.page", 15, 2),
+           cap_ok("capped.page", 18, 2)]  # fmt: skip
     assert got == [True, True, False, True]
-    assert not cap_ok("oneoxxo", 18, 3)  # the day has its three
+    assert not cap_ok("capped.page", 18, 3)  # the day has its three
     # the 2nd got none (its hour, its video): the 3rd takes its place when it is needed
-    assert cap_ok("oneoxxo", 15, 1) is False  # two picks still ahead (the 4th, and the 5th)
-    assert cap_ok("oneoxxo", 18, 1) is True
+    assert cap_ok("capped.page", 15, 1) is False  # two picks still ahead (the 4th, and the 5th)
+    assert cap_ok("capped.page", 18, 1) is True
     # any other page: every reel
     assert all(asyncio.run(TR._cap_ok(_Tx(), row("theprochart", h))) for h in (9, 15))  # type: ignore[arg-type]
 

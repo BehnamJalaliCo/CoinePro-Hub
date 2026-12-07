@@ -308,7 +308,7 @@ async def test_a_flows_publication_makes_its_three_rules_each_once_and_tells_a_r
 
 
 def test_public_pool_follows_page_language() -> None:
-    """⟨2026-12-01⟩ bitcalls P-000812: an Arabic rule is never filled with Persian lines."""
+    """⟨2026-12-01⟩ P-000812: an Arabic rule is never filled with Persian lines."""
     ar = SPB.with_public({"reply": "أهلاً بك", "public_replies": ["أرسلت لك الخطة 📩"]})
     assert ar["public_replies"][1:] == list(SPB.PUBLIC_POOL_AR[:9])
     assert not any(SPB.PERSIAN_ONLY.search(x) for x in ar["public_replies"])

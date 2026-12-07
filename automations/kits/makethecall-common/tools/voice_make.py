@@ -1,4 +1,4 @@
-# 2026-11-28: voices for the new pages' first day (oneoxxo, fxbyfx), made by the hub's own Gemini TTS
+# 2026-11-28: voices for the new pages' first day (fxbyfx), made by the hub's own Gemini TTS
 # (speech_make.api_speak) for Hydrogen builds outside the workshop. stdin: JSON [{name, text, voice, style}];
 # prints «B64 <name> <ext> <base64>» per voice (the api container's rootfs is read-only).
 # Run: docker exec -e ITEMS="$(cat items.json)" -e SCRIPT="$(cat voice_make.py)" coinepro-hq-api-1 python -c

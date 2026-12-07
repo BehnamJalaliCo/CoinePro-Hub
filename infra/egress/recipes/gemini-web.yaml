@@ -26,7 +26,7 @@
 # on 11-21; the page shows «برای ذخیره فعالیت، به سیستم وارد شوید» and a «ورود به سیستم» button), and
 # the signed-out model menu cannot pick Neon. `expired` only knew the English «Sign in», so the jobs
 # said recipe_failed instead of «sign in again»: the Persian page's sign-in button now counts too.
-# 2026-11-28.1 (owner's order: the covers of @oneoxxo and @fxbyfx ONLY by Gemini, highest quality,
+# 2026-11-28.1 (owner's order: the covers of @fxbyfx ONLY by Gemini, highest quality,
 # «روی فوتو», his face from his reference photos): the image task now attaches the call's files,
 # turns on Gemini's «ساختن تصویر» tool with 9:16 and the «تصویر» format, and takes the FULL-SIZE
 # file (1536x2752) through `capture` instead of the shown 768x1376 picture. Details at the task.

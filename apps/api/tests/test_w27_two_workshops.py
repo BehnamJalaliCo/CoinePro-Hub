@@ -78,7 +78,7 @@ async def test_a_flow_day_goes_to_the_least_busy_workshop_and_a_folder_never_mov
         assert await pick(hub, bound, spread=True) == "workshop"
     # ...nor the new pages' days, nor any day on a Hydrogen model (agy needs Google, which the second
     # workshop's fence does not reach),
-    for flow in ({"key": "oneoxxo_reels"}, {"key": "fxbyfx_x"},
+    for flow in ({"key": "coinetrade_r1"}, {"key": "fxbyfx_x"},
                  {"key": "prochart_reels", "model": "gemini-4-hydrogen-xhigh"}):  # fmt: skip
         bound = {"id": uuid.UUID(other["id"]), "run_meta": {"flow": flow}}
         assert await pick(hub, bound, spread=True) == "workshop"
@@ -98,8 +98,8 @@ def test_the_flow_key_is_read_from_the_work() -> None:
     assert HANDS.flow_key_of({"run_meta": "not json"}) is None
     assert HANDS.flow_key_of({"run_meta": None}) is None
     assert HANDS.flow_key_of(None) is None
-    assert HANDS.host_bound({"run_meta": {"flow": {"key": "oneoxxo_reels"}}})
-    assert HANDS.host_bound({"run_meta": {"flow": {"key": "coinmart_r1"}}})
+    assert HANDS.host_bound({"run_meta": {"flow": {"key": "fxbyfx_r2"}}})
+    assert HANDS.host_bound({"run_meta": {"flow": {"key": "makethecall_long"}}})
     assert HANDS.host_bound({"run_meta": {"flow": {"key": "coinetrade_stories"}}})
     assert HANDS.host_bound(
         {"run_meta": json.dumps({"flow": {"key": "x", "model": "gemini-4-hydrogen-high"}})}
