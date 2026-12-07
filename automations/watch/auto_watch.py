@@ -108,6 +108,20 @@ def facts() -> dict[str, list]:
         if not (isinstance(code, int) and code < 400):
             down.append([name, str(code)])
     f["sites_down"] = down
+    # ⟨2026-12-07⟩ LBank's API (lbankverify.com, Cloudflare) refused the new IP since the move; LBank
+    # is whitelisting 65.109.212.82: report the day it opens (once), so TradeYar can be checked at once
+    try:
+        req = urllib.request.Request("https://fmapi.lbankverify.com/", headers={"User-Agent": "curl/8"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            lb = r.status
+    except urllib.error.HTTPError as e:
+        lb = e.code
+    except Exception:  # noqa: BLE001
+        lb = 0
+    mark = STATE / "lbank_open"
+    if lb != 403 and lb != 0 and not mark.exists():
+        f["lbank_opened"] = [["fmapi.lbankverify.com", str(lb), "LBank no longer blocks our IP: check TradeYar"]]
+        mark.write_text(str(lb))
     du = subprocess.run(["df", "--output=pcent", "/"], capture_output=True, text=True).stdout.split()[-1]
     if int(du.rstrip("%")) >= 85:
         f["disk_full"] = [["/", du]]
@@ -120,7 +134,7 @@ def facts() -> dict[str, list]:
 
 PROBLEM_KEYS = ("open_alerts_6h", "late_flow_items", "failed_publish_jobs_3h", "failed_claude_jobs_3h",
                 "picture_players_held", "picture_calls_stuck", "picture_calls_failing_3h", "runners_silent",
-                "claude_accounts", "sites_down", "disk_full")
+                "claude_accounts", "sites_down", "disk_full", "lbank_opened")
 
 
 def tokens() -> list[str]:
