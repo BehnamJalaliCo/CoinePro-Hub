@@ -1404,7 +1404,9 @@ async def package(tx: Tx, w: dict[str, Any], *, need_cover: bool = True) -> dict
     ):
         return _telegram_package(newest)
     if flow is not None and flow.stories:
-        return _stories_package(flow, newest, delivered=str(w.get("status") or "") in ("delivered", "done"))
+        return _stories_package(
+            flow, newest, delivered=str(w.get("status") or "") in ("delivered", "done")
+        )
     if (w.get("flow") or {}).get("kind") == "article" or (
         flow is not None and flow.kind == "article"
     ):
