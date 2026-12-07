@@ -1163,6 +1163,8 @@ async def clock(
 # queued or running and were quiet for KEEP_IDLE, while a Claude account has room (all of them
 # disabled or full: nothing to do, the only wait the owner accepts); at most KEEP_MAX wakes a session
 # in 24 hours and KEEP_BATCH a pass (the workshop takes two turns at a time).
+# ⟨2026-12-07⟩ yesterday's open days too: a long or reel that missed its day (voice or picture quota)
+# was never woken again once the day turned (bjtech_long W-001658, prochart_reels_2 W-001638).
 KEEP_EVERY_MIN = 10
 KEEP_IDLE = timedelta(minutes=20)
 KEEP_MAX = 24
@@ -1226,7 +1228,7 @@ async def keep(hub: Any, now: datetime, *, force: bool = False) -> list[str]:
     woke: list[str] = []
     async with hub.db.tx(await hub.companies.ids()) as tx:
         rows = await tx.all(
-            KEEP_SQL, open=list(W.OPEN), today=today, quiet_before=now - KEEP_IDLE,
+            KEEP_SQL, open=list(W.OPEN), today=_day_before(today), quiet_before=now - KEEP_IDLE,
             kept=KEPT, since=now - timedelta(hours=24), keep_max=KEEP_MAX, batch=KEEP_BATCH,
         )  # fmt: skip
         # ⟨2026-11-26⟩ the owner: «هیچ ریلزی هیچ اتوماسیونی جا بمونه، هیچ وقت قابل بخشش نیست».
