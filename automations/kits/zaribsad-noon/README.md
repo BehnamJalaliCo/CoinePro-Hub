@@ -33,7 +33,33 @@ rules, not suggestions.
 ## The owner's override comes first
 If KIT/bank/override.json has an entry for TODAY's date (Tehran, the day of your order), today's reel is THAT
 one: read its `note_fa`, follow the kit it names (`follow`) for the rules and steps, `topic.claim` its `claim`
-title, and use its exchange. Otherwise, today's kind below.
+title, and use its exchange. Otherwise, a crash day (below) comes next, then today's kind.
+
+## ⟨2026-12-07⟩ THE CRASH DAY comes before today's kind (the growth scout's 4th pack)
+First thing every day: `python3 -I KIT/tools/news_today.py qc/news.json` and read `shock.crash`. When
+`crash_day` is true (BTC fell 8 % or more: the 36 h peak to the low after it, or yesterday's UTC close to close),
+today's reel is **«چرا لیکوئیدیشنت قبل از کف اومد؟»** whatever kind your order names (the override above still
+comes first; a campaign waits for its next turn):
+- **Once per drop:** `topic.claim` «خبر: چرا لیکوئید قبل از کف، ریزش <drop %> <the bottom's Tehran date>». Your
+  order's topic list already holds a crash reel for the same bottom (or the claim is refused) = today's kind as usual.
+- **The hook** = the drop as ONE BIG NUMBER at 0.0 s (THE SHOCK rule of «خبر و بازار»: «بیت‌کوین از ۴۸٬۷۶۷ تا
+  ۴۴٬۲۰۰ دلار، ۹٪ ریزش»), then the question «لیکوئید شدی و بعد قیمت برگشت؟».
+- **The mechanism, ONE line of thought:** an isolated long's liquidation price sits ABOVE the bottom (entry ×
+  (1 − 1/leverage + maintenance margin)), so the higher the leverage the earlier it goes — `isolated_long_from_peak`
+  gives, per leverage, the liquidation price, the hour it was hit and how many hours before the bottom; the forced
+  sells of those longs are what push the price into the wick (the cascade), and the rebound comes after them
+  (`rebound_from_bottom_pct`). Draw it as a DESK instrument: the real hourly path from the peak to the bottom with
+  the 5× / 10× / 20× / 50× liquidation lines and their times on it. The common mistake (high leverage with no stop,
+  the stop inside the liquidation distance), then The Play: leverage that keeps the liquidation below a level the
+  chart can hold, the stop before the liquidation, the position size from the risk (the calculator DM below).
+- **Every number sourced and time-stamped:** the price path and the liquidation rows come from `shock.crash`
+  (Binance public 1 h candles, CoinGecko hourly as the check; the two differ by the venue — say the Binance figure
+  and keep both in NOTES.md with `fetched_utc`). The maintenance margin is the exchange's own published tier-1
+  figure for BTCUSDT, opened today (the file assumes 0.5 %: replace it and recompute when it differs). A
+  liquidation total for the market (long liquidations in 24 h) only from ≥ 2 sources found today, with their times
+  and links in NOTES.md; unconfirmed = left out. On screen and in the voice every price carries its time
+  («ساعت ۱۶:۳۰ به وقت تهران»), and the reel says «در لحظه‌ی ساخت این ویدیو» for any price of today.
+- Cover tag `MARKET · LIQUIDATION` with the drop as the title's key. The call to action: a comment word → the DM works the day's numbers through.
 
 ## Today's kind — your order names it: «آموزش», «کمپین صرافی» or «خبر و بازار»
 - **آموزش (education):** the first entry of KIT/bank/education.json not used yet (`topic.claim`
@@ -93,7 +119,7 @@ output short. `order.ack` the plan at the start (the steps below); mark each don
    `cp PCKIT/tools/{asr_words,qc_compare,word_times,assemble_voice,audio_qc,voice_seams,word_probe}.py tools/ && cp KIT/tools/coin_facts.py tools/`
    `ln -sfn PCKIT/asr build/asr && ln -sfn PCKIT/venv-render build/.venv`
    `python3 -I COMMON/tools/tape.py qc/tape.json` (the HUD's tape: today's real tickers).
-1. **Topic** (by today's kind, above) → `out/topic.txt`.
+1. **Topic** (the override, then THE CRASH DAY, then today's kind; above) → `out/topic.txt`.
 2. **Script with ChatGPT:** ONE `substitute.call` (player gpt) with the topic, its facts and the kind, for: a
    150–200 word casual script (55–80 s) with a 1.5-second hook built on ONE striking true number or claim (the
    cold open); the comment word (one new word); the caption (exactly 3 hashtags, #Zarib100x the third); the DM reply
