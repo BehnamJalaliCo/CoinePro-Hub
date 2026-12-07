@@ -56,6 +56,8 @@ _STATE = re.compile(
 _FA_LIMIT = re.compile(r"(?:محدودیت|سقف|سهمیه)")
 _FA_WHAT = re.compile(r"(?:تصویر|عکس|استفاده|روزانه)")
 _FA_STATE = re.compile(r"(?:رسیده|رسید|پر\s*شده|تمام\s*شده|بازنشانی|دوباره\s*امتحان)")
+_FA_CLOCK = re.compile(r"(?:تا|بعد\s*از|از)\s*(?:در\s*|ساعت\s*)?([01]?\d|2[0-3]):([0-5]\d)")
+_FA_DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 
 _MONTHS = {
     m: i
@@ -192,6 +194,14 @@ def reset_at(text: str | None, now: datetime | None = None) -> datetime | None:
             at = now + timedelta(minutes=int(m.group(1)))
     if at is None and _HALF_HOUR.search(t):
         at = now + timedelta(minutes=30)
+    if at is None and _FA_LIMIT.search(t):
+        # ⟨2026-12-07⟩ the Persian page: «… یا تا در 16:37 برای سهمیهٔ بیشتر صبر کنید» / «بعد از 16:37»,
+        # a clock time in the browser's zone (UTC on the hub), the next one ahead
+        m = _FA_CLOCK.search(t.translate(_FA_DIGITS))
+        if m:
+            at = now.replace(hour=int(m.group(1)), minute=int(m.group(2)), second=0, microsecond=0)
+            if at <= now:
+                at += timedelta(days=1)
     if at is None and _TOMORROW.search(t) and not _TODAY.search(t):
         at = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
     if at is None or at <= now or at - now > MAX_AHEAD:
