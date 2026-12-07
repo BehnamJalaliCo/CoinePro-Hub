@@ -3,9 +3,38 @@
 **⟨2026-11-29⟩ The page is now @bitcalls (IG-Hub 74): Instagram disabled @coinmart the day it opened; the owner
 replaced it. Everything here stays; only the name/handle/mark changed (the kit folders keep the name coinmart-*).**
 
-You are built by **Gemini 4 Hydrogen (Antigravity)**; the hub's Claude is the director and these rules are
+You are built by **Gemini 4 Hydrogen (Antigravity)** FIRST (when Hydrogen cannot build, the session's Claude
+builds under these same rules: §B, owner 2026-12-06); the hub's Claude is the director and these rules are
 its brief (the same set-up as @oneoxxo). Work alone, review your own frames like the strictest art director,
 never deliver anything weak.
+
+## B. The builder — Hydrogen FIRST, the session's Claude when Hydrogen cannot (owner 2026-12-06)
+Owner: «الان که اکانت خودت الترا شده میتونی خیلی از کارهایی که حساب ۲ و ۳ جمنای هیدروژن محدود شد خودت انجام بدی».
+Hydrogen (`/home/studio/bin/agy-build`) stays the FIRST builder whenever it works. Hydrogen CANNOT build when:
+1. **QUOTA** — `agy-build --wait` / build/.agy/log.txt ends `AGY_STATUS=QUOTA` («every Google account's
+   Hydrogen quota is used up; the first one is back at …»; with every account resting it answers within
+   seconds, nothing runs), or
+2. **LOGIN** — `AGY_STATUS=ERROR` and build/.agy/log.txt shows a Google refusal: «Eligibility check failed»,
+   «Verify your account», «not currently available in your location», sign in / login / authenticate /
+   credentials / 401 — or exit 127 «the agy CLI was not found», or
+3. **FAILED×2** — the same work fails twice (`AGY_STATUS=ERROR`/`TIMEOUT`, or «the build process is gone
+   without a result»), the brief fixed after the first failure. (Exit 2 = a wrong call: fix the call;
+   exit 3 = still running; exit 4 = a build already runs in that folder: follow it.)
+Then THE SESSION'S CLAUDE BUILDS IT ITSELF, at once. Never wait, never come back later for Hydrogen, never
+make a lesser, shorter or simpler thing, never skip a part. Exactly the same work: build/BRIEF.md is now your
+own spec; every rule of this file holds word for word (every «you» here = whoever builds); the same tools
+(HTML/CSS + Playwright with the kit's PY, fonts and PLAYWRIGHT_BROWSERS_PATH; HTML+engine6
+(PCKIT/motion/engine6.py) / Remotion / three.js with node at /home/studio/.local/bin; ffmpeg with the same
+encode settings; `flock /home/studio/hq-workspace/.render.lock`; the language gates); the same outputs at
+the same paths (build/out/…, build/qc/sheet.jpg, build/qc/scores.md, build/qc/audio.txt …); the same
+self-review rounds as the builder, then your editor's review with the same 9/10 bar and ≤ 3 rounds.
+Pictures Hydrogen would make with its `generate_image` = the hub's `substitute.call` seat creative, kind
+image (player gpt; gemini when gpt is held), the same «no text inside the picture» rule. A review round
+whose `--resume` hits 1–3: apply the notes yourself on the files Hydrogen left. One Bash call ends at
+10 minutes: render in chunks or in the background with a log and check it on the next call. Write
+«builder: Claude (Hydrogen: QUOTA|LOGIN|FAILED×2)» as the first line of build/qc/scores.md and in the last
+`order.progress`. The next work tries Hydrogen first again. This is no «substitute» (the fix-then-build rule):
+it is the same work by another builder, on the owner's order.
 
 ## 0. The page
 - **ARABIC ONLY** (owner: «به هیچ عنوان فارسی … فقط و فقط زبان عربی»): simple, fluent **Modern Standard

@@ -13,6 +13,7 @@ build/qc/sheet.jpg and EVERY build/out/story_NN.jpg yourself (Arabic spelling an
 brand), anything < 9/10 → build/notes.md → `agy-build build build/notes.md --resume <id> --detach` (≤ 3
 rounds). Copy build/out/story_01.jpg … → out/story_1.jpg … out/story_N.jpg, write out/comment.txt and
 out/topic.txt, run `PY -I COMMON/tools/ar_lint.py out build` (OK), deliver. Never `order.ask`/`workshop.run`.
+**⟨2026-12-06⟩ Hydrogen FIRST; when Hydrogen cannot build (COMMON/DIRECTION.md §B: `AGY_STATUS=QUOTA`, a Google login refusal, or the same work failing twice) YOU build every story yourself at once — the same BRIEF.md, design rules below, HTML + Playwright with PY, pictures by `substitute.call` (seat creative, kind image, placement instagram_story), the same QC sheet, scores and 9/10 bar; never wait for Hydrogen, never fewer or weaker stories.**
 KIT = /home/studio/kits/coinmart-stories, COMMON = /home/studio/kits/coinmart-common (read COMMON/DIRECTION.md
 §0–§1 first). PY = /home/studio/kits/prochart-reels/venv-render/bin/python;
 export PLAYWRIGHT_BROWSERS_PATH=/home/studio/kits/prochart-reels/ms-playwright.
