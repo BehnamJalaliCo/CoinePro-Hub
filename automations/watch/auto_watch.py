@@ -68,6 +68,17 @@ def facts() -> dict[str, list]:
               AND (status NOT IN ('delivered','cancelled','done','closed')
                    OR (status = 'delivered' AND NOT (run_meta->'flow' ? 'sent')))
             ORDER BY run_meta->'flow'->>'publish_at'""")
+    # ⟨2026-12-07⟩ a flow that is ON but has sent nothing for 26 h (fxbyfx, oneoxxo_r4, bitcalls r1 went
+    # quiet for days unnoticed): its last sent day per flow
+    f["flows_silent_26h"] = sql(
+        """SELECT fl.key, coalesce(to_char(max((w.run_meta->'flow'->>'sent')::timestamptz),'MM-DD HH24:MI'),'never')
+             FROM automations.flows fl LEFT JOIN work.work w ON w.parent_id IS NULL
+              AND w.run_meta->'flow'->>'key' = fl.key AND w.run_meta->'flow' ? 'sent'
+            WHERE fl.state = 'on'
+              AND jsonb_array_length(coalesce(fl.schedule->'days','[]')) = 7
+            GROUP BY fl.key
+           HAVING coalesce(max((w.run_meta->'flow'->>'sent')::timestamptz), 'epoch') < now() - interval '26 hours'
+            ORDER BY 1""")
     f["failed_publish_jobs_3h"] = sql(
         """SELECT to_char(created_at,'HH24:MI'), work_ref, coalesce(error_code,''), left(summary_in,70)
              FROM infra.server_jobs WHERE kind = 'publish' AND state = 'failed'
@@ -132,7 +143,7 @@ def facts() -> dict[str, list]:
     return f
 
 
-PROBLEM_KEYS = ("open_alerts_6h", "late_flow_items", "failed_publish_jobs_3h", "failed_claude_jobs_3h",
+PROBLEM_KEYS = ("flows_silent_26h", "open_alerts_6h", "late_flow_items", "failed_publish_jobs_3h", "failed_claude_jobs_3h",
                 "picture_players_held", "picture_calls_stuck", "picture_calls_failing_3h", "runners_silent",
                 "claude_accounts", "sites_down", "disk_full", "lbank_opened")
 
