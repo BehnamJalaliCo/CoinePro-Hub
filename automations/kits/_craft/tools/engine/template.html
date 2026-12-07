@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face {
+  font-family: 'Anton';
+  src: url('file:///home/studio/kits/fonts-pro/Anton-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'BebasNeue';
+  src: url('file:///home/studio/kits/fonts-pro/BebasNeue-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'CaptionRounded';
+  src: url('file:///home/studio/kits/fonts-bj/Estedad-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'CaptionRounded';
+  src: url('file:///home/studio/kits/fonts-bj/Estedad-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'CaptionRounded';
+  src: url('file:///home/studio/kits/fonts-bj/Estedad-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'MonoHUD';
+  src: url('file:///home/studio/kits/fonts-en/JetBrainsMono.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'BodyUI';
+  src: url('file:///home/studio/kits/fonts-en/Inter.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #05070B;
+  font-family: 'BodyUI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+#cv {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  display: block;
+}
+
+/* ---------- 16:9 Top-Left & Top-Right Game HUD (title-safe 5%: x=96..1824, y=54..1026) ---------- */
+#hud-left {
+  position: absolute;
+  left: 96px;
+  top: 54px;
+  z-index: 34;
+  display: none;
+  pointer-events: none;
+}
+.hud-pill {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 20px;
+  background: rgba(10, 13, 20, 0.84);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.hud-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hud-lbl {
+  font-family: 'BodyUI', sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  color: rgba(255, 255, 255, 0.58);
+  text-transform: uppercase;
+}
+.hud-val {
+  font-family: 'MonoHUD', monospace;
+  font-weight: 800;
+  font-size: 23px;
+  line-height: 1;
+  color: #FFFFFF;
+}
+.hud-val.cash-gold {
+  color: #FFC400;
+  text-shadow: 0 0 14px rgba(255, 196, 0, 0.45);
+}
+.hud-bar-bg {
+  width: 88px;
+  height: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.hud-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+#hud-right {
+  position: absolute;
+  right: 96px;
+  top: 54px;
+  z-index: 34;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  pointer-events: none;
+}
+.hud-clock-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: rgba(10, 13, 20, 0.84);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+}
+.hud-clock-val {
+  font-family: 'MonoHUD', monospace;
+  font-weight: 800;
+  font-size: 20px;
+  color: #FFFFFF;
+}
+.hud-clock-val.clock-red {
+  color: #E0262B;
+  text-shadow: 0 0 12px rgba(224, 38, 43, 0.5);
+}
+.hud-loc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #E0262B;
+  color: #FFFFFF;
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+  padding: 3px 12px 2px 12px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(224, 38, 43, 0.45);
+}
+.hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+/* ---------- Title Card Overlay (at ~20s, after Cold Open 001-004) ---------- */
+#title-card {
+  position: absolute;
+  inset: 0;
+  z-index: 38;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(circle at 50% 45%, rgba(28, 12, 16, 0.94) 0%, #05070B 78%);
+  padding: 80px 140px;
+  pointer-events: none;
+}
+.tc-phone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #E0262B;
+  color: #FFFFFF;
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 30px;
+  letter-spacing: 5px;
+  padding: 6px 22px 4px 22px;
+  border-radius: 8px;
+  border: 2px solid #090B10;
+  box-shadow: 0 8px 26px rgba(224, 38, 43, 0.48);
+  margin-bottom: 24px;
+}
+.tc-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 112px;
+  line-height: 0.98;
+  letter-spacing: 2px;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  -webkit-text-stroke: 12px #090B10;
+  paint-order: stroke fill;
+  text-shadow: 0 12px 34px rgba(0, 0, 0, 0.88);
+  max-width: 1480px;
+}
+.tc-sub {
+  margin-top: 22px;
+  font-family: 'Anton', sans-serif;
+  font-size: 56px;
+  letter-spacing: 3px;
+  color: #FFC400;
+  text-transform: uppercase;
+  -webkit-text-stroke: 8px #090B10;
+  paint-order: stroke fill;
+  text-shadow: 0 8px 22px rgba(0, 0, 0, 0.82);
+}
+
+/* ---------- Chapter Cards (5, heavy condensed title on cream paper card, 1.5-2s) ---------- */
+#chapter-card {
+  position: absolute;
+  inset: 0;
+  z-index: 36;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 7, 11, 0.78);
+  pointer-events: none;
+}
+.ch-paper {
+  position: relative;
+  min-width: 820px;
+  max-width: 1280px;
+  background:
+    repeating-linear-gradient(0deg, rgba(110, 88, 52, 0.045) 0px, rgba(110, 88, 52, 0.045) 2px, transparent 2px, transparent 36px),
+    radial-gradient(circle at 25% 20%, #FAF3E3 0%, #EFE2C4 68%, #E2CFA8 100%);
+  border: 4px solid #1C1914;
+  border-radius: 10px;
+  padding: 56px 86px;
+  text-align: center;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.85), 10px 12px 0px #0A0C10;
+}
+.ch-num {
+  display: inline-block;
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 34px;
+  letter-spacing: 5px;
+  color: #E0262B;
+  border: 3.5px solid #E0262B;
+  padding: 4px 20px 2px 20px;
+  border-radius: 5px;
+  margin-bottom: 18px;
+}
+.ch-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 92px;
+  line-height: 0.98;
+  letter-spacing: 2px;
+  color: #141210;
+  text-transform: uppercase;
+}
+
+/* ---------- Case-File Paper Cards ---------- */
+#case-file {
+  position: absolute;
+  inset: 0;
+  z-index: 32;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 8, 13, 0.64);
+  pointer-events: none;
+}
+.cf-frame {
+  position: relative;
+  width: 980px;
+  padding: 16px;
+  background: #14171F;
+  border: 2.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.8);
+}
+.cf-paper {
+  position: relative;
+  background:
+    repeating-linear-gradient(0deg, rgba(110, 88, 52, 0.04) 0px, rgba(110, 88, 52, 0.04) 2px, transparent 2px, transparent 34px),
+    radial-gradient(circle at 20% 15%, #FAF3E3 0%, #EFE3C6 65%, #E3D2AE 100%);
+  border: 2px solid #2A241C;
+  border-radius: 6px;
+  padding: 54px 56px 46px 56px;
+  color: #161412;
+}
+.cf-clip {
+  position: absolute;
+  top: -34px;
+  left: 68px;
+  width: 54px;
+  height: 88px;
+  filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.45));
+}
+.cf-stamp {
+  display: inline-block;
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 34px;
+  letter-spacing: 3px;
+  color: #E0262B;
+  border: 4px solid #E0262B;
+  padding: 4px 18px 2px 18px;
+  border-radius: 4px;
+  transform: rotate(-1.4deg);
+  margin-bottom: 22px;
+}
+.cf-body {
+  font-family: 'MonoHUD', monospace;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.44;
+  color: #1A1816;
+  letter-spacing: -0.3px;
+}
+
+/* ---------- Decision Two-Choice Overlay (left/right flanks so center faces stay clear) ---------- */
+#decision-ui {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  top: 158px;
+  z-index: 28;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+.dec-badge {
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 30px;
+  letter-spacing: 4px;
+  background: #E0262B;
+  color: #FFFFFF;
+  padding: 5px 22px 3px 22px;
+  border-radius: 8px;
+  border: 3px solid #0A0C10;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+  margin-bottom: 18px;
+}
+.dec-row {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.dec-card {
+  width: 410px;
+  background: rgba(10, 13, 20, 0.90);
+  border: 3px solid #FFC400;
+  border-radius: 14px;
+  padding: 16px 22px;
+  text-align: center;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+}
+.dec-card.alt {
+  border-color: #E0262B;
+}
+.dec-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 40px;
+  letter-spacing: 1.5px;
+  color: #FFC400;
+}
+.dec-card.alt .dec-title {
+  color: #FFFFFF;
+}
+.dec-sub {
+  margin-top: 6px;
+  font-family: 'BodyUI', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Final Vote & End Screen (last 20s: clean right half for YT elements) ---------- */
+#vote-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  pointer-events: none;
+}
+.vote-banner {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  top: 130px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.vote-pill-choice {
+  font-family: 'Anton', sans-serif;
+  font-size: 62px;
+  letter-spacing: 2px;
+  padding: 12px 38px;
+  border-radius: 14px;
+  border: 5px solid #0A0C10;
+  box-shadow: 0 8px 0 #0A0C10, 0 16px 32px rgba(0,0,0,0.75);
+}
+.vote-pill-choice.deal { background: #FFC400; color: #0A0C10; }
+.vote-pill-choice.wire { background: #E0262B; color: #FFFFFF; }
+
+.end-screen-left {
+  position: absolute;
+  left: 96px;
+  top: 120px;
+  width: 780px;
+  bottom: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+.es-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 4px;
+  color: #0A0C10;
+  background: #FFC400;
+  padding: 6px 20px 4px 20px;
+  border-radius: 8px;
+}
+.es-headline {
+  font-family: 'Anton', sans-serif;
+  font-size: 108px;
+  line-height: 0.96;
+  color: #FFFFFF;
+  -webkit-text-stroke: 10px #0A0C10;
+  paint-order: stroke fill;
+}
+.es-choices {
+  display: flex;
+  gap: 18px;
+}
+.es-box {
+  flex: 1;
+  background: rgba(14, 18, 28, 0.92);
+  border: 3px solid #FFC400;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.es-box.wire { border-color: #E0262B; }
+.es-box-t {
+  font-family: 'Anton', sans-serif;
+  font-size: 46px;
+  color: #FFC400;
+}
+.es-box.wire .es-box-t { color: #E0262B; }
+.es-box-s {
+  font-family: 'BodyUI', sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  color: rgba(255,255,255,0.85);
+  margin-top: 4px;
+}
+.es-cta {
+  font-family: 'CaptionRounded', sans-serif;
+  font-weight: 900;
+  font-size: 30px;
+  color: #FFC400;
+}
+.es-sub {
+  font-family: 'BodyUI', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: rgba(255,255,255,0.88);
+}
+
+/* ---------- Comic Sound Words ---------- */
+#sfx-word {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  pointer-events: none;
+  display: none;
+}
+.comic-sfx {
+  position: absolute;
+  font-family: 'Anton', sans-serif;
+  font-size: 108px;
+  line-height: 0.95;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: 14px #090B10;
+  paint-order: stroke fill;
+  filter: drop-shadow(8px 10px 0px #090B10) drop-shadow(0 12px 24px rgba(0,0,0,0.65));
+}
+
+/* ---------- Captions (16:9 bottom-center inside 5% safe area y<=1026) ---------- */
+#subs {
+  position: absolute;
+  left: 160px;
+  right: 160px;
+  bottom: 72px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  z-index: 35;
+}
+.cap-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: 1480px;
+  flex-wrap: wrap;
+}
+.cap-pill.caller {
+  transform: skewX(-8deg);
+}
+.cap-phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFC400;
+  border: 3.5px solid #0A0C10;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55);
+  flex-shrink: 0;
+  transform: skewX(8deg);
+}
+.cap-word {
+  display: inline-block;
+  font-family: 'CaptionRounded', sans-serif;
+  font-weight: 900;
+  font-size: 48px;
+  line-height: 1.22;
+  color: #FFFFFF;
+  -webkit-text-stroke: 8px #0A0C10;
+  paint-order: stroke fill;
+  text-shadow: 0 6px 14px rgba(0, 0, 0, 0.78);
+  transform-origin: center bottom;
+}
+.cap-word.active {
+  color: #FFC400;
+}
+
+/* ---------- TEST Missing-Pic Badge (only when TEST_ALLOW_MISSING === true) ---------- */
+#test-badge {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: none;
+  font-family: 'MonoHUD', monospace;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: #FFC400;
+  background: rgba(224, 38, 43, 0.88);
+  border: 2px solid #FFC400;
+  padding: 6px 18px;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1920" height="1080"></canvas>
+
+  <div id="hud-left">
+    <div class="hud-pill">
+      <div class="hud-cell">
+        <div class="hud-lbl">CASH</div>
+        <div class="hud-val" id="hud-cash">$512</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-lbl">TRUST</div>
+        <div class="hud-bar-bg"><div class="hud-bar-fill" id="hud-trust-bar" style="width:55%;background:#FFC400;"></div></div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-lbl">HEAT</div>
+        <div class="hud-bar-bg"><div class="hud-bar-fill" id="hud-heat-bar" style="width:0%;background:#E0262B;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hud-right">
+    <div class="hud-clock-box">
+      <div class="hud-lbl">TIME</div>
+      <div class="hud-clock-val" id="hud-clock">SAT 2:10 PM</div>
+    </div>
+    <div class="hud-loc-tag"><span class="hud-dot"></span><span id="hud-loc">STORAGE YARD</span></div>
+  </div>
+
+  <div id="title-card">
+    <div class="tc-phone-badge" id="tc-eyebrow"></div>
+    <div class="tc-title" id="tc-title">YOU BOUGHT A $500 STORAGE UNIT</div>
+    <div class="tc-sub" id="tc-sub">THERE WAS $2 MILLION INSIDE</div>
+  </div>
+
+  <div id="chapter-card">
+    <div class="ch-paper" id="ch-paper">
+      <div class="ch-num" id="ch-num">CHAPTER 1</div>
+      <div class="ch-title" id="ch-title">THE $500 GAMBLE</div>
+    </div>
+  </div>
+
+  <div id="sfx-word"></div>
+
+  <div id="case-file">
+    <div class="cf-frame" id="cf-frame">
+      <div class="cf-paper">
+        <svg class="cf-clip" viewBox="0 0 60 96" fill="none">
+          <path d="M18 76V22C18 11 26 4 36 4C46 4 54 11 54 22V68C54 78 46 86 36 86C26 86 18 78 18 68V28C18 21 23 16 30 16C37 16 42 21 42 28V66" stroke="#C5CBD6" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M18 76V22C18 11 26 4 36 4C46 4 54 11 54 22V68C54 78 46 86 36 86C26 86 18 78 18 68V28C18 21 23 16 30 16C37 16 42 21 42 28V66" stroke="#5E6673" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="cf-stamp" id="cf-header">CASE FILE</div>
+        <div class="cf-body" id="cf-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="decision-ui"></div>
+  <div id="vote-ui"></div>
+  <div id="subs"></div>
+  <div id="test-badge">TEST · MISSING PIC 004</div>
+</div>
+
+<script>
+const EP = /*EPISODE*/;
+const INIT_T = /*INIT_T*/;
+const TEST_ALLOW_MISSING = /*TEST_ALLOW_MISSING*/;
+const MAX_LOAD_SHOT = /*MAX_LOAD_SHOT*/;
+
+const W = 1920, H = 1080;
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+
+const hudLeft = document.getElementById('hud-left');
+const hudRight = document.getElementById('hud-right');
+const hudCashEl = document.getElementById('hud-cash');
+const hudTrustBar = document.getElementById('hud-trust-bar');
+const hudHeatBar = document.getElementById('hud-heat-bar');
+const hudClockEl = document.getElementById('hud-clock');
+const hudLocEl = document.getElementById('hud-loc');
+const titleCardEl = document.getElementById('title-card');
+const tcEyebrowEl = document.getElementById('tc-eyebrow');
+const tcTitleEl = document.getElementById('tc-title');
+const tcSubEl = document.getElementById('tc-sub');
+const chapterCardEl = document.getElementById('chapter-card');
+const chPaperEl = document.getElementById('ch-paper');
+const chNumEl = document.getElementById('ch-num');
+const chTitleEl = document.getElementById('ch-title');
+const sfxWordEl = document.getElementById('sfx-word');
+const caseFileEl = document.getElementById('case-file');
+const cfFrameEl = document.getElementById('cf-frame');
+const cfHeaderEl = document.getElementById('cf-header');
+const cfBodyEl = document.getElementById('cf-body');
+const decisionUiEl = document.getElementById('decision-ui');
+const voteUiEl = document.getElementById('vote-ui');
+const subsEl = document.getElementById('subs');
+const testBadgeEl = document.getElementById('test-badge');
+
+const STILLS = {};
+const BGS = {};
+const FGS = {};
+
+function loadImage(src) {
+  return new Promise((res) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => res(null);
+    im.src = src;
+  });
+}
+
+// Deterministic 256x256 film grain tile
+const grainCv = document.createElement('canvas');
+grainCv.width = 256;
+grainCv.height = 256;
+(() => {
+  const gctx = grainCv.getContext('2d');
+  const imgData = gctx.createImageData(256, 256);
+  let seed = 1337;
+  for (let i = 0; i < imgData.data.length; i += 4) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const v = (seed >>> 24) & 0xFF;
+    imgData.data[i] = v;
+    imgData.data[i + 1] = v;
+    imgData.data[i + 2] = v;
+    imgData.data[i + 3] = 255;
+  }
+  gctx.putImageData(imgData, 0, 0);
+})();
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
+const easeOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+const easeInOut = (t) => { t = clamp(t, 0, 1); return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2; };
+const springOut = (t) => {
+  t = clamp(t, 0, 1);
+  if (t === 0 || t === 1) return t;
+  return Math.pow(2, -9 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI / 3)) + 1;
+};
+
+function clampCam(zoom, dx, dy, rot = 0) {
+  // Never exceed 1.20x canvas scale (1.20 * 1.1483 = 1.378x < 1.40x native)
+  const z = clamp(zoom, 1.00, 1.20);
+  const maxShiftX = Math.max(0, (z - 1.0) * (W * 0.49));
+  const maxShiftY = Math.max(0, (z - 1.0) * (H * 0.49));
+  return {
+    zoom: z,
+    dx: clamp(dx, -maxShiftX, maxShiftX),
+    dy: clamp(dy, -maxShiftY, maxShiftY),
+    rot,
+  };
+}
+
+function drawStillCover(im, cam, filterStr = 'none') {
+  ctx.save();
+  if (filterStr !== 'none') ctx.filter = filterStr;
+  ctx.translate(W / 2 + cam.dx, H / 2 + cam.dy);
+  if (cam.rot) ctx.rotate(cam.rot);
+  ctx.scale(cam.zoom, cam.zoom);
+  ctx.drawImage(im, -W / 2, -H / 2, W, H);
+  ctx.restore();
+}
+
+function computeShotCamera(sh, t) {
+  const dur = Math.max(0.1, sh.end - sh.start);
+  const p = clamp((t - sh.start) / dur, 0, 1);
+  const ep = easeInOut(p);
+  const camCfg = sh.camera || {};
+  let zoom = lerp(camCfg.zoom_from ?? 1.015, camCfg.zoom_to ?? 1.06, ep);
+  let dx = lerp(-(camCfg.pan_x ?? 0) * 0.5, (camCfg.pan_x ?? 0) * 0.5, ep);
+  let dy = lerp(-(camCfg.pan_y ?? 0) * 0.5, (camCfg.pan_y ?? 0) * 0.5, ep);
+  let rot = 0;
+
+  if (camCfg.punch_at !== null && camCfg.punch_at !== undefined && t >= camCfg.punch_at) {
+    const pp = clamp((t - camCfg.punch_at) / 0.133, 0, 1);
+    const pz = easeOut(pp) * ((camCfg.punch_zoom ?? 1.10) - 1.0);
+    zoom = Math.max(zoom, 1.015) + pz * 0.85;
+  }
+
+  for (const sk of (camCfg.shakes || [])) {
+    if (t >= sk.at && t < sk.at + sk.dur) {
+      const sp = (t - sk.at) / sk.dur;
+      const env = 1 - sp;
+      dx += Math.sin(sp * 58.0) * sk.amp * env;
+      dy += Math.cos(sp * 47.0) * sk.amp * 0.75 * env;
+      rot += Math.sin(sp * 52.0) * 0.005 * env;
+    }
+  }
+  return clampCam(zoom, dx, dy, rot);
+}
+
+// ---------- Living FX Layers ----------
+
+function drawRain(t, rect) {
+  const [rx, ry, rw, rh] = rect ? [rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1]] : [0, 0, W, H];
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(rx, ry, rw, rh);
+  ctx.clip();
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 64; i++) {
+    const seed = i * 97.31;
+    const speed = 820 + (i % 5) * 150;
+    const len = 34 + (i % 4) * 16;
+    const px = rx + ((seed * 23) % Math.max(10, rw));
+    const py = ry + (((t * speed + seed * 13) % (rh + 120)) - 60);
+    ctx.strokeStyle = i % 3 === 0 ? 'rgba(130, 225, 255, 0.23)' : 'rgba(235, 248, 255, 0.16)';
+    ctx.lineWidth = i % 4 === 0 ? 2.2 : 1.4;
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(px - len * 0.18, py + len);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawNeonFlicker(t) {
+  const f1 = Math.sin(t * 23.0) * Math.sin(t * 7.3);
+  const pulse = f1 > 0.45 ? 0.10 : (0.04 + 0.025 * Math.sin(t * 4.2));
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  const g1 = ctx.createRadialGradient(1480, 220, 40, 1480, 220, 740);
+  g1.addColorStop(0, `rgba(65, 200, 255, ${pulse.toFixed(3)})`);
+  g1.addColorStop(0.55, `rgba(255, 50, 155, ${(pulse * 0.55).toFixed(3)})`);
+  g1.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g1;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+function drawLampFlicker(t) {
+  const flk = 0.045 + 0.055 * Math.max(0, Math.sin(t * 17.5) * Math.cos(t * 29.0));
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  const g = ctx.createRadialGradient(960, 220, 40, 960, 220, 760);
+  g.addColorStop(0, `rgba(255, 205, 110, ${flk.toFixed(3)})`);
+  g.addColorStop(1, 'rgba(255, 160, 50, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+function drawDustMotes(t) {
+  ctx.save();
+  for (let i = 0; i < 32; i++) {
+    const s = i * 53.7;
+    const x = ((s * 37 + Math.sin(t * 0.6 + s) * 44 + t * (9 + (i % 5))) % (W - 120)) + 60;
+    const y = ((s * 41 + Math.cos(t * 0.5 + s) * 28 - t * (10 + (i % 4))) % (H * 0.72) + H * 0.72) % (H * 0.72) + 80;
+    const r = 1.8 + (i % 3) * 1.2;
+    const a = 0.16 + 0.22 * (0.5 + 0.5 * Math.sin(t * 2.4 + s));
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 232, 175, ${a.toFixed(3)})`;
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawPhoneJitterArcs(t, sh) {
+  const pulse = (Math.sin(t * 42) + 1) * 0.5;
+  const cx = sh.id === 16 ? 1080 : 960;
+  const cy = sh.id === 16 ? 440 : 540;
+  const rad = 160;
+  ctx.save();
+  ctx.strokeStyle = sh.id === 16
+    ? `rgba(110, 230, 255, ${(0.40 + 0.35 * pulse).toFixed(2)})`
+    : `rgba(255, 196, 0, ${(0.45 + 0.35 * pulse).toFixed(2)})`;
+  ctx.lineWidth = 5;
+  ctx.lineCap = 'round';
+  for (const side of [-1, 1]) {
+    for (let k = 0; k < 2; k++) {
+      const r = rad + k * 28 + pulse * 8;
+      const a0 = side > 0 ? -0.40 : Math.PI - 0.40;
+      const a1 = side > 0 ? 0.40 : Math.PI + 0.40;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, a0, a1);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function drawVignetteAndGrain(strength, t) {
+  const vig = ctx.createRadialGradient(W / 2, H / 2, 340, W / 2, H / 2, 1180);
+  vig.addColorStop(0, 'rgba(0,0,0,0)');
+  vig.addColorStop(1, `rgba(4, 6, 11, ${strength.toFixed(2)})`);
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
+
+  const f = Math.floor(t * 30);
+  const ox = (f * 73) % 256;
+  const oy = (f * 137) % 256;
+  ctx.save();
+  ctx.globalAlpha = 0.024;
+  ctx.globalCompositeOperation = 'overlay';
+  if (!window._grainPat) window._grainPat = ctx.createPattern(grainCv, 'repeat');
+  ctx.translate(-ox, -oy);
+  ctx.fillStyle = window._grainPat;
+  ctx.fillRect(ox, oy, W, H);
+  ctx.restore();
+}
+
+function drawEndScreenBg(t) {
+  const pulse = 0.5 + 0.5 * Math.sin(t * 1.8);
+  const g = ctx.createRadialGradient(480, 540, 80, 480, 540, 1280);
+  g.addColorStop(0, `rgba(48, 12, 18, ${(0.52 + 0.12 * pulse).toFixed(3)})`);
+  g.addColorStop(0.5, '#0B0F18');
+  g.addColorStop(1, '#05070B');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  drawDustMotes(t);
+  drawVignetteAndGrain(0.36, t);
+}
+
+// ---------- DOM Overlays ----------
+
+function activeTitleCard(t) {
+  const tc = EP.title_card;
+  return tc && t >= tc.start && t < tc.end ? tc : null;
+}
+function activeChapterCard(t) {
+  return (EP.chapters || []).find(c => t >= c.start && t < c.end) || null;
+}
+function activeCaseFile(t) {
+  return (EP.case_files || []).find(c => t >= c.start && t < c.end) || null;
+}
+function activeDecision(t) {
+  return (EP.decisions || []).find(d => t >= d.start && t < d.end) || null;
+}
+
+function renderHUD(t, sh) {
+  const hud = sh.hud;
+  const hideForCard = Boolean(activeTitleCard(t) || activeChapterCard(t) || t >= EP.end_screen.start);
+  if (!hud || !hud.visible || hideForCard) {
+    hudLeft.style.display = 'none';
+    hudRight.style.display = 'none';
+    return;
+  }
+  hudLeft.style.display = 'block';
+  hudRight.style.display = 'flex';
+  const enterP = sh.id === 5 ? easeOut(clamp((t - sh.start) / 0.30, 0, 1)) : 1;
+  hudLeft.style.opacity = enterP.toFixed(3);
+  hudRight.style.opacity = enterP.toFixed(3);
+  hudLeft.style.transform = `translateY(${lerp(-14, 0, enterP).toFixed(1)}px)`;
+  hudRight.style.transform = `translateY(${lerp(-14, 0, enterP).toFixed(1)}px)`;
+
+  let cashVal = hud.cash ?? 0;
+  if (hud.cash_roll_from !== undefined && hud.cash_roll_from !== null) {
+    const p = clamp((t - sh.voice_start) / 0.85, 0, 1);
+    cashVal = Math.round(lerp(hud.cash_roll_from, hud.cash, easeOut(p)));
+  }
+  hudCashEl.textContent = '$' + cashVal.toLocaleString('en-US');
+  hudCashEl.className = 'hud-val' + (cashVal >= 1000 ? ' cash-gold' : '');
+
+  const trust = clamp(hud.trust ?? 0, 0, 100);
+  const heat = clamp(hud.heat ?? 0, 0, 100);
+  hudTrustBar.style.width = trust + '%';
+  hudTrustBar.style.background = trust >= 45 ? '#FFC400' : (trust >= 22 ? '#F59E0B' : '#E0262B');
+
+  hudHeatBar.style.width = heat + '%';
+  hudHeatBar.style.opacity = (heat >= 75 ? (0.85 + 0.15 * Math.sin(t * 9)) : 1).toFixed(2);
+
+  hudClockEl.textContent = hud.clock || '';
+  hudClockEl.className = 'hud-clock-val' + (heat >= 75 ? ' clock-red' : '');
+  hudLocEl.textContent = hud.loc || '';
+}
+
+function renderTitleCard(t) {
+  const tc = activeTitleCard(t);
+  if (!tc) {
+    titleCardEl.style.display = 'none';
+    return;
+  }
+  titleCardEl.style.display = 'flex';
+  const lt = t - tc.start;
+  const inP = springOut(clamp(lt / 0.32, 0, 1));
+  const outP = clamp((tc.end - t) / 0.20, 0, 1);
+  tcEyebrowEl.textContent = tc.eyebrow;
+  tcTitleEl.textContent = tc.title;
+  tcSubEl.textContent = tc.subtitle || '';
+  titleCardEl.style.opacity = outP.toFixed(3);
+  titleCardEl.style.transform = `scale(${lerp(0.88, 1.0, inP).toFixed(3)})`;
+}
+
+function renderChapterCard(t) {
+  const ch = activeChapterCard(t);
+  if (!ch) {
+    chapterCardEl.style.display = 'none';
+    return;
+  }
+  chapterCardEl.style.display = 'flex';
+  const lt = t - ch.start;
+  const inP = springOut(clamp(lt / 0.28, 0, 1));
+  const outP = clamp((ch.end - t) / 0.18, 0, 1);
+  chNumEl.textContent = ch.label;
+  chTitleEl.textContent = ch.title;
+  chapterCardEl.style.opacity = outP.toFixed(3);
+  chPaperEl.style.transform = `translateY(${lerp(36, 0, inP).toFixed(1)}px) scale(${lerp(0.92, 1.0, inP).toFixed(3)})`;
+}
+
+function renderCaseFile(t) {
+  const cf = activeCaseFile(t);
+  if (!cf) {
+    caseFileEl.style.display = 'none';
+    return;
+  }
+  caseFileEl.style.display = 'flex';
+  const lt = t - cf.start;
+  const inP = springOut(clamp(lt / 0.28, 0, 1));
+  const outP = clamp((cf.end - t) / 0.18, 0, 1);
+  cfHeaderEl.textContent = cf.header;
+  cfBodyEl.textContent = cf.body;
+  caseFileEl.style.opacity = outP.toFixed(3);
+  cfFrameEl.style.transform = `translateY(${lerp(38, 0, inP).toFixed(1)}px) scale(${lerp(0.92, 1.0, inP).toFixed(3)})`;
+}
+
+function renderComicWords(t, sh) {
+  if (activeTitleCard(t) || activeChapterCard(t) || activeCaseFile(t)) {
+    sfxWordEl.style.display = 'none';
+    return;
+  }
+  const cws = (sh.comic_words || []).filter(c => t >= c.start && t <= c.end);
+  if (!cws.length) {
+    sfxWordEl.style.display = 'none';
+    return;
+  }
+  sfxWordEl.style.display = 'block';
+  sfxWordEl.innerHTML = cws.map(c => {
+    const lt = t - c.start;
+    const pop = springOut(clamp(lt / 0.22, 0, 1));
+    const outA = clamp((c.end - t) / 0.14, 0, 1);
+    const shk = lt < 0.26 ? Math.sin(lt * 75) * 8 * (1 - lt / 0.26) : 0;
+    const sc = lerp(0.55, 1.0, pop);
+    return `<div class="comic-sfx" style="left:${c.x + shk}px;top:${c.y - shk * 0.6}px;color:${c.color};opacity:${outA.toFixed(3)};transform:translate(-50%,-50%) rotate(${c.rot}deg) scale(${sc.toFixed(3)})">${c.text}</div>`;
+  }).join('');
+}
+
+function renderDecisionsAndVote(t) {
+  const dec = activeDecision(t);
+  if (dec) {
+    decisionUiEl.style.display = 'flex';
+    const inP = springOut(clamp((t - dec.start) / 0.30, 0, 1));
+    decisionUiEl.style.transform = `scale(${lerp(0.88, 1.0, inP).toFixed(3)})`;
+    decisionUiEl.innerHTML = `
+      <div class="dec-badge">${dec.label}</div>
+      <div class="dec-row">
+        <div class="dec-card">
+          <div class="dec-title">${dec.left_title}</div>
+          <div class="dec-sub">${dec.left_sub}</div>
+        </div>
+        <div class="dec-card alt">
+          <div class="dec-title">${dec.right_title}</div>
+          <div class="dec-sub">${dec.right_sub}</div>
+        </div>
+      </div>`;
+  } else {
+    decisionUiEl.style.display = 'none';
+  }
+
+  const vc = EP.vote_card;
+  if (t >= vc.start && t < vc.end_screen_start) {
+    voteUiEl.style.display = 'block';
+    const inP = springOut(clamp((t - vc.start) / 0.30, 0, 1));
+    voteUiEl.innerHTML = `
+      <div class="vote-banner" style="transform:scale(${lerp(0.85, 1.0, inP).toFixed(3)})">
+        <div class="vote-pill-choice deal">${vc.left_label}</div>
+        <div class="vote-pill-choice wire">${vc.right_label}</div>
+      </div>`;
+  } else if (t >= vc.end_screen_start) {
+    voteUiEl.style.display = 'block';
+    const inP = easeOut(clamp((t - vc.end_screen_start) / 0.40, 0, 1));
+    voteUiEl.innerHTML = `
+      <div class="end-screen-left" style="opacity:${inP.toFixed(3)}">
+        ${vc.tag ? `<div class="es-tag">${vc.tag}</div>` : ''}
+        <div class="es-headline">${vc.headline}</div>
+        <div class="es-choices">
+          <div class="es-box"><div class="es-box-t">${vc.left_label}</div><div class="es-box-s">${vc.left_sub}</div></div>
+          <div class="es-box wire"><div class="es-box-t">${vc.right_label}</div><div class="es-box-s">${vc.right_sub}</div></div>
+        </div>
+        <div class="es-cta">${vc.cta}</div>
+        <div class="es-sub">${vc.sub_tease}</div>
+      </div>`;
+  } else {
+    voteUiEl.style.display = 'none';
+  }
+}
+
+function renderSubs(t, sh) {
+  if (activeTitleCard(t) || activeChapterCard(t) || activeCaseFile(t) || t >= EP.end_screen.start) {
+    subsEl.innerHTML = '';
+    return;
+  }
+  const ch = EP.caption_chunks.find(c => t >= c.start && t <= c.end);
+  if (!ch) {
+    subsEl.innerHTML = '';
+    return;
+  }
+  if (sh.caption_y !== null && sh.caption_y !== undefined) {
+    subsEl.style.bottom = 'auto';
+    subsEl.style.top = sh.caption_y + 'px';
+  } else {
+    subsEl.style.top = 'auto';
+    subsEl.style.bottom = '72px';
+  }
+  const phoneSvg = `
+    <span class="cap-phone">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#0A0C10">
+        <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+      </svg>
+    </span>`;
+  const wordsHtml = ch.words.map(w => {
+    const act = t >= w.s && t <= w.e;
+    let sc = 1;
+    if (act) {
+      const p = clamp((t - w.s) / Math.max(0.08, w.e - w.s), 0, 1);
+      sc = lerp(1.11, 1.0, easeOut(p));
+    }
+    return `<span class="cap-word${act ? ' active' : ''}" style="transform:scale(${sc.toFixed(3)})">${w.w}</span>`;
+  }).join('');
+
+  const cls = ch.is_phone ? 'cap-pill caller' : 'cap-pill';
+  subsEl.innerHTML = `<div class="${cls}">${ch.is_phone ? phoneSvg : ''}${wordsHtml}</div>`;
+}
+
+function drawFrame(t) {
+  ctx.clearRect(0, 0, W, H);
+  const sh = EP.shots.find(s => t >= s.start && t < s.end) || null;
+  const isCardOverlay = Boolean(activeTitleCard(t) || activeChapterCard(t));
+
+  testBadgeEl.style.display = 'none';
+
+  if (t >= EP.end_screen.start) {
+    drawEndScreenBg(t);
+  } else if (isCardOverlay || !sh) {
+    ctx.fillStyle = '#05070B';
+    ctx.fillRect(0, 0, W, H);
+    drawDustMotes(t);
+    drawVignetteAndGrain(0.34, t);
+  } else {
+    const im = STILLS[sh.pic];
+    if (!im) {
+      if (TEST_ALLOW_MISSING) {
+        ctx.fillStyle = '#05070B';
+        ctx.fillRect(0, 0, W, H);
+        drawVignetteAndGrain(0.32, t);
+        testBadgeEl.textContent = `TEST · MISSING PIC ${sh.pic.replace('.png','')}`;
+        testBadgeEl.style.display = 'block';
+      } else {
+        throw new Error('Missing still for shot ' + sh.id);
+      }
+    } else {
+      const cam = computeShotCamera(sh, t);
+      const fx = sh.fx || {};
+      const grade = fx.flashback ? 'sepia(0.28) saturate(0.80) contrast(1.04)' : 'none';
+
+      if (sh.parallax && BGS[sh.pic] && FGS[sh.pic]) {
+        drawStillCover(BGS[sh.pic], cam, grade);
+        const pShift = lerp(-10, 10, easeInOut(clamp((t - sh.start) / Math.max(0.1, sh.end - sh.start), 0, 1)));
+        const fgCam = clampCam(cam.zoom + 0.012, cam.dx + pShift, cam.dy - pShift * 0.3, cam.rot);
+        drawStillCover(FGS[sh.pic], fgCam, grade);
+      } else {
+        drawStillCover(im, cam, grade);
+      }
+
+      if (fx.rain) drawRain(t, fx.rain_rect);
+      if (fx.neon_flicker) drawNeonFlicker(t);
+      if (fx.lamp_flicker) drawLampFlicker(t);
+      if (fx.dust_motes) drawDustMotes(t);
+      if (fx.phone_jitter) drawPhoneJitterArcs(t, sh);
+
+      if (fx.flashback) {
+        ctx.save();
+        ctx.globalAlpha = 0.07;
+        ctx.fillStyle = '#E8D9B5';
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+        const lt = t - sh.start;
+        const rem = sh.end - t;
+        let wa = 0;
+        if (lt < 0.28) wa = (1 - lt / 0.28) * 0.80;
+        else if (rem < 0.22) wa = (1 - rem / 0.22) * 0.70;
+        if (wa > 0.005) {
+          ctx.fillStyle = `rgba(255, 248, 232, ${wa.toFixed(3)})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+      }
+
+      drawVignetteAndGrain(fx.vignette ?? 0.30, t);
+    }
+  }
+
+  const safeSh = sh || EP.shots[EP.shots.length - 1];
+  renderHUD(t, safeSh);
+  renderTitleCard(t);
+  renderChapterCard(t);
+  renderCaseFile(t);
+  renderComicWords(t, safeSh);
+  renderDecisionsAndVote(t);
+  renderSubs(t, safeSh);
+}
+
+window.frame = async function(t) {
+  await ensureAssetsForTime(t);
+  drawFrame(t);
+};
+
+async function ensureShotLoaded(sh) {
+  if (!sh) return;
+  const stem = sh.pic.replace(/\.[^.]+$/, '');
+  const jobs = [];
+  if (!(sh.pic in STILLS)) {
+    jobs.push(loadImage(`assets/stills/${stem}.jpg`).then(im => { STILLS[sh.pic] = im; }));
+  }
+  if (sh.parallax) {
+    if (!(sh.pic in BGS)) jobs.push(loadImage(`assets/bg/${stem}.jpg`).then(im => { BGS[sh.pic] = im; }));
+    if (!(sh.pic in FGS)) jobs.push(loadImage(`assets/fg/${stem}.png`).then(im => { FGS[sh.pic] = im; }));
+  }
+  if (jobs.length) await Promise.all(jobs);
+}
+
+async function ensureAssetsForTime(t) {
+  const sh = EP.shots.find(s => t >= s.start && t < s.end) || EP.shots[EP.shots.length - 1];
+  const curId = sh ? sh.id : 1;
+  const minId = curId - 2;
+  const maxId = curId + 4;
+  // Evict distant shots so Chromium RAM stays under ~120 MB
+  for (const s of EP.shots) {
+    if (s.id < minId || s.id > maxId) {
+      delete STILLS[s.pic];
+      delete BGS[s.pic];
+      delete FGS[s.pic];
+    }
+  }
+  const toLoad = EP.shots.filter(s => s.id >= curId - 1 && s.id <= curId + 2 && (!MAX_LOAD_SHOT || s.id <= MAX_LOAD_SHOT));
+  await Promise.all(toLoad.map(ensureShotLoaded));
+}
+
+async function init() {
+  await ensureAssetsForTime(INIT_T ?? 0);
+  await document.fonts.ready;
+  drawFrame(INIT_T ?? 0);
+  window.READY = true;
+}
+init();
+</script>
+</body>
+</html>
