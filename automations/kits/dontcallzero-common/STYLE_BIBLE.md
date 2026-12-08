@@ -36,3 +36,11 @@ drugs 5 % (subplot only, never the focus).
 - Violence: off-screen sounds + reactions + empty chair; verbal threats fine; non-graphic gunfire rare.
 - Titles, covers, descriptions follow the same rules (no "meth/cocaine/cartel" bait words).
 - After each publish: check IG Account Status (recommendation eligibility) and YouTube ad status; appeal mistakes.
+Extra guardrails (our own research 12-08, agrees with ChatGPT's):
+- Title/cover/first caption line/hashtags: never meth, cocaine, crystal, cook, cartel, narco, kilo, dealer, drugs.
+- Covers: faces & tension only — no powder/bags, needles, lab glass, guns aimed at people, blood, bodies, hostages.
+- First 7 seconds of every video: no violence. A short "a work of fiction / داستانی است" card at the start.
+- No real cartels/leaders/flags/songs; no IRGC/Hezbollah or any listed group; invented organisations only.
+- No real chemistry (precursors, temps, yields, steps), no prices/how-to-buy, no snorting/injecting/smoking drugs.
+- Gambling only as private card games (no casino/betting apps). Fraud: never a working scam script or forging steps.
+- Label realistic AI voices on Instagram (AI label); YouTube "Not made for kids".
