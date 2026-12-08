@@ -687,17 +687,10 @@ async def test_a_cover_pack_goes_with_a_chatgpt_image(
         assert await S._web_job(hub, fake, c, "chatgpt-web") == 1
         [sent] = fake.calls
         assert sent["task"] == "cover" and [f["name"] for f in sent["files"]] == ["cover_board.png"]
-        # ⟨2026-12-08⟩ named for Gemini, ChatGPT makes it (its cover task, the board attached): pictures
-        # ONLY by ChatGPT; another company's picture is not this agent's to send
+        # Gemini cannot take it; another company's picture is not this agent's to send
         r = await client.post("/internal/v1/substitutes/call", headers=holder,
                               json={**call, "player": "gemini"})  # fmt: skip
-        assert r.status_code == 200 and r.json()["player"] == "gpt", r.text
-        named = dict(await su.fetchrow(
-            """SELECT k.* FROM substitutes.creatives c JOIN substitutes.calls k ON k.id = c.call_id
-               WHERE c.ref = $1""", r.json()["creative"],
-        ))  # fmt: skip
-        assert named["player"] == "gpt" and S.web_task(named, True) == "cover"
-        assert [str(f) for f in named["file_ids"]] == [board]
+        assert r.status_code == 422, r.text
         other = await new_company()
         r = await client.post("/internal/v1/substitutes/call", headers=holder,
                               json={**call, "file_ids": [await an_image(other["id"])]})  # fmt: skip
@@ -789,20 +782,10 @@ async def test_a_set_of_slides_is_one_chatgpt_chat_and_keeps_every_picture(
         assert [n.split(".")[0].rsplit("-", 1)[-1] for n in names] == [
             f"slide_{i:02d}" for i in range(1, 13)
         ]
-        # ⟨2026-12-08⟩ the owner: pictures ONLY by ChatGPT: a set named for Gemini is ChatGPT's, and
-        # the answer says so
+        # Gemini makes one picture a chat: a set is ChatGPT's
         r = await client.post("/internal/v1/substitutes/call", headers=holder,
                               json={**call, "player": "gemini"})  # fmt: skip
-        assert r.status_code == 200, r.text
-        assert r.json()["player"] == "gpt" and "ChatGPT only" in r.json()["note"]
-        assert (
-            await su.fetchval(
-                """SELECT k.player FROM substitutes.creatives c
-               JOIN substitutes.calls k ON k.id = c.call_id WHERE c.ref = $1""",
-                r.json()["creative"],
-            )
-            == "gpt"
-        )
+        assert r.status_code == 422, r.text
         # ⟨2026-11-17⟩ DotCoin.me's cover pack: all eight references go with the cover
         refs = [await an_image(n) for n in range(8)]
         r = await client.post("/internal/v1/substitutes/call", headers=holder, json={

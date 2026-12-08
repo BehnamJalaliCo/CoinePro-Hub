@@ -358,9 +358,7 @@ async def test_a_media_council_makes_a_version_per_player_the_owner_picks_and_an
                             title="پوستر دوره", brief="پوستر دوره‌ی رایگان")  # fmt: skip
             c = await council(client, owner, w["id"])
             m = by_player(c)
-            # ⟨2026-12-08⟩ the owner: pictures ONLY by ChatGPT (Gemini's image capability is off;
-            # DeepSeek makes no image): one version
-            assert c["media"] == "image" and set(m) == {"gpt"}
+            assert c["media"] == "image" and set(m) == {"gpt", "gemini"}  # DeepSeek makes no image
             assert all(x["creative_ref"] and x["state"] == "queued" for x in m.values())
             for _ in range(2):
                 await su.execute("UPDATE substitutes.players SET web_last_job_at = NULL")
@@ -372,22 +370,7 @@ async def test_a_media_council_makes_a_version_per_player_the_owner_picks_and_an
             c = await council(client, owner, w["id"])
             assert c["state"] == "done", c
             assert all(x["state"] == "done" for x in c["members"])
-            g = by_player(c)["gpt"]["creative_ref"]
-            # a second version of the same work (a picture named for Gemini is ChatGPT's too)
-            wid = uuid.UUID(str(w["id"]))
-            co_id = await su.fetchval("SELECT company_id FROM work.work WHERE id = $1", wid)
-            async with hub.db.tx(await hub.companies.ids()) as tx:
-                other = await S.create_creative(
-                    tx, hub, PL.SERVICE, company_id=co_id, kind="image", brief_md="x",
-                    prompt_md="x", placement="instagram_post", overlay=None, duration_s=None,
-                    player="gemini", work_id=wid,
-                )  # fmt: skip
-            assert other["player"] == "gpt"
-            e = other["ref"]
-            await su.execute("UPDATE substitutes.players SET web_last_job_at = NULL")
-            await S.web_jobs(hub, FakeEgress(
-                {"ok": True, "file": {"name": "i.png", "mime": "image/png", "b64": png()},
-                 "recipe_version": "2"}))  # fmt: skip
+            g, e = by_player(c)["gpt"]["creative_ref"], by_player(c)["gemini"]["creative_ref"]
             # The owner picks one; picking another unpicks the first.
             r = await client.post(f"/api/v1/creatives/{g}/pick", headers=owner)
             assert (

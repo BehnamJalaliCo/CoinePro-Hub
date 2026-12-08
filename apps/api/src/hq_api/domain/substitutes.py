@@ -62,10 +62,6 @@ log = logging.getLogger("hq_api.domain.substitutes")
 
 Player = Literal["gpt", "gemini", "deepseek"]
 PLAYERS: tuple[str, ...] = ("gpt", "gemini", "deepseek")
-# ⟨2026-12-08⟩ the owner: «تصویرها فقط با چت جی پی تی باید ساخته بشه… جمنای برای جستجو یا موارد دیگر»: EVERY
-# picture is ChatGPT's (one style everywhere). An image named for another player is made by ChatGPT; a held
-# ChatGPT makes the picture WAIT in its queue (fix then build): never a picture from Gemini in its place.
-IMAGE_PLAYER = "gpt"
 SEATS = (
     "advisor_second_opinion",
     "code_review",
@@ -129,8 +125,7 @@ DEFAULT_PLAYERS: dict[str, dict[str, Any]] = {
             {"id": "gemini-3.8", "label": "Gemini 3.8", "tier": "strong", "available": True}
         ],
         # ⟨1.7.2⟩: Google ended the Gemini CLI for individuals; text runs on the web.
-        # ⟨2026-12-08⟩ no pictures (IMAGE_PLAYER: ChatGPT only)
-        "capabilities": {"text": "web", "image": "off", "video": "web"},
+        "capabilities": {"text": "web", "image": "web", "video": "web"},
     },
     "deepseek": {
         "connection": "deepseek-free",
@@ -375,8 +370,7 @@ class CallIn(Model):
             raise ValueError("image and video only in the creative seat")
         if self.duration_s is not None and self.kind != "video":
             raise ValueError("duration_s is for a video")
-        # ⟨2026-12-08⟩ any image is ChatGPT's (create_creative makes one named for another player with it)
-        if self.images > 1 and self.kind != "image":
+        if self.images > 1 and (self.kind != "image" or self.player not in (None, "gpt")):
             raise ValueError("a set of pictures is a ChatGPT image")
         return self
 
@@ -705,26 +699,24 @@ async def holder(
     tx: Tx, seat: str, player: str | None, kind: str = "text"
 ) -> tuple[dict[str, Any], dict[str, Any]] | None:
     """(player row, seat row) that takes the call: the named player if it
-    holds the seat, else the default holder (an enabled seat first). ⟨2026-11-11⟩
+    holds the seat, else the default holder (an enabled seat first; for an
+    image, owner_settings.substitutes.creative_default_image). ⟨2026-11-11⟩
     Unnamed, a seat several players hold goes to the first one that can take
-    it now (a signed-out ChatGPT never refuses a draft Gemini can write).
-    ⟨2026-12-08⟩ an image is IMAGE_PLAYER's whoever is named (the owner: pictures ONLY by
-    ChatGPT; owner_settings' creative_default_image no longer moves it), and only while that
-    player's `capabilities.image` is not `off`: no holder then, never another player."""
+    it now (a signed-out ChatGPT never refuses a draft Gemini can write)."""
     rows = await tx.all(
-        """SELECT s.*, p.player AS p, p.capabilities AS p_caps
-           FROM substitutes.seats s JOIN substitutes.players p ON p.player = s.player
+        """SELECT s.*, p.player AS p FROM substitutes.seats s JOIN substitutes.players p ON p.player = s.player
            WHERE s.seat = :seat ORDER BY s.enabled DESC,
                  array_position(ARRAY['gpt', 'gemini', 'deepseek'], s.player)""",
         seat=seat,
     )
-    if seat == "creative" and kind == "image":
-        rows = [r for r in rows if r["player"] == IMAGE_PLAYER and _makes_images(r["p_caps"])]
-    elif player is not None:
+    if player is not None:
         rows = [r for r in rows if r["player"] == player]
     elif seat == "creative":
         if kind == "video":
             rows = sorted(rows, key=lambda r: r["player"] != "gemini")
+        else:
+            default = (await _settings(tx)).get("creative_default_image", "gpt")
+            rows = sorted(rows, key=lambda r: (not r["enabled"], r["player"] != default))
     elif len(rows) > 1:
         now = datetime.now(UTC)
         ready = {}
@@ -816,13 +808,6 @@ def provider_text(raw: str | None) -> str | None:
             if msg:
                 text = f"provider: {msg}"
     return scrub(text)[:300]
-
-
-def _makes_images(caps: Any) -> bool:
-    """⟨2026-12-08⟩ a player's `capabilities.image` (substitutes.players) is not `off`."""
-    if isinstance(caps, str):
-        caps = json.loads(caps)
-    return bool((caps or {}).get("image", "off") != "off")
 
 
 def text_via(p: dict[str, Any]) -> str:
@@ -2214,16 +2199,8 @@ async def create_creative(
     """⟨1.9⟩ `source_creative`: a picked image this video is made from
     (contract §27.2 animate): its file goes with the call. ⟨2026-11-15⟩ `reference_files`: an
     image's reference pictures (a brand's cover pack: its colours and its title font), attached to
-    ChatGPT's chat (the worker runs it as its `cover` task). ⟨2026-12-08⟩ every image is
-    IMAGE_PLAYER's (the owner: pictures ONLY by ChatGPT): one named for Gemini is made by
-    ChatGPT, logged, never refused (a flow that still names Gemini keeps working); its row and
-    its answer say `gpt`."""
-    if kind == "image" and player not in (None, IMAGE_PLAYER):
-        log.info(
-            "an image named for another player is made by ChatGPT (owner rule 2026-12-08)",
-            extra={"asked": player, "company": str(company_id)},
-        )
-        player = IMAGE_PLAYER
+    ChatGPT's chat (the worker runs it as its `cover` task); ⟨2026-11-28⟩ or Gemini's when the
+    creative names Gemini (its `image` task attaches them)."""
     if kind == "video" and player == "gpt":
         raise ApiError(422, "validation_failed", fields={"player": "videos are Gemini's"})
     refs = list(reference_files or [])[:REFERENCE_MAX]
@@ -2236,9 +2213,10 @@ async def create_creative(
                            message_fa="چند عکس در یک گفتگو فقط با ChatGPT ساخته می‌شود.")  # fmt: skip
         player = "gpt"
     if refs:
-        # ⟨2026-12-08⟩ reference pictures go with ChatGPT's image (its `cover` task attaches them);
-        # the 11-28 «covers ONLY by Gemini» order is replaced by the owner's 12-08 rule
-        if kind != "image" or player not in (None, IMAGE_PLAYER):
+        # ⟨2026-11-28⟩ the owner: the covers of @fxbyfx ONLY by Gemini, his face from his
+        # photos: Gemini's image task attaches the call's files too (gemini-web 2026-11-28.1);
+        # a creative that names no player stays ChatGPT's
+        if kind != "image" or player not in (None, "gpt", "gemini"):
             raise ApiError(422, "validation_failed",
                            fields={"file_ids": "reference pictures go with an image only"},
                            message_fa="عکس راهنما فقط همراه ساخت تصویر می‌رود.")  # fmt: skip

@@ -331,8 +331,6 @@ def test_agy_build_a_resume_from_a_resting_account_starts_afresh_with_a_note(
     assert "on account pro2" in out and f"resume {CID}" not in out
     seen = rec.read_text()
     assert "--conversation" not in seen and "another Google account" in seen
-    # ⟨2026-12-08⟩ every build is told: no image tool (pictures ONLY by ChatGPT)
-    assert "NEVER use generate_image" in seen
 
 
 # ⟨0.4.1⟩ the runner's agy turn (the Hydrogen fallback) on the same Google accounts as agy-build
