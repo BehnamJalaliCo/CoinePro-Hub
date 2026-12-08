@@ -52,6 +52,18 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
   the day that matters to a Persian crypto learner; what happened, why it matters, what it means
   for them — facts only from the file (say «در لحظه‌ی ساخت این ویدیو» for any price). `topic.claim`
   «دات‌کوین خبر: <headline> <date>».
+  ⟨2026-12-08⟩ **THE OWN-MONEY HOOK (the 20:30 flow `dotcoin_reels_2`, 3 a week; the growth scout's 12-08 11:30Z
+  brief #3):** the page's winners asked about the viewer's OWN money — coin vs token 4,619 views (+49 follows that
+  day), «is exchange money yours?» 2,645 (+21), stablecoin 2,496; the mechanism reels sank (slippage 1,207 at 9 s
+  watch, hot/cold wallet 1,375). So:
+  - **The hook is a question about the viewer's own money**, said in the first words, drawn at 0.0 s, the cover's
+    title and the caption's first line: «پولت واقعاً مال خودته؟», «این توکنه یا کوین؟», «تترت واقعاً یه دلاره؟»,
+    «اگه فردا صرافیت بسته بشه، پولت چی می‌شه؟». **Never «X چطور کار می‌کنه؟»**, never a mechanism or a definition
+    as the opening, never a headline read out.
+  - **Pick the day's story by that question:** of the day's real stories, the one that changes what a Persian
+    holder should do with HIS coins today (an exchange freezing withdrawals, a stablecoin's peg, a token unlock,
+    a hack, a fee change); a story with no such question = the next one. The news is the proof inside the reel,
+    the viewer's money is the topic. The «چک‌لیست …» DM = what to check in his own wallet or account today.
 - **کمپین صرافی (an exchange's campaign; owner 2026-12-06: 1–2 a week, like Zarib×100):** the bank
   /home/studio/kits/zaribsad-noon/bank/campaigns.json — WEEX, then LBank, then Ourbit, turning (the one
   after this page's last campaign); open its `info` and `official` pages (curl) for today's REAL terms (amounts,
