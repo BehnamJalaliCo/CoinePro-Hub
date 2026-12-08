@@ -91,3 +91,14 @@ FA: سریال dontcallzero یک مجموعه‌ی انیمیشنی جنایی �
 خیالی هستند. این مجموعه به جرم و پیامدهای آن می‌پردازد و فعالیت‌های غیرقانونی را تبلیغ نمی‌کند. ساخته‌شده با کمک
 هوش مصنوعی و روایت اختصاصی.
 Tagline: Money. Power. Consequences.
+
+## YouTube description: bidi marks per line (coordinator 12-08, after Short 1)
+YouTube sets the whole description's direction from its first strong letter: a description that opens in Persian turns
+RTL and every English sentence shows its full stop at the front (".This morning…"). Rule for every YouTube description:
+- The English hook line comes FIRST (so the block is LTR), then its Persian line.
+- Every English line (first strong letter Latin, incl. a hashtag line that starts with a Latin tag) = U+200E (LRM) + line + U+200E.
+- Every Persian line (first strong letter Persian) = U+200F (RLM) + line + U+200F (the closing RLM keeps its final
+  «.» / «:» / @handle on the RTL side inside the LTR block).
+- Empty lines stay empty. Keep the marks in youtube_short.json and the .txt; check in Studio that the box holds them.
+- Verify on the public watch page (screenshot): English lines end with their full stop, Persian lines read right to left.
+Reference: Short 1 mjwFQ6QX-Fw, episodes/ep01-reel01/final/youtube_short.json.

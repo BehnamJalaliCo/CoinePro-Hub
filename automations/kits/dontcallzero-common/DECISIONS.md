@@ -70,3 +70,8 @@
   (tools/reel/reel1_*.py): 90.8 s, exactly the 3 marked pauses (0.99 / 0.79 / 0.94 s), every other gap 0.16–0.50 s,
   91/91 per-second frames = the beat's picture, colour untouched, beds switch on the cut, stings on the words, −14.1 LUFS /
   −1.4 dBTP; episodes/ep01-reel01/final/ (QC.md, cover, caption, youtube_short.json; rejected cut in final/rejected-draft/).
+- 12-08 Owner APPROVED Reel 1 / Short 1 («عالیییه»): final/ep01-reel01.mp4 is the REFERENCE standard (linear story,
+  multi-speaker connected dialogue, only marked pauses, picture = line, sound locked to cuts, colour as drawn).
+  Owner posts it on IG himself; the hub posts it as YouTube Short 1. Next: Long 1 on the same rules, «۱۰ برابر بهتر و
+  پیوسته‌تر و با کیفیت‌تر» — script first (owner OK), then build.
+- 12-08 ~21:05 Tehran: Short 1 PUBLIC on @dontcallzero (UC0BNoFURWhgqemsPBBK2F2Q): https://youtube.com/shorts/mjwFQ6QX-Fw (id mjwFQ6QX-Fw; not for kids, altered/AI = Yes, Film & Animation, 12 tags). Custom thumbnail (cover.jpg) NOT set: the channel's intermediate features need phone verification, and only the channel owner can do that; set the cover after the owner verifies.
