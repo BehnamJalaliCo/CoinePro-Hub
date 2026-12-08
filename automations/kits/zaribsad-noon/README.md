@@ -65,7 +65,7 @@ comes first; a campaign waits for its next turn):
 ## ⟨2026-12-07⟩ THE CALCULATOR DM — every non-campaign reel (آموزش, خبر و بازار, the crash day)
 The growth scout's 4th pack: a DM that promises «the summary» gets 1–2 comments per 1,000 views; one that
 promises a tool the viewer can use gets 14–21 (fxbyfx's formula calculator 13.8). So the word is «حساب» and the
-DM is a calculator. **Campaign reels keep their own word and the referral button** (THE CAMPAIGN RULE).
+DM is a calculator. **Campaign reels have their own word «هدیه‌…» and the referral button** (THE CHECKLIST FORMAT).
 - **The word = «حساب» + ONE short word of the topic, joined with a ZWNJ** («حساب‌استاپ», «حساب‌حجم»,
   «حساب‌کف»): every reel's word is new, so it is never the word of the page's last reel. NEVER «حساب» alone and
   never a taken word inside it: the reel's word is also its story's reply rule (the hub makes it when story.mp4 goes
@@ -100,14 +100,16 @@ DM is a calculator. **Campaign reels keep their own word and the referral button
 - **کمپین صرافی (an exchange's campaign):** KIT/bank/campaigns.json — WEEX first (its campaign runs until
   1405-08-30), then LBank, then Ourbit, turning; open its `info` and `official` pages (curl) for today's real
   terms (amounts, dates, conditions; never invent). After its end date, the referral sign-up itself is the offer.
-  `topic.claim` «کمپین: <exchange> <date>». Make the offer clear, honest and exciting; how to join in 3 steps (The
-  Play). Call to action: a comment word → the DM sends the steps + the referral button (the bank's `link` and
-  `button`). Cover tag `CAMPAIGN · <EXCHANGE>`, a gift box or the exchange's real logo as the cover's element.
+  `topic.claim` «کمپین: <exchange> <date>» (`out/topic.txt` the same + « · <the comment word>», so the page's
+  campaign words stay in every later order's topic list). Make the offer clear, honest and exciting, as THE
+  CHECKLIST FORMAT below. Call to action: «هدیه‌…» → the DM sends the 3-step claim checklist, the conditions and
+  the referral button (the bank's `link` and `button`). Cover tag `CAMPAIGN · <EXCHANGE>`, a gift box or the exchange's real logo as the cover's element.
   **⟨2026-12-07⟩ THE CAMPAIGN RULE (the growth scout's second pack; also dotcoin-reels' «کمپین صرافی»):** the page's
   own numbers — LBank «۵۰ تتر توی حساب خودت = VIP رایگان» 2,018 views and 70 saves; WEEX «اولین معامله‌ی فیوچرزت ضرر
   داد؟ تا ۵۰ تتر برمی‌گرده» 168 views. Open on the GAIN, never on the loss:
   - **Frame 0 = the offer as ONE BIG NUMBER** (the amount the viewer gets: «۵۰ تتر», «VIP رایگان», «تا ۴٬۲۱۰ تتر»),
-    drawn huge at 0.0 s and said in the first words of the voice, the caption's first line and the cover. Never
+    drawn huge at 0.0 s and said in the first words of the voice, the caption's first line and the cover (⟨2026-12-08⟩
+    with THE CHECKLIST FORMAT below: right after its title line, as card 1 and the cover's key chip). Never
     a loss, a liquidation, «ضرر کردی؟» or a refund-after-loss as the opening; a loss-back offer is told as what
     you keep («معامله‌ی اولت بیمه‌ست: تا ۵۰ تتر») and only after the gain.
   - **«پولت توی حساب خودت می‌مونه»** (when TRUE for the offer: a deposit that stays yours, a balance you can
@@ -117,6 +119,37 @@ DM is a calculator. **Campaign reels keep their own word and the referral button
     official page — the minimum deposit or volume, the end date, who qualifies (new users only…), how the bonus
     is paid (trading bonus vs withdrawable) — held ≥ 2.5 s, readable at phone size; the voice names the main one.
   - **The comment word → DM stays** (the steps + the referral `button`; promotional, the owner allows it).
+  **⟨2026-12-08⟩ THE CHECKLIST FORMAT — every campaign reel (the growth scout's 12-08 brief #6; also dotcoin-reels'
+  «کمپین صرافی»).** dot.coin.me's WEEX checklist reel («قبل از ثبت‌نام در ویکس، این چند تا رو بدون 👇») did 1,512
+  views, 13 comments and 14 shares; zarib's WEEX led with the loss did 170. So:
+  - **The frame is a checklist: «قبل از ثبت‌نام در <X>، این‌ها رو بدون 👇»** (X = the exchange's Persian name) —
+    the cover's title (the gain as its key chip), the caption's first line, and the voice's first sentence.
+  - **The gain comes first:** card 1 = the gain as ONE BIG NUMBER (the rule above), already up at 0.0 s under the
+    title and said in the voice's first 2 s, right after the title line.
+  - **The facts go on cards**, 4–6 in all, one fact each, numbered ✅ ۱ … ✅ n, each held ≥ 2.5 s and readable at
+    phone size, every fact from the official page opened today: ✅ the gain → ✅ «پولت توی حساب خودت می‌مونه»
+    (only when true) → ✅ each real condition (the minimum deposit or volume, the end date, who qualifies, how the
+    bonus is paid: trading bonus vs withdrawable) → ✅ the last card: how to claim, in one line, with the comment
+    word. The conditions are cards, never a footnote; nothing on a card that the page does not say.
+  - **The caption:** line 1 the title; line 2 the gain in TODAY'S own words with its date-bound detail (the
+    campaign's name or end date) — never an earlier campaign's wording (the hub refuses a reel whose caption opens
+    with the same 60 letters as one in the last 30 days, and the title alone is ~30); then the other cards as short
+    emoji lines; then the ask; then the hashtags.
+  - **The comment word = «هدیه» + ONE short variant word, joined with a ZWNJ** (the exchange or the offer: «هدیه‌ویکس»,
+    «هدیه‌تتر», «هدیه‌اوربیت»): a NEW word every campaign reel (the never-repeat rule). NEVER plain «هدیه» (in a
+    story reply IG-Hub answers the OLDEST rule whose word the reply CONTAINS, so a plain «هدیه» would catch every
+    later «هدیه‌…»). With the spaces and ZWNJ removed, the word must not hold any word of KIT/bank/story_words.txt
+    nor any earlier «هدیه‌…» word of your order's topic list (campaign topics end with « · <word>»; «هدیه‌ویکس»
+    taken → «هدیه‌ویکسی» is not new, it holds it). `keyword: <هدیه‌…>, <the same without the ZWNJ>, <the same with
+    a space>` — never «هدیه» alone in the list. The word on the cover's pill, the last card, the end slate's chip,
+    the caption's ask and the voice's last line («کلمه‌ی «هدیه‌…» رو کامنت کن تا چک‌لیست گرفتن هدیه و لینک
+    ثبت‌نام برات دایرکت بشه»).
+  - **The DM** (`reply:` lines, ≤ 950 characters, no link in the text, no hashtags, Persian digits): a warm line tied
+    to the reel; «✅ گرفتن هدیه در ۳ قدم:» ۱) ثبت‌نام با دکمه‌ی پایین (the referral code when there is one) ۲) <the
+    qualifying action: KYC, the deposit, the first trade — from the official page> ۳) <where to claim it: the
+    rewards page / the event page in the app>; «📌 شرط‌ها:» every real condition one short line (the amount, the end
+    date, who qualifies, how it is paid); one line «برای بریف‌های هر روز @Zarib100x رو فالو کن». `link` / `button`:
+    the bank's referral link and button.
 - **خبر و بازار (news and the market):** `python3 -I KIT/tools/news_today.py qc/news.json` (BTC, ETH, total
   market, dominance, `shock` = BTC's 24 h move with `big_move` at ±5 %, Cointelegraph's headlines, TradeYar's own
   Persian news channel; the fear & greed index is context only). ⟨2026-12-07⟩ **THE SHOCK + ONE MECHANISM RULE**
@@ -195,8 +228,8 @@ output short. `order.ack` the plan at the start (the steps below); mark each don
    → `out/topic.txt`.
 2. **Script with ChatGPT:** ONE `substitute.call` (player gpt) with the topic, its facts and the kind, for: a
    150–200 word casual script (55–80 s) with a 1.5-second hook built on ONE striking true number or claim (the
-   cold open); the comment word (THE CALCULATOR DM's «حساب‌…», a campaign: one new word); the caption (exactly 3 hashtags, #Zarib100x the third); the DM reply
-   (a campaign: ≤600 chars, warm, emoji, numbered steps; otherwise THE CALCULATOR DM); 10 short public replies, all different. While it is queued: the
+   cold open); the comment word (THE CALCULATOR DM's «حساب‌…», a campaign: a new «هدیه‌…»); the caption (exactly 3 hashtags, #Zarib100x the third); the DM reply
+   (a campaign: THE CHECKLIST FORMAT's DM; otherwise THE CALCULATOR DM); 10 short public replies, all different. While it is queued: the
    contract (step 5), the plate briefs and the cover brief. Then fix every fact and the Persian yourself →
    `script/voice.txt` (brand names as spoken: ویکس، ال‌بنک، اوربیت، تریدیار…).
 3. **Voice:** `speech.make` (**Charon**), the WHOLE script in one call. QC chain: (pauses only with
@@ -237,9 +270,8 @@ output short. `order.ack` the plan at the start (the steps below); mark each don
     `cp out/cover.jpg qc/z100x_cover.jpg`. Never a video frame; no TradeYar logo.
 12. **Texts:** `out/caption.txt` (exactly 3 hashtags, #Zarib100x among them; the comment-word ask).
     `out/comment.txt`, one `label: value` a line: `keyword: <the word said in the video>` · `match: any` ·
-    `reply: <DM line>` (one per line; a non-campaign reel: THE CALCULATOR DM's six parts; a campaign: greeting,
-    numbered steps, a guide line with its utm link; where it fits, one
-    line «برای بریف‌های هر روز @Zarib100x رو فالو کن») · `link: <the button's link>` · `button: <≤20 chars>` · ten
+    `reply: <DM line>` (one per line; a non-campaign reel: THE CALCULATOR DM's six parts; a campaign: THE
+    CHECKLIST FORMAT's DM — the warm line, the 3-step claim checklist, the conditions, the follow line) · `link: <the button's link>` · `button: <≤20 chars>` · ten
     `public: <reply>`. Links: utm_source=instagram&utm_medium=dm&utm_campaign=zn<NNN>_<slug>; referral links from
     KIT/bank/campaigns.json with `{slug}` filled. Then `python3 -I COMMON/tools/textlint.py out/caption.txt
     out/comment.txt out/topic.txt` → clean.

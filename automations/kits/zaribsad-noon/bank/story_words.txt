@@ -1,7 +1,8 @@
 # @Zarib100x — the words its story replies are already answered on (IG-Hub answers a story reply with the
-# OLDEST rule whose word the reply contains). Snapshot of the hub's story_reply rules, 2026-12-07 17:40Z; the
+# OLDEST rule whose word the reply contains). Snapshot of the hub's story_reply rules, 2026-12-08 05:45Z; the
 # stories flow adds one word a day (gems, space, chess, sea…). A new reel word «حساب‌…» must not hold any of
-# these inside it (spaces and ZWNJ removed). One word a line.
+# these inside it (spaces and ZWNJ removed); nor a campaign word «هدیه‌…» (⟨2026-12-08⟩). Plain «هدیه» and
+# «حساب» are never a rule's word: they are the reels' prefixes. One word a line.
 الماس
 اهرم
 اوراکل
@@ -27,5 +28,6 @@
 مدار
 مرجان
 مغز
+نهنگ
 نیر
 یاقوت
