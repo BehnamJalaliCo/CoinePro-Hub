@@ -10,6 +10,9 @@ usage (python3 -I KIT/tools/topic.py …; stdlib only):
   next --lane <lane> [--lane <lane2> …]
                                   the first `free` row of the first lane that has one (never another lane's)
   find <words…>                   rows whose topic or source holds every word (a duplicate check before inventing)
+  free --lane <lane> [--lane …] [--limit N]
+                                  the free rows of those lanes, in bank order (default 25): to choose by a rule
+                                  (⟨2026-12-08⟩ the 22:00 reel's CHORE RULE), not only the first one
   mark <#> --slot <slot> --publish "۲۸ آبان"
                                   the topic is taken for that publish day: the day and month exactly as the order
                                   writes them (Jalali; the nearest such date to today) -> used:<YYYY-MM-DD>:<slot>
@@ -208,6 +211,17 @@ def main():
         if pick is None:
             sys.exit("the lane is used up: `find` the idea first, then `add` a topic in the same spirit and mark it")
         print(show(pick))
+        return
+    if cmd == "free":
+        lanes = [args[k + 1] for k, a in enumerate(args) if a == "--lane" and k + 1 < len(args)]
+        bad = [ln for ln in lanes if ln not in LANES]
+        if not lanes or bad:
+            sys.exit("--lane " + "|".join(LANES))
+        limit = int(args[args.index("--limit") + 1]) if "--limit" in args else 25
+        rs = [r for r in rows(text) if r["cells"][1] == "free" and r["cells"][2] in lanes]
+        for r in rs[:limit]:
+            print(f"#{r['n']} {r['cells'][2]}: {r['cells'][3]} | {r['cells'][4]}")
+        print(f"({len(rs)} free in {', '.join(lanes)})")
         return
     if cmd == "find":
         words = [w.lower() for w in args[1:]]

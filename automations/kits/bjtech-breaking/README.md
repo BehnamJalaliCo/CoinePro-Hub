@@ -34,6 +34,12 @@ breaking news reaches people through the flash story and the Telegram post (thei
 yours by the watcher, keep step 0's bar), and **a breaking REEL is made only when the release is a free or open
 tool a normal viewer can use today**: open weights or open source he can run, or a free tier / free web app he can
 open now without a waitlist, an invite, a paid plan or a region lock — with a concrete job for him (THE HOOK).
+**⟨2026-12-08⟩ And that job is a CHORE HE ALREADY HAS: PDF / documents, slides, code, research or writing**
+(REELS/README.md «THE CHORE RULE», the growth scout's 12-08 brief: free tools that do such a chore hold 1.3k–59k,
+free research toys 229–335). Write its test line in NOTES.md («<who> today does <the chore> by hand; with this,
+free, he <does it> in <the giant number>»); no such line = skip the reel. A research toy or demo (a paper's
+model, a lab's GUI-clicking agent, a vision model that «sees» a picture: Sico-GUI 335, Molmo 229) is never a
+reel, free or open.
 Everything else is skipped by the reel session: `out/skip.txt` «فقط استوری و تلگرام: <why>», `order.progress`
 «رد شد: <why>», stop — a paid-only or API-only model, «coming soon» / a waitlist / a rollout to some users, a
 benchmark or research result, a company's news, a price change. **Never a reel, however big (HARD):** a gadget /

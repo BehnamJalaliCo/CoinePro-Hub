@@ -10,7 +10,9 @@ One topic per reel, never twice. Six lanes, one per kind of day (the order's «�
 - **behind**: RETIRED 2026-11-21 (the owner: never about ourselves; every row `taken`). Was: behind the scenes of running companies and pages with AI agents (general terms only: never a
   server, a domain, a company's costs, another page's name, secrets or legal matters).
 The evening reel («ریلز دوم») is the day's hot news + what it means: news is never banked; when no news is worth
-it, it takes a free / open `repo` or `tool` row. ⟨2026-12-06⟩ `trick` and `explain` are out of the daily cycle (the
+it, it takes a free / open `repo` or `tool` row. ⟨2026-12-08⟩ Either way it must do a chore the viewer already has
+(PDF, slides, code, research or writing; README «THE CHORE RULE»): `topic.py free --lane repo --lane tool` lists
+the pool to choose from. ⟨2026-12-06⟩ `trick` and `explain` are out of the daily cycle (the
 page's numbers: explainers 250–290 views); their rows stay for reference only. Every lane is read through README
 «THE HOOK»: free / open + one concrete job for the viewer + one giant number. ⟨2026-12-07⟩ Image / video
 GENERATION models and tools and any gadget / device are retired from the regular reels (their rows are `taken`;

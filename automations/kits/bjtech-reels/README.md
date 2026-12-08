@@ -2,14 +2,15 @@
 
 The owner's last page, tech & AI, built to be «فوق‌العاده متفاوت» from the other four and premium in everything.
 Two reels a day on @behnamjalali.tech (company IG, IG-Hub account 3):
-- **«ریلز اول» 13:30 Tehran** (flow `bjtech_reels`): the day's kind turns (your order says «نوع ریلز امروز»):
+- **«ریلز اول» 16:30 Tehran** (flow `bjtech_reels`): the day's kind turns (your order says «نوع ریلز امروز»):
   ریپو (a fast-rising, genuinely useful GitHub repo) · معرفی مدل (a model you can use: free / open weights / a
   free tier first) · ابزار (an AI tool). ⟨2026-12-06⟩ ترفند and پشت صحنه / explain are out of the cycle (the
   growth scout's first pack: explainers 250–290 views, tricks 280–490; repos and free tools 1.3k–3.9k). Its topic
   comes from `topics.md`.
-- **«ریلز دوم» 22:00 Tehran** (flow `bjtech_reels_2`, kind «خبر داغ»): the day's most important AI / tech news +
-  «what it means for you», checked on the vendor's own page; when no news today is worth a reel, a `repo` or
-  `tool` row of topics.md that is free / open (never an `explain` row: that lane is retired).
+- **«ریلز دوم» 22:00 Tehran** (flow `bjtech_reels_2`, kind «خبر داغ»): the day's AI / tech news item that does
+  a CHORE THE VIEWER ALREADY HAS (THE CHORE RULE below), checked on the vendor's own page; when no news today does
+  such a chore, a free / open `repo` or `tool` row of topics.md — the 16:30 reel's pool — that does one (never an
+  `explain` row: that lane is retired).
 - **⟨2026-12-07⟩ Retired from BOTH regular reels (the growth scout's second pack): gadgets / hardware / devices
   (Muse Charm 309 and 224 views — and it went out twice) and image / video GENERATION models (Nano Banana 262,
   GPT-Image 2.6 264, Molmo 224).** معرفی مدل = a text / coding / agent / voice model the viewer can use for a
@@ -43,6 +44,24 @@ Mistral crash 428, Gemini Live 402).
   ≤ 26 characters: «سیوش کن، لازمت می‌شه»). Never set it to null on a reel. The winners were saved, not just
   watched (Docling 3,623 saves, Superpowers 257): the tool is something to come back to — say so in the ending.
 (The breaking news — a new model the moment it lands — has its own kit, bjtech-breaking.)
+
+## THE CHORE RULE — the 22:00 «خبر داغ» reel (⟨2026-12-08⟩, the growth scout's 12-08 brief #4; also bjtech-breaking 0b)
+«Free» alone is not enough: the free-but-useless reels sit at ~250 views, the free ones that do a job the viewer
+ALREADY HAS sit at 1.3k and up. The chore lands when it is one of these five:
+- **PDF / documents** (Granite Docling 59k: PDF → clean document), **slides** (PPT Master 1.4k: PDF → PowerPoint),
+  **code** (Worktrunk 1.3k, gstack 1.3k, Superpowers 3.9k), **research** (Deep Research 1.3k: reading and
+  summarising sources for you), **writing** (drafting, rewriting, translating, emails, reports).
+- **The test (write it in NOTES.md, one line):** «<who> today does <the chore> by hand / slowly; with this, free,
+  he <does it> in <the giant number>». No such line = not the 22:00 reel, however big or free the news is.
+- **Never a 22:00 reel (HARD), free or not:** a research toy or demo (a paper's model, a lab's agent that clicks a
+  GUI, a vision model that «sees» a picture: Sico-GUI 335, Molmo 229), hardware / a device (Muse Charm 233 and
+  311), an image / video GENERATION model or its update (Nano Banana 266). They reach the page as the flash story and the Telegram post only.
+- **No news with a chore today → the 16:30 pool:** `python3 -I KIT/tools/topic.py free --lane repo --lane tool`
+  lists the free rows in bank order; take the FIRST one whose job is one of the five chores (the same test line),
+  still THE HOOK's formula (free / open + the chore + one giant number), checked today on its source. None fits:
+  `topic.py add` a free / open repo or tool that does one of the chores (its source opened today), then mark it.
+- **Measure:** no 22:00 reel under 500 views. The viral sequel (below) still comes first: a Part 2 keeps the
+  part-1 chore, so it passes this rule by itself.
 
 ## THE PROOF SHOT — «I ran it» (⟨2026-12-07⟩, the growth scout's 4th pack; every repo / model / tool reel, both flows and bjtech-breaking)
 Since April 2026 Instagram stops recommending to non-followers the accounts that mostly rework other people's
@@ -111,7 +130,7 @@ at once:
   and the hook still lands in the first 2 s.
 - **topic.txt:** «پارت ۲: <the new tools / items> برای <the chore>» (not the part-1 product's name: that is a
   repeat to the hub). `topic.py`: claim a matching free row if one exists, else no row (write why in NOTES.md).
-- **Not due** (or stats stale): reel 2 is «خبر داغ» as below. Reel 1 (13:30) never changes for a sequel.
+- **Not due** (or stats stale): reel 2 is «خبر داغ» as below. Reel 1 (16:30) never changes for a sequel.
 
 You are the day's session on the holding's workshop, Opus 5.5 at extra-high effort. Work alone: never `order.ask`,
 never wait for an approval, never send a preview, NEVER call `workshop.run` (you ARE on it). Over as many turns
@@ -165,11 +184,12 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
    SEQUEL above): due and fresh = today is the Part 2, mark with `--slot r2` too.
    **«خبر داغ» (reel 2, no sequel due):** read today's official sources (KIT/sources.md: the vendors' feeds and changelogs, in
    that order of trust; `curl -sL --compressed -A "Mozilla/5.0 …"` or the render Chromium for a page that blocks
-   curl) and take the ONE news item of the last 24 h that matters most to a Persian tech audience (a new model or
-   major product, a price change, a big open-source release) — free / open with a job for the viewer first (THE
-   HOOK). Already a breaking reel today or this month (your order's no-repeat list names it — the same product
-   under another wording is the same topic, and the hub refuses it)? Take the next one. Nothing worth it:
-   `topic.py next --lane repo` (or `tool`), a free / open one. Mark with `--slot r2`. → `out/topic.txt` (line 1 the topic; line 2 «سبک: <the
+   curl) and take the ONE news item of the last 24 h that does a chore the viewer already has — PDF, slides, code,
+   research or writing (THE CHORE RULE: its test line in NOTES.md) — free / open first (THE HOOK). A research toy,
+   hardware or an image / video model is never this reel. Already a breaking reel today or this month (your
+   order's no-repeat list names it — the same product under another wording is the same topic, and the hub
+   refuses it)? Take the next one. No news with such a chore: `topic.py free --lane repo --lane tool` (the 16:30
+   pool) → the first free / open row that does one of the chores. Mark with `--slot r2`. → `out/topic.txt` (line 1 the topic; line 2 «سبک: <the
    look, 3–6 words>»).
 2. **Facts** (and THE PROOF SHOT's «can it be run here, safely?» answer in NOTES.md): open the row's `source` (and for a model/news the vendor's own announcement, pricing and docs
    pages) and ONE `substitute.call` seat `quick_search` (player deepseek) for the key numbers with their sources;
