@@ -794,10 +794,10 @@
   },
   "خط روند چیست": {
    "page": null,
-   "cluster": "trend-line",
-   "suggest": "suggest «خط روند» 9 (mixed with phone-number «خط رند» noise; «صعودی و نزولی»، «در ترید») (2026-12-05)",
+   "cluster": null,
+   "suggest": "suggest «خط روند» 6/9 on-topic (در ترید، صعودی و نزولی، در تحلیل تکنیکال; phone-number noise) — 2026-12-08",
    "gsc": null,
-   "updated": "2026-12-05"
+   "updated": "2026-12-08"
   },
   "استاپ لیمیت یعنی چه": {
    "page": null,
@@ -861,6 +861,83 @@
    "suggest": "suggest «پلن معاملاتی» 9: teachers/pdf/forex noise — 2026-12-06",
    "gsc": null,
    "updated": "2026-12-06"
+  },
+  "لوریج چیست": {
+   "page": "/learn/leverage/",
+   "cluster": "leverage",
+   "suggest": "suggest «لوریج» 9 + --deep (2026-12-08): چیست، در ترید چیست، چیست ارز دیجیتال، leverage چیست، اهرم لوریج، ۱۰ / ۲۰ یعنی چه، بهترین برای مبتدی ها، جدول لوریج (forex/broker/religion completions dropped)",
+   "gsc": null,
+   "updated": "2026-12-08"
+  },
+  "لوریج در ترید چیست": {
+   "page": "/learn/leverage/",
+   "cluster": "leverage",
+   "suggest": "suggest «لوریج» 9 + --deep (2026-12-08): چیست، در ترید چیست، چیست ارز دیجیتال، leverage چیست، اهرم لوریج، ۱۰ / ۲۰ یعنی چه، بهترین برای مبتدی ها، جدول لوریج (forex/broker/religion completions dropped)",
+   "gsc": null,
+   "updated": "2026-12-08"
+  },
+  "اهرم در ترید چیست": {
+   "page": "/learn/leverage/",
+   "cluster": "leverage",
+   "suggest": "suggest «اهرم در ترید» 6/9 on-topic (2026-12-08)",
+   "gsc": null,
+   "updated": "2026-12-08"
+  },
+  "لیکویید شدن یعنی چی": {
+   "page": "/learn/leverage/",
+   "cluster": "leverage",
+   "suggest": "suggest «لیکویید شدن» 9/9 + --deep ~60 on-topic (2026-12-08): یعنی چی، در ارز دیجیتال، در اسپات، در فیوچرز، در چه نسبت تعهدی، قیمت لیکویید شدن، فرمول، چگونه جلوگیری کنیم، بعد از لیکویید شدن چه کنیم",
+   "gsc": null,
+   "updated": "2026-12-08"
+  },
+  "لیکویید شدن در ارز دیجیتال": {
+   "page": "/learn/leverage/",
+   "cluster": "leverage",
+   "suggest": "suggest «لیکویید شدن» 9/9 + --deep ~60 on-topic (2026-12-08): یعنی چی، در ارز دیجیتال، در اسپات، در فیوچرز، در چه نسبت تعهدی، قیمت لیکویید شدن، فرمول، چگونه جلوگیری کنیم، بعد از لیکویید شدن چه کنیم",
+   "gsc": null,
+   "updated": "2026-12-08"
+  },
+  "قیمت لیکویید شدن": {
+   "page": "/learn/leverage/",
+   "cluster": "leverage",
+   "suggest": "suggest «لیکویید شدن» 9/9 + --deep ~60 on-topic (2026-12-08): یعنی چی، در ارز دیجیتال، در اسپات، در فیوچرز، در چه نسبت تعهدی، قیمت لیکویید شدن، فرمول، چگونه جلوگیری کنیم، بعد از لیکویید شدن چه کنیم",
+   "gsc": null,
+   "updated": "2026-12-08"
+  },
+  "لیکویید شدن در اسپات": {
+   "page": "/learn/leverage/",
+   "cluster": "leverage",
+   "suggest": "suggest «لیکویید شدن» 9/9 + --deep ~60 on-topic (2026-12-08): یعنی چی، در ارز دیجیتال، در اسپات، در فیوچرز، در چه نسبت تعهدی، قیمت لیکویید شدن، فرمول، چگونه جلوگیری کنیم، بعد از لیکویید شدن چه کنیم",
+   "gsc": null,
+   "updated": "2026-12-08"
+  },
+  "سوئینگ ترید چیست": {
+   "page": null,
+   "cluster": null,
+   "suggest": "suggest «سوئینگ ترید» 10/10, «سوئینگ تریدینگ» 7/7 on-topic (چیست، سوئینگ تریدر، آموزش، استراتژی; some forex) — 2026-12-08",
+   "gsc": null,
+   "updated": "2026-12-08"
+  },
+  "استوکاستیک چیست": {
+   "page": null,
+   "cluster": null,
+   "suggest": "suggest «استوکاستیک» 7/7 on-topic (اسیلاتور، rsi، اندیکاتور) — 2026-12-08",
+   "gsc": null,
+   "updated": "2026-12-08"
+  },
+  "آلت سیزن چیست": {
+   "page": null,
+   "cluster": null,
+   "suggest": "suggest «آلت سیزن» 0 completions again — 2026-12-08",
+   "gsc": null,
+   "updated": "2026-12-08"
+  },
+  "اسکالپ چیست": {
+   "page": null,
+   "cluster": null,
+   "suggest": "suggest «اسکالپ» 9: hair/cosmetics only — 2026-12-08",
+   "gsc": null,
+   "updated": "2026-12-08"
   }
  }
 }

@@ -660,5 +660,33 @@
   "opened": "2026-12-06",
   "judge_on": "2026-12-20",
   "verdict": null
+ },
+ {
+  "id": "exp-2026-12-08-01",
+  "page": "/learn/leverage/",
+  "query": "لوریج چیست",
+  "change": "new page (PAGE_PLAN §5 #7, reel idea 29; TOPIC_MAP #44, merges #39) + contextual links in from /learn/margin-trading/ («مارجین در ترید یعنی چه» paragraph), /learn/risk-reward/ («اهرم نسبت را عوض نمی‌کند» paragraph), /learn/open-interest/ («اوپن اینترست، اهرم و لیکویید شدن» section)",
+  "baseline": {
+   "index": "new (not in sitemap yet)",
+   "impressions": 0,
+   "clicks": 0
+  },
+  "opened": "2026-12-08",
+  "judge_on": "2026-12-22",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-08-02",
+  "page": "/learn/order-book/",
+  "query": null,
+  "change": "first contextual link in, from /learn/how-to-buy-crypto/ (under the market/limit table, anchor «اوردر بوک چیست»); also from the new /learn/leverage/ (anchor «دفتر سفارش»)",
+  "baseline": {
+   "index": "URL is not on Google (inspected 2026-12-07)",
+   "impressions": 0,
+   "content_links_in": 0
+  },
+  "opened": "2026-12-08",
+  "judge_on": "2026-12-22",
+  "verdict": null
  }
 ]

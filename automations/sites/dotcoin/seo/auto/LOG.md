@@ -412,3 +412,39 @@ the next day's input pack (applied.json); the session copies the outcome here th
 - **Measure (2026-12-20):** exp-2026-12-06-01…03; exp-2026-11-22-* again at +28 with impressions.
 - **For the hub:** three packages (12-03, 12-05, and 12-04 refused) never reached the live site; the cause is the hub's
   deploy/review step, not content (our build + audit + review are clean).
+
+## 2026-12-08 — the daily session (F-0555)
+- **Yesterday (applied.json):** 2026-12-07 (W-001722) **blocked**: «the phone review found -1 problem(s)» (the hub's
+  reviewer did not run to a count, as on 12-04 and 11-21); nothing of 12-07 applied, its new page unknown here.
+  2026-12-06 (W-001644) done and **deployed**: /learn/stablecoin-depeg/ live, «Request indexing» requested; that deploy
+  also carried risk-reward and bollinger-bands (live sitemap 71 URLs). Read errors today: none.
+- **Data (Search Console, 28 days to the 2026-12-07 export):** 36 impressions, 1 click, CTR 2.8%, position 41.8; daily
+  rows 11-22…12-05 = 0 except 11-29 = 1. Week over week: only «lbank site:play.google.com» 0 → 1. No striking-distance
+  or CTR row, no new queries, experiments due 0. Index: 31 of 71 on Google; the sitemap last read by Google 2026-11-25
+  (37 discovered). /learn/order-book/ = 0 content links in, not on Google. Indexing phase.
+- **Health:** build + audit 0 errors / 0 warnings (72 pages with today's); live_check 0 FAIL (/vip/ record ۱۳ آذر,
+  /go/vip-*, robots); Lighthouse mobile /exchanges/lbank/ 95/100/100/100, /learn/stablecoin-depeg/ 93/100/100/100,
+  /vip/ 90/100/100/100 (SEO 100: the robots Content-Signal finding is gone).
+- **New page:** /learn/leverage/ «لوریج چیست و لیکویید شدن یعنی چه؟ اهرم در ترید ارز دیجیتال به زبان ساده»
+  (PAGE_PLAN §5 #7, reel idea 29 → `idea: 29`, the reel joins it; TOPIC_MAP #44, merges #39 liquidation-price).
+  Evidence: suggest «لیکویید شدن» 9/9, --deep ~60 on-topic (یعنی چی، در ارز دیجیتال، در اسپات، در فیوچرز، در چه نسبت
+  تعهدی، قیمت، فرمول، جلوگیری، بعد از لیکویید شدن چه کنیم); «لوریج» 9 + --deep (در ترید، ۱۰ / ۲۰ یعنی چه، بهترین برای
+  مبتدی ها، جدول لوریج). Rejected today: اسکالپ (cosmetics), ایچیموکو / اسمارت مانی (teachers, pdf), رول آپ (banners),
+  لایه یک (noise), استاپ لیمیت / تریلینگ استاپ (exchange brands), اسپرد (forex), آلت سیزن (0 again).
+  Ours: the cloth-merchant example (10 own + 90 borrowed), leverage ≠ more profit at the same size, a leverage table
+  2x…100x (size from 100 USDT, P/L per 1%, distance to liquidation with MMR 0.5% assumed: 49.7/19.6/9.5/4.5/1.5/0.5%),
+  mark price, Smart Liquidation, clearance fee, insurance fund and ADL (Binance), isolated formulas long/short
+  (EP×(1∓1/L)÷(1∓MMR)), a 100-USDT 10x worked example, spot ≠ liquidation, five habits, «best leverage» answered with
+  stop vs liquidation distance, mistakes, 6 FAQ. 2,375 words, no price numbers. Margin modes stay in margin-trading
+  (one paragraph + link). Sources: Binance Futures Liquidation Protocols, Binance liquidation-price FAQ.
+- **Changes (link additions; no `updated:`):**
+  - /learn/margin-trading/ «مارجین در ترید یعنی چه» 2nd paragraph: +1 sentence → /learn/leverage/ (exp-01).
+  - /learn/risk-reward/ «اهرم نسبت را عوض نمی‌کند» paragraph: +1 sentence → /learn/leverage/ (exp-01).
+  - /learn/open-interest/ «اوپن اینترست، اهرم و لیکویید شدن» paragraph: +1 sentence → /learn/leverage/ (exp-01).
+  - /learn/how-to-buy-crypto/ (on Google) under the market/limit table: +1 sentence → /learn/order-book/ (0 links in,
+    not on Google; exp-02).
+- **Index requests first:** /learn/leverage/, /learn/order-book/, /learn/margin-trading/.
+- **Measure (2026-12-22):** exp-2026-12-08-01…02.
+- **For a later day:** swing-trading (suggest 10/10 + 7/7) and stochastic (7/7) are the strongest open clusters.
+- **For the hub:** the -1 review blocked 2 of the last 5 days (12-04, 12-07) with clean content; today's package
+  touches 5 lessons + seo/auto only (few pages for the phone review).
