@@ -1,5 +1,5 @@
 {
- "_how": "the day's kind = the flow's cycle word; take the FIRST entry of that kind not used yet (topic.claim refuses a repeat: take the next). Verify every fact with ≥ 2 sources (DIRECTION §0.3); a story you cannot source = the next. A title here is a working title, never the on-screen text. ⟨2026-12-06⟩ Ordered by what works on this page (growth scout, first pack: the 8,000-BTC landfill 43.5k views, FTX 2.0k; Zimbabwe 199, Ponzi 152): crypto and money stories with a REAL artifact to open on first (`artifact` names one where known), old non-crypto history last. A story with no real artifact for frame 0 = the next. ⟨2026-12-07⟩ The kind «گنج گمشده‌ی کریپتو» (lost crypto fortunes; the series the growth scout's second pack asked for — the 8,000-BTC landfill reel did 44.2k views, 12× the rest): ~2 a week by the flow's cycle; every story a REAL, checkable case with a real artifact for frame 0 (the article, the court or regulator document, the GitHub issue, the block explorer page). James Howells' landfill drive is DONE (11-29) and never repeated, under any wording. Used up: find another real case of the same kind (≥ 2 sources) and claim it the same way. ⟨2026-12-07⟩ `anchor` (growth scout's third pack): «crypto» = the story touches crypto, «brand» = a company, product or landmark everyone knows (Lehman, Apple, the Eiffel Tower), empty = neither. Within each kind the anchored stories come first. At least HALF of the page's reels touch crypto or a known brand (README «Today's kind»): an empty-anchor story only when the page's last 4 reels already had 2 or more anchored ones.",
+ "_how": "the day's kind = the flow's cycle word; take the FIRST entry of that kind not used yet (topic.claim refuses a repeat: take the next). Verify every fact with ≥ 2 sources (DIRECTION §0.3); a story you cannot source = the next. A title here is a working title, never the on-screen text. ⟨2026-12-06⟩ Ordered by what works on this page (growth scout, first pack: the 8,000-BTC landfill 43.5k views, FTX 2.0k; Zimbabwe 199, Ponzi 152): crypto and money stories with a REAL artifact to open on first (`artifact` names one where known), old non-crypto history last. A story with no real artifact for frame 0 = the next. ⟨2026-12-07⟩ The kind «گنج گمشده‌ی کریپتو» (lost crypto fortunes; the series the growth scout's second pack asked for — the 8,000-BTC landfill reel did 44.2k views, 12× the rest): ~2 a week by the flow's cycle; every story a REAL, checkable case with a real artifact for frame 0 (the article, the court or regulator document, the GitHub issue, the block explorer page). James Howells' landfill drive is DONE (11-29) and never repeated, under any wording. Used up: find another real case of the same kind (≥ 2 sources) and claim it the same way. ⟨2026-12-07⟩ `anchor` (growth scout's third pack): «crypto» = the story touches crypto, «brand» = a company, product or landmark everyone knows (Lehman, Apple, the Eiffel Tower), empty = neither. Within each kind the anchored stories come first. At least HALF of the page's reels touch crypto or a known brand (README «Today's kind»): an empty-anchor story only when the page's last 4 reels already had 2 or more anchored ones. ⟨2026-12-08⟩ THE TOPIC GATE (the growth scout's 12-08 11:30Z brief #7: crypto or famous-brand stories median 1.9k in 12 reels; generic money history under 260 — Ponzi 164, Zimbabwe 203, pizza 253): EVERY story's first line names crypto or a brand everyone knows (`first_line` names it where the title does not). The empty-anchor stories (`demoted`) sit at the END of the bank and are never taken while any anchored story of any kind is free; five were re-anchored because the story itself is a world-famous brand or landmark (Monopoly, the Trevi Fountain, Visa/Mastercard, the Backstreet Boys, The Wolf of Wall Street).",
  "stories": [
   {
    "kind": "سقوط",
@@ -130,62 +130,6 @@
    "anchor": "brand"
   },
   {
-   "kind": "سقوط",
-   "key": "Wirecard",
-   "title": "وایرکارت و ۱٫۹ میلیارد یوروی ناموجود",
-   "hook_seed": "پولی که هیچ‌وقت وجود نداشت",
-   "anchor": ""
-  },
-  {
-   "kind": "سقوط",
-   "key": "Theranos collapse",
-   "title": "ترانوس: یک قطره خون، ۹ میلیارد دلار",
-   "hook_seed": "دستگاهی که هیچ‌وقت کار نکرد",
-   "anchor": ""
-  },
-  {
-   "kind": "سقوط",
-   "key": "Long-Term Capital Management",
-   "title": "صندوق نابغه‌ها",
-   "hook_seed": "دو برنده‌ی نوبل اقتصاد صندوقی ساختند که نزدیک بود وال‌استریت رو ببره",
-   "anchor": ""
-  },
-  {
-   "kind": "سقوط",
-   "key": "Black Monday 1987",
-   "title": "دوشنبه‌ی سیاه ۱۹۸۷",
-   "hook_seed": "بازار در یک روز ۲۲ درصد ریخت",
-   "anchor": ""
-  },
-  {
-   "kind": "سقوط",
-   "key": "Dot-com bubble",
-   "title": "حباب دات‌کام",
-   "hook_seed": "شرکت‌هایی که سود نداشتند میلیاردها ارزش داشتند",
-   "anchor": ""
-  },
-  {
-   "kind": "سقوط",
-   "key": "Barings Bank",
-   "title": "بانکی که یک نفر ورشکستش کرد",
-   "hook_seed": "یک معامله‌گر ۲۸ ساله قدیمی‌ترین بانک تجاری انگلیس رو زمین زد",
-   "anchor": ""
-  },
-  {
-   "kind": "سقوط",
-   "key": "1929 crash",
-   "title": "سقوط بزرگ ۱۹۲۹",
-   "hook_seed": "در یک روز ۱۴ میلیارد دلار از بازار رفت",
-   "anchor": ""
-  },
-  {
-   "kind": "سقوط",
-   "key": "Tulip mania",
-   "title": "جنون لاله‌ی هلند",
-   "hook_seed": "یک پیاز گل به قیمت یک خونه",
-   "anchor": ""
-  },
-  {
    "kind": "کلاهبرداری",
    "key": "OneCoin",
    "title": "وان‌کوین و ملکه‌ی کریپتو",
@@ -258,80 +202,19 @@
   },
   {
    "kind": "کلاهبرداری",
-   "key": "Bernie Madoff",
-   "title": "مدوف: ۶۵ میلیارد دلار و ۴۰ سال",
-   "hook_seed": "بزرگ‌ترین پانزی تاریخ رو یک رئیس سابق نزدک ساخت",
-   "anchor": ""
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Charles Ponzi",
-   "title": "خود آقای پانزی",
-   "hook_seed": "اسمش شد اسم یک نوع کلاهبرداری",
-   "anchor": ""
-  },
-  {
-   "kind": "کلاهبرداری",
    "key": "Jordan Belfort",
    "title": "گرگ وال‌استریت واقعی",
    "hook_seed": "سهام بی‌ارزش رو با تلفن می‌فروخت",
-   "anchor": ""
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Nick Leeson",
-   "title": "نیک لیسون و حساب ۸۸۸۸۸",
-   "hook_seed": "یک حساب پنهان که یک بانک رو برد",
-   "anchor": ""
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Allen Stanford",
-   "title": "استنفورد و بانک جزیره‌ای",
-   "hook_seed": "۷ میلیارد دلار گواهی سپرده‌ی خیالی",
-   "anchor": ""
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Anna Sorokin",
-   "title": "آنا دلوی: وارث قلابی",
-   "hook_seed": "نیویورک رو با یک ارث خیالی گول زد",
-   "anchor": ""
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Bre-X",
-   "title": "بری‌اکس و معدن طلای خیالی",
-   "hook_seed": "بزرگ‌ترین معدن طلای قرن، با نمونه‌های دستکاری‌شده",
-   "anchor": ""
+   "anchor": "brand",
+   "first_line": "«The Wolf of Wall Street» (فیلم گرگ وال‌استریت)"
   },
   {
    "kind": "کلاهبرداری",
    "key": "Lou Pearlman",
    "title": "مدیر بک‌استریت‌بویز و پانزی‌اش",
    "hook_seed": "مردی که گروه‌های پاپ رو ساخت و یک شرکت خیالی هم",
-   "anchor": ""
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Frank Abagnale",
-   "title": "کپی کن اگه می‌تونی",
-   "hook_seed": "میلیون‌ها دلار چک جعلی قبل از ۲۱ سالگی",
-   "anchor": ""
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Ivar Kreuger",
-   "title": "پادشاه کبریت",
-   "hook_seed": "مردی که نصف کبریت‌های دنیا رو می‌ساخت",
-   "anchor": ""
-  },
-  {
-   "kind": "کلاهبرداری",
-   "key": "Salad Oil Scandal",
-   "title": "رسوایی روغن سالاد",
-   "hook_seed": "مخزن‌هایی که روشون آب بود و زیرش روغن",
-   "anchor": ""
+   "anchor": "brand",
+   "first_line": "the Backstreet Boys (بک‌استریت‌بویز)"
   },
   {
    "kind": "راز ثروت",
@@ -441,45 +324,11 @@
   },
   {
    "kind": "راز ثروت",
-   "key": "Warren Buffett",
-   "title": "۹۹ درصد ثروت بافت بعد از ۵۰ سالگی",
-   "hook_seed": "راز ثروتش بیشتر زمانه تا هوش",
-   "anchor": ""
-  },
-  {
-   "kind": "راز ثروت",
    "key": "Visa/Mastercard model",
    "title": "کارت بانکی و ۲ درصدی که نمی‌بینی",
    "hook_seed": "از هر خرید تو سهم می‌برن",
-   "anchor": ""
-  },
-  {
-   "kind": "راز ثروت",
-   "key": "Lottery winners",
-   "title": "برنده‌های لاتاری چرا فقیر میشن",
-   "hook_seed": "پول بادآورده چطور رفت",
-   "anchor": ""
-  },
-  {
-   "kind": "راز ثروت",
-   "key": "Compound interest Einstein myth",
-   "title": "معجزه‌ی بهره‌ی مرکب",
-   "hook_seed": "یک دلار که هر روز دو برابر میشه",
-   "anchor": ""
-  },
-  {
-   "kind": "راز ثروت",
-   "key": "Rockefeller",
-   "title": "راکفلر و نفت",
-   "hook_seed": "ثروتش از ثروت امروز بزرگ‌ترها بیشتر بود",
-   "anchor": ""
-  },
-  {
-   "kind": "راز ثروت",
-   "key": "Mansa Musa",
-   "title": "مانسا موسی: پولدارترین آدم تاریخ",
-   "hook_seed": "سفرش به مکه قیمت طلا رو در مصر پایین آورد",
-   "anchor": ""
+   "anchor": "brand",
+   "first_line": "Visa / Mastercard (ویزا / مسترکارت)"
   },
   {
    "kind": "فکت عجیب پول",
@@ -527,108 +376,19 @@
   },
   {
    "kind": "فکت عجیب پول",
-   "key": "Zimbabwe 100 trillion",
-   "title": "اسکناس ۱۰۰ تریلیون دلاری",
-   "hook_seed": "پولی که با کاغذش نمی‌شد نون خرید",
-   "anchor": ""
-  },
-  {
-   "kind": "فکت عجیب پول",
-   "key": "Most money is digital",
-   "title": "بیشتر پول دنیا وجود نداره",
-   "hook_seed": "فقط درصد کمی از پول دنیا اسکناس و سکه است",
-   "anchor": ""
-  },
-  {
-   "kind": "فکت عجیب پول",
-   "key": "Penny costs more",
-   "title": "سکه‌ای که ساختنش گرون‌تر از ارزششه",
-   "hook_seed": "هر سنت آمریکا بیشتر از یک سنت خرج داره",
-   "anchor": ""
-  },
-  {
-   "kind": "فکت عجیب پول",
-   "key": "Gold all ever mined",
-   "title": "همه‌ی طلای دنیا",
-   "hook_seed": "کل طلای استخراج‌شده‌ی تاریخ در چند استخر المپیک جا میشه",
-   "anchor": ""
-  },
-  {
-   "kind": "فکت عجیب پول",
-   "key": "Cocoa/chocolate price",
-   "title": "چرا شکلات گرون شد",
-   "hook_seed": "قیمت کاکائو در یک سال چند برابر شد",
-   "anchor": ""
-  },
-  {
-   "kind": "فکت عجیب پول",
-   "key": "Beanie Babies",
-   "title": "عروسک‌هایی که مردم خونه‌شون رو براش گرو گذاشتن",
-   "hook_seed": "حباب عروسک‌های پارچه‌ای",
-   "anchor": ""
-  },
-  {
-   "kind": "فکت عجیب پول",
-   "key": "Swiss bank secrecy end",
-   "title": "پایان راز بانک‌های سوئیس",
-   "hook_seed": "حساب‌های شماره‌دار دیگه مخفی نیستن",
-   "anchor": ""
-  },
-  {
-   "kind": "فکت عجیب پول",
    "key": "Mr. Monopoly",
    "title": "منوپولی ضدسرمایه‌داری بود",
    "hook_seed": "بازی پولدار شدن برای انتقاد از پولدارها ساخته شد",
-   "anchor": ""
-  },
-  {
-   "kind": "فکت عجیب پول",
-   "key": "Hungary pengő",
-   "title": "بدترین تورم تاریخ",
-   "hook_seed": "قیمت‌ها هر ۱۵ ساعت دو برابر می‌شد",
-   "anchor": ""
-  },
-  {
-   "kind": "فکت عجیب پول",
-   "key": "Yap stone money",
-   "title": "پول سنگی جزیره‌ی یاپ",
-   "hook_seed": "سنگی که ته دریاست و هنوز پوله",
-   "anchor": ""
-  },
-  {
-   "kind": "فکت عجیب پول",
-   "key": "Tally sticks",
-   "title": "چوبی که پول بود و پارلمان انگلیس رو آتیش زد",
-   "hook_seed": "سوزوندن چوب‌های حساب، ساختمان پارلمان رو سوزوند",
-   "anchor": ""
-  },
-  {
-   "kind": "فکت عجیب پول",
-   "key": "First stock exchange",
-   "title": "اولین سهام دنیا",
-   "hook_seed": "سهام کمپانی هند شرقی هلند ۱۶۰۲",
-   "anchor": ""
-  },
-  {
-   "kind": "فکت عجیب پول",
-   "key": "Salt salary",
-   "title": "حقوقی که نمک بود",
-   "hook_seed": "ریشه‌ی کلمه‌ی salary",
-   "anchor": ""
-  },
-  {
-   "kind": "فکت عجیب پول",
-   "key": "Money smell",
-   "title": "اسکناس‌هایی که بو دارن",
-   "hook_seed": "بیشتر اسکناس‌ها آثار کوکائین دارن",
-   "anchor": ""
+   "anchor": "brand",
+   "first_line": "Monopoly (منوپولی)"
   },
   {
    "kind": "فکت عجیب پول",
    "key": "Coin in Fontana di Trevi",
    "title": "سکه‌های فواره‌ی تروی",
    "hook_seed": "سالی بیش از یک میلیون یورو",
-   "anchor": ""
+   "anchor": "brand",
+   "first_line": "the Trevi Fountain (فواره‌ی تروی)"
   },
   {
    "kind": "گنج گمشده‌ی کریپتو",
@@ -717,6 +477,286 @@
    "hook_seed": "حدود ۳٫۷ میلیون بیت‌کوین (تقریباً یک‌پنجم) دیگه هیچ‌وقت خرج نمیشن",
    "artifact": "Chainalysis's 2020 lost-bitcoin estimate (blog/report)",
    "anchor": "crypto"
+  },
+  {
+   "kind": "سقوط",
+   "key": "Wirecard",
+   "title": "وایرکارت و ۱٫۹ میلیارد یوروی ناموجود",
+   "hook_seed": "پولی که هیچ‌وقت وجود نداشت",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "سقوط",
+   "key": "Theranos collapse",
+   "title": "ترانوس: یک قطره خون، ۹ میلیارد دلار",
+   "hook_seed": "دستگاهی که هیچ‌وقت کار نکرد",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "سقوط",
+   "key": "Long-Term Capital Management",
+   "title": "صندوق نابغه‌ها",
+   "hook_seed": "دو برنده‌ی نوبل اقتصاد صندوقی ساختند که نزدیک بود وال‌استریت رو ببره",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "سقوط",
+   "key": "Black Monday 1987",
+   "title": "دوشنبه‌ی سیاه ۱۹۸۷",
+   "hook_seed": "بازار در یک روز ۲۲ درصد ریخت",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "سقوط",
+   "key": "Dot-com bubble",
+   "title": "حباب دات‌کام",
+   "hook_seed": "شرکت‌هایی که سود نداشتند میلیاردها ارزش داشتند",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "سقوط",
+   "key": "Barings Bank",
+   "title": "بانکی که یک نفر ورشکستش کرد",
+   "hook_seed": "یک معامله‌گر ۲۸ ساله قدیمی‌ترین بانک تجاری انگلیس رو زمین زد",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "سقوط",
+   "key": "1929 crash",
+   "title": "سقوط بزرگ ۱۹۲۹",
+   "hook_seed": "در یک روز ۱۴ میلیارد دلار از بازار رفت",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "سقوط",
+   "key": "Tulip mania",
+   "title": "جنون لاله‌ی هلند",
+   "hook_seed": "یک پیاز گل به قیمت یک خونه",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Bernie Madoff",
+   "title": "مدوف: ۶۵ میلیارد دلار و ۴۰ سال",
+   "hook_seed": "بزرگ‌ترین پانزی تاریخ رو یک رئیس سابق نزدک ساخت",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Charles Ponzi",
+   "title": "خود آقای پانزی",
+   "hook_seed": "اسمش شد اسم یک نوع کلاهبرداری",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Nick Leeson",
+   "title": "نیک لیسون و حساب ۸۸۸۸۸",
+   "hook_seed": "یک حساب پنهان که یک بانک رو برد",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Allen Stanford",
+   "title": "استنفورد و بانک جزیره‌ای",
+   "hook_seed": "۷ میلیارد دلار گواهی سپرده‌ی خیالی",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Anna Sorokin",
+   "title": "آنا دلوی: وارث قلابی",
+   "hook_seed": "نیویورک رو با یک ارث خیالی گول زد",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Bre-X",
+   "title": "بری‌اکس و معدن طلای خیالی",
+   "hook_seed": "بزرگ‌ترین معدن طلای قرن، با نمونه‌های دستکاری‌شده",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Frank Abagnale",
+   "title": "کپی کن اگه می‌تونی",
+   "hook_seed": "میلیون‌ها دلار چک جعلی قبل از ۲۱ سالگی",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Ivar Kreuger",
+   "title": "پادشاه کبریت",
+   "hook_seed": "مردی که نصف کبریت‌های دنیا رو می‌ساخت",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "کلاهبرداری",
+   "key": "Salad Oil Scandal",
+   "title": "رسوایی روغن سالاد",
+   "hook_seed": "مخزن‌هایی که روشون آب بود و زیرش روغن",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "راز ثروت",
+   "key": "Warren Buffett",
+   "title": "۹۹ درصد ثروت بافت بعد از ۵۰ سالگی",
+   "hook_seed": "راز ثروتش بیشتر زمانه تا هوش",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "راز ثروت",
+   "key": "Lottery winners",
+   "title": "برنده‌های لاتاری چرا فقیر میشن",
+   "hook_seed": "پول بادآورده چطور رفت",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "راز ثروت",
+   "key": "Compound interest Einstein myth",
+   "title": "معجزه‌ی بهره‌ی مرکب",
+   "hook_seed": "یک دلار که هر روز دو برابر میشه",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "راز ثروت",
+   "key": "Rockefeller",
+   "title": "راکفلر و نفت",
+   "hook_seed": "ثروتش از ثروت امروز بزرگ‌ترها بیشتر بود",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "راز ثروت",
+   "key": "Mansa Musa",
+   "title": "مانسا موسی: پولدارترین آدم تاریخ",
+   "hook_seed": "سفرش به مکه قیمت طلا رو در مصر پایین آورد",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "فکت عجیب پول",
+   "key": "Zimbabwe 100 trillion",
+   "title": "اسکناس ۱۰۰ تریلیون دلاری",
+   "hook_seed": "پولی که با کاغذش نمی‌شد نون خرید",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "فکت عجیب پول",
+   "key": "Most money is digital",
+   "title": "بیشتر پول دنیا وجود نداره",
+   "hook_seed": "فقط درصد کمی از پول دنیا اسکناس و سکه است",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "فکت عجیب پول",
+   "key": "Penny costs more",
+   "title": "سکه‌ای که ساختنش گرون‌تر از ارزششه",
+   "hook_seed": "هر سنت آمریکا بیشتر از یک سنت خرج داره",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "فکت عجیب پول",
+   "key": "Gold all ever mined",
+   "title": "همه‌ی طلای دنیا",
+   "hook_seed": "کل طلای استخراج‌شده‌ی تاریخ در چند استخر المپیک جا میشه",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "فکت عجیب پول",
+   "key": "Cocoa/chocolate price",
+   "title": "چرا شکلات گرون شد",
+   "hook_seed": "قیمت کاکائو در یک سال چند برابر شد",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "فکت عجیب پول",
+   "key": "Beanie Babies",
+   "title": "عروسک‌هایی که مردم خونه‌شون رو براش گرو گذاشتن",
+   "hook_seed": "حباب عروسک‌های پارچه‌ای",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "فکت عجیب پول",
+   "key": "Swiss bank secrecy end",
+   "title": "پایان راز بانک‌های سوئیس",
+   "hook_seed": "حساب‌های شماره‌دار دیگه مخفی نیستن",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "فکت عجیب پول",
+   "key": "Hungary pengő",
+   "title": "بدترین تورم تاریخ",
+   "hook_seed": "قیمت‌ها هر ۱۵ ساعت دو برابر می‌شد",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "فکت عجیب پول",
+   "key": "Yap stone money",
+   "title": "پول سنگی جزیره‌ی یاپ",
+   "hook_seed": "سنگی که ته دریاست و هنوز پوله",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "فکت عجیب پول",
+   "key": "Tally sticks",
+   "title": "چوبی که پول بود و پارلمان انگلیس رو آتیش زد",
+   "hook_seed": "سوزوندن چوب‌های حساب، ساختمان پارلمان رو سوزوند",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "فکت عجیب پول",
+   "key": "First stock exchange",
+   "title": "اولین سهام دنیا",
+   "hook_seed": "سهام کمپانی هند شرقی هلند ۱۶۰۲",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "فکت عجیب پول",
+   "key": "Salt salary",
+   "title": "حقوقی که نمک بود",
+   "hook_seed": "ریشه‌ی کلمه‌ی salary",
+   "anchor": "",
+   "demoted": "2026-12-08"
+  },
+  {
+   "kind": "فکت عجیب پول",
+   "key": "Money smell",
+   "title": "اسکناس‌هایی که بو دارن",
+   "hook_seed": "بیشتر اسکناس‌ها آثار کوکائین دارن",
+   "anchor": "",
+   "demoted": "2026-12-08"
   }
  ]
 }

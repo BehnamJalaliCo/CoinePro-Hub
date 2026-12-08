@@ -53,11 +53,17 @@ DONE — never again, under any wording. The binary question stays («تو بو�
 43.5k views, FTX 2.0k; Zimbabwe 199, Ponzi 152): **crypto and money stories with a real artifact first** (the
 photo, the document, the forum post, the headline you can open on), old non-crypto history last. Keep that order:
 a story with no real artifact to open on = the next one.
-⟨2026-12-07⟩ **At least HALF of the page's reels touch crypto or a brand everyone knows** (the growth scout's third
-pack: the landfill drive 44.2k, Lehman 3.7k, the Eiffel Tower 2.3k; Ponzi 158, Zimbabwe 201). Each bank entry has
-`anchor`: «crypto», «brand» (a company, product or landmark everyone knows) or empty; within each kind the anchored
-ones come first. Count the page's last 4 reels in your order's topic list: fewer than 2 touched crypto or a known
-brand → today's story MUST be anchored (skip the empty-anchor entries).
+⟨2026-12-08⟩ **THE TOPIC GATE — EVERY reel touches crypto or a brand everyone knows, in its FIRST line** (the
+growth scout's 12-08 11:30Z brief #7, replacing the 12-07 «at least half»: in 12 reels the crypto or famous-brand
+stories had a median of 1.9k — the landfill drive 44.2k, Lehman 3.7k, Rolex 2.0k, Apple 1.8k — and generic money
+history under 260: Ponzi 164, Zimbabwe 203, pizza 253). Each bank entry has `anchor`: «crypto», «brand» (a company,
+product or landmark everyone knows) or empty. **Take only anchored entries.** The empty-anchor ones (`demoted`:
+generic money history) sit at the end of the bank and are never taken while any anchored story of ANY kind is free:
+when today's kind has no free anchored story, take the next free anchored story of the cycle's next kind and say so
+in NOTES.md. The gate is the FIRST line: the voice's first sentence, the frame-0 text, the cover's title and the
+caption's first line name the coin / crypto thing or the brand (`first_line` in the entry where the title does not)
+— «یه هارد دیسک با ۸۰۰۰ بیت‌کوین…», «اپل ۹۰ روز تا ورشکستگی…», never «یه مرد توی قرن نوزدهم…» with the brand
+coming later. A story you cannot open that way = the next one.
 **Frame 0's number is tied to an OBJECT the viewer can picture** (DIRECTION §2c.9): «یه هارد دیسک توی زباله‌دونی
 با ۸۰۰۰ بیت‌کوین», «برج ایفل… دو بار فروخته شد», «بانکی که ۱۵۸ سال دوام آورد». Never an abstract big number
 alone («۲۷ هزار کوپن», «۱۶۰ میلیون», «۱۰۰ تریلیون»): no picturable object for the hook = the next story.
