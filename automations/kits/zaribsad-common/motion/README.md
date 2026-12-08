@@ -24,7 +24,10 @@ four transitions ARE the brand; a reel adds its own shots on top.
 - Instruments: `odometer(t,value,x,y,t0,dur,{px,kind:'C'|'F',prefix,suffix,dec,col,align,change})` (`change: true`
   for any up/down value: ▲/▼, the sign and the meaning colour),
   `changeChip(t,pct,x,y,t0)`, `lineChart(t,series,x,y,w,h,t0,dur,{g,levels,smooth})`,
-  `returnBars(t,rows,x,y,w,h,t0,{g})`, `gauge(t,value,cx,cy,r,t0,{g})`.
+  `returnBars(t,rows,x,y,w,h,t0,{g})`, `gauge(t,value,cx,cy,r,t0,{g})`,
+  `bills100(t,parts,x,y,w,t0,{step,legend,px,focus})` (⟨2026-12-08⟩ «از هر ۱۰۰ دلار»: the viewer's $100 as 100
+  bills in 10 bundles, grey first, re-coloured part by part; `parts` = `[{k, n}]` whole bills summing to 100 —
+  zaribsad-noon's news_today.py `split`; on the world, not in a panel; returns `{h}`).
 - Type: `txt(s,x,y,{px,w,kind:'F'|'M'|'C',col,align,maxW,track})` (Persian digits and Latin isolation done for
   you), `headline(t,lines,x,y,t0,{px})` with `[key]` chips, `kicker(t,num,label,t0)`, `zline(t,y,t0,{label})`.
 - Captions: `capsFromWords(DATA.lines,{keys:[…]})` → `DESK.reel({caps})`; drawn in the band y 1380–1540.

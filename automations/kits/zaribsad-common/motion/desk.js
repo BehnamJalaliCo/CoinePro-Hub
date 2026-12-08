@@ -311,6 +311,53 @@ function returnBars(t, rows, x, y, w, h, t0, o = {}) {
   });
   g.restore();
 }
+/** ⟨2026-12-08⟩ «از هر ۱۰۰ دلار» (zaribsad-noon's series): the viewer's $100 as 100 bills in 10 bundles of 10,
+ *  first all one grey («your $100»), then re-coloured bill by bill, part by part, from t0 (`step` s a bill).
+ *  parts: [{k: 'بیت‌کوین', n: 59, col?}] — whole bills that sum to EXACTLY 100 (news_today.py `split`; an error
+ *  otherwise). Colours are categories, never a direction: ivory, warm grey, lifted oxblood, then hollow (an ivory
+ *  outline: «the rest») in that order (never mint, never up/down green/red: brand/README.md). Draw it on the
+ *  world (X), not inside a panel.
+ *  o: {step (0.022), legend (true), px (legend 44), focus (index of the part that pops, default 0)} → {h} */
+function bills100(t, parts, x, y, w, t0, o = {}) {
+  const sum = parts.reduce((a, q) => a + q.n, 0);
+  if (sum !== 100 || parts.some(q => !Number.isInteger(q.n) || q.n < 0)) throw new Error(`bills100: whole bills summing to 100, got ${sum}`);
+  const pal = [Z.tx, Z.mu, '#A94A5E', 'hollow'], step = o.step || 0.022, gap = w * 0.012, bw = (w - gap * 9) / 10, bh = bw * 0.46;
+  const rowGap = bh * 0.38, owner = [];
+  parts.forEach((q, i) => { for (let k = 0; k < q.n; k++) owner.push(i); });
+  X.save();
+  for (let i = 0; i < 100; i++) {
+    const r = Math.floor(i / 10), c = i % 10, bx = x + w - (c + 1) * bw - c * gap, by = y + r * (bh + rowGap);  // right to left
+    const p = E.o3(P(t, t0 + i * step, 0.28)), pi = owner[i], col = parts[pi].col || pal[pi % pal.length];
+    const pop = 1 + 0.12 * Math.sin(Math.PI * clamp(p)) * (pi === (o.focus || 0) ? 1 : 0.5);
+    X.save(); X.translate(bx + bw / 2, by + bh / 2); X.scale(pop, pop);
+    const hollow = p > 0 && col === 'hollow';
+    X.fillStyle = hollow ? rgba(Z.tx, 0.06) : p > 0 ? col : rgba(Z.mu, 0.22); X.globalAlpha = p > 0 ? 0.35 + 0.65 * p : 1;
+    X.beginPath(); X.roundRect(-bw / 2, -bh / 2, bw, bh, bh * 0.12); X.fill();
+    if (hollow) { X.strokeStyle = rgba(Z.tx, 0.7); X.lineWidth = 2.5; X.stroke(); }
+    X.globalAlpha = 1; X.strokeStyle = rgba(Z.gr, 0.55); X.lineWidth = 1.5;
+    X.beginPath(); X.roundRect(-bw / 2 + bh * 0.1, -bh / 2 + bh * 0.1, bw - bh * 0.2, bh * 0.8, bh * 0.08); X.stroke();
+    X.font = font('C', 700, bh * 0.52); X.textAlign = 'center'; X.textBaseline = 'middle'; X.direction = 'ltr';
+    X.fillStyle = p > 0 && (col === Z.tx || col === Z.mu) ? rgba(Z.gr, 0.7) : rgba(Z.tx, 0.6); X.fillText('$', 0, bh * 0.03);
+    X.restore();
+  }
+  let h = 10 * bh + 9 * rowGap;
+  if (o.legend !== false) {
+    const px = o.px || 44; let ly = y + h + px * 1.6;
+    parts.forEach((q, i) => {
+      const a = E.o3(P(t, t0 + owner.indexOf(i) * step, 0.4)); if (owner.indexOf(i) < 0) return;
+      const col = q.col || pal[i % pal.length];
+      X.save(); X.globalAlpha = a; X.beginPath(); X.roundRect(x + w - px * 0.9, ly - px * 0.72, px * 0.9, px * 0.6, 6);
+      if (col === 'hollow') { X.strokeStyle = rgba(Z.tx, 0.7); X.lineWidth = 2.5; X.stroke(); } else { X.fillStyle = col; X.fill(); }
+      X.restore();
+      txt(q.k, x + w - px * 1.4, ly, {px, w: 800, a});
+      txt(`${q.n} دلار`, x, ly, {px, w: 900, align: 'left', rtl: true, a});
+      ly += px * 1.45;
+    });
+    h = ly - y;
+  }
+  X.restore();
+  return {h};
+}
 /** A half dial 0..100 (fear & greed), the needle sweeping to the value; the zones in meaning colours. */
 function gauge(t, value, cx, cy, r, t0, o = {}) {
   const g = o.g || X, p = E.dock(P(t, t0, 1.0)), a0 = Math.PI, a1 = 2 * Math.PI;
@@ -553,6 +600,6 @@ function frame(t) {
 }
 window.frame = frame;
 window.DESK = {Z, E, P, clamp, lerp, rgba, fa, iso, txt, measure, ground, plate, cutout, persp, panelBody, panel, odometer, changeChip,
-  lineChart, returnBars, gauge, hud, tape, kicker, zline, headline, keyLine, capsFromWords, captions, lockup, endSlate, transit, rig, reel,
+  lineChart, returnBars, bills100, gauge, hud, tape, kicker, zline, headline, keyLine, capsFromWords, captions, lockup, endSlate, transit, rig, reel,
   IMG, TEXTS, W, H};
 window.DESK_TEXTS = () => Array.from(TEXTS);
