@@ -75,6 +75,8 @@ def facts() -> dict[str, list]:
               AND w.run_meta->'flow'->>'key' = fl.key AND w.run_meta->'flow' ? 'sent'
             WHERE fl.state = 'on' AND fl.updated_at < now() - interval '30 hours'
               AND jsonb_array_length(coalesce(fl.schedule->'days','[]')) = 7
+              -- event flows (breaking.py starts them only when real news lands): silence = no news, not a fault
+              AND fl.key NOT IN ('bjtech_breaking','bjtech_flash','bjtech_tg_breaking')
             GROUP BY fl.key
            HAVING coalesce(max((w.run_meta->'flow'->>'sent')::timestamptz), 'epoch') < now() - interval '26 hours'
             ORDER BY 1""")
