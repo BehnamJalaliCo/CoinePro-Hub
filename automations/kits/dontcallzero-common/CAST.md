@@ -1,7 +1,7 @@
 # Don't Call Zero — cast (owner's list from ChatGPT, 2026-12-08; accepted by the owner)
 
 Western names, Persian dub. "Inspiration" = the role archetype only; every character is drawn and written as our own
-(never copy the actor's look, lines or plot). Sheets: `/home/Hub/cartoon-characters/<NAME>/` (SHEET_PROMPT.md).
+(never copy the actor's look, lines or plot). Sheets: `/home/Hub/dontcallzero/characters/<NAME>/` (SHEET_PROMPT.md).
 **First wave (relationship map):** ZERO, MAX, EVA, RYAN, ELLIS, GRAY, VINCENT, SAM, KNOX.
 
 ## 1. Main characters
