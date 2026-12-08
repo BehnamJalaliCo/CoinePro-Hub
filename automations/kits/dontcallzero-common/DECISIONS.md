@@ -46,3 +46,4 @@
 - 12-08 Owner: the fiction disclaimer (STYLE_BIBLE, fa+en) goes in every IG reel caption and every YouTube description.
   The owner posts the IG reel himself; the hub posts the same video as the YouTube Short (Manager account, AI-use = Yes,
   not made for kids).
+- 12-08 Series bible v1 (showrunner): SERIES_BIBLE.md (master /home/Hub/dontcallzero/, copy in this kit, README step 0) — 10 seasons × 20 (Zero Mistakes → The Lamb → Slow-Baked → Double Feature → San Ceniza → Clean Slate → TRAIL → Clean Water → Seizure → Don't Call Zero), end state planned (Zero calls Ellis himself, silent at sentencing, prison; his real name read once at 10.20; Ryan: «دیگه به من زنگ نزن، بابا… من زنگ می‌زنم»), S1 in 20 episodes, memorability/music/voice/production rules, canon register; NEW names + Zero's legal name + motifs = owner's word pending.
