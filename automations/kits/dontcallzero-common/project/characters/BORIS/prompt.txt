@@ -1,0 +1,20 @@
+# BORIS — sheet-v1.png — ChatGPT web (hub egress, chatgpt-web recipe, task slides, limit 1), 2026-12-08
+# ATTACH (in this order): ZERO/MAIN-zero-avatar.png (style), MAX/layout-anchor-norv.png (layout)
+# (layout-anchor-norv.png = MAX/sheet-v1-chatgpt.png with the RV areas blurred out)
+
+Use the image generation tool only (draw ONE single image; no code, no Python, no questions).
+
+Create a professional CHARACTER SHEET for an animated crime-drama series called "dontcallzero", in EXACTLY the art style of the attached images: 2D semi-realistic graphic-novel illustration, realistic proportions and faces (not round cartoon heads), bold clean ink outlines, painterly cel shading, gritty textures, film grain, desert ochre / olive green / deep black palette with warm amber light, hard cinematic key light with strong rim light. Same layout as the attached MAX sheet (use it for LAYOUT and STYLE only — draw a completely different person):
+
+- top left: the "dontcallzero" logo (white "dontcall" + "zero" in a yellow box)
+- header: big name "BORIS" and AGE: 54 · ROLE: ZERO'S BOSS · TRAITS: SMUG, BULLYING, COWARDLY, PROTECTS HIS CLIENTS
+- left column: full-body HERO POSE (standing in a bank back office aisle, thumbs hooked in his belt, belly forward, chin up, superior smirk, low angle), background: long rows of grey office cubicles under fluorescent ceiling lights, amber dawn stripes through window blinds (no signs, no writing)
+- a large close-up portrait
+- TURNAROUND row: FRONT, 3/4 VIEW, SIDE, BACK — identical outfit, neutral pose, full body head to shoes, BOTH HANDS EMPTY and relaxed at his sides
+- EXPRESSIONS row: NEUTRAL, SMIRK, ANGRY, WORRIED, SHOCKED, SAD / TIRED
+- ACTION BEATS: 4 panels, hands always EMPTY — (1) leaning one hand on top of a grey cubicle partition, grinning down with contempt; (2) bending down toward the viewer, one palm flat on a desk, a cold patient smile whose eyes do not smile; (3) straightening up and tightening his tie knot with both hands, chin up, cold; (4) walking away down an office aisle, back half-turned, one hand raised in a lazy careless wave over his shoulder
+- PALETTE: 6 swatches (brown-and-tan plaid, mustard yellow, slate grey, ruddy skin tone, desert ochre, deep black)
+
+Character: 54-year-old man, about 1.76 m, heavy-set with a round belly and thick neck. FACE: broad fleshy face, a double chin, VERY thick bushy dark eyebrows (his signature), small dark brown eyes, a fleshy nose, ruddy cheeks, CLEAN-SHAVEN (absolutely no beard, no moustache), NO glasses. HAIR: receding grey-black hair combed back, thin on top, short at the sides (clearly NOT bald). OUTFIT: brown-and-tan plaid long-sleeve button shirt, sleeves buttoned, a loosened plain mustard-yellow tie (no pattern) with the collar button open, grey slacks with a black belt, scuffed brown loafers; a plain steel wristwatch on the left wrist. Posture & attitude: chest out, belly first, looks down his nose at everyone, loud and mocking to those below him, quiet and careful when a big client's name comes up.
+
+Keep the face IDENTICAL in every panel (same bone structure, eyebrows, eyes, nose, hair). He must never look like a bald bearded man in glasses. Anatomically correct hands with five fingers each. BOTH HANDS EMPTY in every panel: no coffee cup, no papers, no phone, no pen, no object in any hand. No other text anywhere in the image except the labels listed above (no signs, no writing on papers, screens or partitions, no logos, no brand names). No real brands, no real people's likeness. Absolutely NO RV, camper van or motorhome anywhere, NO blue smoke, no blue crystals, no periodic-table logo, no drugs or drug equipment, no cigarettes. No gore. Portrait 2:3, high detail.

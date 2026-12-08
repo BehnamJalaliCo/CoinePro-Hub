@@ -39,3 +39,4 @@
   Gray = Sadaltager (Dean → Alnilam); natural pace wins over the 3.0 s grid: dialogue shots may hold 3–4.5 s and
   the reel trims 1–2 non-dialogue shots to stay ≈ 90 s; short overlaps allowed (≤0.3 s words, ≤0.6 s breaths);
   YouTube "AI use" = Yes on every episode. Score = our own synthesised cues; external sounds only Sonniss GDC / CC0.
+- 12-08 EP01 reel 1 pictures DONE: 30/30 on ChatGPT (941×1672, true 9:16; prompt must say «9:16 TALL … NOT 2:3» or it returns ~1054×1492), 35 calls + BORIS sheet-v1 (new, empty hands); every picture QC-looked at full size (hands, faces vs sheets, props, text, continuity), 5 retries; episodes/ep01-reel01/{pics,prompts,PICS_LOG.md,contact-sheet.jpg}, tools/reelpics/. Native size < DP gate 1350×2400 → editor lifts ≤ 1.32×.
