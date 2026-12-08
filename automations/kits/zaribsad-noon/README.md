@@ -40,7 +40,7 @@ the series «از هر ۱۰۰ دلار» first when it is due, below).
 First thing every day: `python3 -I KIT/tools/news_today.py qc/news.json` and read `shock.crash`. When
 `crash_day` is true (BTC fell 8 % or more: the 36 h peak to the low after it, or yesterday's UTC close to close),
 today's reel is **«چرا لیکوئیدیشنت قبل از کف اومد؟»** whatever kind your order names (the override above still
-comes first; a campaign waits for its next turn):
+comes first):
 - **Once per drop:** `topic.claim` «خبر: چرا لیکوئید قبل از کف، ریزش <drop %> <the bottom's Tehran date>». Your
   order's topic list already holds a crash reel for the same bottom (or the claim is refused) = today's kind as usual.
 - **The hook** = the drop as ONE BIG NUMBER at 0.0 s (THE SHOCK rule of «خبر و بازار»: «بیت‌کوین از ۴۸٬۷۶۷ تا
@@ -90,14 +90,20 @@ DM is a calculator. **Campaign reels have their own word «هدیه‌…» and 
   example. The `link`/`button` stay (a fitting TradeYar guide with utm, or the free VIP path).
 - **comment.txt:** `keyword: <حساب‌…>, <the same without the ZWNJ>, <the same with a space>`.
 
-## Today's kind — your order names it: «آموزش», «کمپین صرافی» or «خبر و بازار»
+## Today's kind — your order names it: «آموزش» or «خبر و بازار»
+⟨2026-12-08⟩ **Noon is never a campaign** (the growth scout's 12-08 11:30Z brief #1): noon is the page's only daily
+reach — the market reels there did ~1.7k views (dominance 3,462, liquidations 2,434), 3 of 4 campaign reels in the
+same slot 123–178 and +0 follows that day. The flow's cycle is now «آموزش» / «خبر و بازار» only. **The weekly
+campaign reel is zaribsad-coin's 19:00 reel on its «کمپین صرافی» day**; its rules stay HERE (the «کمپین صرافی»
+section below, THE CAMPAIGN RULE, THE CHECKLIST FORMAT, bank/campaigns.json, bank/story_words.txt), and that kit
+follows them. An order of this kit that still names «کمپین صرافی» (an override, an old order) = make it as below.
 - **آموزش (education):** the first entry of KIT/bank/education.json not used yet (`topic.claim`
   «آموزش: <title>»; refused = take the next). Teach ONE idea so well that a beginner gets it and a trader saves
   it: a hook, the idea through a scene or a metaphor, one concrete example with numbers (drawn as a DESK
   instrument), the common mistake, the takeaway (The Play). Its call to action: THE CALCULATOR DM (above; the
   button: a TradeYar guide on trade-future.ir with utm, or the free VIP path
   https://trade-future.ir/guides/tradeyar-free-vip). Cover tag `LESSON · <IDEA>`.
-- **کمپین صرافی (an exchange's campaign):** KIT/bank/campaigns.json — WEEX first (its campaign runs until
+- **کمپین صرافی (an exchange's campaign; ⟨2026-12-08⟩ made by zaribsad-coin at 19:00 once a week, never at noon):** KIT/bank/campaigns.json — WEEX first (its campaign runs until
   1405-08-30), then LBank, then Ourbit, turning; open its `info` and `official` pages (curl) for today's real
   terms (amounts, dates, conditions; never invent). After its end date, the referral sign-up itself is the offer.
   `topic.claim` «کمپین: <exchange> <date>» (`out/topic.txt` the same + « · <the comment word>», so the page's

@@ -41,6 +41,35 @@ rules, not suggestions.
 - Brand: Zarib Mint #83CAAD + Oxblood #461A23 on Wine Black #160A0E, three colour layers (COMMON/brand/README.md);
   every up/down value with ▲/▼ (mint is never on a value); the coin appears in its own colours where it is the subject. Fonts: IRANYekanX Pro + IBM Plex (THE DESK's). Video 1080×1920, 60–80 s.
 
+## ⟨2026-12-08⟩ Today's kind — your order names it: «معرفی کوین» (none named = the same) or «کمپین صرافی»
+The growth scout's 12-08 11:30Z brief #1: the exchange campaigns left the noon slot (noon is the page's only daily
+reach: campaign reels there did 123–178 views against ~1.7k for market reels). **Once a week this flow's 19:00 reel
+is the page's campaign reel** (the flow's cycle names the day; the coin profile runs on the others).
+- **«معرفی کوین»:** the coin profile, every rule and step of this kit as written.
+- **«کمپین صرافی»:** NO coin. NOON = /home/studio/kits/zaribsad-noon (read only). Read NOON/README.md's «کمپین صرافی»
+  section, THE CAMPAIGN RULE and THE CHECKLIST FORMAT whole: they are today's rulebook and override this kit's
+  coin-profile rules (the coin, its facts, the chart, «buy the coin»). What changes in the steps below:
+  - **Step 1 (the topic):** NOON/bank/campaigns.json — WEEX, LBank, Ourbit in turn (the one after the page's last
+    «کمپین:» topic in your order's list); open its `info` and `official` pages (curl) for today's REAL terms (never
+    invent; after its end date the referral sign-up itself is the offer). `topic.claim` «کمپین: <exchange> <date>»;
+    `out/topic.txt` the same + « · <the comment word>».
+  - **Step 2 (facts):** every amount, date and condition from those pages → `qc/facts.json` (keys) and the links
+    with `fetched_utc` in NOTES.md; `tools/coin_facts.py` is not used. The tape as usual.
+  - **Step 3 (script):** THE CHECKLIST FORMAT — the voice's first sentence «قبل از ثبت‌نام در <X>، این‌ها رو بدون»,
+    the gain as ONE BIG NUMBER in the first 2 s, «پولت توی حساب خودت می‌مونه» only when true, the conditions said
+    plainly; 55–80 s. The comment word = «هدیه» + ONE short variant word with a ZWNJ, new, never plain «هدیه», not
+    holding a word of NOON/bank/story_words.txt nor an earlier «هدیه‌…» of your order's topic list.
+  - **Steps 5–7 (direction, plates, build):** the 4–6 numbered ✅ cards on THE DESK (each ≥ 2.5 s, readable at
+    phone size), the gain at 0.0 s under the title; plates of the offer (a gift box, the exchange's REAL logo as its
+    own layer, never AI-drawn); `hud: {brief: <NNN>, pair: '<EXCHANGE>', time}`. No coin chart.
+  - **Step 12 (cover):** the tag `CAMPAIGN · <EXCHANGE>`, the title «قبل از ثبت‌نام در <X>، این‌ها رو بدون 👇» with
+    the gain as its key chip, the pill with the «هدیه‌…» word, a gift box or the exchange's real logo as the element.
+  - **Step 13 (texts):** the caption per THE CHECKLIST FORMAT (line 1 the title, line 2 today's gain in today's own
+    words with its date-bound detail, the cards as short emoji lines, the ask, exactly 3 hashtags with #Zarib100x);
+    `comment.txt` = THE CHECKLIST FORMAT's DM (`keyword: <هدیه‌…>, <it without the ZWNJ>, <it with a space>`, the
+    warm line, «✅ گرفتن هدیه در ۳ قدم:», «📌 شرط‌ها:», the follow line) and the bank's `link` / `button` with
+    `{slug}` = `zc<NNN>_<exchange>`; ten `public:` lines.
+
 ## Spend wisely, render safely
 - Keep command output short (`| tail -5`, `-q`, `-v error`). Record the plan with `order.ack` (the steps below) at
   the start; mark each done with `order.progress`.
