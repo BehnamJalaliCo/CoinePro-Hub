@@ -6,4 +6,5 @@
 - **Palette accent:** Signal yellow #F2C230 (on olive + black)
 - **Traits:** Brilliant, proud, calculating, protective; very still, rarely smiles.
 - **Voice (Persian dub):** Low-mid baritone, slow and deliberate, long pauses before the key word; neutral Tehrani Persian, educated, never shouts (anger = quieter). Catchphrase idea: «به من زنگ نزن… من زنگ می‌زنم.» (Don't call me… I'll call you.)
+- **TTS voice (casting 12-08):** Alnilam (gemini-3.8-flash-tts), no pitch shift; backup Charon — PENDING the owner (own voice test, voices/CASTING.md §6). Never shared; presets in /home/Hub/dontcallzero/voices/CASTING.md.
 - **Sheet:** sheet-v1.png · prompt: prompt.txt (ChatGPT web, attach the style + layout anchors)

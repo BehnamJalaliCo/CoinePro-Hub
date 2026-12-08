@@ -6,4 +6,5 @@
 - **Palette accent:** Shiny indigo-royal blue suit #343A78 (+ gold paisley, lavender). Continuity: ONE gold pinky ring (square black stone) on the right hand only (sheet beat 2 shows two rings: ignore)
 - **Traits:** Slick, funny, greedy, survivor.
 - **Voice (Persian dub):** Bright, nasal tenor, very fast salesman patter, sudden whispers for 'secrets'; playful Tehrani bazaar flavour, lots of تعارف. Catchphrase idea: «مشکل نداریم، فقط قیمت داریم.» (There are no problems, only prices.)
+- **TTS voice (casting 12-08):** Puck (gemini-3.8-flash-tts) + nasal EQ. Never shared; presets in /home/Hub/dontcallzero/voices/CASTING.md.
 - **Sheet:** sheet-v1.png · prompt: prompt.txt (ChatGPT web, attach the style + layout anchors)

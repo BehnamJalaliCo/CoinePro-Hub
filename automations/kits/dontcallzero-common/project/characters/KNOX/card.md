@@ -6,4 +6,5 @@
 - **Palette accent:** Rust red #9B2D20
 - **Traits:** Brutal, greedy, folksy, unpredictable.
 - **Voice (Persian dub):** Raspy baritone, lazy drawl with friendly warmth that snaps into a bark; rough southern-province Persian edge (slight Shirazi drawl). Catchphrase idea: «دوستیم… تا وقتی پولش برسه.» (We're friends… until the money's in.)
+- **TTS voice (casting 12-08):** Umbriel (gemini-3.8-flash-tts), pitch −1.5 st + rasp. Never shared; presets in /home/Hub/dontcallzero/voices/CASTING.md.
 - **Sheet:** sheet-v1.png · prompt: prompt.txt (ChatGPT web, attach the style + layout anchors)

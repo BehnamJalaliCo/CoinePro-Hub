@@ -6,4 +6,5 @@
 - **Palette accent:** Rust brown #8A4B2A
 - **Traits:** Loud, dogged, proud, smarter than he looks.
 - **Voice (Persian dub):** Deep, loud, booming bass-baritone, quick jokey rhythm that drops slow and cold when he is onto something; Tehrani with a street-cop edge. Catchphrase idea: «پول همیشه ردّ پا می‌ذاره.» (Money always leaves a trail.)
+- **TTS voice (casting 12-08):** Orus (gemini-3.8-flash-tts), size −1 st + chest EQ + small room. Never shared; presets in /home/Hub/dontcallzero/voices/CASTING.md.
 - **Sheet:** sheet-v1.png · prompt: prompt.txt (ChatGPT web, attach the style + layout anchors)
