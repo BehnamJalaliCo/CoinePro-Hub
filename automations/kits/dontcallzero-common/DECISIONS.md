@@ -87,3 +87,4 @@
   all ChatGPT 1672×941 true 16:9, reel pictures redrawn wide from their originals, 11 targeted redos (ring hand ×6, framing
   ×2, stray figure ×2, prop ×1). Resumable runner kit tools/long/ (lp.py, shots.py = all 260 prompts written, run.py
   gen/qc/keep/redo/again/contact/stop); resume command + one row per beat in episodes/ep01-long/PICS_LOG.md.
+- 12-08 Long 1 pictures, run 2 (not published): 141/265 kept = scenes 1–13 + L139–L141; bank exterior is ONE look = the reel's glass facade (L041 redrawn to it; shots.py BANK_EXT), L064 redrawn without the Boris-like clerk; stopped 22:50Z on the ChatGPT IMAGE QUOTA (reset 2026-12-09 16:57Z, no other engine) — resume line + queued redo 142 2 in episodes/ep01-long/PICS_LOG.md.

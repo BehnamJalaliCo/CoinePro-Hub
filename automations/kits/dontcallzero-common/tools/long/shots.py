@@ -319,9 +319,13 @@ OFF610 = lp.SETS["OFFICE"] + " 6:10 a.m.: half the ceiling tubes switched off, e
 DAWN_OFF = "cold monitor glow; warm amber dawn stripes through the blinds; dark corners."
 GRAPH = (R / "s08.png", "the SCREEN reference: the same abstract network graph style (grey dots and lines, red cluster) — no text")
 FRAMEREF = (R / "s24.png", "the PICTURE-FRAME / USB reference: the same plain brown frame back with its metal stand and the same tiny black USB stick")
-BANK_EXT = ("CORDERO SAVINGS & TRUST, the bank's main building: a two-storey 1950s sandstone building with tall narrow windows, above the "
-            "main door a round golden emblem of a white lamb inside a gold ring (NO letters, no name), an empty paved plaza in front, a "
-            "plain side door with a small lamp.")
+BANK_EXT = ("CORDERO SAVINGS & TRUST, the bank's main building = EXACTLY the same building as the attached BANK reference "
+            "(L114): a low one-storey modern building with a flat roof and a thick beige-concrete band along the top, square "
+            "beige-concrete pillars, a full-height dark glass curtain wall in a grid of window frames, plain glass double doors "
+            "(never a stone or sandstone classical building, no columns, no carvings). Mounted on the concrete band right above the "
+            "main glass doors, ONE round golden emblem of a white lamb inside a gold ring (NO letters, no name). An empty paved "
+            "plaza in front with a few low desert shrubs, and at the right end of the facade a plain grey metal side door with a "
+            "small lamp.")
 SHOTS.update({
  39: ([], [(P(12), "the CONTINUITY reference: the same house, sedan and street")], [], None,
       S(39, "the day leaves home.",
@@ -335,12 +339,12 @@ SHOTS.update({
         "an empty two-lane desert road at dawn crosses the frame; the old beige sedan (no badge) drives from the left toward the right, small in the lower-middle; beside the road the dry rust-streaked water tower on stilts rises in the left-middle; the red mesa far behind.",
         "none.", "none.", "the empty road at the edge of Agua Limpia, dawn.",
         "low amber sun from the right, long shadows across the asphalt; green-yellow sky.")),
- 41: (["ZERO"], [], ["ZERO_SUIT"], "small",
+ 41: (["ZERO"], [(P(114), "the BANK reference: the SAME bank building (glass facade, beige concrete band) — draw this building at dawn from its front plaza; never copy its person, box or cars")], ["ZERO_SUIT"], "small",
       S(41, "«Cordero means lamb».",
         "wide shot from a LOW angle (15°), 28 mm look; draw it a bit taller in content (the editor tilts up to the lamb).",
         "the bank building fills the frame; the golden lamb-in-a-ring emblem above the main door in the upper-middle; at the plain side door in the lower right, SMALL, Zero in his black suit unlocks the door with a key (recognisable: bald head, beard, black glasses).",
         "Zero = NEUTRAL (small).", "Zero's door key — NOTHING else.", BANK_EXT,
-        "early dawn: cold blue shadows on the plaza, the first amber sun on the emblem and the top of the sandstone.")),
+        "early dawn: cold blue shadows on the plaza, the first amber sun on the emblem and the top of the concrete band; the dark glass reflects the green-gold dawn sky.")),
  42: ([], [(R / "s07.png", "the SET reference: the same back office")], [], None,
       S(42, "six-ten: always the first one in.",
         "medium shot from a slightly LOW angle (10°), 50 mm look.",
@@ -448,7 +452,7 @@ SHOTS.update({
         "calm, watchful.", "the brass key fob — nothing else.", "SUNDAY TABLE PIES café front window, 7 a.m.", "bright morning outside; warm interior reflected.")),
 
  # ---------------- scene 6 · 9:00 a.m. · counter three: the widow ----------------
- 64: (["ZERO"], [(R / "s09.png", "the SET / EXTRAS reference: the same back office at 9 a.m. and the same clerks"), (P(42), "the same wall clock")], ["ZERO_SUIT"], "small",
+ 64: (["ZERO"], [(P(47), "the SET reference: the same back office (cubicle rows, blinds) — never copy its light or person"), (P(42), "the same wall clock")], ["ZERO_SUIT"], "small",
       S(64, "nine o'clock: the office fills.",
         "wide shot from a HIGH angle (15°), 24 mm look.",
         "the back office full: all ceiling lights on, clerks arriving and sitting down (a young woman with a ponytail, an older man with a grey moustache, a young man with short blond hair, others), the plain wall clock (tick marks only, NO numerals) in the upper left showing nine o'clock; far in the middle, small, Zero at his desk.",

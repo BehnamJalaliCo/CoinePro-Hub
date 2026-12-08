@@ -62,7 +62,8 @@ def job(g: int, t: int, st: dict) -> bool:
                 st["events"].append(f"{now()} ChatGPT held/limited before L{g:03d} t{t} — waiting for the reset (no other engine): {o[-160:]}")
                 lp.save_state(st)
             m = re.search(r'"retry_at": "([^"]+)"', o)
-            pause = 900
+            # a gate timeout only means hub gpt calls are queued (hub first): look again soon; a real limit waits 15 min
+            pause = 120 if "gate_timeout" in low and "quota" not in low and "limit" not in low else 900
             if m:
                 try:
                     ra = dt.datetime.fromisoformat(m.group(1).replace("Z", "+00:00"))

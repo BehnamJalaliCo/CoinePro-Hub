@@ -156,9 +156,9 @@ def save_state(st: dict) -> None:
     render_log(st)
 
 
-RESUME = ("cd /home/Hub/CoinePro-Hub/automations/kits/dontcallzero-common/tools/long && python3 run.py status && "
+RESUME = ("(after the ChatGPT image quota resets: 2026-12-09 16:57Z) cd /home/Hub/CoinePro-Hub/automations/kits/dontcallzero-common/tools/long && python3 run.py status && "
           "python3 run.py gen 126-265 >> /home/Hub/dontcallzero/episodes/ep01-long/tries/gen-main.log 2>&1   "
-          "# (run it in the background; it skips kept beats and beats that already have a try) — then, behind it, scene by "
+          "# (run it in the background; it skips kept beats and beats that already have a try; it first runs the queued redo 142 2) — then, behind it, scene by "
           "scene: python3 run.py qc <a>-<b> (6 tries per sheet, look at it) → python3 run.py keep <g> <try> PASS \"notes\" | "
           "on a fail write prompts/Lnnn.fix and python3 run.py redo <g> <try+1> (max 2 redos) → python3 run.py contact <scene>; "
           "memory beats 245 246 249 251 253: python3 run.py again <g>; end a run at a scene boundary with python3 run.py stop")
