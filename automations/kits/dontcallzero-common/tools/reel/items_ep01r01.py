@@ -98,5 +98,5 @@ for k, t, scene, style in VO:
 for it in items:
     n = len(it.get("text", "")) or sum(len(x[1]) + len(x[2]) for x in it["turns"])
     print(it["name"], n, file=sys.stderr)
-    assert n <= 470 or "turns" in it, it["name"]
+    assert n <= 620 or "turns" in it, it["name"]  # egress direct: no 470-char split (that is speech.make)
 json.dump(items, sys.stdout, ensure_ascii=False, indent=1)

@@ -51,3 +51,22 @@
   1) EP01 reel → owner reviews everything (picture, voice, sound) → OK; 2) EP01 YouTube long, step by step WITH the
   lead (no automation); 3) only when one settled result exists → build the kit + automation from it.
   SERIES_BIBLE.md = a loose direction draft only, not canon for later seasons.
+- 12-08 Owner review of reel 1 v2 (REJECTED): far too many pauses in the dialogue; lines not connected (each answers
+  nobody); pictures don't match what is said; colour too saturated; the story is scrambled — reel 1 must be ORDERED and
+  clear on its own, and must FIRST introduce Zero (who he is), then the other characters, then the conflict.
+  Rules: every picture shows exactly what the line in it is about; dialogue is one continuous scene that reacts line by
+  line; pauses only where the drama needs one; (owner later: colour is fine — leave the grade as it is). Existing 30 pictures are KEPT (may be
+  reused). NOTHING of the YouTube long is made until the owner OKs the reel.
+- 12-08 Owner: NO version numbers on anything not yet approved (no "v2/v3" in talk or file names). What we are making
+  now is simply "Reel 1" (= "Short 1", the same video). Order: Reel/Short 1 → its caption → its cover → owner OK →
+  then Long 1 on the same decisions. Drafts are named *-draft*, the approved one gets the plain name.
+- 12-08 Owner APPROVED the Reel 1 / Short 1 script: /home/Hub/dontcallzero/storyboards/ep01-reel01-script.md
+  (26 beats, 90 s, linear one-day story; 18 kept pictures + 8 new). The rejected board is ep01-reel01-rejected-draft.md.
+  Owner: «همبستگی صدا و موزیک و همه چیز باید قوی و دقیق باشه» — voice, music, ambience, picture and cuts locked to
+  each other, frame-accurate.
+- 12-08 Reel 1 / Short 1 made from the APPROVED script (not published; nothing of the long made): 8 new pictures N1–N8
+  (ChatGPT, sheets + avatar, N4/N8 cards = s29; 3 retries: N2 eye-line ×2, N4 ring hand/mug, N5 eye-line), 10 TTS calls
+  (4 multi-speaker scenes + 6 V.O. lines, 3.8-flash, keys 4/3/3, 0 remakes), frame-accurate cut on the line boundaries
+  (tools/reel/reel1_*.py): 90.8 s, exactly the 3 marked pauses (0.99 / 0.79 / 0.94 s), every other gap 0.16–0.50 s,
+  91/91 per-second frames = the beat's picture, colour untouched, beds switch on the cut, stings on the words, −14.1 LUFS /
+  −1.4 dBTP; episodes/ep01-reel01/final/ (QC.md, cover, caption, youtube_short.json; rejected cut in final/rejected-draft/).
