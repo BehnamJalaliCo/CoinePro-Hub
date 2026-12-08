@@ -75,3 +75,15 @@
   Owner posts it on IG himself; the hub posts it as YouTube Short 1. Next: Long 1 on the same rules, «۱۰ برابر بهتر و
   پیوسته‌تر و با کیفیت‌تر» — script first (owner OK), then build.
 - 12-08 ~21:05 Tehran: Short 1 PUBLIC on @dontcallzero (UC0BNoFURWhgqemsPBBK2F2Q): https://youtube.com/shorts/mjwFQ6QX-Fw (id mjwFQ6QX-Fw; not for kids, altered/AI = Yes, Film & Animation, 12 tags). Custom thumbnail (cover.jpg) NOT set: the channel's intermediate features need phone verification, and only the channel owner can do that; set the cover after the owner verifies.
+- 12-08 Owner APPROVED the Long 1 script («کاملا مورد تایید منه… یه کار خفن تحویل من بده»):
+  /home/Hub/dontcallzero/storyboards/ep01-long-script.md (21 scenes, ≈15.5–17 min, 265 pictures). With it the lead's
+  recommendations stand: 16:9 cinematic pictures — the reused reel pictures are REDRAWN wide from their originals (no
+  vertical-on-blur); names Adela Prewitt, Paloma Street/school, La Burbuja, Old Route 9 are canon; the ending asks
+  «تو بودی به کی زنگ می‌زدی؟ الیس یا گری؟» in comments (no reveal). New story facts in the script are canon.
+- 12-08 Owner RULE: every picture of the series (and of the whole hub) is made ONLY with ChatGPT — never Gemini — so the
+  look stays identical. If ChatGPT is limited, the picture waits.
+- 12-08 Long 1 pictures, run 1 (not published): FELIX + ADELA sheets made (ChatGPT, 1 try each, characters/<NAME>/ with card.md
+  + prompt.txt); 125/265 Long pictures kept = scenes 1–11 (episodes/ep01-long/pics/L001–L125, L = the script's beat number),
+  all ChatGPT 1672×941 true 16:9, reel pictures redrawn wide from their originals, 11 targeted redos (ring hand ×6, framing
+  ×2, stray figure ×2, prop ×1). Resumable runner kit tools/long/ (lp.py, shots.py = all 260 prompts written, run.py
+  gen/qc/keep/redo/again/contact/stop); resume command + one row per beat in episodes/ep01-long/PICS_LOG.md.

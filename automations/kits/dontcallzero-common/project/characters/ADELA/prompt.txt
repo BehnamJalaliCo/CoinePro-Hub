@@ -1,0 +1,20 @@
+# ADELA — sheet-v1.png — ChatGPT web (hub egress, chatgpt-web recipe, task slides, limit 1), 2026-12-08
+# ATTACH (in this order): ZERO/MAIN-zero-avatar.png (style), MAX/layout-anchor-norv.png (layout)
+# (layout-anchor-norv.png = MAX/sheet-v1-chatgpt.png with the RV areas blurred out)
+
+Use the image generation tool only (draw ONE single image; no code, no Python, no questions).
+
+Create a professional CHARACTER SHEET for an animated crime-drama series called "dontcallzero", in EXACTLY the art style of the attached images: 2D semi-realistic graphic-novel illustration, realistic proportions and faces (not round cartoon heads), bold clean ink outlines, painterly cel shading, gritty textures, film grain, desert ochre / olive green / deep black palette with warm amber light, hard cinematic key light with strong rim light. Same layout as the attached MAX sheet (use it for LAYOUT and STYLE only — draw a completely different person):
+
+- top left: the "dontcallzero" logo (white "dontcall" + "zero" in a yellow box)
+- header: big name "ADELA PREWITT" and AGE: 78 · ROLE: THE WIDOW · TRAITS: PROUD, KIND, TRUSTING, DIGNIFIED
+- left column: full-body HERO POSE (standing very upright in a bank lobby, both arms hugging a large tan leather handbag to her chest, chin up, a proud polite smile), background: a bank lobby with a polished stone floor, brass teller-counter rails and warm morning light through tall windows (no signs, no writing)
+- a large close-up portrait
+- TURNAROUND row: FRONT, 3/4 VIEW, SIDE, BACK — identical outfit, neutral pose, full body head to shoes, the same large tan handbag held in front of her with both hands (the ONLY object she ever holds)
+- EXPRESSIONS row: NEUTRAL, SMILE (proud), ANGRY (offended), WORRIED, SHOCKED, SAD / TIRED (eyes wet, no falling tears)
+- ACTION BEATS: 4 panels — (1) leaning toward a counter, both hands folded on the handbag, telling a secret with pride; (2) her smile slowly fading into doubt, one hand at her throat; (3) reaching out with both hands to hold someone's hand in gratitude (the other person only a hand at the panel edge); (4) walking away slowly, small and upright, the handbag on her forearm, seen half from behind
+- PALETTE: 6 swatches (lavender, cream, tan leather, silver-white hair, desert ochre, deep black)
+
+Character: 78-year-old widow, very small and slight, about 1.52 m, a little stooped but holds herself proudly. FACE: soft round wrinkled face with deep laugh lines, kind pale-blue eyes, thin arched grey eyebrows, a small nose, thin lips with a touch of pink lipstick, powdered cheeks. HAIR: silver-white hair pinned up in a neat small bun at the back of her head. OUTFIT: a lavender button-up wool cardigan over a cream high-neck blouse, a small oval cameo brooch at the collar, small round pearl stud earrings, a knee-length grey pleated skirt, beige stockings, low black lace-up shoes; a thin gold wedding band on her LEFT ring finger; an ENORMOUS old tan leather handbag (her signature, she never puts it down). Posture & attitude: upright and dignified, polite and proud, trusts a kind voice, quietly heartbroken when she understands.
+
+Keep the face IDENTICAL in every panel (same bone structure, eyes, nose, hair). Anatomically correct hands with five fingers each (old wrinkled hands). The tan handbag is the ONLY object: no phone, no papers, no cash, no cane, no cup. No other text anywhere in the image except the labels listed above (no signs, no writing on papers, windows or walls, no logos, no brand names). No real brands, no real people's likeness. Absolutely NO RV, camper van or motorhome anywhere, NO blue smoke, no blue crystals, no periodic-table logo, no drugs or drug equipment, no cigarettes. No gore. Portrait 2:3, high detail.
