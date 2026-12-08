@@ -30,8 +30,12 @@
 # «روی فوتو», his face from his reference photos): the image task now attaches the call's files,
 # turns on Gemini's «ساختن تصویر» tool with 9:16 and the «تصویر» format, and takes the FULL-SIZE
 # file (1536x2752) through `capture` instead of the shown 768x1376 picture. Details at the task.
+# 2026-12-08.1: Gemini's new image page shows the aspect-ratio button only once the prompt is typed
+# (every picture failed at 27:click from ~17:09Z): prompt first, then 9:16, then a required check that
+# the button says 9:16. A fresh chat's image tool now opens /image, where nothing is ever sent, so the
+# task says «Hi» first and makes the picture in that chat. Details at the task.
 key: gemini-web
-version: "2026-12-03.1"
+version: "2026-12-08.1"
 site: gemini.google.com
 start_url: "https://gemini.google.com/app"
 hosts:
@@ -114,7 +118,8 @@ tasks:
     timeout_s: 420
     steps:
       - {do: goto, url: "{start_url}"}
-      - {do: click, selector: "[data-test-id=temp-chat-button]", optional: true}
+      # (⟨2026-12-08.1⟩ the temp-chat button is gone from the page: its optional click only cost 5 s; removed.
+      # The steps list is capped at 50, so the image task keeps only the pauses that menus need.)
       - {do: wait, selector: "rich-textarea div[contenteditable=true]", timeout_s: 30}
       # 2026-11-14.1 (owner: «اگر جمنای قراره بسازه مدل آرگون باید بسازه»): the model menu, then
       # «4 Argon» (a chat model; with it chosen, Gemini's own image tool makes the picture)
@@ -144,6 +149,19 @@ tasks:
       # photo (a still picture, not a GIF). The style gallery (تک‌رنگ, سینمایی …) is left
       # untouched: no style is the plain photoreal one.
       # The call's files (the owner's photos) go first; a call without files skips the attach.
+      # ⟨2026-12-08.1⟩ On a FRESH chat, «ساختن تصویر» now moves to the new image page (/image), and a prompt
+      # there is never sent: Enter, a click and a real mouse click on «ارسال کردن پیام» all did nothing
+      # (measured 5 times; no request leaves the page). Inside a chat that already has a turn, the same
+      # tool stays in the chat with the same «تصاویر» chip and ratio button, and the picture comes as
+      # before (generated-image, 756x1344 at 9:16, the full-size button; measured 12-08 20:55Z). So the
+      # task first says «Hi» (two key presses, Enter: a fixed text the recipe can type without a new step
+      # kind), waits for Gemini's short answer, and then works in that chat. temp-chat is gone from the
+      # page (its optional click is skipped), so this chat stays in the history like the others.
+      - {do: press, selector: "rich-textarea div[contenteditable=true]", key: "Shift+KeyH"}
+      - {do: press, selector: "rich-textarea div[contenteditable=true]", key: "KeyI"}
+      - {do: press, selector: "rich-textarea div[contenteditable=true]", key: Enter}
+      - {do: wait, selector: "model-response message-actions", timeout_s: 90}
+      - {do: pause, ms: 1500}
       - {do: click, selector: "button[aria-label='بارگذاری و ابزارها'], button[aria-label='Upload & tools']", timeout_s: 10}
       - {do: pause, ms: 1200}
       - {do: attach, selector: "input[type=file][accept*='image']", timeout_s: 20, optional: true}
@@ -155,26 +173,45 @@ tasks:
       - {do: pause, ms: 1200}
       - {do: click, selector: "[role=menuitemcheckbox]:has-text('ساختن تصویر'), [role=menuitemcheckbox]:has-text('Create image')", timeout_s: 10}
       - {do: pause, ms: 2000}
-      - {do: click, selector: "button:has-text('نسبت ابعادی'), button:has-text('Aspect ratio')", timeout_s: 10}
-      - {do: pause, ms: 1000}
-      - {do: click, selector: "[role=menuitemradio][aria-label='۹:۱۶'], [role=menuitemradio][aria-label='9:16']", timeout_s: 10}
-      - {do: pause, ms: 1000}
-      - {do: click, selector: "button:has-text('قالب'), button:has-text('Format')", timeout_s: 6, optional: true}
-      - {do: pause, ms: 1000}
-      - {do: click, selector: "[role=menuitemradio][aria-label='تصویر'], [role=menuitemradio][aria-label='Image']", timeout_s: 6, optional: true}
-      - {do: pause, ms: 1000}
+      # ⟨2026-12-08⟩ every Gemini picture failed from ~17:09Z at 27:click (this ratio button). Seen live
+      # (read-only look, nothing sent): «ساختن تصویر» now opens a new image page (gemini.google.com/image:
+      # tabs ویژه‌شده / تغییر سبک / طراحی / دیداری‌سازی / محتواسازان, a «تصاویر» chip in the composer), and
+      # the «نسبت ابعادی» button under the composer shows ONLY once the box holds text. So the prompt is
+      # typed FIRST, then the ratio. Its menu items are the same (menuitemradio aria-label ۱:۱ ۹:۱۶ ۳:۴ ۴:۳
+      # ۱۶:۹); after the pick the button reads «۹:۱۶» (aria-label «نسبت ابعادی، ۹:۱۶»). The pick steps are
+      # optional and the REQUIRED wait after them checks that the button now says 9:16: a picture is never
+      # made at another ratio without a failed step. The «قالب» (Format) menu is gone (kept optional).
       - {do: fill, selector: "rich-textarea div[contenteditable=true]", text: "{prompt}"}
-      - {do: pause, ms: 3000}
+      - {do: pause, ms: 2000}
+      - {do: click, selector: "button:has-text('نسبت ابعادی'), button:has-text('Aspect ratio'), button[aria-haspopup=menu][aria-label*='نسبت ابعادی'], button[aria-haspopup=menu][aria-label*='Aspect ratio']", timeout_s: 15}
+      - {do: pause, ms: 1200}
+      # (measured live, 4 of 4 vs 0 of 3: Enter on the focused ۹:۱۶ item picks it; a mouse click on the item or
+      # its inner row does not reliably (Playwright's click never returns on this menu, and mostly nothing is
+      # picked). Playwright's press does not return either, so it is optional and the wait below is the check.
+      # Then the old click on the item, only while 9:16 is not set yet; then Escape closes a menu left open:
+      # the typed prompt and the «تصاویر» chip stay, measured.)
+      - {do: press, selector: "[role=menuitemradio][aria-label='۹:۱۶'], [role=menuitemradio][aria-label='9:16']", key: Enter, timeout_s: 5, optional: true}
+      - {do: pause, ms: 1200}
+      - {do: click_unless, selector: "[role=menuitemradio][aria-label='۹:۱۶'], [role=menuitemradio][aria-label='9:16']", unless: "button[aria-haspopup=menu][aria-label*='۹:۱۶'], button[aria-haspopup=menu][aria-label*='9:16'], button[aria-haspopup=menu]:has-text('۹:۱۶'), button[aria-haspopup=menu]:has-text('9:16')", timeout_s: 5, optional: true}
+      - {do: press, selector: "body", key: Escape, optional: true}
+      - {do: pause, ms: 800}
+      - {do: wait, selector: "button[aria-haspopup=menu][aria-label*='۹:۱۶'], button[aria-haspopup=menu][aria-label*='9:16'], button[aria-haspopup=menu]:has-text('۹:۱۶'), button[aria-haspopup=menu]:has-text('9:16')", timeout_s: 8}
+      # (⟨2026-12-08.1⟩ the «قالب» / Format menu with its «تصویر» item is gone from the page: its two
+      # optional clicks only cost 8 s; removed. The image tool makes a still picture.)
+      - {do: pause, ms: 2000}
       # the send button is enabled only once every attached file is uploaded
-      - {do: wait, selector: "button[aria-label*='ارسال'][aria-disabled=false], button[aria-label*='Send'][aria-disabled=false]", timeout_s: 40, optional: true}
+      # (⟨2026-12-08.1⟩ the send button now has no aria-disabled at all when it is ready: the old selector
+      # never matched and this optional wait sat its whole 40 s; a button not marked disabled counts too)
+      - {do: wait, selector: "button[aria-label*='ارسال'][aria-disabled=false], button[aria-label*='Send'][aria-disabled=false], button[aria-label*='ارسال']:not([aria-disabled=true]):not([disabled]), button[aria-label*='Send']:not([aria-disabled=true]):not([disabled])", timeout_s: 40, optional: true}
       - {do: press, selector: "rich-textarea div[contenteditable=true]", key: Enter}
-      - {do: wait, selector: "user-query", timeout_s: 20, optional: true}
+      # (⟨2026-12-08.1⟩ 330 s, was 390: the «Hi» turn now comes first and the task stays inside 420 s, so a
+      # picture that never comes fails at this step, not as a bare job timeout)
       # ⟨2026-12-01⟩ Gemini sometimes answers «I seem to be encountering an error. Can I try something
       # else for you?» instead of a picture (seen on the 12-01 evening failure screenshot); the wait
       # then sat its full 390 s. Its error answer now ends the wait at once: the picture download
       # below finds no picture and the call fails in seconds, not 6.5 minutes. ⟨2026-12-03⟩ also its newer
       # «I encountered an error doing what you asked. Could you try again?» (12-03 covers with the owner's photos).
-      - {do: wait, selector: "generated-image img, single-image img.image, model-response:has-text('encountering an error'), model-response:has-text('encountered an error'), model-response:has-text('try something else'), model-response:has-text('Could you try again'), message-content:has-text('encountering an error'), message-content:has-text('encountered an error')", timeout_s: 390}
+      - {do: wait, selector: "generated-image img, single-image img.image, model-response:has-text('encountering an error'), model-response:has-text('encountered an error'), model-response:has-text('try something else'), model-response:has-text('Could you try again'), message-content:has-text('encountering an error'), message-content:has-text('encountered an error')", timeout_s: 330}
       - {do: pause, ms: 3000}
       # 2026-11-15.4/.7: the shown picture (from its own pixels; Gemini revokes the blob) is the
       # answer when nothing better comes: 768x1376 at 9:16 (seen 2026-11-28)
