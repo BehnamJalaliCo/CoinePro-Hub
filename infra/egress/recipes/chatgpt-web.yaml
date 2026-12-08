@@ -71,7 +71,7 @@
 # (`quota`, matched by hq_egress.quota): the picture waits end at once on it, and the job answers `quota`
 # with the reset time the page said; the hub holds ChatGPT until then and the call waits in its queue.
 key: chatgpt-web
-version: "2026-12-06.2"
+version: "2026-12-08.1"
 site: chatgpt.com
 # A temporary chat: nothing of the job stays in the account's history.
 start_url: "https://chatgpt.com/?temporary-chat=true"
@@ -129,6 +129,9 @@ tasks:
           [data-testid=copy-turn-action-button], [data-testid=voice-play-turn-action-button],
           button[aria-label*='بلند'], button[aria-label*='Read aloud']
         timeout_s: 30
+        # 2026-12-08.1: the new page renders long answers as «نگارش» writing cards with no turn buttons under
+        # them (a finished caption answer failed here and held ChatGPT 6 h): the read below finds the text anyway
+        optional: true
       - do: read
         selector: "[data-message-author-role=assistant] .markdown, div.markdown"
         alt:
