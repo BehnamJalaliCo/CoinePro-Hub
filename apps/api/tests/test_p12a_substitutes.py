@@ -987,3 +987,49 @@ async def test_files_for_a_seat_on_the_cli_are_refused_never_dropped(
         assert r.status_code == 422, r.text
         assert "file_ids" in r.json()["fields"]
         assert (await claim(client))["job"] is None
+
+
+async def test_every_picture_is_chatgpts_whoever_is_named(hub: Hub, su: Any) -> None:
+    """⟨2026-12-08⟩ the owner: «تصویرها فقط با چت جی پی تی باید ساخته بشه»: an image goes to ChatGPT
+    whether no player, ChatGPT or Gemini is named, whatever creative_default_image says; Gemini's
+    image capability is off in the seed; a video stays Gemini's. With ChatGPT's own image capability
+    off nobody makes it (the call is skipped `off`): never another player in its place."""
+    assert S.DEFAULT_PLAYERS["gemini"]["capabilities"]["image"] == "off"
+    before = await su.fetchval("SELECT substitutes FROM owner.settings WHERE id = 1")
+    async with bench(su, hub, web=("gpt", "gemini")):
+        await per_day(su, "gpt", "creative", 5)
+        await per_day(su, "gemini", "creative", 5)
+        holding = await hub.companies.holding()
+        try:
+            await su.execute(
+                """UPDATE owner.settings SET substitutes = COALESCE(substitutes, '{}'::jsonb)
+                       || '{"creative_default_image": "gemini"}'::jsonb WHERE id = 1"""
+            )
+            async with hub.db.tx(await hub.companies.ids()) as tx:
+                for named in (None, "gpt", "gemini", "deepseek"):
+                    found = await S.holder(tx, "creative", named, "image")
+                    assert found is not None and found[0]["player"] == "gpt", named
+                video = await S.holder(tx, "creative", None, "video")
+                assert video is not None and video[0]["player"] == "gemini"
+                call = await S.seat_call(tx, hub, A.SERVICE, seat="creative", input_md="x",
+                                         player="gemini", company_id=holding.id, task="image")  # fmt: skip
+                assert call["state"] == "queued" and call["player"] == "gpt"
+            await su.execute(
+                """UPDATE substitutes.players SET capabilities = jsonb_set(capabilities, '{image}', '"off"')
+                   WHERE player = 'gpt'"""
+            )
+            async with hub.db.tx(await hub.companies.ids()) as tx:
+                assert await S.holder(tx, "creative", None, "image") is None
+                call = await S.seat_call(tx, hub, A.SERVICE, seat="creative", input_md="x",
+                                         company_id=holding.id, task="image")  # fmt: skip
+                assert call["state"] == "skipped" and call["state_reason"] == "off"
+                assert call["player"] == "gpt"
+        finally:
+            await su.execute(
+                """UPDATE substitutes.players SET capabilities = jsonb_set(capabilities, '{image}', '"web"')
+                   WHERE player = 'gpt'"""
+            )
+            await su.execute(
+                "UPDATE owner.settings SET substitutes = $1::jsonb WHERE id = 1",
+                json.dumps(before) if isinstance(before, dict) else before,
+            )

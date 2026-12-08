@@ -966,6 +966,10 @@ async def test_a_paced_call_and_a_call_behind_a_retry_keep_their_clock(hub: Hub,
     async with bench(su, hub, web=("gpt", "gemini")):
         await per_day(su, "gpt", "creative", 5)
         await per_day(su, "gemini", "creative", 5)
+        # (another player's long job: Gemini's video; ⟨2026-12-08⟩ every picture is ChatGPT's)
+        await su.execute(
+            "UPDATE substitutes.seats SET per_day_video = 100 WHERE player = 'gemini' AND seat = 'creative'"
+        )
         holding = await hub.companies.holding()
 
         async def ask(player: str, seat: str, task: str = "text") -> dict[str, Any]:
@@ -991,8 +995,8 @@ async def test_a_paced_call_and_a_call_behind_a_retry_keep_their_clock(hub: Hub,
         # long image: the script waits for that pass. A job taken later than two minutes after it
         # joined does not hold it.
         script = await ask("gpt", "assistant_errand")
-        image = await run(await ask("gemini", "creative", "image"), "clock_timestamp()")
-        late = await ask("gemini", "creative", "image")
+        image = await run(await ask("gemini", "creative", "video"), "clock_timestamp()")
+        late = await ask("gemini", "creative", "video")
         await run(late, f"'{(script['created_at'] + timedelta(minutes=3)).isoformat()}'")
         assert await deadline(script) == image["claimed_at"] + end + S.QUEUE_DEADLINE
         await su.execute(
@@ -1028,7 +1032,7 @@ async def test_a_paced_call_and_a_call_behind_a_retry_keep_their_clock(hub: Hub,
             t + timedelta(seconds=120),
         )
         image = await run(
-            await ask("gemini", "creative", "image"),
+            await ask("gemini", "creative", "video"),
             f"'{(t + timedelta(seconds=160)).isoformat()}'",
         )
         assert await deadline(script) == image["claimed_at"] + end + S.QUEUE_DEADLINE
@@ -1047,7 +1051,7 @@ async def test_a_paced_call_and_a_call_behind_a_retry_keep_their_clock(hub: Hub,
             t + timedelta(minutes=5, seconds=10),
         )
         image = await run(
-            await ask("gemini", "creative", "image"),
+            await ask("gemini", "creative", "video"),
             f"'{(t + timedelta(minutes=6)).isoformat()}'",
         )
         assert await deadline(script) == image["claimed_at"] + end + S.QUEUE_DEADLINE
@@ -1059,6 +1063,9 @@ async def test_a_paced_call_and_a_call_behind_a_retry_keep_their_clock(hub: Hub,
         )
         assert await deadline(script) == (t + timedelta(minutes=5, seconds=10) + S.QUEUE_DEADLINE)
         await _settle(su)
+        await su.execute(
+            "UPDATE substitutes.seats SET per_day_video = 3 WHERE player = 'gemini' AND seat = 'creative'"
+        )
 
 
 async def test_an_end_nobody_waits_for_any_more_makes_no_reply_work(hub: Hub, su: Any) -> None:

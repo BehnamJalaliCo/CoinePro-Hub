@@ -62,6 +62,15 @@ QUOTA_RE = re.compile(r"Individual quota reached|RESOURCE_EXHAUSTED")
 RESET_RE = re.compile(r"Resets in (?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?")
 QUOTA_REST_S = 75 * 60  # a quota answer without a time: rest this long
 HIGH = {"gemini-4-hydrogen-high", "gemini-4-hydrogen-xhigh", "gemini-4-hydrogen-max"}
+# ⟨2026-12-08⟩ the owner («تصویرها فقط با چت جی پی تی باید ساخته بشه»): every picture of every
+# page ONLY by ChatGPT. Hydrogen's own image tool is Gemini's, so every build is told first.
+PICTURES_NOTE = (
+    "(HARD RULE, the owner: NEVER use generate_image or any other image-generation "
+    "tool: every picture comes from ChatGPT only. Use only the pictures already in "
+    "this folder (or named in the brief), plus what you draw in code: shapes, charts, "
+    "icons, type. A picture that is missing: say so in your answer; never generate "
+    "one.)\n\n"
+)
 SWITCH_NOTE = (
     "(The earlier builder conversation lived on another Google account whose quota is used up, so "
     "this is a fresh conversation: the folder holds everything built so far; read it first, then "
@@ -339,6 +348,7 @@ def run(args: argparse.Namespace) -> int:
     if not brief.strip():
         print("agy-build: the brief is empty", file=sys.stderr)
         return 2
+    brief = PICTURES_NOTE + brief
     agy = find_agy(args.agy)
     if not agy:
         print("agy-build: the agy CLI was not found on this server", file=sys.stderr)

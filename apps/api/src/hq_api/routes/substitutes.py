@@ -473,7 +473,12 @@ async def substitute_call(body: S.CallIn, ctx: Ctx = Depends(internal_ctx)) -> d
                     "SELECT * FROM substitutes.calls WHERE id = :id", id=row["call_id"]
                 )
                 raise S.refusal(str(call["state_reason"]))
-            return {"creative": row["ref"], "state": row["state"]}
+            out: dict[str, Any] = {"creative": row["ref"], "state": row["state"]}
+            if body.kind == "image" and body.player not in (None, row["player"]):
+                # ⟨2026-12-08⟩ the owner: pictures ONLY by ChatGPT; the caller hears who makes it
+                out["player"] = row["player"]
+                out["note"] = "pictures are made by ChatGPT only (owner rule 2026-12-08)"
+            return out
         if (
             body.player is not None
             and await S.holder(tx, body.seat, body.player) is None
