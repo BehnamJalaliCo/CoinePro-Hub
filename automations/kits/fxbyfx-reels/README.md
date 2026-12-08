@@ -28,9 +28,7 @@ FATYPE = /home/studio/kits/fa-type (the Persian typography gate; read its README
    Word times: PCKIT/asr venv faster-whisper with the page's `language` → build/words.json
    ([{w,s,e}] seconds; spelling fixed against the script).
 4. **Storyboard** build/BRIEF.md for Hydrogen: "FIRST read COMMON/DIRECTION.md" + the reel's folder
-   paths (voice, words.json, script, and build/assets/: any picture the reel needs, made FIRST by you with
-   `substitute.call` seat creative, kind image, player **gpt** — ChatGPT ONLY, never Hydrogen's `generate_image`:
-   owner 2026-12-08) + a numbered shot list on the script's lines (what we see, the motion
+   paths (voice, words.json, script) + a numbered shot list on the script's lines (what we see, the motion
    idea, the on-screen text, the sound cue) + the end card + the output rules: out/video.mp4,
    qc/sheet.jpg (16 stills), qc/scores.md, qc/audio.txt; one render at a time
    (`flock /home/studio/hq-workspace/.render.lock`), Remotion/three.js or HTML+engine6

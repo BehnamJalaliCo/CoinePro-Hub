@@ -18,7 +18,8 @@ covers) and `refs/old_post_covers.jpg` (its posts), and the new ones beside them
   the height, with depth, reflections and a light bloom on its base — the star compass, the code window wired to
   the ChatGPT and GitHub tiles, the Claude ✳ and Docker 3D tiles on a glowing platform. For a product: its real
   logo as a glossy 3D glass tile on a glowing circular platform. Made by the hub's creative image call
-  (substitute.call seat creative, kind image, player **gpt** only (owner 2026-12-08: every picture ONLY by ChatGPT, never Gemini; ChatGPT held or refusing = the picture WAITS and is asked again, never another maker)): "A premium glossy 3D tech illustration for a social media cover: <the object: e.g. a floating rounded
+  (substitute.call seat creative, kind image, player **gpt**, and the same brief to player **gemini**; keep the
+  better): "A premium glossy 3D tech illustration for a social media cover: <the object: e.g. a floating rounded
   glass app tile showing the <vendor> logo>, glowing electric neon blue, a bright star burst of light behind it,
   standing on a glowing circular light platform with reflections, deep blue neon rim light, cinematic depth,
   centered, on a PURE BLACK background (#000000, nothing else). No text, no letters, no numbers, no watermark.

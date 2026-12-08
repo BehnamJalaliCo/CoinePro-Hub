@@ -7,8 +7,7 @@
 
 Flow `bjtech_stories`: built at 05:00 Tehran the same day, twelve picture stories, each at its hour (your order
 lists them). Every story is a **LUMEN card set in code** (COMMON/tools/card.py, type `story`), so every Persian
-letter is exact; the pictures inside the cards come from the vendors' official pages and ChatGPT (ONLY ChatGPT for AI pictures: owner
-2026-12-08, never Gemini).
+letter is exact; the pictures inside the cards come from the vendors' official pages, ChatGPT and Gemini.
 
 You are the day's session on the holding's workshop, Opus 5.5 at extra-high effort. Work alone (never
 `order.ask`, never wait, NEVER `workshop.run`); keep `NOTES.md` current; the hub schedules every story at its hour
@@ -68,7 +67,8 @@ an improvised renderer named a font it never loaded. From now on COMMON/tools/ca
      repo's social preview, a tool's hero → `assets/`;
    - the rest (at least 5): ONE `substitute.call` seat creative, kind image, player **gpt**, `images: <n>` (one
      chat, n separate pictures, one brief each: DIRECTION §5, 9:16, ink-dark with one light in the card's pillar
-     colour, "no text, no letters, no numbers, no logos, no watermark"). ChatGPT only (owner 2026-12-08: every picture ONLY by ChatGPT, never Gemini; ChatGPT held or refusing = the picture WAITS and is asked again, never another maker).
+     colour, "no text, no letters, no numbers, no logos, no watermark"), and the same briefs once to player
+     **gemini**; keep the better of each pair.
 3. **The cards:** `direction/cards.json` = a list of 12 specs (COMMON/tools/card.py's header; `name`:
    `story_1` … `story_12`; `badge` «۱ از ۱۲»; `pillar` per card; `kicker` its label from the table; a hero or a
    stat on at least 9 of 12; `source` on every news, model, repo and number card; the day's reply word on cards

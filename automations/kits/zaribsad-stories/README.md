@@ -7,10 +7,10 @@
 
 The owner: «اتوماسیون استوری ضریب صد روزانه ۷ عدد که مطالبی باشه که برای کاربر جذاب باشه که وارد کانال
 سیگنال بشه و جواب‌های دایرکت استوری طوری باشه که کاربر رو ترغیب بکنه برای ورود به کانال سیگنال vip».
-Earlier: stories are PICTURES (no video), very REALISTIC (photoreal, not anime), made with ChatGPT
-(ONLY: owner 2026-12-08, never Gemini); the page's own mark, never TradeYar's logo. The owner, 2026-11-15, on the first test: «از عکس‌های
+Earlier: stories are PICTURES (no video), very REALISTIC (photoreal, not anime), made with ChatGPT or
+Gemini; the page's own mark, never TradeYar's logo. The owner, 2026-11-15, on the first test: «از عکس‌های
 جدید استفاده کن و دیگه انیمه نباشه و جدید باشه و از طریق چت جی پی تی با کیفیت 4k»: every picture is
-NEW (made today for that story), photoreal (never anime, never an earlier reel's art), by ChatGPT ONLY (the owner, 2026-12-08: never Gemini; his 11-17 «ChatGPT and Gemini» is replaced).
+NEW (made today for that story), photoreal (never anime, never an earlier reel's art), by ChatGPT and Gemini (the better of the two; the owner, 2026-11-17).
 
 **2026-11-26:** the page is now **@Zarib100x** (was @zaribsad) and wears its own identity (COMMON/brand/README.md):
 Zarib Mint #83CAAD + Oxblood #461A23 on Wine Black #160A0E (the colours of its profile photo), IRANYekanX Pro + IBM
@@ -32,14 +32,14 @@ user's money. This is advertising: NO warning or disclaimer lines anywhere (owne
 real (the day's data) and nothing promises a sure profit.
 
 ## Fixed rules
-- **Every story's picture is made by ChatGPT ONLY** (the owner, 2026-12-08: «تصویرها فقط با چت جی پی تی باید
-  ساخته بشه»; his 11-17 «ChatGPT and Gemini» is replaced): never Gemini; ChatGPT held = the picture waits.
+- **Every story's picture is made by ChatGPT AND Gemini** (the owner, 2026-11-17: «تمام استوری ها
+  باید با چت جی پی تی و جمنای باشند … تمامشون»): the same brief to both, the better one kept.
 - Photoreal key art (cinematic, real light, real people/places/objects), made today, never
   anime or illustration, never a picture of an earlier day or reel; crisp: no blur, no grain,
   no particles or bokeh (COMMON/DIRECTION.md §0.5). Lit and graded to the page: a dark wine ground (#160A0E)
   with a warm oxblood key light (#461A23 / #6B2A37), a touch of mint (#83CAAD) only as a rim or a small accent, the
   subject in its natural colours; never navy/teal, violet or mustard/gold as a dominant colour (COMMON/brand/README.md).
-- Persian text ONLY by our tool (KIT/tools/story_card.py, IRANYekanX Pro + IBM Plex): never let ChatGPT
+- Persian text ONLY by our tool (KIT/tools/story_card.py, IRANYekanX Pro + IBM Plex): never let ChatGPT/Gemini
   write words into a picture. No full stop at the end of a line. Casual, warm Persian with «تو».
 - Every number comes from the tools' JSON of THIS morning (with its window/date), never from memory.
 - The page's mark is in the tool (the top bar: the round profile photo with a mint ring + «Zarib100x», and an
@@ -91,9 +91,10 @@ an improvised renderer named a font it never loaded. From now on story_card.py a
    reaches today's DM). Themes: gems, space, chess, sea … e.g. «الماس», «زحل», «رخ». ⟨2026-12-08⟩ Never «هدیه» or
    «حساب», nor a word found inside them («هد», «دیه», «حسا»…): they start the noon reels' words («هدیه‌ویکس»,
    «حساب‌حجم»), and an older story rule on them would answer those reels' replies.
-3. **Pictures — ChatGPT ONLY for every story; send ALL seven calls at once** (~100 s each,
-   one job at a time): for each story one brief, `substitute.call` seat **creative**, kind
-   **image**, placement **other**, player **gpt** (owner 2026-12-08: every picture ONLY by ChatGPT, never Gemini; ChatGPT held or refusing = the picture WAITS and is asked again, never another maker). Each brief: "Photorealistic, 4K ultra-detailed, razor-sharp, shot on a full-frame
+3. **Pictures — ChatGPT AND Gemini for every story; send ALL fourteen calls at once** (~100 s each,
+   one job at a time): for each story the SAME brief twice, `substitute.call` seat **creative**, kind
+   **image**, placement **other**, once with player **gpt** and once with player **gemini** (the
+   owner, 2026-11-17; his «ChatGPT only» of 11-15 is replaced). Each brief: "Photorealistic, 4K ultra-detailed, razor-sharp, shot on a full-frame
    cinema camera" + one 9:16 scene for that story's idea, cinematic light, the wine/oxblood grade, a calm
    empty area where the text sits (the lower half for a bottom layout), and "no text, no letters, no
    numbers, no logos, no watermark, no UI, not anime, not illustration"; the light: "a dark wine background (#160A0E), a
@@ -101,10 +102,10 @@ an improvised renderer named a font it never loaded. From now on story_card.py a
    941×1672: upscale to 1080×1920 with Lanczos (Instagram shows a story at 1080×1920 at most). Real people only as
    anonymous traders (no celebrity, no real person's face). Then end the turn with `order.progress`
    («تصویرها در راه است»): pictures made during a turn reach `in/` at your next turn.
-4. **Read every picture** (Read): photoreal, crisp, nothing written, no
-   warped hands or faces, the text area calm (write in build/ideas.md what you checked). Bad: ask ChatGPT
-   again (≤ 2 more tries) saying exactly what was wrong; ChatGPT failing or held: the story waits (never
-   another maker). Still bad:
+4. **Read every picture** (Read), both versions of each story: photoreal, crisp, nothing written, no
+   warped hands or faces, the text area calm. Keep the better of the two for that story (write in
+   build/ideas.md which one and why). Both bad: ask both again (≤ 2 more tries) saying exactly what
+   was wrong; one player failing: the other's picture. Still bad:
    another of today's good pictures, re-cropped (`focus`), never code-drawn art as a story's hero.
 5. **Compose:** one spec per story (see the tool's docstring) → `VENV/bin/python -I KIT/tools/story_card.py
    build/s1.json` … → out/story_1.jpg … out/story_7.jpg, in the hours' order. Layout: `bottom` for

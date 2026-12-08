@@ -89,8 +89,8 @@ a full-bleed picture or a kinetic-type beat.
   and a slow push, a `zoom` into the screenshot's field with a callout, the logo built in with a light sweep,
   the chart drawing itself. Every real picture's source → `direction/SOURCES.md` (link + licence); never a
   watermark, never a fake «screenshot» made by AI.
-- **AI stills only where no real picture exists** (an idea, a metaphor): 2–4 a video, from ChatGPT ONLY
-  (owner 2026-12-08: every picture ONLY by ChatGPT, never Gemini; ChatGPT held or refusing = the picture WAITS and is asked again, never another maker): `substitute.call` seat creative, kind image, player gpt, photoreal or 3D,
+- **AI stills only where no real picture exists** (an idea, a metaphor): 2–4 a video, from BOTH ChatGPT and
+  Gemini: `substitute.call` seat creative, kind image, player gpt (and again player gemini), photoreal or 3D,
   16:9, ALWAYS "no text, no letters, no numbers, no logos, no watermark"; look at each (Read), wrong = again
   (≤ 2 more); save in `assets/<name>.png` and use as `still` (`frame: true` when it is under 1600 px wide:
   never blown up soft). No invented faces: people only as silhouettes or hands.

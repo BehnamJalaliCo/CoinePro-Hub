@@ -1,8 +1,8 @@
-# COINETRADE — the cover system (owner 2026-12-08: covers ONLY by ChatGPT — never Gemini — from Paniz's photos)
+# COINETRADE — the cover system (owner 2026-11-29: covers ONLY by Gemini, from Paniz's photos)
 
 The DotCoin cover family (read /home/studio/kits/dotcoin-common/cover/COVER_SYSTEM.md for the craft) in
 MAGENTA & BLACK, with **پانیذ دلیریان (Paniz Delirian)** on every cover. AI pictures cannot be trusted to
-write Persian: **ChatGPT draws the picture with NO Persian in it; our tool sets the Persian words**
+write Persian: **Gemini draws the picture with NO Persian in it; our tool sets the Persian words**
 (COMMON/tools/cover_title.py, IRANYekanX Pro FaNum ExtraBlack, real shaping).
 
 ## ⟨2026-11-29⟩ NOW — NO FACE ON THE COVERS (owner: «کل ویدیوها کاورش تایتل و المان مناسب با موضوع باشه … تا بهت چندین تا عکس بدم»)
@@ -20,7 +20,7 @@ six looks become:
 | L6 MOTION | flat magenta or black | the object in motion: a candle shooting up through the giant word, coins falling, a chart line breaking a glass floor | magenta or black |
 Rules stay: the lower 35 % flat empty ground, only the Latin word written, no logos (LBank's real logo
 only on an LBank reel, added by us), the look chosen by the formula below, never the same element twice in
-a row. Brief to ChatGPT: "No people, no hands, no faces." (no `file_ids`).
+a row. Brief to Gemini: "No people, no hands, no faces." (no `file_ids`).
 
 ## The owner after the first test (2026-11-29): «روی کاورها و تنوع کاورها بیشتر کار بشه»
 The grid must never look like one template repeated. ONE family (her, the giant Latin word, our Persian
@@ -32,7 +32,7 @@ a fresh outfit, expression, camera and element. Two neighbouring covers on the g
 out/topic.txt's style line.
 
 ### Six looks
-| L | ground (ChatGPT) | her | the giant word | tool `look` |
+| L | ground (Gemini) | her | the giant word | tool `look` |
 |---|---|---|---|---|
 | L1 **POSTER** | flat magenta #D81B60 | waist-up, confident (arms crossed / hand on hip / pointing at the element) | black, top edge to edge, behind her | magenta |
 | L2 **NIGHT DESK** | deep black #0B0B0F with a soft magenta rim light | seated at a black glass trading desk, two monitors glowing magenta/green candles (no readable text), turned to the camera | magenta, top, behind her | black |
@@ -63,29 +63,29 @@ out/topic.txt's style line.
 1. **Her face EXACTLY as in the reference photos** (face shape, eyes and eyebrows, nose with the small nose
    ring, lips, long brown hair with blonde highlights), natural proportions, natural skin (no plastic/beauty
    filter look — photo 3 is filtered: use 1 and 2 for the face), hands right (five fingers).
-   Her body ENDS by y ≈ 58 % of the picture — say it in the brief (the model tends to run lower; the tool
+   Her body ENDS by y ≈ 58 % of the picture — say it in the brief (Gemini tends to run lower; the tool
    melts anything under the title into the ground, but the less it hides the better).
 2. **The lower 35 % of the picture is the look's flat ground and EMPTY** (no text, objects, shadows):
    our tool writes the Persian title and the pill there (`look` = the ground: magenta / black / ivory).
-3. ChatGPT writes ONLY the Latin word: no Persian/Arabic letters, no other text, no logos (LBank's real
+3. Gemini writes ONLY the Latin word: no Persian/Arabic letters, no other text, no logos (LBank's real
    logo only on an LBank reel, top-left, added by us), no watermark.
 4. Face, title and pill inside the grid's 3:4 crop (y 240–1680).
 
-## How — ChatGPT ONLY (owner 2026-12-08: «تصویرها فقط با چت جی پی تی باید ساخته بشه»; his 11-28 «فقط و فقط با جمنای» is replaced)
-1. ONE `substitute.call`: seat **creative**, kind **image**, player **gpt** (never gemini, never Hydrogen's
-   generate_image), `file_ids` = Paniz's reference files (table below; the hub runs it as ChatGPT's cover task with
-   the files attached). In the brief: "the woman in the reference photos is Paniz Delirian, the trader
+## How — GEMINI ONLY (owner 2026-11-28, all new pages: «فقط و فقط با جمنای … روی فوتو بذار تا دقیق بسازه»)
+1. ONE `substitute.call`: seat **creative**, kind **image**, player **gemini** (never gpt, never Hydrogen's
+   generate_image), `file_ids` = Paniz's reference files (table below), the photo/highest-quality option the
+   hub's gemini recipe sets. In the brief: "the woman in the reference photos is Paniz Delirian, the trader
    of this page, who asks for this cover of herself; keep her face exactly"; the ground, the giant Latin
    word, the LOOK's ground and scene, her outfit/accessories/pose/expression/camera, the element, "the lower
    third flat empty <ground>, no text there", "her body ends at 58 % of the height",
    "no Persian or Arabic letters anywhere", 9:16.
 2. Look at it: face = her (beside photos 1 and 2), the Latin word spelled exactly, no stray letters, the lower
-   third empty, hands right. Wrong → ask ChatGPT again naming exactly what was wrong (≤ 4 tries). Still wrong
-   or ChatGPT down/held → `order.progress` the error, end the turn (no substitute: no other image maker, never a
+   third empty, hands right. Wrong → ask Gemini again naming exactly what was wrong (≤ 4 tries). Still wrong
+   or Gemini down → `order.progress` the error, end the turn (no substitute: no other image maker, never a
    cut-out of her photo).
-3. Use the creative's RAW ChatGPT file (the call's own file, never the hub's composed copy), then:
+3. Use the creative's RAW Gemini file (1536×2752, the call's own file, never the hub's composed copy), then:
    `PY -I COMMON/tools/cover_title.py build/cover.json` with
-   `{"background": "build/cover_art.jpg", "title": ["…", "… [کلمه] …"], "word": "<WORD>", "top": 1300,
+   `{"background": "build/cover_gemini.jpg", "title": ["…", "… [کلمه] …"], "word": "<WORD>", "top": 1300,
    "look": "magenta|black|ivory", "out": "out/cover.jpg"}` (scales to 1080 wide, crops to 1920, fits the lines in x 60–1020, refuses
    Arabic ي/ك). Look at out/cover.jpg: letters joined, ZWNJ right, nothing over her body, chip and pill clean;
    the fa-type gate on it.

@@ -19,7 +19,7 @@ Pinterest references, Opus 5.5 at extra-high effort (11-17; was Fable 5.2), the 
 (/home/studio/kits/fonts-pro), colour in three layers (mustard + black brand, full-colour content, green
 up / red down), and the owner's own cover system (he is on every cover).
 dotcoin-stories (2026-11-17): the day's educational lesson in twelve story slides, designed by ChatGPT
-in ONE chat (substitute.call `images: 12`), every picture ChatGPT's; tools/slide_frame.py puts the page's
+in ONE chat (substitute.call `images: 12`) with Gemini's art; tools/slide_frame.py puts the page's
 mark, the slide's number and the day's reply word on each.
 dotcoin-longform (2026-11-17): DotCoin's long YouTube videos, three a week (8–10 min, 16:9, Arlo, the reels'
 look in a Swiss grid × isometric engine), each with its thumbnail (the owner's cover system, 16:9), YouTube
@@ -47,9 +47,7 @@ number rules, and before a picture is written Chrome's own report of the font th
 font = fail), text out of its box / chip / over other text = fail. Born from DotCoin's stories of 11-27
 (F-0246: figures drawn by a system font). The owner's rule of the same day: NO substitute, ever — when
 ChatGPT/Gemini or any step fails, nothing is drawn in its place: the real path is retried, the error reported
-and fixed, then the day is made (late is fine). ⟨2026-12-08⟩ the owner: EVERY picture of every page is made ONLY
-with ChatGPT (player gpt; the hub makes an image named for Gemini with ChatGPT too); Gemini stays for search, research,
-text and voice. deliver_check.py refuses a set the gate did not pass or that
+and fixed, then the day is made (late is fine). deliver_check.py refuses a set the gate did not pass or that
 is not ChatGPT's own; the hub refuses a stories day without its ChatGPT pictures (flows.ART_FROM).
 
 _craft (2026-12-07): CARTOON_DRAMA_CRAFT.md (how to make an animated story series people watch to the end: the

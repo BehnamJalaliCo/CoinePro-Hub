@@ -79,7 +79,7 @@ The bar is `KIT/example/` of bjtech-reels (Claude Fable 5.2, 62 s): read its NOT
 - **Never a video from Gemini, ChatGPT or any AI video model (owner rule).** All motion is Claude's code.
 - **An official launch image** (the vendor's og:image or the image on its own announcement page) is the hero of
   any news or model video; label it «تصویر رسمی <vendor>».
-- **AI stills** (substitute.call creative, kind image, player **gpt** only (owner 2026-12-08: every picture ONLY by ChatGPT, never Gemini; ChatGPT held or refusing = the picture WAITS and is asked again, never another maker)): concept art
+- **AI stills** (substitute.call creative, kind image, player gpt AND player gemini, keep the better): concept art
   for explainers and behind-the-scenes (a 3D glass object, a data centre, a hand on a phone, abstract light),
   9:16 or 16:9, ALWAYS "no text, no letters, no numbers, no logos, no watermark", the page's palette (ink, one
   pillar light, a touch of spectrum). Read every picture; warped, wrong or with letters = ask again (≤ 2 more).

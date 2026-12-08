@@ -18,7 +18,7 @@ that teaches; Zarib100x is a live desk that briefs.
 ## 0. The owner's standing rules — check EVERY one before delivering
 1. **Made only by you, in code.** THE DESK library (COMMON/motion/desk.js) in headless Chromium + ffmpeg.
    NO video from Gemini, ChatGPT or any AI video model, ever. AI STILL images are allowed as plates: precisely
-   briefed, photoreal or a premium 3D render, by ChatGPT ONLY (owner 2026-12-08: never Gemini).
+   briefed, photoreal or a premium 3D render, the best of ChatGPT and Gemini.
 2. **Brand names said right.** In `script/voice.txt` every exchange, coin and brand in plain Persian letters as
    spoken: **ویکس** (WEEX — never «ویفنس»), **ال‌بنک** (LBank), **اوربیت** (Ourbit), **تریدیار**, **بیت‌کوین**,
    **اتریوم**, **سولانا**, **زی‌کش** …; never Latin letters in the voice text. If the page is named in the voice

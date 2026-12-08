@@ -19,7 +19,7 @@ reports tech; **bitmart tells stories.** Nothing of their colours, layouts, voic
 ## 0. The owner's standing rules — check EVERY one before delivering
 1. **Made only by you, in code.** THE FILE library (COMMON/motion/story.js) in headless Chromium + ffmpeg. NO
    video from Gemini, ChatGPT or any AI video model, ever. Pictures: REAL ones of the story, AI stills of ChatGPT
-   ONLY (owner 2026-12-08: never Gemini), and everything story.js draws (§2 «The pictures — driven by the SCRIPT»); never a real person's
+   and Gemini, and everything story.js draws (§2 «The pictures — driven by the SCRIPT»); never a real person's
    fake photo.
 2. **Independent of the BitMart exchange (owner, 2026-11-26).** Never its logo, colours, token, app, website,
    referral, sign-up or «trade on …»; never a word that reads as its account or its ad. This page sells nothing
@@ -89,8 +89,7 @@ reports tech; **bitmart tells stories.** Nothing of their colours, layouts, voic
 
 **The pictures — driven by the SCRIPT** (owner, 2026-11-26: «برای ساخت ویدیو باید از متن ویدیو الهام گرفته بشه و
 هر المانی که لازمش هست گذاشته بشه؛ از تصاویر واقعی میشه استفاده کرد، از تصاویری که ChatGPT و Gemini میسازن،
-و از خیلی موارد دیگه برای الهام گرفتن برای موشن‌گرافی حرفه‌ای»; ⟨2026-12-08⟩ the owner: AI pictures ONLY by ChatGPT,
-never Gemini). Read `script/voice.txt` sentence by sentence
+و از خیلی موارد دیگه برای الهام گرفتن برای موشن‌گرافی حرفه‌ای»). Read `script/voice.txt` sentence by sentence
 and write, for EACH sentence, what the viewer must SEE at that moment (CONTRACT.md, the «picture of every line»
 table: the sentence → its element → its source). Every noun, place, year, number and object the voice says gets
 its picture. Then gather them from every source that fits, the best one for each line:
@@ -99,7 +98,7 @@ its picture. Then gather them from every source that fits, the best one for each
    Wikimedia Commons, the subject's own site or press kit, archive.org, government and court pages, museum
    collections, the original posts (fetched by curl; only real, unedited, the source noted in SOURCES.md; never a
    watermarked stock photo). Real is the most powerful: a documentary shows the real thing first.
-2. **AI stills** (player **gpt** only (owner 2026-12-08: every picture ONLY by ChatGPT, never Gemini; ChatGPT held or refusing = the picture WAITS and is asked again, never another maker)) for what no real picture
+2. **AI stills** (the same brief to player gpt AND player gemini, the better kept) for what no real picture
    shows: a scene at its time (a 1990s trading floor, a 2010 desk with a pizza box), a precious object in a studio,
    a symbolic image (a vault, a melting coin), a map plate, a texture or a world behind a document. 9:16 or larger,
    photoreal or archival-looking, NO text or logos in the picture (story.js writes every word); never a fake photo

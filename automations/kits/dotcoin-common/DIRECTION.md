@@ -72,7 +72,8 @@ Before any design, for THIS reel only:
 - The reel is built by you in code (HTML/Canvas/SVG/WebGL in headless Chromium + ffmpeg). Diagrams,
   charts, UI mock-ups and type are designed by you, in the brand.
 - AI STILL images where the look calls for them (a scene, an object, a texture): `substitute.call`
-  seat creative, kind image, placement other — player **gpt** (ChatGPT) ONLY (owner 2026-12-08: every picture ONLY by ChatGPT, never Gemini; ChatGPT held or refusing = the picture WAITS and is asked again, never another maker): photoreal, 3D render or illustration, as the reel's look
+  seat creative, kind image, placement other — player **gpt** (ChatGPT) and player **gemini** (the
+  owner: ChatGPT and Gemini together): photoreal, 3D render or illustration, as the reel's look
   asks; ALWAYS "no text, no letters, no numbers, no logos, no watermark". Look at each (Read);
   wrong = again (≤ 2 more). Cut subjects out with `COMMON/tools/cutout.py`.
 - A coin's or a company's logo only as its real file (a press kit or the official site), never
@@ -111,7 +112,7 @@ is not a slideshow of one layout. Its rules (the kit dotcoin-longform makes them
    4–6 s on average; nothing empty while a sentence is spoken.
 3. **Range:** at least 12 scene types a video (kinetic type, a big number, data that builds, a split screen, a
    dive into a detail, a network or a map, a timeline, a before/after wipe, a phone or a page, a full-bleed AI
-   picture from ChatGPT (never Gemini), a character moment, an isometric object, …).
+   picture from ChatGPT AND Gemini, a character moment, an isometric object, …).
 4. **Colour layers on purpose:** brand (mustard/black) for hooks, numbers, statements and cards; the topic's
    own palette for diagrams and pictures; paper for explanations; green up / red down. Never three shots in a
    row on one layer.

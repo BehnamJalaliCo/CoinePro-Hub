@@ -107,7 +107,8 @@ short. `order.ack` the plan at the start (the steps below); mark each done with 
    write what the viewer sees at each (DIRECTION §2 «The pictures — driven by the SCRIPT»); 5–8 top references for
    THIS story's moments (DIRECTION §5 → direction/inspo/); then gather 8–12 pictures, the REAL artifact for frame 0 first: the REAL ones of the story
    (Wikimedia Commons, the original posts and pages, press kits, archives — each source in SOURCES.md), AI stills
-   for what no real picture shows — **at most 3** (DIRECTION §2c) — (`substitute.call` seat creative, kind image, placement other, player **gpt** only (owner 2026-12-08: every picture ONLY by ChatGPT, never Gemini; ChatGPT held or refusing = the picture WAITS and is asked again, never another maker); send them all at once, with the cover call,
+   for what no real picture shows — **at most 3** (DIRECTION §2c) — (the SAME brief to player gpt AND player gemini, `substitute.call` seat creative,
+   kind image, placement other, the better kept; send them all at once, with the cover call,
    COMMON/cover/COVER_SYSTEM.md), and every element story.js must draw.
    Look at each (Read); cut-outs (`/home/studio/kits/dotcoin-common/tools/cutout.py`) where a subject gets its own
    plane (`parallax`); save the chosen ones under `assets/` (upscaled cleanly with Lanczos, never softened).

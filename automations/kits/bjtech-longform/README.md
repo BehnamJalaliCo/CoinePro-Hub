@@ -77,8 +77,7 @@ video (the chapters back to back).
 
 ## Turn 2 — pictures and scenes
 7. **Pictures** (shared: `assets/use/`): the official images of every product shown; 4–8 AI stills for what code
-   cannot draw (player gpt ONLY — owner 2026-12-08: every picture only by ChatGPT, never Gemini; DIRECTION §5, 16:9,
-   no letters); the thumbnail's neon element on pure black
+   cannot draw (both players, DIRECTION §5, 16:9, no letters); the thumbnail's neon element on pure black
    (COMMON/cover/COVER_SYSTEM.md). Send all at once, end the turn, read them next turn.
 8. **Scenes, one `motion/scenes.js` per chapter** on the stage (REELS/motion/stage.html; `motion/WIDE` makes it
    1920×1080 and its captions off: the words go to YouTube as subtitles). `CONFIG`: pillar, kicker, look, `chapter:

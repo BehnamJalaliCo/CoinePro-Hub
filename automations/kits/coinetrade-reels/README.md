@@ -73,7 +73,7 @@ FATYPE = /home/studio/kits/fa-type (the Persian typography gate; read its README
   ```
   On an **lbank** reel: `link: https://www.lbank.com/ref/TRADEPANIZ` + `button: ثبت‌نام در ال‌بانک`. No link
   inside the reply text. ≤ 900 characters for the replies.
-- Cover: COMMON/cover/COVER_SYSTEM.md — NOW (owner 11-29) NO face: title + the topic's element (its top section), ChatGPT ONLY (owner 2026-12-08) + COMMON/tools/cover_title.py.
+- Cover: COMMON/cover/COVER_SYSTEM.md — NOW (owner 11-29) NO face: title + the topic's element (its top section), Gemini + COMMON/tools/cover_title.py.
 
 ## Kinds (the order names one; none = by the day: setup, risk, mind, market, lbank)
 - **setup** — one setup on a REAL recent chart (BTC/ETH/SOL/gold…): structure, the level, where the entry,

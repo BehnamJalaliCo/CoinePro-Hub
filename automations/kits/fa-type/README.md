@@ -27,7 +27,7 @@ them in a SYSTEM font (DejaVu / Liberation): Persian zeros as heavy squares, «�
   narrower than its text, text over text, an arrow the font lacks, text in the calm band, a column
   too narrow) are each caught, and a clean page passes. Run it after any change here.
 
-## The number rules (every page, every tool, every brief to ChatGPT)
+## The number rules (every page, every tool, every brief to ChatGPT/Gemini)
 - Persian digits only: ۰۱۲۳۴۵۶۷۸۹ — never 0–9 in Persian text, never the Arabic ٠١٢٣٤٥٦٧٨٩.
 - Up to 4 digits: NO separator («۵۰۰۰», «۱۲۵۰», «۲۰۲۶»). 5 digits and more: «٬» (U+066C) every three
   («۶۰٬۴۸۰», «۱٬۲۵۰٬۰۰۰»). IRANYekanX and Estedad draw «٬» as a clean low comma.
