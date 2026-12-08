@@ -82,3 +82,12 @@ brand unregistrable and get it flagged — see pilot-options.md §1 «never copi
   "easy money" offers) — through the story, never as a how-to.
 - Victims and families have faces and voices; the investigators (Ellis, Dean) are competent and human.
 - Tone goal: a series festivals, NGOs and schools could screen — strong drama, clear moral spine, zero instruction.
+
+## Fiction disclaimer — in EVERY IG caption and every YouTube description (owner 12-08, from the ChatGPT research PDF)
+EN: dontcallzero is an original fictional animated crime drama for mature audiences. All characters, organizations,
+and events are fictional. This series depicts crime and its consequences for storytelling purposes and does not
+promote illegal activities. Created using AI-assisted animation and original storytelling.
+FA: سریال dontcallzero یک مجموعه‌ی انیمیشنی جنایی و تخیلی برای بزرگسالان است. شخصیت‌ها، سازمان‌ها و اتفاقات داستان
+خیالی هستند. این مجموعه به جرم و پیامدهای آن می‌پردازد و فعالیت‌های غیرقانونی را تبلیغ نمی‌کند. ساخته‌شده با کمک
+هوش مصنوعی و روایت اختصاصی.
+Tagline: Money. Power. Consequences.
