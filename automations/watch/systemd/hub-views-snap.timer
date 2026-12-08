@@ -1,0 +1,9 @@
+[Unit]
+Description=Growth scout: reel views at a fixed age, every 30 minutes (~1 h, ~3 h, ~24 h readings)
+
+[Timer]
+OnCalendar=*-*-* *:20,50:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

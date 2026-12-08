@@ -10,8 +10,9 @@ session (tmux CoinePro-HQ) as `[SCOUT …]`; the lead decides and applies. The s
 
 Off: `growth_scout` in owner.settings.flows_off. --dry: build the pack and print it, no model.
 ⟨2026-12-08⟩ --snap: only fold IG-Hub's latest reel views into views_at_age.json (each reel's views at a fixed age,
-~3 h and ~24 h; the scout's 12-08 brief #8: same-day reels could not be compared with older ones). Cheap SQL
-only; run by the hourly hub-views-snap.timer, by every scout run and by auto_watch.
+~1 h, ~3 h and ~24 h; the scout's 12-08 brief #8: same-day reels could not be compared with older ones; the ~1 h
+reading: its 12-08 17:30Z brief #7). Cheap SQL only; run by hub-views-snap.timer (every 30 min), by every scout
+run and by auto_watch. The pack also counts, per flow and week, the reels «dead at 3 h» (under DEAD_3H views).
 """
 
 from __future__ import annotations
@@ -45,7 +46,8 @@ KITS = "/home/Hub/CoinePro-Hub/automations/kits"
 VIEWS_AT_AGE = HOME / "views_at_age.json"
 # the reading kept per reel and age: the one whose age (IG-Hub's insights_at − posted_at) is nearest the target,
 # within the window (hours); IG-Hub refreshes insights about hourly, the snapshot runs hourly
-AGES = {"h3": (3.0, 2.0, 4.5), "h24": (24.0, 21.0, 28.0)}
+AGES = {"h1": (1.0, 0.5, 1.9), "h3": (3.0, 2.0, 4.5), "h24": (24.0, 21.0, 28.0)}
+DEAD_3H = 300  # ⟨2026-12-08⟩ a reel under this many views at ~3 h is «dead at 3 h» (the scout's 17:30Z brief #7)
 KEEP_DAYS = 30
 SNAP_SQL = r"""\t on
 SELECT a.username, p.id, extract(epoch FROM p.posted_at)::bigint, extract(epoch FROM p.insights_at)::bigint,
@@ -133,7 +135,7 @@ def snap_views() -> int:
 
 
 def views_at_age_table(days: int = 14) -> str:
-    """The pack's section: each reel's views at ~3 h and ~24 h (the reading's real age in brackets)."""
+    """The pack's section: each reel's views at ~1 h, ~3 h and ~24 h (the reading's real age in brackets)."""
     try:
         state = json.loads(VIEWS_AT_AGE.read_text())
     except (OSError, ValueError):
@@ -149,9 +151,41 @@ def views_at_age_table(days: int = 14) -> str:
         share = f" {100 * x['shares'] / x['reach']:.1f}%sh" if x.get("reach") else ""
         return f"{x['views']} ({x['age_h']:.1f}h{share})"
 
-    out = ["username|posted_teh|views@3h|views@24h|caption"]
-    out += [f"{v['account']}|{datetime.fromtimestamp(v['posted'], teh):%m-%d %H:%M}|{cell(v.get('h3'))}|"
-            f"{cell(v.get('h24'))}|{v.get('caption', '')}" for v in rows]
+    out = ["username|posted_teh|views@1h|views@3h|views@24h|caption"]
+    out += [f"{v['account']}|{datetime.fromtimestamp(v['posted'], teh):%m-%d %H:%M}|{cell(v.get('h1'))}|"
+            f"{cell(v.get('h3'))}|{cell(v.get('h24'))}|{v.get('caption', '')}" for v in rows]
+    return "\n".join(out)
+
+
+def dead_at_3h_table(days: int = 7) -> str:
+    """⟨2026-12-08⟩ The pack's section: per flow, the last `days` days' reels that have a ~3 h reading and how many
+    of them were under DEAD_3H views then (the scout's 17:30Z brief #7: a winner has 90 %+ of its views by 3 h, so
+    a slot that keeps dying shows here; rotate its lane or hour, never cut volume). The flow comes from the hub's
+    publication of the same IG media id (media.publications.external_id → source.flow_key)."""
+    try:
+        state = json.loads(VIEWS_AT_AGE.read_text())
+    except (OSError, ValueError):
+        return "(no snapshots yet)"
+    floor = (datetime.now(UTC) - timedelta(days=days)).timestamp()
+    ids = [k for k, v in state.items() if v.get("posted", 0) >= floor and v.get("h3") and re.fullmatch(r"\d{5,30}", k)]
+    if not ids:
+        return "(no ~3 h readings in the window yet)"
+    rows = sql_hub("SELECT external_id, coalesce(source->>'flow_key', '(no flow)') FROM media.publications "
+                   f"WHERE kind = 'reel' AND external_id IN ({','.join(repr(i) for i in ids)})")
+    flow_of = {}
+    for ln in rows.splitlines():
+        parts = ln.split("|")
+        if len(parts) == 2 and parts[0].strip().isdigit():
+            flow_of[parts[0].strip()] = parts[1].strip()
+    per: dict[tuple[str, str], list[int]] = {}
+    for k in ids:
+        v = state[k]
+        per.setdefault((v["account"], flow_of.get(k, "(not a hub publication)")), []).append(int(v["h3"]["views"]))
+    out = [f"username|flow|reels_with_3h|dead_at_3h(<{DEAD_3H})|median_3h"]
+    for (acc, flow), vs in sorted(per.items()):
+        vs.sort()
+        med = vs[len(vs) // 2] if len(vs) % 2 else (vs[len(vs) // 2 - 1] + vs[len(vs) // 2]) // 2
+        out.append(f"{acc}|{flow}|{len(vs)}|{sum(1 for x in vs if x < DEAD_3H)}|{med}")
     return "\n".join(out)
 
 
@@ -165,10 +199,13 @@ def pack() -> str:
                  "WHERE at > now() - interval '7 days' AND channel ILIKE '%youtube%' ORDER BY at DESC LIMIT 40")
     snap_views()
     at_age = views_at_age_table()
+    dead = dead_at_3h_table()
     return (f"# Data pack {datetime.now(UTC):%Y-%m-%d %H:%M} UTC\n\n{ig}\n\n## Reel views at a fixed age "
-            f"(~3 h and ~24 h after posting, the reading nearest each age, its real age and shares/reach in "
+            f"(~1 h, ~3 h and ~24 h after posting, the reading nearest each age, its real age and shares/reach in "
             f"brackets; '-' = not reached yet or no reading in its window): compare same-day reels on these, not on "
-            f"the running totals above\n{at_age}\n\n## The hub's flows (what each page "
+            f"the running totals above\n{at_age}\n\n## Dead at 3 h, last 7 days, per flow (reels under {DEAD_3H} "
+            f"views at ~3 h; a slot that keeps dying = rotate its lane or hour, never cut volume)\n{dead}\n\n"
+            f"## The hub's flows (what each page "
             f"posts; hours in Tehran)\n{flows}\n\n## YouTube publishes logged by the hub, 7 days (DotCoin "
             f"and bjtech longs publish through host uploaders NOT logged here)\n{yt}\n")
 
