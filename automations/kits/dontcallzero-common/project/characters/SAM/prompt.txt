@@ -1,0 +1,20 @@
+# SAM — sheet-v1.png — ChatGPT web (hub egress, chatgpt-web recipe, task slides, limit 1), 2026-12-08
+# ATTACH (in this order): ZERO/MAIN-zero-avatar.png (style), MAX/layout-anchor-norv.png (layout)
+# (layout-max-norv.png = MAX/sheet-v1-chatgpt.png with the RV areas blurred out)
+
+Use the image generation tool only (draw ONE single image; no code, no Python, no questions).
+
+Create a professional CHARACTER SHEET for an animated crime-drama series called "dontcallzero", in EXACTLY the art style of the attached images: 2D semi-realistic graphic-novel illustration, realistic proportions and faces (not round cartoon heads), bold clean ink outlines, painterly cel shading, gritty textures, film grain, desert ochre / olive green / deep black palette with warm amber light, hard cinematic key light with strong rim light. Same layout as the attached MAX sheet (use it for LAYOUT and STYLE only — draw a completely different person):
+
+- top left: the "dontcallzero" logo (white "dontcall" + "zero" in a yellow box)
+- header: big name "SAM" and AGE: 62 · ROLE: RETIRED SECURITY CHIEF / CONDITIONAL ALLY · TRAITS: QUIET, METHODICAL, WEARY, PRINCIPLED
+- left column: full-body HERO POSE (standing beside a chain-link fence at dawn, hands in his jacket pockets, steady unimpressed look), background: a dusty industrial lot at dawn, chain-link fence, power lines, pale amber sky
+- a large close-up portrait
+- TURNAROUND row: FRONT, 3/4 VIEW, SIDE, BACK — identical outfit, neutral pose, full body head to shoes
+- EXPRESSIONS row: NEUTRAL, SMIRK, ANGRY, WORRIED, SHOCKED, SAD / TIRED
+- ACTION BEATS: 4 panels — (1) sweeping a motel room for hidden microphones with a small handheld detector, careful; (2) sitting in a dark parked car at night with a steel thermos, watching through the windshield; (3) at a cluttered workbench repairing a door lock with small tools under a lamp; (4) across a diner booth raising one finger in a quiet warning, tired eyes
+- PALETTE: 6 swatches (navy, grey, white, olive green, desert ochre, deep black)
+
+Character: 62-year-old man, about 1.83 m, wiry but strong, slightly stooped shoulders. FACE: long weathered face with deep lines, heavy-lidded pale blue eyes, large ears, thin straight mouth, short neatly trimmed white beard, pale sun-damaged skin. HAIR: short white crew cut. OUTFIT: navy canvas work jacket with a corduroy collar, grey henley shirt, dark grey work trousers, worn black lace-up boots. Signature detail: an old analog wristwatch on a cracked brown leather strap, and a dented steel thermos. Posture & attitude: economical, says little, always facing the door; deep fatigue but complete competence.
+
+Keep the face IDENTICAL in every panel (same bone structure, eyes, nose, hair, facial hair). Anatomically correct hands with five fingers each. No other text anywhere in the image except the labels listed above (no signs, no writing on papers, screens, cards or money, no logos, no brand names). No real brands, no real people's likeness. Absolutely NO RV, camper van or motorhome anywhere, NO blue smoke, no blue crystals, no periodic-table logo, no drugs or drug equipment, no cigarettes — the crime world of this series is money, fraud, debts and deals. No gore. Portrait 2:3, high detail.

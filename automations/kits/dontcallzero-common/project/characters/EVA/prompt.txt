@@ -1,0 +1,20 @@
+# EVA — sheet-v1.png — ChatGPT web (hub egress, chatgpt-web recipe, task slides, limit 1), 2026-12-08
+# ATTACH (in this order): ZERO/MAIN-zero-avatar.png (style), MAX/layout-anchor-norv.png (layout)
+# (layout-max-norv.png = MAX/sheet-v1-chatgpt.png with the RV areas blurred out)
+
+Use the image generation tool only (draw ONE single image; no code, no Python, no questions).
+
+Create a professional CHARACTER SHEET for an animated crime-drama series called "dontcallzero", in EXACTLY the art style of the attached images: 2D semi-realistic graphic-novel illustration, realistic proportions and faces (not round cartoon heads), bold clean ink outlines, painterly cel shading, gritty textures, film grain, desert ochre / olive green / deep black palette with warm amber light, hard cinematic key light with strong rim light. Same layout as the attached MAX sheet (use it for LAYOUT and STYLE only — draw a completely different person):
+
+- top left: the "dontcallzero" logo (white "dontcall" + "zero" in a yellow box)
+- header: big name "EVA" and AGE: 38 · ROLE: ZERO'S WIFE / BOOKKEEPER · TRAITS: INDEPENDENT, SHARP, PROTECTIVE, COLD WHEN CORNERED
+- left column: full-body HERO POSE (standing in a three-quarter turn, holding a black leather ledger against her chest, chin up, guarded look), background: a quiet suburban driveway and stucco house at dusk, warm porch light, green-yellow sky
+- a large close-up portrait
+- TURNAROUND row: FRONT, 3/4 VIEW, SIDE, BACK — identical outfit, neutral pose, full body head to shoes
+- EXPRESSIONS row: NEUTRAL, SMIRK, ANGRY, WORRIED, SHOCKED, SAD / TIRED
+- ACTION BEATS: 4 panels — (1) late at night at a kitchen table under a pendant lamp, punching a desk calculator among stacks of blank receipts, focused; (2) in a narrow hallway, half-turned, pointing a finger at someone off-frame, furious; (3) in a parked car at night, phone to her ear, rain on the windshield, worried; (4) behind the counter of a small bookkeeping office, quietly sliding a thick cash envelope into a drawer, glancing sideways
+- PALETTE: 6 swatches (cream, charcoal, chestnut brown, olive green, desert ochre, deep black)
+
+Character: 38-year-old woman, about 1.68 m, slim athletic build. FACE: oval face with defined cheekbones, almond-shaped hazel-green eyes, straight fine nose, full lips usually pressed together, faint freckles across the nose, light olive skin, light natural makeup. HAIR: shoulder-length chestnut-brown hair in loose waves, side part, one strand often tucked behind the ear. OUTFIT: belted knee-length cream wool coat, charcoal-grey fine-knit turtleneck, slim dark-grey trousers, low brown leather ankle boots. Signature detail: a thin gold wedding band she twists when she is nervous, and a black leather ledger notebook. Posture & attitude: straight back, arms often folded or holding the ledger like a shield; listens more than she talks; her calm is a warning.
+
+Keep the face IDENTICAL in every panel (same bone structure, eyes, nose, hair, facial hair). Anatomically correct hands with five fingers each. No other text anywhere in the image except the labels listed above (no signs, no writing on papers, screens, cards or money, no logos, no brand names). No real brands, no real people's likeness. Absolutely NO RV, camper van or motorhome anywhere, NO blue smoke, no blue crystals, no periodic-table logo, no drugs or drug equipment, no cigarettes — the crime world of this series is money, fraud, debts and deals. No gore. Portrait 2:3, high detail.

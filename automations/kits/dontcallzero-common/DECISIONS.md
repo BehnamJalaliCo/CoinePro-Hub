@@ -17,3 +17,4 @@
 - 12-08 Owner: every kit/automation step FIRST reads this project's canon (README step 0) — nothing may break it.
 - 12-08 Owner: the series stands AGAINST drugs and money laundering (award-worthy): crime never pays, every episode shows
   the cost, viewers learn the red flags (never a how-to).
+- 12-08 First-wave sheets done (ZERO, EVA, RYAN, ELLIS, GRAY, VINCENT, SAM, KNOX v1; MAX v2 without the RV). Layout anchor from now = characters/MAX/layout-anchor-norv.png. Helper tools/sheetjob.py (egress slides task, limit 1, one job at a time).

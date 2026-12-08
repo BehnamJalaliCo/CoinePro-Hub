@@ -1,0 +1,20 @@
+# VINCENT — sheet-v1.png — ChatGPT web (hub egress, chatgpt-web recipe, task slides, limit 1), 2026-12-08
+# ATTACH (in this order): ZERO/MAIN-zero-avatar.png (style), MAX/layout-anchor-norv.png (layout)
+# (layout-max-norv.png = MAX/sheet-v1-chatgpt.png with the RV areas blurred out)
+
+Use the image generation tool only (draw ONE single image; no code, no Python, no questions).
+
+Create a professional CHARACTER SHEET for an animated crime-drama series called "dontcallzero", in EXACTLY the art style of the attached images: 2D semi-realistic graphic-novel illustration, realistic proportions and faces (not round cartoon heads), bold clean ink outlines, painterly cel shading, gritty textures, film grain, desert ochre / olive green / deep black palette with warm amber light, hard cinematic key light with strong rim light. Same layout as the attached MAX sheet (use it for LAYOUT and STYLE only — draw a completely different person):
+
+- top left: the "dontcallzero" logo (white "dontcall" + "zero" in a yellow box)
+- header: big name "VINCENT" and AGE: 48 · ROLE: FIXER / NEGOTIATOR (ALLY) · TRAITS: SLICK, FUNNY, GREEDY, SURVIVOR
+- left column: full-body HERO POSE (arms spread wide in a showman's welcome, huge toothy grin), background: a strip-mall storefront office at night, warm neon glow with no readable letters, wet parking lot reflections
+- a large close-up portrait
+- TURNAROUND row: FRONT, 3/4 VIEW, SIDE, BACK — identical outfit, neutral pose, full body head to shoes
+- EXPRESSIONS row: NEUTRAL, SMIRK, ANGRY, WORRIED, SHOCKED, SAD / TIRED
+- ACTION BEATS: 4 panels — (1) leaning over his cluttered office desk, pitching a deal with both hands open; (2) fanning out a stack of plain banknotes then sliding a fat envelope across the desk with a wink; (3) talking on two phones at once, one at each ear, eyes rolling; (4) sweating and loosening his tie in a dark room, nervous smile
+- PALETTE: 6 swatches (royal blue, gold, lavender, cream, desert ochre, deep black)
+
+Character: 48-year-old man, about 1.75 m, medium build with a small paunch. FACE: round-ish fleshy face, bright brown eyes, heavy expressive eyebrows, a big always-on grin with very white teeth, dimpled chin, clean-shaven, tanned skin. HAIR: thick wavy dark-brown hair with grey temples, slicked back with gel. OUTFIT: shiny royal-blue suit with a sheen, lavender shirt, wide gold paisley tie, gold watch, two-tone brown-and-white shoes. Signature detail: a heavy gold pinky ring with a square black stone, and a blank cream business card held between two fingers. Posture & attitude: never still, talks with his hands, leans in close, the smile stays on even when he is scared.
+
+Keep the face IDENTICAL in every panel (same bone structure, eyes, nose, hair, facial hair). Anatomically correct hands with five fingers each. No other text anywhere in the image except the labels listed above (no signs, no writing on papers, screens, cards or money, no logos, no brand names). No real brands, no real people's likeness. Absolutely NO RV, camper van or motorhome anywhere, NO blue smoke, no blue crystals, no periodic-table logo, no drugs or drug equipment, no cigarettes — the crime world of this series is money, fraud, debts and deals. No gore. Portrait 2:3, high detail.

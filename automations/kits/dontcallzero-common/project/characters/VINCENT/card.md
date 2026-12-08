@@ -1,0 +1,9 @@
+# Vincent — وینسنت
+
+- **Age:** 48
+- **Role:** Fixer / negotiator, Zero's slippery ally. Archetype only: Saul Goodman.
+- **Look:** Medium build with a small paunch, thick slicked-back dark waves with grey temples, huge white grin, heavy brows. Shiny royal-blue suit, lavender shirt, wide gold paisley tie, two-tone shoes; gold pinky ring with a square black stone, gold watch, blank cream business card.
+- **Palette accent:** Shiny indigo-royal blue suit #343A78 (+ gold paisley, lavender). Continuity: ONE gold pinky ring (square black stone) on the right hand only (sheet beat 2 shows two rings: ignore)
+- **Traits:** Slick, funny, greedy, survivor.
+- **Voice (Persian dub):** Bright, nasal tenor, very fast salesman patter, sudden whispers for 'secrets'; playful Tehrani bazaar flavour, lots of تعارف. Catchphrase idea: «مشکل نداریم، فقط قیمت داریم.» (There are no problems, only prices.)
+- **Sheet:** sheet-v1.png · prompt: prompt.txt (ChatGPT web, attach the style + layout anchors)
