@@ -62,13 +62,30 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
   ⟨2026-12-07⟩ **Follow THE CAMPAIGN RULE in /home/studio/kits/zaribsad-noon/README.md («کمپین صرافی»)**: open on
   the GAIN as one big number at frame 0 (and on the cover), «پولت توی حساب خودت می‌مونه» when true, never open on
   a loss; every real condition on screen in a readable card; the comment word → DM stays.
+  ⟨2026-12-08⟩ **And its CHECKLIST FORMAT (same README, the growth scout's 12-08 brief #6 — this page's own WEEX
+  checklist reel did 1,512 views, 13 comments, 14 shares):** the title «قبل از ثبت‌نام در <X>، این‌ها رو بدون 👇»
+  (the cover's title with the gain as its key, the caption's first line, Arlo's first sentence); the GAIN first
+  (card 1, the big number at 0.0 s); every fact on its own numbered ✅ card (4–6, ≥ 2.5 s each, from the official
+  page today: the gain, «پولت توی حساب خودت می‌مونه» when true, each real condition, how to claim); caption line 2
+  the gain in today's own words with its date-bound detail (never an earlier campaign's wording: the hub refuses a
+  caption opening with the same 60 letters within 30 days). In DotCoin's look: mustard cards, black letters.
+  - **The word = «هدیه» + ONE short variant word, joined with a ZWNJ** («هدیه‌ویکس», «هدیه‌تتر», «هدیه‌ال‌بنک»): a
+    NEW word every campaign reel, NEVER plain «هدیه» (IG-Hub answers a story reply with the OLDEST rule whose word
+    the reply CONTAINS: a plain «هدیه» would catch every later «هدیه‌…»). With the spaces and ZWNJ removed it must
+    not hold a word of KIT/bank/story_words.txt nor an earlier «هدیه‌…» of your order's topic list. `out/topic.txt`
+    and the claim: «دات‌کوین کمپین: <exchange> <date> · <the word>» (so later orders list it). The word on the
+    cover's pill, the last card, the end card, the caption's ask and Arlo's last line («کلمه‌ی «هدیه‌…» رو کامنت کن
+    تا چک‌لیست گرفتن هدیه و لینک ثبت‌نام برات دایرکت بشه»).
+  - **Its DM:** a warm line; «✅ گرفتن هدیه در ۳ قدم:» ۱) ثبت‌نام با دکمه‌ی پایین ۲) <the qualifying action from
+    the official page> ۳) <where to claim it>; «📌 شرط‌ها:» each real condition one short line; «برای درس‌های
+    بیشتر @dot.coin.me رو فالو کن»; `link`/`button` the bank's referral link and button.
 - **Length:** 30–50 s, the length the idea needs (a pilot: what its order says). 1080×1920, 60 fps.
 - **Call to action — the comment word (the owner, 2026-11-17: «کامنت ها جواب دایرکت بگیرند»):**
   - ⟨2026-12-07⟩ **THE CHECKLIST (the growth scout's 4th pack): the DM promises a tool the viewer USES after the
     video, never «the summary».** Coin vs token (4,597 views) promised «the summary» and got 8 comments (1.7 per
     1,000 views); the pages whose DM is a tool get 14–21 per 1,000. So every non-campaign reel (آموزشی, مقایسه,
     اطلاع‌رسانی) asks for **«چک‌لیست»** and the DM is a 3–5 step checklist the viewer can follow today, plus the
-    article's button. **A campaign reel keeps its own word and the referral button** (below).
+    article's button. **A campaign reel has its own word «هدیه‌…» and the referral button** («کمپین صرافی» above).
   - **The word = «چک‌لیست» + ONE short word of the topic** («چک‌لیست کیف‌پول», «چک‌لیست استیبل‌کوین», a news
     reel «چک‌لیست ای‌تی‌اف»): the topic never repeats, so the word is never the word of the page's last reel.
     `keyword:` in comment.txt lists that phrase, the same with a ZWNJ instead of the space, and plain «چک‌لیست»
@@ -179,7 +196,7 @@ mark each step done with `order.progress`.
 13. **comment.txt** `out/comment.txt` (the DM every comment with the word gets; the hub makes the
     rule), one `label: value` a line:
     ```
-    keyword: <چک‌لیست …>, <the same with a ZWNJ>, چک‌لیست, چکلیست      (a campaign: its own word)
+    keyword: <چک‌لیست …>, <the same with a ZWNJ>, چک‌لیست, چکلیست      (a campaign: <هدیه‌…>, <it without the ZWNJ>, <it with a space> — never «هدیه» alone)
     reply: <a warm one-line hello tied to the reel>
     reply: <«✅ چک‌لیست <the topic>:» then 3–5 steps, one line each, ✅ ۱) ۲) ۳) …: actions the viewer DOES
            today (check, set, compare, avoid), drawn from this reel's lesson; a news reel: what to check or do
@@ -191,7 +208,8 @@ mark each step done with `order.progress`.
     button: مقاله‌ی کامل                       (≤ 20 characters)
     ```
     ≤ 900 characters for the reply, no hashtags, no link inside the reply text (the link is the
-    button). A campaign reel: the steps + the bank's referral `link`/`button` instead of the article's.
+    button). A campaign reel: the CHECKLIST FORMAT's DM (the 3-step claim checklist + the conditions) and the
+    bank's referral `link`/`button` instead of the article's.
 14. **Deliver:** out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, topic.txt and
     article.md (allowed, though the order's list predates it) (a pilot:
     what its order says). `order.progress` done: the topic, the look and its pin links, the shot

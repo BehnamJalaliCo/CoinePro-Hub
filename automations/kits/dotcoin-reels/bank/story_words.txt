@@ -1,0 +1,14 @@
+# @dot.coin.me — the words its story replies are already answered on (IG-Hub answers a story reply with the
+# OLDEST rule whose word the reply contains). Snapshot of the hub's story_reply rules, 2026-12-08 05:45Z; the
+# stories flow adds one word a day. A campaign word «هدیه‌…» must not hold any of these inside it (spaces and
+# ZWNJ removed). Plain «هدیه» and «چک‌لیست» are never a rule's word: they are the reels' prefixes. One word a line.
+آنلاک
+اهرم
+دامیننس
+ریسک
+عرضه
+عمق
+فاندینگ
+لیکوئید
+مجوز
+میانگین
