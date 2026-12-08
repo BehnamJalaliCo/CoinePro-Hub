@@ -7,5 +7,5 @@
 - **Palette accent:** Slate blue / silver #5B6E7A
 - **Traits:** Calm, calculating, patient, ruthless.
 - **Voice (Persian dub):** Soft, even baritone, very slow and precise, every consonant finished, never raises his voice; formal literary Persian. Catchphrase idea: «من هیچ‌وقت عجله نمی‌کنم.» (I never hurry.)
-- **TTS voice (casting 12-08):** Algieba (gemini-3.8-flash-tts), tempo 0.95 + dark EQ. Never shared; presets in /home/Hub/dontcallzero/voices/CASTING.md.
+- **TTS voice (recast 12-08, Algieba went to Zero):** **Sadaltager** (gemini-3.8-flash-tts) recommended, Alnilam second — owner's ear pending (voices/auditions/R3_SHEET.md, r3-GRAY-*.mp3); chain `SLOW(0.95) · highpass 90 · −1.5 dB @ 220 Hz · +2 dB @ 3.5 kHz` (cool and precise against Zero's warm dark chain). Never shared; presets in /home/Hub/dontcallzero/voices/CASTING.md.
 - **Sheet:** sheet-v1.png · prompt: prompt.txt (ChatGPT web, attach the style + layout anchors)

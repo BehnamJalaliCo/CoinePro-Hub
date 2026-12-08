@@ -28,7 +28,10 @@ DP: MCU · eye level · 35 mm · MOVE: slow push-in · START 100 %, focus on the
 CONTINUITY: same lamp, same wallpaper as SHOT 05; Max's hood down (it came down in SHOT 05)
 VOICE (fa): مکس: «زیرو… خالیه. کیف خالیه!»  — direction: whisper → rising panic, no music under the line
 SUBTITLE (en): "Zero… it's empty. / The bag is empty!"
-SFX: rain, zipper, a car passing outside
+MUSIC: NONE — silence under the realization (or: ENTERS / SWELLS / CUT TO SILENCE / STING + what, at which second)
+AMBIENCE: MOTEL ROOM night bed: rain on the window, a cheap fridge hum; −30 dB re dialogue in the gaps
+FOLEY: zipper (the bag opens, ~18.4 s); a car passing outside (L→R)
+MIX: Max on top, close; bed ducks −6 dB under him; the line may run over the cut (L-cut, named)
 QC FOCUS: hands (10 fingers), bag interior empty, no text in picture
 ```
 
@@ -51,11 +54,25 @@ anchor point> · <duration>, <easing> · WHY: <the emotion that motivates it>`
 - **Motivation first:** the WHY is mandatory and emotional, never technical. Never three shots of the same size in a
   row; snap zooms only for shocks; static holds are a tool, not a default.
 
+## SOUND — the four sound fields (owner 12-08: «film-grade sound, exactly like a movie or series»)
+Every block carries them; the rules behind them live in `/home/Hub/dontcallzero/sound/SOUND_BIBLE.md` (mirrored in
+this kit at `project/sound/SOUND_BIBLE.md`).
+- **MUSIC:** `NONE` (and why, when the silence is the point) or the cue's action with its second: `ENTERS: <cue>` ·
+  `SWELLS` · `HOLDS` · `DROPS OUT` · `CUT TO SILENCE at <s>` · `STING: <cue> at <s>`. Cue names from the bible (DRONE,
+  PULSE, STINGER, Zero's THEME «THE DIAL», GRAY's fall, FAMILY figure). Never music under a tense beat that the
+  silence can carry; never a cue on a word.
+- **AMBIENCE:** the LOCATION bed (bible §6) while that place is on screen, its layers, and any change (dips, cuts with
+  the hit, a machine that stops). Beds change with the place, never one bed under a whole video.
+- **FOLEY:** every on-screen event with a sound and its second (the phone buzz, cuffs, paper, footsteps, doors, keys).
+- **MIX:** who is on top, ducking, J/L overruns and overlaps (named), room/space on the voice, anything that must NOT
+  be levelled (a whisper stays a whisper).
+
 ## Rules
 - Every shot names its **sheet expression**, exact props (props rule: only what the shot names), set, light, framing,
   the DP line, continuity link to the previous shot, Persian line + acting direction, English subtitle (≤ 32
   characters a line, ≤ 2 lines, no speaker label — the picture says who speaks; V.O. in italics by the editor).
 - Shot 1 = mid-crisis with the stake readable WITHOUT SOUND in the first 3 s (a fiction tag 0–1.5 s). The reel's last
   story beat = the open question; then the end card. The long's last beat = the cliffhanger + the A/B vote.
-- A script is approved only when every shot block is complete and the DP signs (SIGN-OFF CINEMATOGRAPHER (DP));
+- A script is approved only when every shot block is complete, the DP signs (SIGN-OFF CINEMATOGRAPHER (DP)) and the
+  sound department signs (SIGN-OFF SOUND: the four sound fields, the silence map, the loudness plan);
   pictures are drawn from the blocks, never from prose.
