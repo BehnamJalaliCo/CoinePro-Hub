@@ -44,3 +44,12 @@ Extra guardrails (our own research 12-08, agrees with ChatGPT's):
 - No real chemistry (precursors, temps, yields, steps), no prices/how-to-buy, no snorting/injecting/smoking drugs.
 - Gambling only as private card games (no casino/betting apps). Fraud: never a working scam script or forging steps.
 - Label realistic AI voices on Instagram (AI label); YouTube "Not made for kids".
+
+## The series' message (owner 12-08: «مبارزه با مواد مخدر و پولشویی… جایزه هم بگیریم»)
+- Don't Call Zero is an ANTI-drug, ANTI-money-laundering drama. Crime may tempt, never wins: every choice has a price
+  (family, freedom, trust, health, life), and each arc ends with that price paid on screen (non-graphic).
+- No glamour without cost: money, cars, power always shown next to what they destroy.
+- Viewers learn to RECOGNISE fraud/laundering/drug-trade red flags (fake investments, mule accounts, shell companies,
+  "easy money" offers) — through the story, never as a how-to.
+- Victims and families have faces and voices; the investigators (Ellis, Dean) are competent and human.
+- Tone goal: a series festivals, NGOs and schools could screen — strong drama, clear moral spine, zero instruction.

@@ -1,0 +1,20 @@
+# ZERO — sheet-v1.png — ChatGPT web (hub egress, chatgpt-web recipe, task slides, limit 1), 2026-12-08
+# ATTACH (in this order): ZERO/MAIN-zero-avatar.png (style), layout-max-norv.png (layout), ZERO/owner-refs/02-hoodie-desert.png cropped to the face 500x720+365+50 (face), ZERO/owner-refs/03-suit-city.png (face + suit)
+# (layout-max-norv.png = MAX/sheet-v1-chatgpt.png with the RV areas blurred out)
+
+Use the image generation tool only (draw ONE single image; no code, no Python, no questions).
+
+Create a professional CHARACTER SHEET for an animated crime-drama series called "dontcallzero", in EXACTLY the art style of the attached images: 2D semi-realistic graphic-novel illustration, realistic proportions and faces (not round cartoon heads), bold clean ink outlines, painterly cel shading, gritty textures, film grain, desert ochre / olive green / deep black palette with warm amber light, hard cinematic key light with strong rim light. Same layout as the attached MAX sheet (use it for LAYOUT and STYLE only — draw a completely different person):
+
+- top left: the "dontcallzero" logo (white "dontcall" + "zero" in a yellow box)
+- header: big name "ZERO" and AGE: 41 · ROLE: MASTERMIND / ANTI-HERO · TRAITS: BRILLIANT, PROUD, CALCULATING, PROTECTIVE
+- left column: full-body HERO POSE (low-angle power shot, standing tall with arms crossed, chin slightly raised, cold confident stare, STREET LOOK), background: open desert edge at dusk, green-yellow sky, distant mountains, dry scrub, an empty two-lane road
+- a large close-up portrait
+- TURNAROUND row: FRONT, 3/4 VIEW, SIDE, BACK — identical outfit, neutral pose, full body head to shoes
+- EXPRESSIONS row: NEUTRAL, SMIRK, ANGRY, WORRIED, SHOCKED, SAD / TIRED
+- ACTION BEATS: 4 panels — (1) BLACK SUIT LOOK: low-angle, arms crossed in front of a dark glass office tower at night, sodium-orange city glow; (2) BLACK SUIT LOOK: seated at a table under a single hanging lamp, calmly squaring a thick stack of plain banknotes, eyes up at the viewer; (3) BLACK SUIT LOOK: slamming a thick folder of bank statements onto a desk, leaning forward, angry; (4) BLACK SUIT LOOK: side profile on a rain-wet night street, holding a black flip phone to his ear, sodium-orange backlight
+- PALETTE: 6 swatches (olive green, deep black, signal yellow #F2C230, desert ochre, warm skin tone, charcoal)
+
+Character: 41-year-old man, about 1.80 m, solid stocky build with broad shoulders and a slight belly. FACE: copy EXACTLY the man in the attached avatar and the two attached face references — fully bald smooth head, full thick dark-brown beard trimmed in a rounded shape with a natural moustache, black rectangular thick-frame glasses, heavy dark eyebrows, deep-set dark-brown eyes, straight strong nose, warm light-olive skin. TWO OUTFITS: STREET LOOK (hero pose, close-up, turnaround and expressions): worn olive-green work jacket with zip, chest flap pockets and dirt texture, over a plain black crew-neck tee, dark charcoal jeans, worn tan leather work boots. BLACK SUIT LOOK (all 4 action beats only): black two-button suit jacket and trousers, plain black crew-neck tee under it (no tie), black leather shoes, arms often crossed. Signature detail: a battered black flip phone with a short signal-yellow strap. Posture & attitude: very still, upright, controlled; looks down on people through his glasses; rarely smiles, the smirk is small and dangerous.
+
+Keep the face IDENTICAL in every panel (same bone structure, eyes, nose, hair, facial hair). Anatomically correct hands with five fingers each. No other text anywhere in the image except the labels listed above (no signs, no writing on papers, screens, cards or money, no logos, no brand names). No real brands. Absolutely NO RV, camper van or motorhome anywhere, NO blue smoke, no blue crystals, no periodic-table logo, no drugs or drug equipment, no cigarettes — the crime world of this series is money, fraud, debts and deals. No gore. Portrait 2:3, high detail.
