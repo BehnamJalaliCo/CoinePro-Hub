@@ -47,6 +47,17 @@ SELECT a.username, a.status, a.closed_at IS NOT NULL AS closed,
   (SELECT string_agg(coalesce(reach,0)::text, ',' ORDER BY day) FROM account_days d WHERE d.account_id=a.id AND day > current_date-8) AS reach_7d,
   (SELECT string_agg(coalesce(follows,0)::text, ',' ORDER BY day) FROM account_days d WHERE d.account_id=a.id AND day > current_date-8) AS follows_7d
 FROM ig_accounts a WHERE a.status <> 'paused' OR a.closed_at IS NOT NULL ORDER BY a.username;
+\echo '## Followers by day, last 14 days per page (Meta days = Pacific time; the last day is still running): the count at the day''s end, the change vs the day before, and that day''s reels (Tehran time, views). Per-reel follows are empty: judge follows by this table'
+SELECT username, day, followers, f_change, reels FROM (
+  SELECT a.username, d.day, d.followers,
+    d.followers - lag(d.followers) OVER (PARTITION BY d.account_id ORDER BY d.day) AS f_change,
+    (SELECT string_agg(to_char(p.posted_at AT TIME ZONE 'Asia/Tehran','MM-DD HH24:MI') || ' ' || coalesce(p.views,0) || 'v '
+        || left(regexp_replace(coalesce(p.caption,''),'\s+',' ','g'),40), ' ; ' ORDER BY p.posted_at)
+     FROM account_posts p WHERE p.account_id = d.account_id AND p.media_type = 'VIDEO'
+       AND (p.posted_at AT TIME ZONE 'America/Los_Angeles')::date = d.day) AS reels
+  FROM account_days d JOIN ig_accounts a ON a.id = d.account_id
+  WHERE (a.status <> 'paused' OR a.closed_at IS NOT NULL) AND d.day > current_date - 16
+) t WHERE day > current_date - 15 ORDER BY username, day;
 \echo '## Reels and posts of the last 14 days (Tehran time), newest first'
 SELECT a.username, to_char(p.posted_at AT TIME ZONE 'Asia/Tehran','MM-DD HH24:MI') AS at_teh, p.media_type, p.product_type,
   p.views, p.reach, p.like_count AS likes, p.comments_count AS comments, p.saved, p.shares, p.follows, p.profile_visits,
@@ -127,6 +138,8 @@ The owner's standing decisions (2026-12-06/07; never advise against them, never 
 Do this run:
 1. From the pack: per page, what worked (top 3 posts by views/follows/watch time vs the page median) and WHY
    (hook, topic, format, length, hour), what failed, the trend (followers, reach). Be specific, cite the posts.
+   Follows: the per-reel `follows` column is empty; judge follows by the «Followers by day» table (the day's
+   follower change next to that day's reels).
 2. Market: at most {web} web lookups in total (WebSearch/WebFetch). Look for what is winning NOW in our niches
    (Persian crypto Instagram, US crypto reels, Arabic crypto, AI/tech news reels, cartoon drama Shorts): formats,
    hooks, trends, sounds, series ideas, and one or two named competitors and their winning card. Spend lookups only
