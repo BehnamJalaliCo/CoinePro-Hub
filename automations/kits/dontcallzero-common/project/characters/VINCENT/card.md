@@ -2,6 +2,7 @@
 
 - **Age:** 48
 - **Role:** Fixer / negotiator, Zero's slippery ally. Archetype only: Saul Goodman.
+- **World (names 12-08, storyboards/world-names.md):** **Vincent Lucero**, **Night & Day Legal** («وکالت شب و روز»), a 24-hour strip-mall office (emblem: a gold half-sun/half-moon disc on royal blue); slogan "Arrested at midnight? I'm awake." «نصفه‌شب گرفتنت؟ من بیدارم.»
 - **Look:** Medium build with a small paunch, thick slicked-back dark waves with grey temples, huge white grin, heavy brows. Shiny royal-blue suit, lavender shirt, wide gold paisley tie, two-tone shoes; gold pinky ring with a square black stone, gold watch, blank cream business card.
 - **Palette accent:** Shiny indigo-royal blue suit #343A78 (+ gold paisley, lavender). Continuity: ONE gold pinky ring (square black stone) on the right hand only (sheet beat 2 shows two rings: ignore)
 - **Traits:** Slick, funny, greedy, survivor.

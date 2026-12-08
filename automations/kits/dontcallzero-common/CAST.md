@@ -64,6 +64,18 @@ Western names, Persian dub. "Inspiration" = the role archetype only; every chara
 | 39 | Martha — مارتا | Francesca | منشی وینسنت؛ عینک، موهای کوتاه، رفتار جدی |
 | 40 | Edgar — ادگار | Ed Galbraith | صاحب مغازه تعمیرات قدیمی با گذشته‌ای مرموز؛ ۶۵ ساله، کلاه و جلیقه قهوه‌ای |
 
+## World names (writers' room round 2, 12-08 — storyboards/world-names.md; owner's word pending)
+Every name has ONE fixed Persian form in the dub and an icon drawn without letters.
+| what | name | Persian (dub) | icon | who |
+|---|---|---|---|---|
+| city (US Southwest, state never named) | **Agua Limpia** ("clean water"); the red mesa behind it = Mesa Roja | «آگوا لیمپیا» | a dry, rust-streaked water tower on stilts | everyone |
+| Zero's bank | **Cordero Savings & Trust** (cordero = lamb) | «بانک کوردرو» | a white lamb in a gold ring | ZERO, BORIS, FELIX |
+| Gray's legit front | **Sunday Table Pies** — family bakery-café chain, slogan "Slow-baked. Never rushed."; fed by his trucking company **Sandline Freight** | «پای میزِ یکشنبه» | a lattice pie with one slice missing, a rising sun in the gap | GRAY, VICTOR, BRUNO, NINA |
+| Vincent's office | **Night & Day Legal — Vincent Lucero, Attorney at Law**; slogan "Arrested at midnight? I'm awake." | «وکالت شب و روز» · «نصفه‌شب گرفتنت؟ من بیدارم.» | a gold half-sun / half-moon disc on royal blue | VINCENT, HUGO, PATRICK, MARTHA |
+| Zero's laundering front (later) | **The Double Feature Drive-In** | «سینمای روبازِ دو سانس» | two film reels joined like rectangular glasses, signal yellow | ZERO, EVA |
+| Knox's crew | **the Buzzards** (base: Buzzard Flats salvage yard) | «لاشخورها» | one black buzzard feather on a rear-view mirror | KNOX, THEO |
+| Ellis's unit | **TRAIL** — Tracing & Recovery of Assets from Illicit Laundering (a converted 1930s post office) | «یگان ردّپا» | a badge with a winding trail line across a sun | ELLIS, DEAN |
+
 ## Relationship map (core)
 ZERO (anti-hero) ↔ MAX partner · EVA wife · RYAN son · ELLIS inspector (threat) · GRAY power rival (threat) ·
 VINCENT intermediary (ally) · SAM conditional ally (family-tier) · KNOX enemy (threat).

@@ -45,6 +45,35 @@ Extra guardrails (our own research 12-08, agrees with ChatGPT's):
 - Gambling only as private card games (no casino/betting apps). Fraud: never a working scam script or forging steps.
 - Label realistic AI voices on Instagram (AI label); YouTube "Not made for kids".
 
+## The BB/BCS feel (owner 12-08, round 2: «exactly like Breaking Bad and Better Call Saul»)
+We match their storytelling DNA and rhythm; every event, image, line, name and icon is our own (copying would make the
+brand unregistrable and get it flagged — see pilot-options.md §1 «never copied»).
+- **The arc:** a brilliant, humiliated, ordinary man transforms slowly — meek → proud → cold. Each episode moves him one
+  step, never a jump; the audience is on his side before he sins, and watches the rot with dread, not applause.
+- **Cold opens:** in medias res, an absurd or ominous picture that reads with no sound, a question bigger than "what
+  happens" ("how did THIS man end up HERE?"), then a time card. A cold open may also be a mystery object or a flash
+  forward that only pays off episodes later.
+- **Tension in silence:** long holds, small sounds (a buzz, a clock, a washer ending its cycle), the line that comes
+  after a pause; a threat is quieter and slower than the talk around it. Never fill a tense beat with music.
+- **Dark humour:** dry, under pressure, from character (Zero's deadpan, Ellis's cop jokes, Vincent's patter) — never a
+  gag that breaks the scene's stakes.
+- **The Saul register:** Vincent's scenes are fast, funny, charming, slightly sleazy, with real stakes underneath; his
+  cunning is verbal (reading people, bargaining), never a how-to.
+- **Brutal consequences:** every win costs (trust, family, freedom, someone else's life); shown non-graphically —
+  reactions, empty chairs, a seized house, a child's question. The series' anti-crime message lives here.
+- **Scene craft:** one scene = one power shift; dramatic irony (the audience knows what a character does not: the
+  dinner table); set pieces built on a simple question (will he be found?); the dinner-table, the car, the office, the
+  desert as recurring stages; each act ends on a question.
+- **Hooks:** an open loop every ≤ 2½ min in a long; the episode ends on a cliffhanger tied to the cold open.
+- **Zero's voice (owner: Walter White's grip):** a calm, precise teacher's cadence; low and controlled; dry sarcasm;
+  deliberate pauses before the key word; menace = quieter, never louder; the shift from meek to steel shown in single
+  lines, never by shouting.
+- **The look stays ours:** the DP's grammar (STORYBOARD_SPEC «DP») — wide static desert frames, low angles for power,
+  high for humiliation, slow push-ins for realisations, snap zooms only for shocks; colour per character accent; no
+  BB/BCS icon, font, logo, colour-coded wardrobe gag or shot copied one-to-one.
+- **World names** (world-names.md): Agua Limpia, Cordero Savings & Trust, Sunday Table Pies, Night & Day Legal, the
+  Double Feature Drive-In, the Buzzards, TRAIL — icons drawn without letters.
+
 ## The series' message (owner 12-08: «مبارزه با مواد مخدر و پولشویی… جایزه هم بگیریم»)
 - Don't Call Zero is an ANTI-drug, ANTI-money-laundering drama. Crime may tempt, never wins: every choice has a price
   (family, freedom, trust, health, life), and each arc ends with that price paid on screen (non-graphic).
