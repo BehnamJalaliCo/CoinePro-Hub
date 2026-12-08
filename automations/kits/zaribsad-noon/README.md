@@ -115,6 +115,21 @@ follows them. An order of this kit that still names «کمپین صرافی» (a
   campaign words stay in every later order's topic list). Make the offer clear, honest and exciting, as THE
   CHECKLIST FORMAT below. Call to action: «هدیه‌…» → the DM sends the 3-step claim checklist, the conditions and
   the referral button (the bank's `link` and `button`). Cover tag `CAMPAIGN · <EXCHANGE>`, a gift box or the exchange's real logo as the cover's element.
+  **⟨2026-12-08⟩ THE 14-DAY OFFER RULE (the growth scout's 12-08 17:30Z brief #2; HARD): one offer runs at most once
+  every 14 days on this page.** The same «۵۰ تتر → VIP رایگان» offer ran three times — LBank 11-26 (178 views),
+  LBank 12-02 (2,021), Ourbit 12-08 (128 and 0 comments): a repeat of the same deal dies. An OFFER is the deal the
+  viewer gets, not the exchange: the bank's `offer` key (`vip50` = LBank AND Ourbit, one offer; `weex_bonus` = WEEX).
+  A new official event of an exchange with DIFFERENT terms (another amount, another task, its own end date on the
+  official page opened today) is a new offer: write its own key in NOTES.md, e.g. `weex_<event slug>`.
+  - **How to check:** your order's topic list holds the page's campaign topics «کمپین: <exchange> <date>» (the date
+    in Persian, Tehran). Map each to its offer through the bank; an offer whose last run is under 14 days before
+    today is NOT eligible. Take the turn's next ELIGIBLE entry (WEEX → LBank → Ourbit, as above).
+  - **None eligible today:** no campaign today, and nothing replaces it as a substitute campaign: the slot keeps its
+    normal lane (zaribsad-coin's «معرفی کوین»), said in one line in NOTES.md and in `order.progress`.
+  - Record the offer key in NOTES.md and as the topic's last part: `topic.claim` «کمپین: <exchange> <date>» stays;
+    `out/topic.txt` = «کمپین: <exchange> <date> · <offer key> · <the comment word>».
+  - The format stays THE CHECKLIST FORMAT below (dot.coin.me's «قبل از ثبت‌نام در ویکس…» 1,869 views and 22
+    comments, the hub's best campaign reel), the comment word «هدیه‌<variant>» (never plain «هدیه»: below).
   **⟨2026-12-07⟩ THE CAMPAIGN RULE (the growth scout's second pack; also dotcoin-reels' «کمپین صرافی»):** the page's
   own numbers — LBank «۵۰ تتر توی حساب خودت = VIP رایگان» 2,018 views and 70 saves; WEEX «اولین معامله‌ی فیوچرزت ضرر
   داد؟ تا ۵۰ تتر برمی‌گرده» 168 views. Open on the GAIN, never on the loss:

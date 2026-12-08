@@ -1,6 +1,8 @@
 [
  {
   "exchange": "weex",
+  "offer": "weex_bonus",
+  "offer_note": "WEEX's sign-up / trading bonus (its official event of the day, or the referral sign-up after the event ends)",
   "name_fa": "ویکس",
   "title": "کمپین «بیشتر ترید کن، بیشتر ببر» ویکس: تا ۴٬۲۱۰ تتر بونوس + قرعه‌کشی هفتگی",
   "until": "1405-08-30",
@@ -11,6 +13,8 @@
  },
  {
   "exchange": "lbank",
+  "offer": "vip50",
+  "offer_note": "«۵۰ تتر توی حساب خودت = VIP رایگان تریدیار» (the same offer as Ourbit's)",
   "name_fa": "ال‌بنک",
   "title": "ثبت‌نام در ال‌بنک با کد رفرال TRADEYAR و ورود رایگان به VIP تریدیار",
   "until": null,
@@ -21,6 +25,8 @@
  },
  {
   "exchange": "ourbit",
+  "offer": "vip50",
+  "offer_note": "«۵۰ تتر توی حساب خودت = VIP رایگان تریدیار» (the same offer as LBank's)",
   "name_fa": "اوربیت",
   "title": "ثبت‌نام در اوربیت با کد دعوت Coinepro",
   "until": null,

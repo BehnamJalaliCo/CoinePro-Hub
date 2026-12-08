@@ -55,9 +55,12 @@ is the page's campaign reel** (the flow's cycle names the day; the coin profile 
   section, THE CAMPAIGN RULE and THE CHECKLIST FORMAT whole: they are today's rulebook and override this kit's
   coin-profile rules (the coin, its facts, the chart, «buy the coin»). What changes in the steps below:
   - **Step 1 (the topic):** NOON/bank/campaigns.json — WEEX, LBank, Ourbit in turn (the one after the page's last
-    «کمپین:» topic in your order's list); open its `info` and `official` pages (curl) for today's REAL terms (never
-    invent; after its end date the referral sign-up itself is the offer). `topic.claim` «کمپین: <exchange> <date>»;
-    `out/topic.txt` the same + « · <the comment word>».
+    «کمپین:» topic in your order's list) **that passes NOON's THE 14-DAY OFFER RULE** (⟨2026-12-08⟩: one offer at most
+    once every 14 days; LBank and Ourbit's «۵۰ تتر → VIP» is ONE offer); open its `info` and `official` pages (curl)
+    for today's REAL terms (never invent; after its end date the referral sign-up itself is the offer).
+    `topic.claim` «کمپین: <exchange> <date>»; `out/topic.txt` the same + « · <offer key> · <the comment word>».
+    **No eligible offer today = today is «معرفی کوین»** (the coin profile, every step of this kit as written; one
+    line why in NOTES.md and `order.progress`) — never an ineligible campaign.
   - **Step 2 (facts):** every amount, date and condition from those pages → `qc/facts.json` (keys) and the links
     with `fetched_utc` in NOTES.md; `tools/coin_facts.py` is not used. The tape as usual.
   - **Step 3 (script):** THE CHECKLIST FORMAT — the voice's first sentence «قبل از ثبت‌نام در <X>، این‌ها رو بدون»,
