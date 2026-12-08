@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""COINETRADE — sets the cover's PERSIAN words on Gemini's picture (cover/COVER_SYSTEM.md, How 3). Gemini
-draws the magenta ground, the giant Latin word and Paniz, and leaves the lower third flat and EMPTY; this
+"""COINETRADE — sets the cover's PERSIAN words on ChatGPT's picture (cover/COVER_SYSTEM.md, How 3; 12-08: pictures ONLY
+by ChatGPT, never Gemini). ChatGPT draws the magenta ground, the giant Latin word and Paniz, and leaves the lower third flat and EMPTY; this
 sets, in IRANYekanX Pro FaNum ExtraBlack (real shaping), the title (1–3 lines, ivory; the key word in
 [brackets] goes into a rounded BLACK chip with GOLD letters) and the black pill «کامنت کن «WORD»» with a
 down arrow. It refuses Arabic ي/ك and Arabic-Indic digits.
   PY -I COMMON/tools/cover_title.py build/cover.json
-build/cover.json = {"background": "build/cover_gemini.jpg", "title": ["بزرگ‌ترین اشتباه", "با [اهرم]"],
+build/cover.json = {"background": "build/cover_art.jpg", "title": ["بزرگ‌ترین اشتباه", "با [اهرم]"],
                     "word": "ریسک", "top": 1300, "look": "magenta", "out": "out/cover.jpg"}
 top = the first line's top (px); look = magenta | black | ivory (the picture's ground, COVER_SYSTEM «Six looks»).
 The background is scaled to 1080 wide (Lanczos) and centre-cropped to 1920."""
@@ -31,7 +31,7 @@ GROUND = {"magenta": MAGENTA, "black": BLACK, "ivory": IVORY}
 
 
 def ground_of(im: Image.Image, nominal: tuple[int, int, int]) -> tuple[int, int, int]:
-    """Gemini's own shade of the look's ground (the median of the pixels near the nominal colour); Gemini
+    """The picture's own shade of the look's ground (the median of the pixels near the nominal colour); the model
     sometimes fills the lower third with something else, so never sample one corner."""
     small = im.resize((108, 192)).tobytes()
     px3 = [tuple(small[i:i + 3]) for i in range(0, len(small), 3)]
@@ -110,7 +110,7 @@ def main() -> None:
     h1 = box(d, "بزرگ", font(px))
     block = n * ((h1[3] - h1[1]) + int(px * 0.46)) + (18 + 96 + 112 + 100 if spec.get("word") else 0)
     y = min(int(spec.get("top", 1300)), 1860 - block)  # the whole block on the cover, the arrow included
-    # ⟨2026-11-29⟩ Gemini may let her body run lower than asked: under the title the picture melts into
+    # ⟨2026-11-29⟩ the image model may let her body run lower than asked: under the title the picture melts into
     # the flat ground (a 220 px fade, then solid), so the ivory title never sits on her clothes
     ground = ground_of(im, GROUND[spec.get("look", "magenta")])
     fade = 220

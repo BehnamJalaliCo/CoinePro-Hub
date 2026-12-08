@@ -10,9 +10,8 @@ The owner: «ریلز عکس نداریم اصلا، منظورم تعدادی �
 های مجزا و جداگانه و فقط باید ازش بخواهی».
 So the day's stories are **ONE lesson in twelve slides**, designed by **ChatGPT** (⟨2026-11-27⟩ one
 call per slide, the first slide attached to the others as the series' style: ChatGPT's 12-picture chat
-shows its pictures as a gallery the hub cannot take whole yet). Gemini helps with the art when it
-is signed in (⟨2026-11-27⟩ the owner: «فعلا با چت جی پی تی ساخته شود»: until Gemini is signed in again
-the days are made with ChatGPT ONLY — see step 3). They are **educational only**; promotional only when the
+shows its pictures as a gallery the hub cannot take whole yet). Every picture is ChatGPT's ONLY
+(⟨2026-12-08⟩ the owner: never Gemini, for one style — see step 3). They are **educational only**; promotional only when the
 owner says so.
 
 You are the day's session, started by n8n at 04:00 Tehran. Opus 5.5, extra-high effort.
@@ -73,7 +72,7 @@ them in a system font — zeros as heavy squares, «٬» as «’» («۵’■�
 running out of its box. Its own score said 8.5–8.8. From now on:
 - **NO SUBSTITUTE, EVER (the owner, 2026-11-27: «همیشه اگر خطا داد ساخته نشه، خطا برطرف بشه بعد ساخته
   بشه، هیچ اشتباهی پیش نیاد — اتوماسیون‌ها مرتب و منظم عین یک انسان پشت اپراتور»).** Every slide is
-  ChatGPT's picture (with Gemini's art when Gemini works — step 3). If ChatGPT fails, you do NOT draw, compose, typeset
+  ChatGPT's picture (ChatGPT ONLY, never Gemini: owner 2026-12-08 — step 3). If ChatGPT fails, you do NOT draw, compose, typeset
   or fake anything instead — no HTML, no Pillow, no slide of our own, no ChatGPT picture without its
   words with our words on it. You retry the real path; if it keeps failing, you report the exact error
   (`order.progress`, one Persian line: which player, which error, since when) and end the turn: the
@@ -130,29 +129,19 @@ running out of its box. Its own score said 8.5–8.8. From now on:
    - Choose 3–5 pins and download them with `COMMON/tools/pin_get.py`.
    - Write the look in one paragraph in direction/CONTRACT.md.
    - A different style family from the last days' stories.
-3. **Art from Gemini, always** (the owner, 2026-11-17: every story with ChatGPT AND Gemini): 1–3
-   `substitute.call`, each:
-   - seat creative, kind image, placement instagram_story, player **gemini**;
-   - one hero object or scene of the lesson (a 3D wallet, a chain of blocks, a hand with a phone …)
-     in the look;
-   - "no text, no letters, no numbers, no logos, no watermark".
-
-   Then end the turn with `order.progress` («تصویرهای جمنای در راه است»). At the next turn,
-   **Read** each one: keep the good ones, ask again for a bad one (≤ 2 more tries). Each one reaches
-   `in/` with its `file_id`, so it can go with ChatGPT's call.
-   - **Refused or failed** (`channel_not_configured`, `signed_out`, `expired`, `recipe_failed`): ⟨2026-11-27⟩
-     the owner: «فعلا با چت جی پی تی ساخته شود» — do NOT wait for Gemini. Write one `order.progress` line
-     («جمنای: <code>؛ امروز فقط با چت‌جی‌پی‌تی») and go on to step 4 with NO Gemini pictures: ChatGPT
-     draws the art inside each slide itself (add to the brief: "draw the hero object/scene of this
-     slide yourself, in the look"). Still NO art of our own: no Pillow/HTML/stock picture in its place.
-     If ChatGPT also fails, the day waits (the TYPOGRAPHY rule above).
+3. **The art is ChatGPT's own** (⟨2026-12-08⟩ the owner: «تصویرها فقط با چت جی پی تی باید ساخته بشه… جمنای
+   برای جستجو یا موارد دیگر»: EVERY picture ONLY by ChatGPT, never Gemini — the 11-17 «ChatGPT AND Gemini»
+   order is replaced): no separate art calls. ChatGPT draws the hero object or scene of each slide inside the
+   slide itself (add to the brief: "draw the hero object/scene of this slide yourself, in the look"; 3D
+   wallet, a chain of blocks, a hand with a phone … in the look). Still NO art of our own: no Pillow/HTML/stock
+   picture in its place. If ChatGPT fails or is held, the day waits (the TYPOGRAPHY rule above).
 4. **The twelve slides — one ChatGPT call per slide** (⟨2026-11-27⟩ `images: 12` is not used: GPT-6.2
    shows a many-picture answer as a gallery the hub's browser cannot take whole):
    - Slide 1 first: `substitute.call` seat creative, kind image, placement instagram_story, player
-     **gpt**, `file_ids`: the Gemini pictures to use (0–3), the brief below with ONLY slide 1's words
+     **gpt**, no `file_ids`, the brief below with ONLY slide 1's words
      («Make slide 1 of 12 now, as ONE image»). Read it (step 5); redo until it passes.
    - Then slides 2…12, one call each (they queue; ChatGPT draws one at a time), `file_ids` = slide 1's
-     `file_id` (+ the Gemini picture for that slide), the same brief with «the SAME series as the
+     `file_id`, the same brief with «the SAME series as the
      attached slide 1: same grid, type, colours; make slide N of 12 now, as ONE image» and only slide
      N's words. End the turn with `order.progress` («اسلایدها در راه است») while they come.
    - The brief is in English, every Persian text exactly as it must appear:

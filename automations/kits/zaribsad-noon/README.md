@@ -265,8 +265,8 @@ output short. `order.ack` the plan at the start (the steps below); mark each don
    (never splice clips or trim pauses by hand; owner, 2026-11-17); word times → `direction/word_times.json` (the same
    commands as the Pro-Chart kit's step 3–4); probe every brand word (DIRECTION §0.2).
 4. **Inspiration, then plates:** DIRECTION §5 (the day's look; 3–6 top references → direction/inspo/), then ≥ 6
-   plates (DIRECTION §2): the SAME brief to player gpt AND player gemini (`substitute.call` seat creative, kind
-   image, placement other), the better kept; send them all at once, with the cover call (COMMON/cover/
+   plates (DIRECTION §2): player **gpt** only (`substitute.call` seat creative, kind
+   image, placement other) (owner 2026-12-08: every picture ONLY by ChatGPT, never Gemini; ChatGPT held or refusing = the picture WAITS and is asked again, never another maker); send them all at once, with the cover call (COMMON/cover/
    COVER_SYSTEM.md: the whole cover by ChatGPT with the owner on it). Look at each (Read); cut-outs where a subject moves on its own plane; save the chosen ones
    under `assets/` (upscaled cleanly to their size with Lanczos, never softened).
 5. **Direction:** `direction/CONTRACT.md` — DIRECTION §6.1: the day's look and its references, the chapters, the

@@ -37,7 +37,8 @@ one already used — your order lists them) and the small COINETRADE mark + «پ
 - Premium night-desk look (black glass, magenta light, gold numbers; think Bloomberg × a top trading
   creator): bold type, big numbers in JetBrains Mono / IRANYekanX FaNum, one idea per story, ≤ 25 words,
   readable in 2 seconds. Each series has its own layout system, consistent inside the series.
-- Visuals: your `generate_image` (no text inside the picture; no faces — Paniz only from COMMON/cover/refs,
+- Visuals: ONLY the ChatGPT pictures the director put in build/assets/ (made with `substitute.call` player gpt; NEVER
+  `generate_image`, which is Gemini's: owner 2026-12-08) (no text inside the picture; no faces — Paniz only from COMMON/cover/refs,
   framed, never AI-changed), clean charts you draw from real data, icons you draw. Only LBank named.
 - Build each story as HTML (fonts from /home/studio/kits/fonts-pro and /home/studio/kits/fonts-en), rtl,
   `<bdi>` on tickers, screenshot with Playwright at 1080×1920 → out/story_N.jpg (JPEG q 92, sRGB). Safe zone:

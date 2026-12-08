@@ -25,8 +25,12 @@ own spec; every rule of this file holds word for word (every «you» here = whoe
 encode settings; `flock /home/studio/hq-workspace/.render.lock`; the language gates); the same outputs at
 the same paths (build/out/…, build/qc/sheet.jpg, build/qc/scores.md, build/qc/audio.txt …); the same
 self-review rounds as the builder, then your editor's review with the same 9/10 bar and ≤ 3 rounds.
-Pictures Hydrogen would make with its `generate_image` = the hub's `substitute.call` seat creative, kind
-image (player gpt; gemini when gpt is held), the same «no text inside the picture» rule. A review round
+Pictures: NEVER Hydrogen's own `generate_image` (it is Gemini's image model; the owner 2026-12-08: «تصویرها فقط با
+چت جی پی تی باید ساخته بشه… جمنای برای جستجو یا موارد دیگر»). EVERY picture is ChatGPT's: the director (the session's
+Claude) makes them BEFORE the build with the hub's `substitute.call` seat creative, kind image, player **gpt**, saves them
+under build/assets/ and lists each in build/BRIEF.md («use ONLY these pictures; never generate an image»); the builder uses
+only those, plus the charts, icons and shapes it draws in code. ChatGPT held or refusing = the picture waits and is asked
+again; never a Gemini/Hydrogen picture in its place. When you build it yourself (§B) the same: substitute.call player gpt. The same «no text inside the picture» rule. A review round
 whose `--resume` hits 1–3: apply the notes yourself on the files Hydrogen left. One Bash call ends at
 10 minutes: render in chunks or in the background with a log and check it on the next call. Write
 «builder: Claude (Hydrogen: QUOTA|LOGIN|FAILED×2)» as the first line of build/qc/scores.md and in the last

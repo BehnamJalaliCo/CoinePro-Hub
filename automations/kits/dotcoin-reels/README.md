@@ -185,7 +185,7 @@ mark each step done with `order.progress`.
    **Never splice clips or trim pauses by hand** (no ffmpeg/sox/numpy cuts, no tighten scripts; the
    owner, 2026-11-17: a «تق» or a choke at a paragraph's end ruins the reel).
 5. **Assets:** what the look asks (DIRECTION §2): designed diagrams and type by you; AI stills from
-   ChatGPT and Gemini (no text in them), each checked by looking; cut-outs with COMMON/tools/cutout.py.
+   ChatGPT ONLY (owner 2026-12-08: never Gemini; no text in them), each checked by looking; cut-outs with COMMON/tools/cutout.py.
 6. **Contract:** finish `direction/CONTRACT.md` — the shot list on the word times, camera,
    transitions, type, sound cues, the mark and the end card (COMMON/brand: the round photo +
    «@dot.coin.me» + the call to action).

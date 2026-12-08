@@ -191,7 +191,7 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
 
 ## The owner's rules (never change)
 - **Premium, different, alive** (DIRECTION §1). Code-driven motion graphics only: NEVER a video from Gemini,
-  ChatGPT or any AI video model. Still pictures from ChatGPT / Gemini only as pictures inside frames; an official
+  ChatGPT or any AI video model. Still pictures from ChatGPT ONLY (owner 2026-12-08: never Gemini) only as pictures inside frames; an official
   launch image is welcome (labelled).
 - **Every reel ENDS:** after the payoff, 2–3 short lines: where it stands today / what it means for you / one
   memorable closing line; then the call-to-action line. No open loop.
@@ -260,11 +260,11 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
 6. **Pictures** (`assets/use/<name>.jpg|png`; the stage calls them by name): the hero first — the official launch
    image (a model, a product: the announcement page's `og:image`), a repo's social preview (its page's og:image),
    a tool's own hero; then 1–3 AI stills for what code cannot draw (`substitute.call` seat creative, kind image,
-   placement other, the same brief once with player **gpt** and once with player **gemini**, DIRECTION §5: "no
+   placement other, player **gpt** only (owner 2026-12-08: every picture ONLY by ChatGPT, never Gemini; ChatGPT held or refusing = the picture WAITS and is asked again, never another maker), DIRECTION §5: "no
    text, no letters, no numbers, no logos"). While they are made: THE PROOF SHOT (its capture, or the official
    demo footage). Send them all at once and end the turn; read every picture next turn,
-   keep the better of each pair, ask again for a wrong one (≤ 2 more). **In the same batch, the cover's element**
-   (COMMON/cover/COVER_SYSTEM.md: one glowing neon-blue 3D icon of the topic on PURE BLACK, both players).
+   ask again for a wrong one (≤ 2 more). **In the same batch, the cover's element**
+   (COMMON/cover/COVER_SYSTEM.md: one glowing neon-blue 3D icon of the topic on PURE BLACK, ChatGPT only).
 7. **Contract:** `direction/CONTRACT.md` — the idea and why it holds to the last second, the look, the question
    and where it is paid, the shot list on the word times (a new shot or BEAT every 2–3.5 s), the pictures per shot,
    the transitions, the mood.

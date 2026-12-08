@@ -20,8 +20,8 @@ More CAST.md files to read (a sibling kit of the same story world): $CRAFT_EXTRA
     pics.py done NNN              the picture is in pics/NNN.png and you looked at it: good
     pics.py redo NNN "why"        the picture is wrong (face, hands, text, crop...): ask again (at most 2 more)
     pics.py skipped NNN per_day   the hub's day cap refused it (wait for 00:00 Tehran = 20:30 UTC)
-    pics.py skipped NNN limited   ChatGPT itself is limited (see KIT/README.md «The half rule»)
-    pics.py player gemini         the WHOLE long moves to Gemini (only by the half rule): every shot again
+    pics.py skipped NNN limited   ChatGPT itself is limited: the shot waits for ChatGPT (never Gemini, owner 2026-12-08)
+    pics.py player gemini         REFUSED since 2026-12-08 (owner: pictures ONLY by ChatGPT; limited = wait)
     pics.py status                the day's count, waiting, done, missing, the half point, the QC failures
     pics.py qc [--gate film|all]  ⟨2026-12-06⟩ THE PICTURE QC (owner: hands in odd places reached a published long):
                                   the hub's second eyes (pic_qc.py on a timer, every 3 min) look at every picture the
@@ -257,18 +257,9 @@ def mark(n: str, state: str, extra: str = "") -> None:
 
 
 def player(name: str) -> None:
-    d = load()
-    if name != "gemini" or d["player"] == "gemini":
-        sys.exit("only gpt -> gemini, once (the half rule)")
-    film = [s for n, s in d["shots"].items() if SHOT_ID.match(n)]
-    done = sum(1 for s in film if s["state"] == "done")
-    if done * 2 >= len(film):
-        sys.exit(f"NO: {done} of {len(film)} shots are done (half or more): wait for ChatGPT, never a mix")
-    d["player"] = "gemini"
-    for s in d["shots"].values():
-        s.update(state="todo", tries=0, why="")
-    save(d)
-    print("the whole long moves to Gemini: every shot again (move pics/ to pics_gpt/ first; never mix)")
+    # ⟨2026-12-08⟩ the owner: «تصویرها فقط با چت جی پی تی باید ساخته بشه… جمنای برای جستجو یا موارد دیگر»: EVERY
+    # picture ONLY by ChatGPT; the half rule's move to Gemini is gone. ChatGPT limited = the pictures wait.
+    sys.exit("NO: pictures are made ONLY by ChatGPT (owner 2026-12-08); ChatGPT limited = wait for it, never Gemini")
 
 
 def status() -> None:

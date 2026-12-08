@@ -46,7 +46,8 @@ the heavy ivory Persian title under him, its key word in a **rounded mint chip w
 2. **ONE `substitute.call`:** seat **creative**, kind **image**, placement **other**, player **gpt**,
    `file_ids` = ALL EIGHT ids below in that order (his five photos, the board, the two samples) — the hub runs it as
    ChatGPT's cover task with the files attached — `input_md` = the brief below, every «…» filled. ChatGPT down or
-   refusing: the same call with player **gemini** WITHOUT file_ids (Gemini takes text only) as the second source.
+   refusing: the cover WAITS and is asked again later (owner 2026-12-08: every picture ONLY by ChatGPT, never Gemini;
+   no second source).
 3. **Look at it** (Read) as the strictest art director, beside the two samples:
    - the Persian title and the pill letter by letter EXACTLY as asked (no missing, extra or swapped letter, the right
      dots, right to left), the chip around the right word, «Zarib100x» and the tag spelled right;

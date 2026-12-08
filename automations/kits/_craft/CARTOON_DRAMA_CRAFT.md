@@ -378,9 +378,9 @@ a defect found after the render costs the whole build. So every picture is looke
    file `build/QC_OVERRIDE`). Off switch: `pic_qc` in `owner.settings.flows_off`.
 4. **Never a substitute, never a missing shot** (owner): a wrong picture is asked again; a shot that cannot be made is
    REWRITTEN as a simpler picture — never faked, skipped, or replaced by another shot's still.
-5. **One picture engine per video** (owner: «either Gemini or ChatGPT»): never mix ChatGPT and Gemini inside one
-   episode. The half rule: if ChatGPT ITSELF is limited before half the shots are done, the WHOLE episode moves to
-   Gemini (`pics.py player gemini`, all shots again); after half, wait for ChatGPT.
+5. **One picture engine: ChatGPT ONLY** (⟨2026-12-08⟩ the owner: «تصویرها فقط با چت جی پی تی باید ساخته بشه… جمنای برای
+   جستجو یا موارد دیگر» — the old «either Gemini or ChatGPT» half rule is gone): ChatGPT limited = the pictures wait
+   for it; never a Gemini picture (`pics.py player gemini` refuses).
 6. Finally the contact sheet, read in order as the viewer will.
 
 ---------------------------------------------------------------------------------------------------------------------
@@ -426,9 +426,8 @@ a defect found after the render costs the whole build. So every picture is looke
      would (`pics.py next` → `pics.py prompt NNN` with no warning/STOP → one call as the session's own, recorded
      `pics.py sent NNN CR-…` in ITS ledger). It never asks a redo, never marks done, never runs during the session's
      turn; the session still LOOKS at every picture. Off switch was `pic_feeder`; removed with the series.
-- **Gemini web pictures:** an «I encountered an error» answer ends the wait at once; a picture-less answer is that
-  call's refusal, never a 6 h hold of the whole player (two refused covers once blocked all Gemini pictures 12 h). An
-  evening Gemini picture may take 3–7 min.
+- **Gemini web pictures (history; since 2026-12-08 NO picture is Gemini's):** an «I encountered an error» answer ended
+  the wait at once; a picture-less answer is that call's refusal, never a 6 h hold of the whole player.
 - **Caps in the ledger** (`pics.py`): this episode's calls per Tehran day, calls waiting at once (~20), all episodes
   of the series together per day, the nearer publish day first (`pics.py plan --day`), sheets count in the budget.
 

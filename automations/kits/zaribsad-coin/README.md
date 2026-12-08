@@ -22,7 +22,7 @@ rules, not suggestions.
   DIFFERENT every time (DIRECTION §5).
 - **The video is made ONLY by you, in code** — THE DESK (COMMON/motion: desk.js, desk_engine.py, desk_audio.py)
   in headless Chromium + ffmpeg. NO video from Gemini, ChatGPT or any AI video model, ever.
-- **Still images from ChatGPT and Gemini are allowed as plates** — only when relevant to the script and made from
+- **Still images from ChatGPT (ONLY: owner 2026-12-08, never Gemini) are allowed as plates** — only when relevant to the script and made from
   a precise brief; you do all motion, compositing, typography and the final render. No text inside AI images:
   every Persian word is drawn by you.
 - **The format:** THE DESK — this reel is a BRIEF on one coin (DIRECTION §2): the coin's real data on the
@@ -121,8 +121,8 @@ is the page's campaign reel** (the flow's cycle names the day; the coin profile 
    for more than ~2.5 s; every sentence becomes an image or motion), the numbers table (every number → its key in
    qc/facts.json), the transitions, `direction/sound.json`, and the plate briefs (subject, framing 9:16 or a subject
    on a flat background for a cut-out, light: wine-black ground + an oxblood key light, style anchors, "no text, no letters, no logos").
-6. **Plates (mandatory):** ≥ 6 AI stills (DIRECTION §2): the SAME brief to player gpt AND player gemini
-   (`substitute.call` seat creative, kind image, placement other), the better kept — and the cover call
+6. **Plates (mandatory):** ≥ 6 AI stills (DIRECTION §2): player **gpt** only
+   (`substitute.call` seat creative, kind image, placement other) (owner 2026-12-08: every picture ONLY by ChatGPT, never Gemini; ChatGPT held or refusing = the picture WAITS and is asked again, never another maker) — and the cover call
    (COMMON/cover/COVER_SYSTEM.md: ChatGPT draws the whole cover with the owner, the eight files attached) in the
    same batch. Look at every image (Read); regenerate a bad one (≤ 2 more) or
    redesign the shot. The coin's REAL logo (facts `logo`, curl) as its own layer, never AI-drawn. Save the chosen
