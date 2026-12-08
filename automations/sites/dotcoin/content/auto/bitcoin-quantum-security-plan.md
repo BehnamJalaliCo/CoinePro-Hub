@@ -13,7 +13,7 @@ motif: vault
 description: کامپیوتر کوانتومی و بیت کوین: بلک‌راک، فیدلیتی و کوین‌بیس از طرح امضای ضدکوانتوم بیت‌کوین حمایت کردند؛ ماجرا چیست و برای کیف پول تو چه معنایی دارد؟
 lead: بلک‌راک، فیدلیتی و چند شرکت بزرگ دیگر قول داده‌اند به طرح توسعه‌دهنده‌های بیت‌کوین برای امضاهای مقاوم در برابر کامپیوتر کوانتومی پول، مهندس و تست بدهند. اینجا می‌خوانی چه اتفاقی افتاد و برای تو چه معنایی دارد.
 answer: ماجرای کامپیوتر کوانتومی و بیت‌کوین این است که یک کامپیوتر کوانتومیِ به‌اندازه‌ی کافی قوی شاید روزی بتواند از روی کلید عمومیِ آشکارشده، کلید خصوصی را پیدا کند. توسعه‌دهنده‌های بیت‌کوین برای همین طرح امضاهای ضدکوانتوم را دارند و بلک‌راک، فیدلیتی و شرکت‌های دیگر قول حمایت از آن را داده‌اند.
-reel:
+reel: https://www.instagram.com/reel/DgsfQwQT3iC/
 sources:
 - BlackRock, Fidelity back plan to shield Bitcoin from quantum attacks (Cointelegraph) | https://cointelegraph.com/news/blackrock-fidelity-back-plan-bitcoin-quantum-attack
 - CZ urges clear quantum security deadlines (Cointelegraph) | https://cointelegraph.com/news/cz-quantum-security-deadlines-warns-short-term-disruption
