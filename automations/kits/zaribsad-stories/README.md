@@ -88,7 +88,9 @@ an improvised renderer named a font it never loaded. From now on story_card.py a
 2. **The day's word:** ONE fresh Persian word, 3–6 letters, easy to type, not a word people send by
    chance (never «سلام», «مرسی», «ممنون», «اوکی», «vip», «سیگنال»), and NOT in the taken list in your
    order (IG-Hub answers a story reply with the OLDEST rule that has its word: a taken word never
-   reaches today's DM). Themes: gems, space, chess, sea … e.g. «الماس», «زحل», «رخ».
+   reaches today's DM). Themes: gems, space, chess, sea … e.g. «الماس», «زحل», «رخ». ⟨2026-12-08⟩ Never «هدیه» or
+   «حساب», nor a word found inside them («هد», «دیه», «حسا»…): they start the noon reels' words («هدیه‌ویکس»,
+   «حساب‌حجم»), and an older story rule on them would answer those reels' replies.
 3. **Pictures — ChatGPT AND Gemini for every story; send ALL fourteen calls at once** (~100 s each,
    one job at a time): for each story the SAME brief twice, `substitute.call` seat **creative**, kind
    **image**, placement **other**, once with player **gpt** and once with player **gemini** (the

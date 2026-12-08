@@ -52,6 +52,8 @@ and paper-cut pictures: too basic and too childish. From now on:
   `comment.txt`: the lesson's summary) → a follow. The site's link joins the DM later.
 - **The reply word is fresh every day** (your order lists the words already taken). It is one
   Persian word tied to the lesson («کیف‌پول», «هاوینگ», «استیکینگ» …), on the bar of every slide.
+  ⟨2026-12-08⟩ Never «هدیه» or «چک‌لیست», nor a word found inside them: they start the reels' words
+  («هدیه‌ویکس», «چک‌لیست کیف‌پول»), and an older story rule on them would answer those reels' replies.
 
 ## Fixed rules (COMMON/DIRECTION.md §0 applies: educational, true, no hype, no price prediction, no
 ## signal, no warning or disclaimer lines, no politics, no face but the owner's)
