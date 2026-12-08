@@ -103,6 +103,28 @@ function makeNoise() {   // an invisible ±1-level dither tile: gradients never 
   g.putImageData(d, 0, 0); NOISE = c;
 }
 function dither() { if (!NOISE) makeNoise(); X.save(); X.globalAlpha = 0.018; X.globalCompositeOperation = 'overlay'; X.fillStyle = X.createPattern(NOISE, 'repeat'); X.fillRect(0, 0, W, H); X.restore(); }
+/** ⟨2026-12-08⟩ THE PREMIUM EDIT PACKAGE's light film grain (DIRECTION §2d): fine luma grain, the same strength over
+ *  the whole frame for the whole reel, a new grain field 24 times a second (film), a pure function of t. Drawn by
+ *  frame() itself: never add or strengthen grain in scene.js. */
+const GRAIN_A = 0.045;
+let GRAIN = null;
+function grain(t) {
+  if (!GRAIN) {
+    GRAIN = [];
+    for (let k = 0; k < 6; k++) {
+      const c = document.createElement('canvas'); c.width = c.height = 192;
+      const g = c.getContext('2d'), d = g.createImageData(192, 192), r = R(1301 + k * 77);
+      for (let i = 0; i < d.data.length; i += 4) {   // a soft, centred distribution (sum of two): no salt-and-pepper
+        const v = 128 + ((r() + r()) - 1) * 127; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255;
+      }
+      g.putImageData(d, 0, 0); GRAIN.push(c);
+    }
+  }
+  const f = Math.floor(t * 24), r = R(9001 + f), tile = GRAIN[f % GRAIN.length];
+  X.save(); X.globalAlpha = GRAIN_A; X.globalCompositeOperation = 'overlay';
+  X.translate(-Math.floor(r() * 192), -Math.floor(r() * 192));
+  X.fillStyle = X.createPattern(tile, 'repeat'); X.fillRect(0, 0, W + 192, H + 192); X.restore();
+}
 /** The room: ink navy, one warm orange key light (a desk lamp in a dark archive), the ledger's faint rule
  *  lines (o.ledger), a vignette. o: {lx, ly, lr, light (0..1), ledger (0..1), drift} */
 function ground(t, o = {}) {
@@ -162,7 +184,8 @@ function toned(src, tone) {
 function plate(src, o = {}) {
   const im = o.tone && o.tone !== 'color' ? toned(src, o.tone) : IMG[src]; if (!im) return;
   const x = o.x || 0, y = o.y || 0, w = o.w || W, h = o.h || H, p = o.p === undefined ? 0 : o.p;
-  const pu = o.push || [1.05, 1.14], s = lerp(pu[0], pu[1], E.io3(p));
+  // ⟨2026-12-08⟩ the premium package (DIRECTION §2d): every still gets a SLOW push-in by default (+5 % over the shot)
+  const pu = o.push || [1.03, 1.08], s = lerp(pu[0], pu[1], E.io3(p));
   const k = Math.max(w / im.width, h / im.height) * s, dw = im.width * k, dh = im.height * k;
   const pan = o.pan || [[0.5, 0.5], [0.5, 0.5]];
   const fx = lerp(pan[0][0], pan[1][0], E.io3(p)), fy = lerp(pan[0][1], pan[1][1], E.io3(p));
@@ -445,7 +468,8 @@ function dateline(t, year, place, t0, o = {}) {
 /* ----------------------------------------------------------- the numbers ---- */
 /** The counter: every digit rolls and lands EXACTLY on the value at t0+dur (hold it ≥ 1.2 s after).
  *  o: {px, w, kind ('A' default), col, align, prefix, suffix, dec, latin (Latin digits, e.g. «$65B»),
- *      unit (a Persian word set under it), change (▲/▼ + the meaning colour)} */
+ *      unit (a Persian word set under it), change (▲/▼ + the meaning colour),
+ *      from (⟨2026-12-08⟩ the value it rolls FROM, fully drawn before t0: «then → today», see thenNow)} */
 /** ⟨2026-11-27⟩ ▲ ▼ ■ are in NONE of the page's fonts (fa-type/tools/coverage.py: AnjomanMax, Ravagh, IBM Plex
  *  Mono/Condensed, IRANYekanX all lack them), so as text they were drawn by a system font: drawn as shapes. */
 function tri(g, x, yBase, px, kind, col) {   // x = left edge, yBase = the text's baseline, px = the text's size
@@ -459,7 +483,7 @@ function tri(g, x, yBase, px, kind, col) {   // x = left edge, yBase = the text'
 }
 function counter(t, value, x, y, t0, dur, o = {}) {
   const p = E.o5(P(t, t0, dur)), dec = o.dec || 0;
-  const v = value * p;   // no leading zeros while it rolls: the number grows into its width
+  const from = o.from || 0, v = from + (value - from) * p;   // no leading zeros while it rolls: the number grows into its width
   let s = Math.abs(v).toFixed(dec);
   if (o.sep !== false) { const [i, d] = s.split('.'); s = i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (d ? '.' + d : ''); }
   s = (value < 0 ? '−' : (o.plus && value > 0 ? '+' : '')) + (o.prefix || '') + s + (o.suffix || '');
@@ -475,6 +499,37 @@ function counter(t, value, x, y, t0, dur, o = {}) {
   }
   if (o.unit) txt(o.unit, al === 'center' ? x : al === 'right' ? x : x + wd, y + px * 0.62, {kind: 'R', w: 700, px: px * 0.3, col: o.unitCol || B.orG, align: al === 'left' ? 'left' : al, a: E.o3(P(t, t0 + dur * 0.6, 0.3))});
   return wd;
+}
+/** ⟨2026-12-08⟩ THE «THEN → TODAY» VALUE COUNTER (DIRECTION §2d; the growth scout's 12-08 17:30Z brief #4): a money
+ *  story's frame 0. The THEN value is fully drawn from 0.0 s, then rolls up (or down) to TODAY's value and lands
+ *  exactly; a small «در لحظه‌ی ساخت» stamp arrives as it lands (today's value is true only at the time of making).
+ *  Draw it ON the story's object (§2c.9), never on an empty field.
+ *  o: {then, now (numbers), x, y (the big number's baseline), t0 (when the roll starts, ≤ 0.6), dur (1.2–1.8),
+ *      thenLabel / nowLabel (ONE number each at most, never two numbers side by side: the bidi run scrambles them —
+ *      '۸٬۰۰۰ بیت‌کوین در سال ۲۰۱۳' / 'همون‌ها، امروز'), px (big, default 190; shrunk to fit maxW 920), prefix ('$'), suffix,
+ *      latin (true for «$…»), dec, unit, col, stamp (default 'در لحظه‌ی ساخت'; false = none), align}
+ *  Both numbers come from qc/facts.json (today's with its fetched time); say «حدود» for a rounded one. */
+function thenNow(t, o) {
+  const x = o.x === undefined ? W / 2 : o.x, y = o.y === undefined ? 760 : o.y, maxW = o.maxW || 920;
+  // one size for the whole roll, fitted to the WIDER of the two values (a size that changed while it rolls looks cheap)
+  const show = v => { let q = Math.abs(v).toFixed(o.dec || 0); const [i, d] = q.split('.');
+    q = (o.prefix || '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (d ? '.' + d : '') + (o.suffix || '');
+    return o.latin ? q : fa(q); };
+  let px = o.px || 190;
+  const wide = Math.max(...[o.then, o.now].map(v => measure(show(v), {kind: 'A', w: 990, px, rtl: !o.latin})));
+  if (wide > maxW) px = Math.floor(px * maxW / wide);
+  const t0 = o.t0 === undefined ? 0.35 : o.t0, dur = o.dur || 1.5, al = o.align || 'center';
+  const land = E.o3(P(t, t0 + dur, 0.35));
+  const lab = land > 0.5 ? (o.nowLabel || 'امروز') : (o.thenLabel || '');
+  if (lab) txt(lab, x, y - px * 1.0 - 14, {kind: 'R', w: 800, px: Math.round(px * 0.27), col: land > 0.5 ? B.or : B.mu, align: al});
+  counter(t, o.now, x, y, t0, dur, {px, from: o.then, prefix: o.prefix, suffix: o.suffix, latin: o.latin, dec: o.dec,
+    unit: o.unit, col: o.col || B.cr, align: al, kind: 'A'});
+  if (o.stamp === false || land <= 0) return;
+  const s = o.stamp || 'در لحظه‌ی ساخت', spx = Math.round(px * 0.17), sw = measure(s, {kind: 'R', w: 700, px: spx}) + spx * 1.4;
+  const sx = al === 'center' ? x - sw / 2 : al === 'right' ? x - sw : x, sy = y + px * (o.unit ? 0.95 : 0.45);
+  X.save(); X.globalAlpha *= land; X.beginPath(); X.roundRect(sx, sy, sw, spx * 1.8, spx * 0.9);
+  X.fillStyle = rgba(B.nv, 0.72); X.fill(); X.lineWidth = 2; X.strokeStyle = rgba(B.or, 0.85); X.stroke(); X.restore();
+  txt(s, sx + sw / 2, sy + spx * 1.28, {kind: 'R', w: 700, px: spx, col: B.orG, a: land, align: 'center'});
 }
 /** A meaning chip: «▲ +12.4%» green / «▼ −3.1%» red, mono. */
 function changeChip(t, pct, x, y, t0, o = {}) {
@@ -763,12 +818,13 @@ function frame(t) {
   hud(t, hudA);
   if (t < endAt) captions(t, REEL.capOpt || {});
   if (REEL.end) endSlate(t, endAt, REEL.end.word, REEL.end);
+  grain(t);
   dither();
   return C.toDataURL('image/jpeg', 1.0);  // 1.0 = 4:4:4 (owner 2026-11-26: the highest quality)
 }
 window.frame = frame;
 window.STORY = {B, E, P, R, clamp, lerp, rgba, fa, iso, txt, measure, wrap, ground, vignette, plate, toned, parallax, cutout, persp,
   docBody, photoIn, doc, clipping, stamp, redact, marker, circleMark, arrow, headline, keyLine, slam, typeLine, kicker, lowerThird,
-  dateline, counter, changeChip, bars, dotGrid, lineChart, timeline, quote, mapMarks, versus, hud, wordmark, lockup, endSlate,
+  dateline, counter, thenNow, changeChip, bars, dotGrid, lineChart, timeline, quote, mapMarks, versus, hud, wordmark, lockup, endSlate,
   capsFromWords, captions, transit, rig, reel, IMG, TEXTS, W, H};
 window.STORY_TEXTS = () => Array.from(TEXTS);

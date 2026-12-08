@@ -19,6 +19,8 @@ EXCHANGE = re.compile(r"صرافی\s*(ی\s*)?بیت\s*‌?\s*مارت|bitmart\s*
 SIGNAL = re.compile(r"سیگنال|سود\s*تضمینی|تضمینی|پامپ|pump|x\s*100|۱۰۰\s*برابر\s*(می|کن)|همین\s*الان\s*بخر|بخرید|فرصت\s*آخر|پولدار\s*شو|درآمد\s*دلاری", re.I)
 DM_BAIT = re.compile(r"(بیا|بیاید)\s*دایرکت|لینک\s*(تو|در)\s*بیو|link in bio", re.I)
 BRAND_SPELL = {"بیت مارت": "bitmart (Latin, lower case) — on screen and in texts"}
+# ⟨2026-12-08⟩ THE PREMIUM EDIT PACKAGE (DIRECTION §2d): no emoji or sticker on screen (the caption may keep a few)
+EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B50\u2B55\uFE0F]")
 
 
 def strings_of(path: Path) -> list:
@@ -53,6 +55,8 @@ def screen_issues(s: str) -> list:
         bad.append("kashida (ـ) — never stretch letters")
     if re.search(r"[يك]", t):
         bad.append("Arabic ي/ك — use Persian ی/ک")
+    if EMOJI.search(t):
+        bad.append("an emoji / sticker on screen — never (DIRECTION §2d)")
     if "  " in t:
         bad.append("double space")
     return bad

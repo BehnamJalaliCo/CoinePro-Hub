@@ -4,12 +4,15 @@
  * (its cut-out), assets/plate.jpg (any picture). */
 const S = STORY, {B, W, H} = S, F = DATA.facts || {};
 const SHOTS = [
-  // 01 the cold open: the hook drawn at frame 0, the marker on the key word
+  // 01 the cold open — ⟨2026-12-08⟩ the «then → today» counter (DIRECTION §2d): the THEN value drawn at frame 0,
+  // rolling to TODAY's value (qc/facts.json, at the time of making) with its small «در لحظه‌ی ساخت» stamp; a real
+  // reel draws it ON the story's object (§2c.9: the pizza box, the drive), here over the bare room for brevity
   {a: 0, b: 3.2, tr: 'cut', draw: (t, p) => {
     S.ground(t, {light: 0.55, lx: 820, ly: 600});
-    X.save(); S.rig(p, {s0: 1.0, s1: 1.06});
-    S.counter(t, F.btc || 10000, W / 2, 880, -1, 0.6, {px: 250, latin: false, unit: 'بیت‌کوین'});
-    S.headline(t, ['دو تا پیتزا', '[یک میلیارد] دلار'], 1000, 1180, -1, {px: 112});   // landed at frame 0
+    X.save(); S.rig(p, {s0: 1.0, s1: 1.04});
+    S.thenNow(t, {then: F.pizza_usd_then || 41, now: F.pizza_usd_now || 900000000, x: W / 2, y: 900, t0: 0.4, dur: 1.5,
+      prefix: '$', latin: true, px: 170, thenLabel: 'دو تا پیتزا در سال ۲۰۱۰', nowLabel: 'همون بیت‌کوین‌ها، امروز'});
+    S.headline(t, ['دو تا [پیتزا]'], 1000, 1240, -1, {px: 112});   // landed at frame 0
     X.restore();
   }},
   // 02 the dateline over the archive photo (duotone), Ken Burns

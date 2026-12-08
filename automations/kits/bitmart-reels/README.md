@@ -24,6 +24,10 @@ The owner, 2026-11-26: «سبک محتوایی صد برابر بهتر», «م�
   word («تو بودی نگهش می‌داشتی؟ آره یا نه»).
 - **The premium edit** (DIRECTION §2c, the owner 2026-12-06: «cheap / amateur» no more): open on the story's REAL
   artifact, ONE colour grade for the whole reel, AI stills ≤ 3, ≤ 3 things on screen, cuts on the voice.
+- ⟨2026-12-08⟩ **THE PREMIUM EDIT PACKAGE** (DIRECTION §2d, fixed, every reel): a money story opens on the «then →
+  today» value counter (`STORY.thenNow`, the «در لحظه‌ی ساخت» stamp, today's value in qc/facts.json with its time),
+  ONE title face (Anjoman Max), the library's light film grain, slow push-ins only on stills, ONE music bed, no
+  emoji stickers. Topics unchanged.
 - **No DM, no comment word** (owner: «چیزی برای کاربر بفرستی هر کلیپ نیاز نیست بجز موارد تبلیغاتی»).
 - ⟨2026-12-08⟩ **One spoken share line, every reel**, just before the closing binary question: «اینو بفرست برای
   کسی که …» naming who this story is for, new per story («… فکر می‌کنه رمزش رو هیچ‌وقت یادش نمی‌ره», «… هنوز

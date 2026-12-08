@@ -26,11 +26,15 @@ end slate and the four transitions ARE the brand; a reel adds its own shots on t
   `typeLine(t,s,x,y,t0,{px,kind})`, `kicker(t,num,label,t0)`, `lowerThird(t,name,role,t0)`,
   `dateline(t,'1994','نیویورک',t0)`, `quote(t,lines,who,x,y,t0)`, `txt(s,x,y,{px,w,kind:'A'|'R'|'M',col,align,maxW,g})`,
   `wrap(s,maxW,{kind,px,w})`.
-- **Numbers:** `counter(t,value,x,y,t0,dur,{px,prefix,suffix,dec,latin,unit,change})`, `changeChip(t,pct,x,y,t0)`,
+- **Numbers:** `counter(t,value,x,y,t0,dur,{px,prefix,suffix,dec,latin,unit,change,from})`,
+  ⟨2026-12-08⟩ `thenNow(t,{then,now,x,y,t0,dur,thenLabel,nowLabel,prefix,latin,unit,stamp})` (the money story's
+  frame 0, DIRECTION §2d: the then value rolls to today's, the «در لحظه‌ی ساخت» stamp lands), `changeChip(t,pct,x,y,t0)`,
   `bars(t,[{label,v,show}],x,y,w,rowH,t0,{hero})`, `dotGrid(t,n,total,x,y,w,t0,dur,{cols})`,
   `lineChart(t,series,x,y,w,h,t0,dur,{marks:[{i,label}]})`, `timeline(t,[{year,label}],x,y,w,t0,dur)`.
 - **Places:** `mapMarks(t,[{x,y,label,at}],[{from,to,at,dur}])` over a map plate, `versus(t,srcA,srcB,labA,labB,t0)`.
 - **Camera:** `rig(p,{s0,s1,dx0,dx1,dy0,dy1,r0,r1,cx,cy})` inside a shot (wrap in X.save/X.restore).
+- **The package (DIRECTION §2d), drawn by the library itself:** `grain()` (one light film grain, every frame) and
+  `plate()`'s slow push-in default (1.03 → 1.08). Never add grain, never pan a still.
 - **Brand:** `hud` (the file bar), `wordmark`, `lockup`, `endSlate` — drawn by `reel()` itself:
   `STORY.reel({shots, caps, hud: {file: NNN, title: '…'}, end: {line: '…', sub: '…', at}, END})`.
 - **Transitions:** a shot's `tr`: 'swipe' | 'shutter' | 'zoom' | 'page' | 'cut'.
