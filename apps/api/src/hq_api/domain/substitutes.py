@@ -730,7 +730,10 @@ async def holder(
 
 
 # ⟨1.10⟩ §28.4 the council's robustness
-WEB_ERROR_HOLD = timedelta(hours=6)
+# ⟨2026-12-08⟩ 6 h → 45 min: ONE failed text answer (a new «نگارش» card layout) held every ChatGPT picture for
+# 6 h; the owner wants ChatGPT never idle. A recipe that stays broken is held again on its next failure, and the
+# automations watchman reports any held player
+WEB_ERROR_HOLD = timedelta(minutes=45)
 # ⟨2026-11-27⟩ a failed SET of slides (images > 1: its own recipe task, `slides`) held ChatGPT for 6 h on every
 # page, so DotCoin's stories could not ask again before their first hour (CR-1064 failed 00:34Z, ChatGPT
 # refused until 06:34Z) and fell to an improvised set. A set's failure holds the player this long only
