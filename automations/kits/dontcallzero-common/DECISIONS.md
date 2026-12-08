@@ -35,3 +35,7 @@
 - 12-08 Owner: film-grade sound → sound/SOUND_BIBLE.md (music philosophy, Zero's theme «THE DIAL» D–F–E–B♭, Gray's minor-second fall, silence rules, a bed per location, foley plan, mix −14 LUFS / −1 dBTP, legal sources only, AI-music disclosure); every shot block now carries MUSIC / AMBIENCE / FOLEY / MIX (STORYBOARD_SPEC «SOUND»), filled for reel 1's 30 shots; SIGN-OFF SOUND joins the approvals.
 - 12-08 Sound sources: own synthesis by default (no licence needed); Sonniss GDC + Freesound CC0 for foley/ambience; never CC BY-NC, YouTube Audio Library, Pixabay music, copyrighted soundtracks or BB/BCS cues; every external file logged in sound/ASSETS.md first.
 - 12-08 Demo: sound/demo/ep01-r01-shots01-12.wav/.mp3 (42.6 s, −14.0 LUFS, −1.5 dBTP, all gates green, not yet heard by the owner). Finding: a natural drama pace needs ~41 s of voice for shots 01–12 vs the 36 s grid — owner to decide how the grid absorbs it (SOUND_BIBLE §12).
+- 12-08 Sound (lead decided, owner: «دقیقا عین فیلم»): multi-speaker TTS for dialogue (needs egress `speakers` field — to build);
+  Gray = Sadaltager (Dean → Alnilam); natural pace wins over the 3.0 s grid: dialogue shots may hold 3–4.5 s and
+  the reel trims 1–2 non-dialogue shots to stay ≈ 90 s; short overlaps allowed (≤0.3 s words, ≤0.6 s breaths);
+  YouTube "AI use" = Yes on every episode. Score = our own synthesised cues; external sounds only Sonniss GDC / CC0.
