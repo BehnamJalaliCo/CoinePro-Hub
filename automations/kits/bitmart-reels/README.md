@@ -25,6 +25,11 @@ The owner, 2026-11-26: «سبک محتوایی صد برابر بهتر», «م�
 - **The premium edit** (DIRECTION §2c, the owner 2026-12-06: «cheap / amateur» no more): open on the story's REAL
   artifact, ONE colour grade for the whole reel, AI stills ≤ 3, ≤ 3 things on screen, cuts on the voice.
 - **No DM, no comment word** (owner: «چیزی برای کاربر بفرستی هر کلیپ نیاز نیست بجز موارد تبلیغاتی»).
+- ⟨2026-12-08⟩ **One spoken share line, every reel**, just before the closing binary question: «اینو بفرست برای
+  کسی که …» naming who this story is for, new per story («… فکر می‌کنه رمزش رو هیچ‌وقت یادش نمی‌ره», «… هنوز
+  می‌گه اپل فقط یه برند گرونه»). Only that: no DM, no comment word, no «کامنت کن تا بفرستم» (the rule above). One
+  short line inside the 60–90 s; on screen in the captions; never the caption's first line, never on the cover.
+  (the growth scout's 12-08 11:30Z brief #2: sends per reach are the top signal for reaching non-followers; every winner of ours was shared heavily — dot.coin.me 1.4–1.7 % of reach against 0.4–0.8 % for its flops, fxbyfx's volume formula 2.0 %, bjtech's virals 2.6–3.5 %; bjtech's kit has the same line)
 - ⟨2026-12-07⟩ **The page's own first comment carries the two answers** (DIRECTION §2b; `out/first_comment.txt`,
   step 12): commenting becomes one tap. (Pinning it is not possible through the API: never ask for it.)
 - **Independent of the BitMart exchange; no signal, no promise, no «buy»** (DIRECTION §0.2). **No ipoxxo.**
@@ -76,7 +81,8 @@ short. `order.ack` the plan at the start (the steps below); mark each done with 
 3. **The dilemma and the script with ChatGPT:** first write the dilemma (DIRECTION §2b) in CONTRACT.md. Then ONE
    `substitute.call` (player gpt) with the story, its sourced facts, the dilemma and DIRECTION §2/§2b, for: a
    200–280 word script (60–90 s) — a hook built on ONE unbelievable true number or contradiction (≤ 2 s) said over
-   the real artifact, an open loop, three short chapters, the turn, the lesson in one line, the closing BINARY
+   the real artifact, an open loop, three short chapters, the turn, the lesson in one line, the share line
+   «اینو بفرست برای کسی که …» (above), the closing BINARY
    question (two named answers, one word each: DIRECTION §2b); the caption; 10
    short public replies (all different) for the hub's public comment replies. While it is queued: the plate briefs,
    the cover brief, the contract. Then make every fact match SOURCES.md and the Persian warm and human yourself

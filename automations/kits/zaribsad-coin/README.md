@@ -40,6 +40,11 @@ rules, not suggestions.
   coin, and **#Zarib100x**). Comment/DM texts: no hashtags.
 - Brand: Zarib Mint #83CAAD + Oxblood #461A23 on Wine Black #160A0E, three colour layers (COMMON/brand/README.md);
   every up/down value with ▲/▼ (mint is never on a value); the coin appears in its own colours where it is the subject. Fonts: IRANYekanX Pro + IBM Plex (THE DESK's). Video 1080×1920, 60–80 s.
+- ⟨2026-12-08⟩ **One spoken share line, every reel (every kind, campaigns too)**, right before the voice's last line
+  (the comment-word ask): «اینو بفرست برای رفیقی که …» naming a REAL friend today's topic would save, new per
+  reel — the page's friend is the over-leveraged trader: «… با اهرم ۲۰ وارد می‌شه», «… حد ضرر نمی‌ذاره چون
+  «برمی‌گرده»», «… هر ریزش رو با اهرم می‌خره»; a campaign: «… هنوز بی هدیه ثبت‌نام می‌کنه». One short line inside
+  the length; on screen in the captions; never the caption's first line, never on the cover. (the growth scout's 12-08 11:30Z brief #2: sends per reach are the top signal for reaching non-followers; every winner of ours was shared heavily — dot.coin.me 1.4–1.7 % of reach against 0.4–0.8 % for its flops, fxbyfx's volume formula 2.0 %, bjtech's virals 2.6–3.5 %; bjtech's kit has the same line)
 
 ## ⟨2026-12-08⟩ Today's kind — your order names it: «معرفی کوین» (none named = the same) or «کمپین صرافی»
 The growth scout's 12-08 11:30Z brief #1: the exchange campaigns left the noon slot (noon is the page's only daily
@@ -91,7 +96,7 @@ is the page's campaign reel** (the flow's cycle names the day; the coin profile 
 3. **Script** (ChatGPT in the loop; if it is down, write it yourself): `substitute.call` (the writer's seat), player
    gpt, ONE ask with the facts and the angle, for: a 160–200 word casual script (60–80 s) — the hook in the first 2
    seconds on ONE striking true number or claim (the cold open), what/how/why, today's price and the 1-year return
-   from the facts, and the ending: buy on WEEX (or LBank) + «کلمه‌ی «…» رو کامنت کن تا لینک صرافی و راهنمای خرید
+   from the facts, and the ending: buy on WEEX (or LBank) + the share line «اینو بفرست برای رفیقی که …» (above) + «کلمه‌ی «…» رو کامنت کن تا لینک صرافی و راهنمای خرید
    رو برات دایرکت کنم»; the comment word (one word, new); the caption (exactly 3 hashtags, #Zarib100x the third);
    the DM reply (≤600 chars, warm, emoji, numbered steps: sign up with the link, verify, deposit, buy the coin); 10
    short public replies, all different. Its answer comes later: do the direction meanwhile. Check every fact

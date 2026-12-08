@@ -79,6 +79,11 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
   - **Its DM:** a warm line; «✅ گرفتن هدیه در ۳ قدم:» ۱) ثبت‌نام با دکمه‌ی پایین ۲) <the qualifying action from
     the official page> ۳) <where to claim it>; «📌 شرط‌ها:» each real condition one short line; «برای درس‌های
     بیشتر @dot.coin.me رو فالو کن»; `link`/`button` the bank's referral link and button.
+- **⟨2026-12-08⟩ One spoken share line, every reel (every kind, campaigns too)**, just before the comment-word
+  line: «اینو بفرست برای رفیقی که …» naming a REAL friend this topic would save, a new one per topic — the page's
+  friend is the one who keeps his money wrong: «… هنوز پولش رو تو صرافی نگه می‌داره», «… فکر می‌کنه تتر همون
+  دلاره», «… سید فریزش رو توی گالری گوشیش نگه داشته». One short line (≈ 2 s, inside the length below); never in the
+  caption's first line, never on the cover. Its own caption on screen like every line. (the growth scout's 12-08 11:30Z brief #2: sends per reach are the top signal for reaching non-followers; every winner of ours was shared heavily — dot.coin.me 1.4–1.7 % of reach against 0.4–0.8 % for its flops, fxbyfx's volume formula 2.0 %, bjtech's virals 2.6–3.5 %; bjtech's kit has the same line)
 - **Length:** 30–50 s, the length the idea needs (a pilot: what its order says). 1080×1920, 60 fps.
 - **Call to action — the comment word (the owner, 2026-11-17: «کامنت ها جواب دایرکت بگیرند»):**
   - ⟨2026-12-07⟩ **THE CHECKLIST (the growth scout's 4th pack): the DM promises a tool the viewer USES after the
@@ -112,7 +117,8 @@ mark each step done with `order.progress`.
    `direction/CONTRACT.md`.
 3. **Script:** ONE `substitute.call` (player gpt) with the topic, the facts, the look and the rules,
    for: a script (≈ 2.4 Persian words a second of the target length) with a 1.5-second hook, one
-   clear idea, an example the viewer knows, and the call to action; the caption. Fix every word
+   clear idea, an example the viewer knows, the share line «اینو بفرست برای رفیقی که …» (above), and the call
+   to action; the caption. Fix every word
    yourself → `script/voice.txt` (names as spoken, DIRECTION §0.5). True facts only.
 4. **Voice:** `speech.make` with voice **"Arlo"** (NO style, NO narrator.set), the WHOLE script in
    one call (the hub reads it in parts and joins them cleanly). Pauses too long for the pace:

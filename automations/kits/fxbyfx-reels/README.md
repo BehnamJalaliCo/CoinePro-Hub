@@ -52,6 +52,11 @@ FATYPE = /home/studio/kits/fa-type (the Persian typography gate; read its README
 - Topic claim "FXbyFX: <title>"; topics: KIT kinds below; premium level (no 101).
 - Script: Persian, 90–110 words (≈ 40–50 s), «تو», numbers written as words for the voice; on-screen text
   uses Persian digits. CTA «کلمه‌ی «…» رو کامنت کن تا <…> رو برات دایرکت کنم».
+- ⟨2026-12-08⟩ **One spoken share line, every reel**, just before the CTA: «اینو بفرست برای رفیقی که …» naming a
+  REAL friend who makes today's mistake, new per formula — the page's friend is the trader with the round-number
+  habit: «… حد ضررش رو بیست پیپ می‌ذاره», «… حجم رو قبل از حد ضرر انتخاب می‌کنه», «… فکر می‌کنه هر پیپ همه‌جا ده
+  دلاره». One short line inside the 90–110 words; on screen as a caption like every line; never in the caption's
+  first line or on the cover. (the growth scout's 12-08 11:30Z brief #2: sends per reach are the top signal for reaching non-followers; every winner of ours was shared heavily — dot.coin.me 1.4–1.7 % of reach against 0.4–0.8 % for its flops, fxbyfx's volume formula 2.0 %, bjtech's virals 2.6–3.5 %; bjtech's kit has the same line)
 - Voice: `speech.make` voice "Iapetus", **NO style** (a style is spoken aloud by the TTS); ASR `language="fa"`;
   the transcript must match the script (extra words at the start = the TTS read an instruction: make it again).
 - Review adds the Persian check: letters joined, dots, rtl order, Persian digits, bdi on pair names, no
@@ -71,7 +76,7 @@ FATYPE = /home/studio/kits/fa-type (the Persian typography gate; read its README
   139). Every formula reel: the hook names the common mistake to the viewer's face («حد ضررت رو بیست پیپ می‌ذاری
   چون عدد رُندیه؟», «اول حجم رو انتخاب می‌کنی بعد حد ضرر؟ دقیقاً برعکسه») → why it costs him → THE ONE FORMULA,
   big on screen, one line («حجم (لات) = ریسک دلاری ÷ (حد ضرر به پیپ × ارزش هر پیپ)») → a worked example with
-  real numbers, step by step → the takeaway → CTA: «کلمه‌ی «فرمول» رو کامنت کن تا ماشین‌حساب این فرمول رو برات
+  real numbers, step by step → the takeaway → the share line («اینو بفرست برای رفیقی که …», above) → CTA: «کلمه‌ی «فرمول» رو کامنت کن تا ماشین‌حساب این فرمول رو برات
   دایرکت کنم». Topics, one formula each, never a repeat: KIT/bank/formulas.json (⟨2026-12-07⟩ 37 formulas with
   the mistake, the formula and a worked example; the first whose `used` is empty, topic.claim «FXbyFX فرمول:
   <title>», refused = the next). Check the example's maths yourself in qc/facts.md before the script. The two

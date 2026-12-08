@@ -29,6 +29,11 @@ rules, not suggestions.
 - Topics and writing with ChatGPT's help (`substitute.call`, player gpt); you check every fact. No promise of
   profit. No warning or disclaimer lines (owner, 2026-11-15: «ما داریم تبلیغات میکنیم»; DIRECTION §0.7).
   Fonts: IRANYekanX Pro + IBM Plex (THE DESK's; DIRECTION §0.11). 1080×1920, 55–80 s.
+- ⟨2026-12-08⟩ **One spoken share line, every reel (every kind, campaigns too)**, right before the voice's last line
+  (the comment-word ask): «اینو بفرست برای رفیقی که …» naming a REAL friend today's topic would save, new per
+  reel — the page's friend is the over-leveraged trader: «… با اهرم ۲۰ وارد می‌شه», «… حد ضرر نمی‌ذاره چون
+  «برمی‌گرده»», «… هر ریزش رو با اهرم می‌خره»; a campaign: «… هنوز بی هدیه ثبت‌نام می‌کنه». One short line inside
+  the length; on screen in the captions; never the caption's first line, never on the cover. (the growth scout's 12-08 11:30Z brief #2: sends per reach are the top signal for reaching non-followers; every winner of ours was shared heavily — dot.coin.me 1.4–1.7 % of reach against 0.4–0.8 % for its flops, fxbyfx's volume formula 2.0 %, bjtech's virals 2.6–3.5 %; bjtech's kit has the same line)
 
 ## The owner's override comes first
 If KIT/bank/override.json has an entry for TODAY's date (Tehran, the day of your order), today's reel is THAT
@@ -234,7 +239,7 @@ output short. `order.ack` the plan at the start (the steps below); mark each don
    → `out/topic.txt`.
 2. **Script with ChatGPT:** ONE `substitute.call` (player gpt) with the topic, its facts and the kind, for: a
    150–200 word casual script (55–80 s) with a 1.5-second hook built on ONE striking true number or claim (the
-   cold open); the comment word (THE CALCULATOR DM's «حساب‌…», a campaign: a new «هدیه‌…»); the caption (exactly 3 hashtags, #Zarib100x the third); the DM reply
+   cold open); the share line just before the last line (above); the comment word (THE CALCULATOR DM's «حساب‌…», a campaign: a new «هدیه‌…»); the caption (exactly 3 hashtags, #Zarib100x the third); the DM reply
    (a campaign: THE CHECKLIST FORMAT's DM; otherwise THE CALCULATOR DM); 10 short public replies, all different. While it is queued: the
    contract (step 5), the plate briefs and the cover brief. Then fix every fact and the Persian yourself →
    `script/voice.txt` (brand names as spoken: ویکس، ال‌بنک، اوربیت، تریدیار…).
