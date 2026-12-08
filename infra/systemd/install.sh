@@ -18,7 +18,8 @@ UNITS=(coinepro-hq-backup.service coinepro-hq-backup.timer
   coinepro-hq-disk-guard.service coinepro-hq-disk-guard.timer
   coinepro-hq-trial-copy.service coinepro-hq-trial-copy.timer
   coinepro-hq-hubops.service coinepro-hq-hubops.timer
-  dotcoin-site-sync.service dotcoin-site-sync.timer)
+  dotcoin-site-sync.service dotcoin-site-sync.timer
+  hub-views-snap.service hub-views-snap.timer)
 
 # node-exporter's textfile directory (container metrics without a Docker socket).
 sudo install -d -o Hub -g Hub -m 0755 /var/lib/coinepro-hq /var/lib/coinepro-hq/textfile
@@ -42,6 +43,8 @@ sudo systemctl enable --now coinepro-hq-disk-guard.timer
 sudo systemctl enable --now coinepro-hq-trial-copy.timer
 # 2026-11-17: DotCoin.me's daily lessons to the site (automations/sites/dotcoin/sync.py).
 sudo systemctl enable --now dotcoin-site-sync.timer
+# 2026-12-08: the growth scout's reel views at a fixed age (~3 h / ~24 h), hourly.
+sudo systemctl enable --now hub-views-snap.timer
 # Prompt 12 §14.6: CodeCortex's index (does nothing while HQ_MCP is off).
 sudo systemctl enable --now coinepro-hq-mcp-index.timer coinepro-hq-mcp-index.path
 # coinepro-hq-tts.timer is installed, not enabled: `make tts-on` enables it (opt-in).

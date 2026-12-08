@@ -1,0 +1,15 @@
+[Unit]
+Description=Growth scout: each reel's views at a fixed age (~3 h / ~24 h) from IG-Hub into /home/Hub/growth-scout/views_at_age.json (one cheap SQL; growth_scout.py --snap; off: growth_scout in owner.settings.flows_off)
+Requires=docker.service
+After=docker.service
+
+[Service]
+User=Hub
+Group=Hub
+Type=oneshot
+WorkingDirectory=/home/Hub
+Environment=HOME=/home/Hub
+Environment=PATH=/home/Hub/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -I /home/Hub/CoinePro-Hub/automations/watch/growth_scout.py --snap
+TimeoutStartSec=300
+Nice=10

@@ -1,0 +1,9 @@
+[Unit]
+Description=Growth scout: reel views at a fixed age, every hour
+
+[Timer]
+OnCalendar=*-*-* *:50:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

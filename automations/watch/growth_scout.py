@@ -9,10 +9,14 @@ capped number of web lookups, and writes a short brief of concrete changes. The 
 session (tmux CoinePro-HQ) as `[SCOUT …]`; the lead decides and applies. The scout changes nothing itself.
 
 Off: `growth_scout` in owner.settings.flows_off. --dry: build the pack and print it, no model.
+⟨2026-12-08⟩ --snap: only fold IG-Hub's latest reel views into views_at_age.json (each reel's views at a fixed age,
+~3 h and ~24 h; the scout's 12-08 brief #8: same-day reels could not be compared with older ones). Cheap SQL
+only; run by the hourly hub-views-snap.timer, by every scout run and by auto_watch.
 """
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import re
@@ -20,8 +24,9 @@ import subprocess
 import sys
 import time
 import urllib.request
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 PG = "coinepro-hq-postgres-1"
 OFF_KEY = "growth_scout"
@@ -37,6 +42,18 @@ ACCOUNTS = ("oauth-2", "oauth")
 IGQ = ["ssh", "-p", "1367", "-i", "/home/Hub/.ssh/hubcenter_ed25519", "-o", "BatchMode=yes",
        "hub@65.109.212.82", "sudo incus exec ighub -- su postgres -c 'psql -d ighub -X -A -F \"|\" -P pager=off'"]
 KITS = "/home/Hub/CoinePro-Hub/automations/kits"
+VIEWS_AT_AGE = HOME / "views_at_age.json"
+# the reading kept per reel and age: the one whose age (IG-Hub's insights_at − posted_at) is nearest the target,
+# within the window (hours); IG-Hub refreshes insights about hourly, the snapshot runs hourly
+AGES = {"h3": (3.0, 2.0, 4.5), "h24": (24.0, 21.0, 28.0)}
+KEEP_DAYS = 30
+SNAP_SQL = r"""\t on
+SELECT a.username, p.id, extract(epoch FROM p.posted_at)::bigint, extract(epoch FROM p.insights_at)::bigint,
+  p.views, coalesce(p.reach, 0), coalesce(p.shares, 0), left(regexp_replace(coalesce(p.caption,''),'\s+',' ','g'),40)
+FROM account_posts p JOIN ig_accounts a ON a.id = p.account_id
+WHERE p.media_type = 'VIDEO' AND p.posted_at > now() - interval '30 hours'
+  AND p.insights_at IS NOT NULL AND p.views IS NOT NULL;
+"""
 
 PACK_SQL = r"""
 \echo '## Pages: followers now / 7 days ago / 14 days ago; daily reach (last 7 days)'
@@ -78,6 +95,66 @@ def off() -> bool:
     return "\nt\n" in out
 
 
+def snap_views() -> int:
+    """Fold IG-Hub's current reel views into VIEWS_AT_AGE; returns how many readings were kept or bettered."""
+    r = subprocess.run(IGQ, input=SNAP_SQL.encode(), capture_output=True, timeout=120)
+    if r.returncode:
+        return 0
+    HOME.mkdir(parents=True, exist_ok=True)
+    kept = 0
+    with open(HOME / ".views_at_age.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            state = json.loads(VIEWS_AT_AGE.read_text())
+        except (OSError, ValueError):
+            state = {}
+        for line in r.stdout.decode("utf-8", "replace").splitlines():
+            parts = line.split("|", 7)
+            if len(parts) < 8 or not parts[1].strip():
+                continue
+            user, pid, posted, ins, views, reach, shares, cap = (x.strip() for x in parts)
+            try:
+                posted_s, ins_s, v, rch, sh = int(posted), int(ins), int(views), int(reach), int(shares)
+            except ValueError:
+                continue
+            age = (ins_s - posted_s) / 3600
+            row = state.setdefault(pid, {"account": user, "posted": posted_s, "caption": cap})
+            for key, (target, lo, hi) in AGES.items():
+                old = row.get(key)
+                if lo <= age <= hi and (not old or abs(age - target) < abs(old["age_h"] - target)):
+                    row[key] = {"views": v, "reach": rch, "shares": sh, "age_h": round(age, 2), "at": ins_s}
+                    kept += 1
+        floor = time.time() - KEEP_DAYS * 86400
+        state = {k: v for k, v in state.items() if v.get("posted", 0) >= floor}
+        tmp = VIEWS_AT_AGE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(state, ensure_ascii=False, indent=0, sort_keys=True))
+        tmp.replace(VIEWS_AT_AGE)
+    return kept
+
+
+def views_at_age_table(days: int = 14) -> str:
+    """The pack's section: each reel's views at ~3 h and ~24 h (the reading's real age in brackets)."""
+    try:
+        state = json.loads(VIEWS_AT_AGE.read_text())
+    except (OSError, ValueError):
+        return "(no snapshots yet)"
+    teh = ZoneInfo("Asia/Tehran")
+    floor = (datetime.now(UTC) - timedelta(days=days)).timestamp()
+    rows = sorted((v for v in state.values() if v.get("posted", 0) >= floor),
+                  key=lambda v: (v["account"], -v["posted"]))
+
+    def cell(x: dict | None) -> str:
+        if not x:
+            return "-"
+        share = f" {100 * x['shares'] / x['reach']:.1f}%sh" if x.get("reach") else ""
+        return f"{x['views']} ({x['age_h']:.1f}h{share})"
+
+    out = ["username|posted_teh|views@3h|views@24h|caption"]
+    out += [f"{v['account']}|{datetime.fromtimestamp(v['posted'], teh):%m-%d %H:%M}|{cell(v.get('h3'))}|"
+            f"{cell(v.get('h24'))}|{v.get('caption', '')}" for v in rows]
+    return "\n".join(out)
+
+
 def pack() -> str:
     r = subprocess.run(IGQ, input=PACK_SQL.encode(), capture_output=True, timeout=300)
     ig = r.stdout.decode("utf-8", "replace") or f"(IG-Hub data unavailable: {r.stderr.decode()[:200]})"
@@ -86,7 +163,12 @@ def pack() -> str:
                     "FROM automations.flows WHERE state <> 'off' ORDER BY account, key")
     yt = sql_hub("SELECT to_char(at,'MM-DD HH24:MI') AS at, channel, account, outcome, url FROM media.publish_log "
                  "WHERE at > now() - interval '7 days' AND channel ILIKE '%youtube%' ORDER BY at DESC LIMIT 40")
-    return (f"# Data pack {datetime.now(UTC):%Y-%m-%d %H:%M} UTC\n\n{ig}\n\n## The hub's flows (what each page "
+    snap_views()
+    at_age = views_at_age_table()
+    return (f"# Data pack {datetime.now(UTC):%Y-%m-%d %H:%M} UTC\n\n{ig}\n\n## Reel views at a fixed age "
+            f"(~3 h and ~24 h after posting, the reading nearest each age, its real age and shares/reach in "
+            f"brackets; '-' = not reached yet or no reading in its window): compare same-day reels on these, not on "
+            f"the running totals above\n{at_age}\n\n## The hub's flows (what each page "
             f"posts; hours in Tehran)\n{flows}\n\n## YouTube publishes logged by the hub, 7 days (DotCoin "
             f"and bjtech longs publish through host uploaders NOT logged here)\n{yt}\n")
 
@@ -183,6 +265,9 @@ def main() -> int:
     dry = "--dry" in sys.argv
     if off():
         print("growth_scout is off (flows_off)")
+        return 0
+    if "--snap" in sys.argv:
+        print("views_at_age readings kept:", snap_views())
         return 0
     (HOME / "data").mkdir(parents=True, exist_ok=True)
     JOURNAL.touch(exist_ok=True)

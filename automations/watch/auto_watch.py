@@ -193,6 +193,13 @@ def main() -> int:
         print("auto_watch is off (flows_off)")
         return 0
     STATE.mkdir(parents=True, exist_ok=True)
+    # ⟨2026-12-08⟩ the growth scout's reel views at a fixed age (~3 h / ~24 h): one more snapshot each run
+    if not dry:
+        try:
+            subprocess.run([sys.executable, "-I", str(Path(__file__).with_name("growth_scout.py")), "--snap"],
+                           capture_output=True, timeout=180)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
     f = facts()
     problems = {k: f[k] for k in PROBLEM_KEYS if f.get(k)}
     # ⟨2026-12-07⟩ self-heal: browser-web's Playwright driver dies now and then («Assertion error»,
