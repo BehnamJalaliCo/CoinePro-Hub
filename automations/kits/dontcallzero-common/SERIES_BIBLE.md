@@ -1,4 +1,6 @@
 # Don't Call Zero — SERIES BIBLE v1 «به زیرو زنگ نزن»
+> STATUS (owner 12-08): loose direction draft only. Seasons 2–10 are NOT canon and may change. Only S1E1 is being made now.
+
 Showrunner's bible · 2026-12-08 · owner's order: «این قرار نیست یه سریالی باشه واسه ۱-۲ قسمت… حداقل ۹۰ قسمت… ۱۰ فصل
 مثلا ۲۰ قسمتی… موسیقیش به یاد ماندنی باشه، صداهاش… شخصیتهاش… اسم شهر، اسم بانک… به یاد ماندنی».
 Master: `/home/Hub/dontcallzero/SERIES_BIBLE.md` · kit copy: `automations/kits/dontcallzero-common/SERIES_BIBLE.md`

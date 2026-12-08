@@ -47,3 +47,7 @@
   The owner posts the IG reel himself; the hub posts the same video as the YouTube Short (Manager account, AI-use = Yes,
   not made for kids).
 - 12-08 Series bible v1 (showrunner): SERIES_BIBLE.md (master /home/Hub/dontcallzero/, copy in this kit, README step 0) — 10 seasons × 20 (Zero Mistakes → The Lamb → Slow-Baked → Double Feature → San Ceniza → Clean Slate → TRAIL → Clean Water → Seizure → Don't Call Zero), end state planned (Zero calls Ellis himself, silent at sentencing, prison; his real name read once at 10.20; Ryan: «دیگه به من زنگ نزن، بابا… من زنگ می‌زنم»), S1 in 20 episodes, memorability/music/voice/production rules, canon register; NEW names + Zero's legal name + motifs = owner's word pending.
+- 12-08 Owner (overrides the series-bible scope): NO full 10-season scripting now — seasons may change. Work order:
+  1) EP01 reel → owner reviews everything (picture, voice, sound) → OK; 2) EP01 YouTube long, step by step WITH the
+  lead (no automation); 3) only when one settled result exists → build the kit + automation from it.
+  SERIES_BIBLE.md = a loose direction draft only, not canon for later seasons.
