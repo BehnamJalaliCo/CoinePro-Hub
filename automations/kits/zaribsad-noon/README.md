@@ -33,7 +33,8 @@ rules, not suggestions.
 ## The owner's override comes first
 If KIT/bank/override.json has an entry for TODAY's date (Tehran, the day of your order), today's reel is THAT
 one: read its `note_fa`, follow the kit it names (`follow`) for the rules and steps, `topic.claim` its `claim`
-title, and use its exchange. Otherwise, a crash day (below) comes next, then today's kind.
+title, and use its exchange. Otherwise, a crash day (below) comes next, then today's kind (a «خبر و بازار» day:
+the series «از هر ۱۰۰ دلار» first when it is due, below).
 
 ## ⟨2026-12-07⟩ THE CRASH DAY comes before today's kind (the growth scout's 4th pack)
 First thing every day: `python3 -I KIT/tools/news_today.py qc/news.json` and read `shock.crash`. When
@@ -138,6 +139,49 @@ DM is a calculator. **Campaign reels keep their own word and the referral button
     day's numbers + a fitting button (a guide, or the free VIP path). Cover tag `MARKET · <THE
     MECHANISM>` with the shock number as the title's key. For a coin's real series: `KIT/tools/coin_facts.py`.
 
+## ⟨2026-12-08⟩ THE SERIES «از هر ۱۰۰ دلار» — 2 a week inside «خبر و بازار» (the growth scout's 12-08 brief #5)
+The page's best reel ever said one market number as the viewer's own money: «از هر ۱۰۰ دلار توی کریپتو، نزدیک ۵۹
+دلارش فقط بیت‌کوینه» (3,461 views against a median of 1,382). So twice a week the «خبر و بازار» reel is an episode
+of a series: **every market number shown as a split of the viewer's $100 — a stack of 100 bills, re-coloured.**
+- **Is today an episode? (step 1, after the override and THE CRASH DAY):** today's kind is «خبر و بازار» and your
+  order's topic list holds FEWER THAN 2 «از هر ۱۰۰ دلار» topics dated in the 7 days before today (each episode's
+  topic carries its day and month) → today is an episode. Otherwise the SHOCK + ONE MECHANISM rule above, as usual.
+  Write the count and the decision in NOTES.md.
+- **The four topics, in turn** (the one after the last episode's topic in your order's list; the first ever:
+  dominance), each from `python3 -I KIT/tools/news_today.py qc/news.json` → `hundred`:
+  1. **BTC dominance** — `hundred.dominance.bills` (BTC / ETH / stablecoins / the rest; CoinGecko) — «از هر ۱۰۰ دلار
+     توی کریپتو، <n> دلارش بیت‌کوینه» — the mechanism: what BTC's share says about the altcoins.
+  2. **Long vs short liquidations** (24 h) — no keyless feed: the USD liquidated on each side from ≥ 2 sources
+     found today (`substitute.call` seat quick_search, then the pages; links and times in NOTES.md), then
+     `python3 -I KIT/tools/news_today.py --split "لانگ=<usd>" "شورت=<usd>"` — «از هر ۱۰۰ دلاری که لیکوئید شد، <n>
+     دلارش لانگ بود» — the mechanism: the cascade. (`hundred.positioning_accounts` is ACCOUNTS, never liquidations:
+     one supporting line at most, named as accounts.)
+  3. **ETF flows** — the spot BTC ETFs' last full day, per fund, from ≥ 2 sources found today, then `--split` (the
+     funds that took the money in, or in vs out) — «از هر ۱۰۰ دلاری که دیروز وارد ETFهای بیت‌کوین شد، <n> دلارش
+     رفت توی <fund>» — the mechanism: how ETF money moves the price.
+  4. **The stablecoin share** — `hundred.stablecoins.bills` (CoinGecko, DefiLlama as the check, with last week's
+     level) — «از هر ۱۰۰ دلار توی کریپتو، <n> دلارش دلار دیجیتاله که منتظر نشسته» — the mechanism: dry powder.
+  A topic whose numbers cannot be confirmed today (2 and 3) → the next one in the turn (1 and 4 are always in the
+  file). On a `shock.big_move` day the episode is topic 2 when it can be confirmed (the move is its hook), else the
+  SHOCK rule today and the series waits.
+- **REAL NUMBERS ONLY, stamped:** every bill count comes from `hundred` or `--split` (never rounded by hand: the
+  bills sum to exactly 100); the screen carries «در لحظه‌ی ساخت · <hundred.fetched_tehran, HH:MM> تهران» under the
+  stack, the voice says «در لحظه‌ی ساخت این ویدیو». The exact percentages and every source go in qc/facts.md and
+  NOTES.md. A topic's earlier episode in your list: say what changed since then («دو هفته پیش <m> دلار بود») only
+  from a number you can source today (CoinGecko history, DefiLlama `week_ago`); else leave it out.
+- **The look (THE DESK, same in every episode — the series' identity):** `bills100(t, parts, x, y, w, t0)`
+  (COMMON/motion/README.md): frame 0 = the episode's number huge («<n> دلار از ۱۰۰ دلارت») over the 100 bills
+  all grey («your $100»); from ~0.3 s they re-colour part by part, the hero part first (`focus` 0); the legend says
+  each part's dollars. The stack comes back once more at the end with the takeaway. Then the mechanism as a DESK
+  instrument and The Play, as in «خبر و بازار».
+- **Names:** `topic.claim` and `out/topic.txt` «خبر: از هر ۱۰۰ دلار #<n>، <the topic + its number> <the day and
+  month>» (#<n> = the last episode's + 1, the first #1); cover tag `MARKET · OF EVERY $100`, the title's key the
+  episode's number; the caption's first line STARTS WITH the number and says it as the viewer's money
+  («<n> دلار از هر ۱۰۰ دلارت …»), never an earlier episode's opening (the hub refuses a caption that opens with the
+  same 60 letters in 30 days). Call to action: THE CALCULATOR DM (above), its worked example on BTC's price at the
+  time of making.
+- **Measure:** the series' median views against the page's 1,382.
+
 ## Render safely
 At most 2 Chromium workers (the workshop has 4 GB); desk_engine.py closes its browsers itself. Keep command
 output short. `order.ack` the plan at the start (the steps below); mark each done with `order.progress`.
@@ -147,7 +191,8 @@ output short. `order.ack` the plan at the start (the steps below); mark each don
    `cp PCKIT/tools/{asr_words,qc_compare,word_times,assemble_voice,audio_qc,voice_seams,word_probe}.py tools/ && cp KIT/tools/coin_facts.py tools/`
    `ln -sfn PCKIT/asr build/asr && ln -sfn PCKIT/venv-render build/.venv`
    `python3 -I COMMON/tools/tape.py qc/tape.json` (the HUD's tape: today's real tickers).
-1. **Topic** (the override, then THE CRASH DAY, then today's kind; above) → `out/topic.txt`.
+1. **Topic** (the override, then THE CRASH DAY, then today's kind — «خبر و بازار»: THE SERIES first when due; above)
+   → `out/topic.txt`.
 2. **Script with ChatGPT:** ONE `substitute.call` (player gpt) with the topic, its facts and the kind, for: a
    150–200 word casual script (55–80 s) with a 1.5-second hook built on ONE striking true number or claim (the
    cold open); the comment word (THE CALCULATOR DM's «حساب‌…», a campaign: one new word); the caption (exactly 3 hashtags, #Zarib100x the third); the DM reply

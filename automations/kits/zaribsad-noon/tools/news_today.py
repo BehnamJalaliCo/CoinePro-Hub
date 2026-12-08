@@ -6,7 +6,13 @@ move, `big_move` at ±5 % (2026-12-07). The fear & greed index stays in the file
 `crash` (⟨2026-12-07⟩, growth scout's 4th pack): BTC's hourly candles of the last 48 h from Binance's public
 market data, CoinGecko's hourly prices as the second source; `crash_day` when BTC fell 8 % or more (the 36 h
 peak to the low after it, or yesterday's UTC close to close), with the peak, the bottom and, per leverage, when
-an isolated long opened at the peak was liquidated and how many hours that came before the bottom."""
+an isolated long opened at the peak was liquidated and how many hours that came before the bottom.
+`hundred` (⟨2026-12-08⟩, the series «از هر ۱۰۰ دلار», growth scout's 12-08 brief #5): the market as the viewer's
+$100 in whole bills — the dominance split (BTC / ETH / stablecoins / the rest, CoinGecko global + its stablecoin
+category) and the stablecoin share (CoinGecko, DefiLlama as the check, with last week's level); Binance's
+long/short ACCOUNT split is context only (never a liquidation figure). Liquidations and ETF flows have no keyless
+feed: found today in >= 2 sources, then made bills with
+  python3 -I tools/news_today.py --split "<label>=<amount>" "<label>=<amount>" …  (whole bills summing to 100)."""
 
 import html
 import json
@@ -38,6 +44,7 @@ def market() -> dict:
     return {"total_mcap_usd": g["total_market_cap"]["usd"],
             "mcap_change_24h_pct": g["market_cap_change_percentage_24h_usd"],
             "btc_dominance_pct": g["market_cap_percentage"]["btc"],
+            "eth_dominance_pct": g["market_cap_percentage"].get("eth"),
             "btc": p["bitcoin"], "eth": p["ethereum"]}
 
 
@@ -112,6 +119,78 @@ def crash() -> dict:
             "coingecko_check": cg}
 
 
+def split(parts: list[tuple[str, float]]) -> list[dict]:
+    """Amounts (any unit) as whole bills of 100, largest remainder: the bills always sum to exactly 100."""
+    tot = sum(v for _, v in parts)
+    if tot <= 0 or any(v < 0 for _, v in parts):
+        raise ValueError("split: positive amounts only")
+    raw = [v * 100 / tot for _, v in parts]
+    n = [int(r) for r in raw]
+    for i in sorted(range(len(raw)), key=lambda i: raw[i] - n[i], reverse=True)[: 100 - sum(n)]:
+        n[i] += 1
+    return [{"k": k, "n": b, "pct": round(r, 2)} for (k, _), b, r in zip(parts, n, raw, strict=True)]
+
+
+CG_GLOBAL = "https://api.coingecko.com/api/v3/global"
+CG_CATS = "https://api.coingecko.com/api/v3/coins/categories"
+LLAMA_STABLES = "https://stablecoins.llama.fi/stablecoins?includePrices=false"
+BN_ACCOUNTS = "https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=1h&limit=1"
+
+
+def hundred(m: dict) -> dict:
+    """⟨2026-12-08⟩ «از هر ۱۰۰ دلار»: every number as a split of the viewer's $100, stamped when fetched."""
+    now = datetime.now(UTC)
+    out: dict = {"fetched_utc": now.strftime("%Y-%m-%d %H:%M"),
+                 "fetched_tehran": (now + TEHRAN).strftime("%Y-%m-%d %H:%M"),
+                 "say": "در لحظه‌ی ساخت این ویدیو (the time above, Tehran)"}
+    stables: dict = {}
+    try:
+        cat = next(c for c in json.loads(get(CG_CATS)) if c.get("id") == "stablecoins")
+        stables["coingecko_usd"] = float(cat["market_cap"])
+    except Exception as e:  # noqa: BLE001
+        stables["coingecko_error"] = str(e)[:200]
+    try:
+        assets = json.loads(get(LLAMA_STABLES))["peggedAssets"]
+        usd = [a for a in assets if a.get("pegType") == "peggedUSD"]
+        now_usd = sum((a.get("circulating") or {}).get("peggedUSD", 0) for a in usd)
+        week_usd = sum((a.get("circulatingPrevWeek") or {}).get("peggedUSD", 0) for a in usd)
+        stables.update({"defillama_usd_pegged": now_usd, "defillama_usd_pegged_week_ago": week_usd,
+                        "defillama_week_change_pct": round((now_usd / week_usd - 1) * 100, 2) if week_usd else None})
+    except Exception as e:  # noqa: BLE001
+        stables["defillama_error"] = str(e)[:200]
+    stables["sources"] = [CG_CATS + " (id stablecoins)", LLAMA_STABLES + " (peggedUSD)"]
+    if isinstance(m, dict) and "total_mcap_usd" in m:
+        tot = float(m["total_mcap_usd"])
+        btc, eth = float(m["btc_dominance_pct"]), float(m.get("eth_dominance_pct") or 0.0)
+        st = stables.get("coingecko_usd")
+        if st:
+            sp = st / tot * 100
+            stables["share_pct"] = round(sp, 2)
+            if stables.get("defillama_usd_pegged"):
+                stables["share_pct_check_defillama"] = round(stables["defillama_usd_pegged"] / tot * 100, 2)
+            stables["bills"] = split([("استیبل‌کوین‌ها", sp), ("بقیه‌ی بازار", 100 - sp)])
+            if eth:
+                out["dominance"] = {"total_mcap_usd": tot, "bills": split(
+                    [("بیت‌کوین", btc), ("اتریوم", eth), ("استیبل‌کوین‌ها", sp), ("بقیه‌ی کوین‌ها", 100 - btc - eth - sp)]),
+                    "sources": [CG_GLOBAL + " (market_cap_percentage)", CG_CATS + " (id stablecoins)"]}
+        out["btc_only"] = {"bills": split([("بیت‌کوین", btc), ("بقیه‌ی بازار", 100 - btc)]), "source": CG_GLOBAL}
+    out["stablecoins"] = stables
+    try:
+        r = json.loads(get(BN_ACCOUNTS))[0]
+        out["positioning_accounts"] = {
+            "note": "Binance BTCUSDT futures: the share of ACCOUNTS long vs short (context only; never liquidations)",
+            "bills": split([("لانگ", float(r["longAccount"])), ("شورت", float(r["shortAccount"]))]),
+            "at": _stamp(int(r["timestamp"])), "source": BN_ACCOUNTS}
+    except Exception as e:  # noqa: BLE001
+        out["positioning_accounts"] = {"error": str(e)[:200]}
+    out["by_search"] = {
+        "liquidations_24h": "long vs short liquidated in 24 h (USD): >= 2 sources found today (quick_search, then "
+                            "the pages); then --split; unconfirmed = not this episode",
+        "etf_flows": "the spot BTC ETFs' last full day (per fund, USD): >= 2 sources found today; then --split; "
+                     "unconfirmed = not this episode"}
+    return out
+
+
 def fear_greed() -> dict:
     d = json.loads(get("https://api.alternative.me/fng/?limit=2"))["data"]
     return {"today": d[0]["value"], "label": d[0]["value_classification"],
@@ -137,17 +216,25 @@ def tradeyar_news() -> list:
 
 
 def main() -> None:
+    if sys.argv[1:2] == ["--split"]:  # ⟨2026-12-08⟩ «از هر ۱۰۰ دلار»: label=amount … → whole bills
+        parts = [(a.rsplit("=", 1)[0], float(a.rsplit("=", 1)[1])) for a in sys.argv[2:]]
+        print(json.dumps(split(parts), ensure_ascii=False))
+        return
     out = {"at_utc": datetime.now(UTC).isoformat(timespec="minutes"), "market": safe(market),
            "fear_greed": safe(fear_greed), "cointelegraph": safe(cointelegraph),
            "tradeyar_news": safe(tradeyar_news)}
     out["shock"] = btc_move(out["market"])
     out["shock"]["crash"] = safe(crash)
+    out["hundred"] = safe(lambda: hundred(out["market"]))
     with open(sys.argv[1], "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     m = out["market"]
     c = out["shock"]["crash"]
     print(json.dumps({"btc": m.get("btc"), "shock": {k: v for k, v in out["shock"].items() if k != "crash"},
                       "crash_day": c.get("crash_day"), "drop_36h_pct": (c.get("drop_36h") or {}).get("drop_pct"),
+                      "hundred": {k: [f"{b['k']} {b['n']}" for b in v["bills"]]
+                                  for k, v in (out["hundred"] or {}).items()
+                                  if isinstance(v, dict) and v.get("bills")},
                       "headlines": len(out["cointelegraph"]) if isinstance(out["cointelegraph"], list) else 0,
                       "ty_posts": len(out["tradeyar_news"]) if isinstance(out["tradeyar_news"], list) else 0},
                      ensure_ascii=False))
