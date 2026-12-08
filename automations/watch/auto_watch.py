@@ -73,7 +73,7 @@ def facts() -> dict[str, list]:
         """SELECT fl.key, coalesce(to_char(max((w.run_meta->'flow'->>'sent')::timestamptz),'MM-DD HH24:MI'),'never')
              FROM automations.flows fl LEFT JOIN work.work w ON w.parent_id IS NULL
               AND w.run_meta->'flow'->>'key' = fl.key AND w.run_meta->'flow' ? 'sent'
-            WHERE fl.state = 'on'
+            WHERE fl.state = 'on' AND fl.updated_at < now() - interval '30 hours'
               AND jsonb_array_length(coalesce(fl.schedule->'days','[]')) = 7
             GROUP BY fl.key
            HAVING coalesce(max((w.run_meta->'flow'->>'sent')::timestamptz), 'epoch') < now() - interval '26 hours'
