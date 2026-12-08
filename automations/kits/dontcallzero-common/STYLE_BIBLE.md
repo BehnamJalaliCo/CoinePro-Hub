@@ -26,3 +26,13 @@ outfit/props the shot needs. Sheets live in `/home/Hub/dontcallzero/characters/<
 
 Zero = the owner (bald, full dark-brown beard, black rectangular glasses, olive work jacket over black tee; alt look:
 black suit, black tee, arms crossed). Never use the owner's real photo in any output.
+
+## Story world mix & platform guardrails (ChatGPT research 12-08, research/platform-research-chatgpt-20261208.pdf)
+Mix: money & power 40 % · betrayal & relationships 25 % · mystery & crime 20 % · fictional cartel/underworld 10 % ·
+drugs 5 % (subplot only, never the focus).
+- Fictional organisations only (no real cartel names/symbols); consequences always shown.
+- Never: drug production/synthesis on screen or explained, focus on drug use, buying info/prices/contacts, practical
+  how-to of any crime, graphic injury/torture/execution, glamorising.
+- Violence: off-screen sounds + reactions + empty chair; verbal threats fine; non-graphic gunfire rare.
+- Titles, covers, descriptions follow the same rules (no "meth/cocaine/cartel" bait words).
+- After each publish: check IG Account Status (recommendation eligibility) and YouTube ad status; appeal mistakes.
