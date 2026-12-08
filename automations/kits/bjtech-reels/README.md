@@ -6,7 +6,8 @@ Two reels a day on @behnamjalali.tech (company IG, IG-Hub account 3):
   ریپو (a fast-rising, genuinely useful GitHub repo) · معرفی مدل (a model you can use: free / open weights / a
   free tier first) · ابزار (an AI tool). ⟨2026-12-06⟩ ترفند and پشت صحنه / explain are out of the cycle (the
   growth scout's first pack: explainers 250–290 views, tricks 280–490; repos and free tools 1.3k–3.9k). Its topic
-  comes from `topics.md`.
+  comes from `topics.md`. ⟨2026-12-08⟩ Once a week (Sunday) the kind is «سؤال شما» (below): a real viewer
+  question, answered; no topics.md row.
 - **«ریلز دوم» 22:00 Tehran** (flow `bjtech_reels_2`, kind «خبر داغ»): the day's AI / tech news item that does
   a CHORE THE VIEWER ALREADY HAS (THE CHORE RULE below), checked on the vendor's own page; when no news today does
   such a chore, a free / open `repo` or `tool` row of topics.md — the 16:30 reel's pool — that does one (never an
@@ -19,6 +20,35 @@ Two reels a day on @behnamjalali.tech (company IG, IG-Hub account 3):
   however big (the breaking kit neither, ⟨2026-12-07⟩ 0b): such launches reach the page as the flash story and
   the Telegram post only. A product already on the page is a repeat
   under any wording: check the product NAME against your order's no-repeat list, not only the topic line.
+
+## ⟨2026-12-08⟩ «سؤال شما» — the weekly reply reel (the growth scout's 12-08 17:30Z brief #3)
+Once a week your order names the kind «سؤال شما» (`bjtech_reels`, on Sundays, in place of one of its three «ریپو» days), INSIDE the page's 14 reels (that day's lane is
+replaced, no slot is added): today's reel answers ONE REAL question a viewer asked under our own posts. Comments are
+the weakest signal on our pages; a recurring reply series turns them into the next reel's hook.
+- **The question is REAL, never invented.** `KIT/questions.json` (read only; written by the hub every 6 h from the
+  page's own Instagram comments: `questions[]` with `id`, `text`, `user_len`, `reel.first_line` = the post it was
+  asked under; questions already answered are left out). Missing, older than its `stale_after_utc`, empty, or no
+  question in it worth a reel (decent, on the page's subject, answerable truthfully in this kit's format; not a
+  complaint, a joke, an insult, a person or a promise) = **today is «ریپو»**, every rule of that kind as written;
+  one line why in NOTES.md and in `order.progress`. Never write, merge or «improve» a question into one nobody asked.
+- **Pick** the one most viewers share (would a hundred followers want this answer?); `reel.first_line` gives its
+  context. Check it against your order's no-repeat list: the answer must not re-teach a topic already out (the same
+  thing from a new angle is a repeat: take another question).
+- **Frame 0 = the comment card**, drawn in code in the page's own type and colours (never Instagram's UI, icons or
+  logo): a round avatar as a plain neutral disc, the username as a BLURRED bar about `user_len` characters wide (the
+  name is never in the file and never drawn: no letters under the blur), the comment text VERBATIM (the viewer's
+  own words and spelling; only an emoji the font lacks is dropped, «…» for a cut after 2 lines), and a small label
+  «سؤال شما». It is up at 0.0 s and held ≥ 2 s while the voice asks the question (its core, in our voice); then
+  the answer in the page's normal format: THE HOOK's formula still holds when the answer is a free tool's job (and THE PROOF SHOT: run the asker's own
+  kind of example, e.g. a Persian table through the tool they asked about); the 16:30 reel's length, look and rules.
+- **Caption:** line 1 the question as the hook (the viewer's words or their gist in «…»); line 2 exactly
+  «سؤالت رو بنویس، جواب بعدی مال توئه»; then the usual lines, the comment word and the hashtags as the page's
+  normal lane. `out/first_comment.txt`, one line: «سؤالت رو بنویس، جواب بعدی مال توئه 👇» — the hub posts it as the
+  page's own first comment under the reel (pinning is not possible through the API: never ask for it).
+- The voice, before the comment-word line: «سؤالت رو زیر همین ریلز بنویس؛ جواب بعدیِ این سری مال توئه».
+- **The topic:** `topic.claim` «bjtech: سؤال شما: <the question's gist>»; `out/topic.txt` line 1 = the same +
+  « · q<id>» (the id from questions.json: the hub reads it to leave this question out from now on). out/ also
+  holds first_comment.txt on this day.
 
 ## THE HOOK (⟨2026-12-06⟩, the page's own numbers; every reel, both flows and bjtech-breaking)
 The page's winners all say the same thing: IBM Granite Docling «free, turns 18 PDF pages a second into a clean
@@ -62,6 +92,18 @@ ALREADY HAS sit at 1.3k and up. The chore lands when it is one of these five:
   `topic.py add` a free / open repo or tool that does one of the chores (its source opened today), then mark it.
 - **Measure:** no 22:00 reel under 500 views. The viral sequel (below) still comes first: a Part 2 keeps the
   part-1 chore, so it passes this rule by itself.
+- **⟨2026-12-08⟩ THE PDF SATURATION CHECK (the growth scout's 12-08 17:30Z brief #6; judge, never guess).** BentoPDF
+  («بیش از ۱۰۰ ابزار PDF رایگان…», IG id 18434065312152734, out 12-08 16:28 Tehran) is the third PDF reel in 7 days
+  (Granite 59k, PPT Master 1,615); at 2.7 h it had 207 views with the hub's best share rate (11.1 % of reach).
+  Before any 22:00 (or 16:30 / breaking) reel whose chore is PDF / documents, read `KIT/stats.json` → `reels[]` →
+  the row with that `id`:
+  - **`age_h` under 24 (or stats stale / the row missing):** not judged yet → no PDF chore today (take slides,
+    code, research or writing); say so in NOTES.md.
+  - **`age_h` ≥ 24 and `views` under 800:** the PDF chore is SATURATED → **for 7 days after its 24 h mark (through
+    12-16 Tehran) the 22:00 chore is slides, code or research only** (writing too when nothing else fits) — never
+    PDF / documents, not even from the 16:30 pool; a viral Part 2 of a PDF reel is the only exception.
+  - **`age_h` ≥ 24 and `views` 800 or more:** PDF stays an allowed chore (still never two PDF reels in a row).
+  The lead also checks the 24 h number (growth-scout JOURNAL, due 12-09 ~16:30 Tehran) and writes the verdict here.
 
 ## THE PROOF SHOT — «I ran it» (⟨2026-12-07⟩, the growth scout's 4th pack; every repo / model / tool reel, both flows and bjtech-breaking)
 Since April 2026 Instagram stops recommending to non-followers the accounts that mostly rework other people's
@@ -274,7 +316,8 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
     (508/2534122, 2026-11-18: two reels' DMs never went out); every link is a `button:` line: at most
     three, the Telegram channel always the last one, so at most two resources. Button titles ≤ 20 characters;
     the whole reply ≤ 600 characters. The resource URLs: https only, official. Timeless (no "today's list").
-14. **Deliver:** out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, topic.txt (video.mp4 last).
+14. **Deliver:** out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, topic.txt (video.mp4 last; a «سؤال شما» day
+    also first_comment.txt).
     `order.progress` done: one short Persian line — the topic, the look, the shot scores, «پایان: …».
 
 ## Render safely

@@ -1,0 +1,14 @@
+[Unit]
+Description=«سؤال شما»: real viewer questions (IG-Hub comments, read only) -> /home/studio/kits/{bjtech,fxbyfx,dotcoin}-reels/questions.json for the weekly reply reel (viewer_questions.py)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=Hub
+Group=Hub
+WorkingDirectory=/home/Hub
+Environment=HOME=/home/Hub
+ExecStart=/usr/bin/python3 -I /home/Hub/CoinePro-Hub/automations/watch/viewer_questions.py
+TimeoutStartSec=300
+Nice=10

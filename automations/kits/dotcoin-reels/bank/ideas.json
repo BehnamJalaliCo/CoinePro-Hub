@@ -141,14 +141,16 @@
    "pillar": "exchange",
    "title": "شبکه‌ی اشتباه در برداشت",
    "hook": "با شبکه‌ی اشتباه، پولت گم می‌شه",
-   "angle": "TRC20، ERC20، BEP20؛ همیشه شبکه‌ی مقصد را چک کن"
+   "angle": "TRC20، ERC20، BEP20؛ همیشه شبکه‌ی مقصد را چک کن",
+   "used": "⟨2026-12-08⟩ folded into the «مقایسه» TRC20 یا ERC20 (versus.json): never an «آموزشی» of its own"
   },
   {
    "id": 20,
    "pillar": "exchange",
    "title": "تتر رو با کدوم شبکه بفرستیم؟",
    "hook": "یه تتر، چند تا شبکه",
-   "angle": "تفاوت کارمزد و سرعت شبکه‌های تتر"
+   "angle": "تفاوت کارمزد و سرعت شبکه‌های تتر",
+   "used": "⟨2026-12-08⟩ folded into the «مقایسه» TRC20 یا ERC20 (versus.json): never an «آموزشی» of its own"
   },
   {
    "id": 21,

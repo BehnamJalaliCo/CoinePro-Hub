@@ -45,7 +45,8 @@ FATYPE = /home/studio/kits/fa-type (the Persian typography gate; read its README
 8. **Caption** out/caption.txt, **comment.txt** out/comment.txt (`keyword:` / `reply:` ×4 / `public:` ×10;
    no link inside the reply text) — their language and content: the differences below; out/topic.txt
    (title + "style: …"). Copy build/out/video.mp4 → out/video.mp4.
-9. **Deliver:** out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, topic.txt. Last
+9. **Deliver:** out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, topic.txt (a «سؤال شما» day also
+   first_comment.txt). Last
    `order.progress`: one line — topic, review rounds, final scores.
 
 ## The page's differences (override the steps above)
@@ -64,7 +65,37 @@ FATYPE = /home/studio/kits/fa-type (the Persian typography gate; read its README
 - Caption out/caption.txt Persian, 3–5 hashtags (#فارکس always; #fxbyfx), comment.txt in Persian.
 - Cover: COMMON/cover/COVER_SYSTEM.md (its own system, not DotCoin's).
 
-## Kinds (the order names one; ⟨2026-12-07⟩ the page's ONLY reel lane is **formula**: both flows `fxbyfx_r2` 13:00 and `fxbyfx_r4` 22:00 order it; macro/skill/case/psychology only when an order names them)
+## ⟨2026-12-08⟩ «سؤال شما» — the weekly reply reel (the growth scout's 12-08 17:30Z brief #3)
+Once a week your order names the kind «سؤال شما» (`fxbyfx_r2`, on Saturdays), INSIDE the page's 14 reels (that day's lane is
+replaced, no slot is added): today's reel answers ONE REAL question a viewer asked under our own posts. Comments are
+the weakest signal on our pages; a recurring reply series turns them into the next reel's hook.
+- **The question is REAL, never invented.** `KIT/questions.json` (read only; written by the hub every 6 h from the
+  page's own Instagram comments: `questions[]` with `id`, `text`, `user_len`, `reel.first_line` = the post it was
+  asked under; questions already answered are left out). Missing, older than its `stale_after_utc`, empty, or no
+  question in it worth a reel (decent, on the page's subject, answerable truthfully in this kit's format; not a
+  complaint, a joke, an insult, a person or a promise) = **today is «formula»**, every rule of that kind as written;
+  one line why in NOTES.md and in `order.progress`. Never write, merge or «improve» a question into one nobody asked.
+- **Pick** the one most viewers share (would a hundred followers want this answer?); `reel.first_line` gives its
+  context. Check it against your order's no-repeat list: the answer must not re-teach a topic already out (the same
+  thing from a new angle is a repeat: take another question).
+- **Frame 0 = the comment card**, drawn in code in the page's own type and colours (never Instagram's UI, icons or
+  logo): a round avatar as a plain neutral disc, the username as a BLURRED bar about `user_len` characters wide (the
+  name is never in the file and never drawn: no letters under the blur), the comment text VERBATIM (the viewer's
+  own words and spelling; only an emoji the font lacks is dropped, «…» for a cut after 2 lines), and a small label
+  «سؤال شما». It is up at 0.0 s and held ≥ 2 s while the voice asks the question (its core, in our voice); then
+  the answer in the page's normal format: THE formula reel (the kind below: the mistake → the one formula → a worked example in real
+  numbers → the takeaway → the share line → the CTA «فرمول»), the asker's question as its mistake. Hydrogen builds the
+  card from your brief like any shot (its exact text, the blur, the hold).
+- **Caption:** line 1 the question as the hook (the viewer's words or their gist in «…»); line 2 exactly
+  «سؤالت رو بنویس، جواب بعدی مال توئه»; then the usual lines, the comment word and the hashtags as the page's
+  normal lane. `out/first_comment.txt`, one line: «سؤالت رو بنویس، جواب بعدی مال توئه 👇» — the hub posts it as the
+  page's own first comment under the reel (pinning is not possible through the API: never ask for it).
+- The voice, before the comment-word line: «سؤالت رو زیر همین ریلز بنویس؛ جواب بعدیِ این سری مال توئه».
+- **The topic:** `topic.claim` «FXbyFX سؤال شما: <the question's gist>»; `out/topic.txt` line 1 = the same +
+  « · q<id>» (the id from questions.json: the hub reads it to leave this question out from now on). out/ also
+  holds first_comment.txt on this day.
+
+## Kinds (the order names one; ⟨2026-12-07⟩ the page's ONLY reel lane is **formula**: both flows `fxbyfx_r2` 13:00 and `fxbyfx_r4` order it (r4: 22:00 → 18:00 on 12-08 → ⟨2026-12-08⟩ 10:00 for a 3-day test 12-09..12-11, BEFORE r2; the two of a day stay two different formulas); macro/skill/case/psychology only when an order names them)
 - **macro** — central banks, CPI/NFP, rates, the dollar, gold: what it means for a trader, today's real
   numbers. **skill** — sizing in lots/pips, R:R, sessions, correlations, carry, spreads/swaps, reading the
   calendar. **case** — a famous FX event (Black Wednesday, SNB 2015, yen interventions, the 2008 carry

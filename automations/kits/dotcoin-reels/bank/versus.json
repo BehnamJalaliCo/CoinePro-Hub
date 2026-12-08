@@ -1,5 +1,5 @@
 {
- "note": "⟨2026-12-06⟩ the «مقایسه» kind (README «Today's reel»): take the FIRST pair whose `used` is empty; topic.claim «دات‌کوین مقایسه: <x> یا <y>» (refused = the next; the hub's ledger is the truth, this column is a hint). Both sides honest; no exchange or coin promoted.",
+ "note": "⟨2026-12-06⟩ the «مقایسه» kind (README «Today's reel»): take the FIRST pair whose `used` is empty; topic.claim «دات‌کوین مقایسه: <x> یا <y>» (refused = the next; the hub's ledger is the truth, this column is a hint). Both sides honest; no exchange or coin promoted. ⟨2026-12-08⟩ THE FAMILIAR-NAMES RULE (README «مقایسه»): both sides must be names the viewer already uses; `pairs` holds only such pairs, in order (TRC20/ERC20 first); `parked` holds jargon pairs (PoW/PoS, L1/L2, APR/APY, custodial, maker/taker, USDC, NFT) — never taken while they are parked.",
  "pairs": [
   {
    "x": "کوین",
@@ -27,10 +27,59 @@
    "used": "used 2026-12-02 (claimed 12-01 as «صرافی متمرکز یا غیرمتمرکز؟»)"
   },
   {
+   "x": "قیمت یک ارز",
+   "y": "ارزش بازار (مارکت‌کپ)",
+   "used": "used 2026-12-01"
+  },
+  {
+   "x": "شبکه‌ی ترون (TRC20)",
+   "y": "شبکه‌ی اتریوم (ERC20)",
+   "used": "",
+   "title": "TRC20 یا ERC20؟ تترت رو با کدوم بفرستی",
+   "note": "⟨2026-12-08⟩ the growth scout's 17:30Z brief #5: the NEXT «مقایسه». Both names are on every exchange's withdraw screen. Not a repeat of 12-08's «کارمزد شبکه یا گس فی» (that taught what a fee is, the bus metaphor): this one is the choice when sending Tether — fee, speed, the address format (T… vs 0x…), and the money lost on the wrong network; never re-teach the bus. Folds ideas.json #19/#20."
+  },
+  {
    "x": "اسپات",
    "y": "فیوچرز",
    "used": ""
   },
+  {
+   "x": "بیت‌کوین",
+   "y": "اتریوم",
+   "used": ""
+  },
+  {
+   "x": "آلت‌کوین",
+   "y": "میم‌کوین",
+   "used": ""
+  },
+  {
+   "x": "حد ضرر",
+   "y": "حد سود",
+   "used": ""
+  },
+  {
+   "x": "کلمات بازیابی (Seed Phrase)",
+   "y": "رمز عبور",
+   "used": ""
+  },
+  {
+   "x": "ایردراپ واقعی",
+   "y": "ایردراپ کلاهبرداری",
+   "used": ""
+  },
+  {
+   "x": "ای‌تی‌اف بیت‌کوین",
+   "y": "خود بیت‌کوین",
+   "used": ""
+  },
+  {
+   "x": "خرید پله‌ای (DCA)",
+   "y": "خرید یک‌جا",
+   "used": ""
+  }
+ ],
+ "parked": [
   {
    "x": "استخراج (PoW)",
    "y": "استیکینگ (PoS)",
@@ -42,48 +91,13 @@
    "used": ""
   },
   {
-   "x": "شبکه‌ی ترون (TRC20)",
-   "y": "شبکه‌ی اتریوم (ERC20)",
-   "used": ""
-  },
-  {
    "x": "لایه‌ی یک",
    "y": "لایه‌ی دو",
    "used": ""
   },
   {
-   "x": "خرید پله‌ای (DCA)",
-   "y": "خرید یک‌جا",
-   "used": ""
-  },
-  {
-   "x": "ای‌تی‌اف بیت‌کوین",
-   "y": "خود بیت‌کوین",
-   "used": ""
-  },
-  {
-   "x": "آلت‌کوین",
-   "y": "میم‌کوین",
-   "used": ""
-  },
-  {
    "x": "APR",
    "y": "APY",
-   "used": ""
-  },
-  {
-   "x": "کلمات بازیابی (Seed Phrase)",
-   "y": "رمز عبور",
-   "used": ""
-  },
-  {
-   "x": "قیمت یک ارز",
-   "y": "ارزش بازار (مارکت‌کپ)",
-   "used": "used 2026-12-01"
-  },
-  {
-   "x": "بیت‌کوین",
-   "y": "اتریوم",
    "used": ""
   },
   {
@@ -94,16 +108,6 @@
   {
    "x": "میکر",
    "y": "تیکر (کارمزد)",
-   "used": ""
-  },
-  {
-   "x": "حد ضرر",
-   "y": "حد سود",
-   "used": ""
-  },
-  {
-   "x": "ایردراپ واقعی",
-   "y": "ایردراپ کلاهبرداری",
    "used": ""
   },
   {

@@ -30,6 +30,17 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
   «کوین»ه، ولی تتر «توکن»؛ فرقشون چیه؟») → X in one line → Y in one line → a side-by-side table built on screen
   (3–4 rows: what it is, the risk, the cost, who it suits) → the one-line rule «اگه … X، اگه … Y» → the comment
   word. Teach ONE difference so a beginner gets it; both sides honest (no exchange or coin promoted).
+  **⟨2026-12-08⟩ THE FAMILIAR-NAMES RULE (the growth scout's 12-08 17:30Z brief #5; HARD): both X and Y are names the
+  viewer ALREADY uses** — on his exchange's screen, in his wallet, in the news he reads («بیت‌کوین/تتر», «صرافی/کیف
+  پول», «TRC20/ERC20»). Famous names with a twist won here: coin vs token (Bitcoin/Tether) 4,619 views and +49
+  followers that day, «is the money on the exchange yours?» 2,645 (+21), stablecoin 2,503 (+24); generic jargon
+  did not: hot/cold wallet 1,375, market vs limit 1,207. So `versus.json` `pairs` holds only such pairs, in order,
+  and `parked` the jargon ones (PoW/PoS, L1/L2, APR/APY, custodial, maker/taker, USDC, NFT): never take a parked
+  pair, and never invent a pair whose either side the viewer has not met by name. **The next one is «TRC20 یا
+  ERC20؟ تترت رو با کدوم بفرستی»** (the bank's first free pair, its `title` and `note`; never posted here — 12-08's
+  «کارمزد شبکه یا گس فی» taught what a fee is, so this one is the CHOICE when sending Tether: the fee, the speed,
+  T… vs 0x… addresses, the money lost on the wrong network; never the bus metaphor again). ideas.json entries with
+  a `used` note (#19, #20: folded into it) are never an «آموزشی» of their own.
   **⟨2026-12-07⟩ A numbered series «فرقشون چیه؟ #n»** (the growth scout's second pack: coin vs token 4,588 views
   and 139 saves, exchange vs wallet 2,634, hot vs cold 1,338 — keep it, make it a series people follow):
   - **n** = 6 + the number of «دات‌کوین مقایسه:» topics in your order's list of the page's topics (five were out
@@ -47,6 +58,8 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
   - **The caption:** first line «فرقشون چیه؟ #n | <X> یا <Y>؟», then the lesson lines, then ONE either/or question
     to the viewer that is answered in one word («تو الان پولت رو کجا نگه می‌داری: صرافی یا کیف پول خودت؟»), then
     the comment-word line and the hashtags. The topic.claim stays «دات‌کوین مقایسه: <X> یا <Y>».
+- **سؤال شما (⟨2026-12-08⟩ once a week, Sundays in `dotcoin_reels`):** a REAL viewer question answered — the
+  section «سؤال شما» below (before «Render safely»).
 - **اطلاع‌رسانی (informational):** `python3 -I /home/studio/kits/zaribsad-noon/tools/news_today.py
   qc/news.json` (prices, dominance, fear & greed, the day's headlines). Pick the ONE real story of
   the day that matters to a Persian crypto learner; what happened, why it matters, what it means
@@ -112,6 +125,34 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
     cover's pill says «کلمه‌ی «چک‌لیست …» رو کامنت کن».
   - Every comment with the word gets the checklist in a DM (comment.txt, step 13); the DM ends with the button
     to the reel's article on dotcoin.me (step 12b).
+
+## ⟨2026-12-08⟩ «سؤال شما» — the weekly reply reel (the growth scout's 12-08 17:30Z brief #3)
+Once a week your order names the kind «سؤال شما» (`dotcoin_reels`, on Sundays, 13:00), INSIDE the page's 14 reels (that day's lane is
+replaced, no slot is added): today's reel answers ONE REAL question a viewer asked under our own posts. Comments are
+the weakest signal on our pages; a recurring reply series turns them into the next reel's hook.
+- **The question is REAL, never invented.** `KIT/questions.json` (read only; written by the hub every 6 h from the
+  page's own Instagram comments: `questions[]` with `id`, `text`, `user_len`, `reel.first_line` = the post it was
+  asked under; questions already answered are left out). Missing, older than its `stale_after_utc`, empty, or no
+  question in it worth a reel (decent, on the page's subject, answerable truthfully in this kit's format; not a
+  complaint, a joke, an insult, a person or a promise) = **today is «آموزشی»**, every rule of that kind as written;
+  one line why in NOTES.md and in `order.progress`. Never write, merge or «improve» a question into one nobody asked.
+- **Pick** the one most viewers share (would a hundred followers want this answer?); `reel.first_line` gives its
+  context. Check it against your order's no-repeat list: the answer must not re-teach a topic already out (the same
+  thing from a new angle is a repeat: take another question).
+- **Frame 0 = the comment card**, drawn in code in the page's own type and colours (never Instagram's UI, icons or
+  logo): a round avatar as a plain neutral disc, the username as a BLURRED bar about `user_len` characters wide (the
+  name is never in the file and never drawn: no letters under the blur), the comment text VERBATIM (the viewer's
+  own words and spelling; only an emoji the font lacks is dropped, «…» for a cut after 2 lines), and a small label
+  «سؤال شما». It is up at 0.0 s and held ≥ 2 s while the voice asks the question (its core, in our voice); then
+  the answer in the page's normal format: the «آموزشی» reel (ONE thing a beginner gets), the asker's question as its hook.
+- **Caption:** line 1 the question as the hook (the viewer's words or their gist in «…»); line 2 exactly
+  «سؤالت رو بنویس، جواب بعدی مال توئه»; then the usual lines, the comment word and the hashtags as the page's
+  normal lane. `out/first_comment.txt`, one line: «سؤالت رو بنویس، جواب بعدی مال توئه 👇» — the hub posts it as the
+  page's own first comment under the reel (pinning is not possible through the API: never ask for it).
+- The voice, before the comment-word line: «سؤالت رو زیر همین ریلز بنویس؛ جواب بعدیِ این سری مال توئه».
+- **The topic:** `topic.claim` «دات‌کوین سؤال شما: <the question's gist>»; `out/topic.txt` line 1 = the same +
+  « · q<id>» (the id from questions.json: the hub reads it to leave this question out from now on). out/ also
+  holds first_comment.txt on this day.
 
 ## Render safely
 At most 2 Chromium workers (the workshop has 4 GB); close Chromium after each use:
@@ -228,7 +269,7 @@ mark each step done with `order.progress`.
     ≤ 900 characters for the reply, no hashtags, no link inside the reply text (the link is the
     button). A campaign reel: the CHECKLIST FORMAT's DM (the 3-step claim checklist + the conditions) and the
     bank's referral `link`/`button` instead of the article's.
-14. **Deliver:** out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, topic.txt and
+14. **Deliver:** out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, topic.txt, (a «سؤال شما» day) first_comment.txt and
     article.md (allowed, though the order's list predates it) (a pilot:
     what its order says). `order.progress` done: the topic, the look and its pin links, the shot
     scores — one short Persian line.
