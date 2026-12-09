@@ -75,6 +75,25 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
   - **The caption:** first line «فرقشون چیه؟ #n | <X> یا <Y>؟», then the lesson lines, then ONE either/or question
     to the viewer that is answered in one word («تو الان پولت رو کجا نگه می‌داری: صرافی یا کیف پول خودت؟»), then
     the comment-word line and the hashtags. The topic.claim stays «دات‌کوین مقایسه: <X> یا <Y>».
+  - **⟨2026-12-09⟩ THE SERIES GIFT (the growth scout's 12-09 11:30Z brief #5; every episode from #7):** «#۶
+    TRC20/ERC20» got 25 saves but 0 comments and 0 shares — the shared «چک‌لیست …» word gives no reason to comment.
+    So each episode has **its own word «هدیه‌<variant>»** and the DM is a card the viewer keeps:
+    - **The word:** «هدیه» + a ZWNJ + ONE short Persian word of the episode («هدیه‌شبکه», «هدیه‌آدرس», «هدیه‌کیف»),
+      NEW every episode, never plain «هدیه»; with the spaces and the ZWNJ removed it must not hold, or be held by,
+      a word of KIT/bank/story_words.txt or any earlier «هدیه‌…» word of your order's topic list (IG-Hub answers by
+      CONTAINS: the oldest matching rule fires). `keyword: <هدیه‌…>, <it without the ZWNJ>, <it with a space>`
+      (no «چک‌لیست» keywords on an episode). The word on the cover's pill, the last card, the end card, the
+      caption's ask and Arlo's last line: «کلمه‌ی «هدیه‌…» رو کامنت کن تا کارت «قبل از ارسال» رو برات دایرکت کنم».
+    - **The DM = the "before you send" card:** `out/comment.txt` `reply:` lines, in order: one warm line tied to
+      the episode; the episode's one-line rule («اگه … X، اگه … Y»); then the lines of
+      **KIT/bank/before_you_send.txt VERBATIM** (which network for which coin, then 3 address checks: the same
+      network on both sides, the first and last 5 characters, memo/tag + a small test send); then «برای درس‌های
+      بیشتر @dot.coin.me رو فالو کن» and the article's button line (step 12b) as always. **No fee number,
+      ever** (fees change by exchange and hour; the card says to read it on the withdrawal page). The whole reply
+      ≤ 950 characters. Never edit the card's facts in a reel; a wrong or stale line = fix the bank file first.
+    - `out/topic.txt` line 1 and the claim: «دات‌کوین مقایسه: <X> یا <Y> · <the word>» (so later orders list it),
+      then the hub's family lines.
+    - **Measure:** comments per episode, 5 or more.
 - **سؤال شما (⟨2026-12-08⟩ once a week, Sundays in `dotcoin_reels`):** a REAL viewer question answered — the
   section «سؤال شما» below (before «Render safely»).
 - **اطلاع‌رسانی (informational):** `python3 -I /home/studio/kits/zaribsad-noon/tools/news_today.py
@@ -133,6 +152,8 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
     1,000 views); the pages whose DM is a tool get 14–21 per 1,000. So every non-campaign reel (آموزشی, مقایسه,
     اطلاع‌رسانی) asks for **«چک‌لیست»** and the DM is a 3–5 step checklist the viewer can follow today, plus the
     article's button. **A campaign reel has its own word «هدیه‌…» and the referral button** («کمپین صرافی» above).
+    **⟨2026-12-09⟩ A «فرقشون چیه؟» episode has its own word «هدیه‌…» and the "before you send" card** (THE SERIES
+    GIFT above).
   - **The word = «چک‌لیست» + ONE short word of the topic** («چک‌لیست کیف‌پول», «چک‌لیست استیبل‌کوین», a news
     reel «چک‌لیست ای‌تی‌اف»): the topic never repeats, so the word is never the word of the page's last reel.
     `keyword:` in comment.txt lists that phrase, the same with a ZWNJ instead of the space, and plain «چک‌لیست»

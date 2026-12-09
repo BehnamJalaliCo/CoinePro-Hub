@@ -1,0 +1,15 @@
+# ⟨2026-12-09⟩ THE «فرقشون چیه؟» DM GIFT — the "before you send" card (README «THE SERIES GIFT»).
+# Paste the reply: lines below VERBATIM after the episode's own two lines. No fee numbers (fees change by
+# exchange and by hour: never write one here or in the DM). Address shapes are protocol facts:
+# Tron (TRC20) addresses start with T; Ethereum (ERC20) and BNB Smart Chain (BEP20) addresses both start
+# with 0x (same look, different networks); Bitcoin addresses start with 1, 3 or bc1.
+reply: 🧾 کارت «قبل از ارسال»:
+reply: ۱) کدوم شبکه برای کدوم کوین؟
+reply: • تتر (USDT): همون شبکه‌ای که گیرنده نوشته؛ ⁨TRC20⁩ آدرسش با T شروع می‌شه، ⁨ERC20⁩ و ⁨BEP20⁩ هر دو با 0x
+reply: • بیت‌کوین (BTC): فقط شبکه‌ی بیت‌کوین؛ آدرس با 1، 3 یا bc1 شروع می‌شه
+reply: • اتریوم (ETH): شبکه‌ی ⁨ERC20⁩ (اتریوم)؛ آدرس با 0x
+reply: ۲) سه چک آدرس قبل از زدن «ارسال»:
+reply: ✅ شبکه‌ی برداشت تو = شبکه‌ای که صفحه‌ی واریزِ گیرنده نشون می‌ده (0x روی دو شبکه یکیه، پس اسم شبکه رو چک کن)
+reply: ✅ ۵ حرف اول و ۵ حرف آخر آدرس رو با آدرس اصلی مقایسه کن؛ آدرس رو از تاریخچه‌ی تراکنش‌ها کپی نکن
+reply: ✅ اگه گیرنده «ممو» یا «تگ» خواسته، بنویسش؛ بعد اول یه مبلغ کم آزمایشی بفرست
+reply: کارمزد رو همون لحظه از صفحه‌ی برداشت صرافیت ببین؛ هر شبکه و هر ساعت فرق داره
