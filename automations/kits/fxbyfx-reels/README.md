@@ -121,6 +121,21 @@ or later:**
   tool that sizes a position so a gap does not kill it). Mark the row's `used` with the publish date.
 - **Measure (the scout):** the second slot at 300+ views at 3 h on 2 of 3 days, and the first slot still at 1.2k or
   more. Volume stays at 14 a week.
+- ⟨2026-12-09⟩ **Kept as written** (the scout's 12-09 17:30Z brief #5: the first test day already shows «one push a
+  day» — 09:59 → 1,357, 13:03 → 1,455, 15:40 → 1,285 lived; 12:58 → 129, 18:06 → 156, 22:05 → 127 died). Measure on
+  12-10 and 12-11: the second slot stays under 300 at 3 h (the pattern holds) or reaches 300+ (it does not).
+
+## ⟨2026-12-09⟩ THE PROCHART READ — fxbyfx never runs what @theprochart ran (the scout's 12-09 17:30Z brief #5)
+On 12-09 both fxbyfx reels were the drawdown-maths family 3 h apart, and @theprochart posted the same «۵۰٪ ضرر
+۱۰۰٪ سود لازم داره» at 19:44 — one Persian trading audience saw one lesson three times. **One way only:** this page
+reads @theprochart; nothing of @theprochart changes (its video making is the owner's, locked).
+- Your order's family block lists @theprochart's reels of the 72 h around your hour (before AND already scheduled
+  after). **Their concept is not today's:** not the same formula, the same indicator or pattern, the same maths
+  (drawdown recovery, risk per trade, R:R, pip value, leverage / margin, an indicator by name …). Pick another
+  formula / case / question; the 14 a week never drops.
+- The hub checks it at the last gate (its concept list + the topic's words) and sends a clashing reel back for
+  another topic, twice; then it goes out anyway. So choose clear of it first: the formula's name in your topic line
+  and the hub's `about:` slugs (e.g. `drawdown`, `atr`, `bollinger`, `pip`) are what it reads.
 
 ## Kinds (the order names one; ⟨2026-12-12⟩ from that date the later reel is «case», above; ⟨2026-12-07⟩ the page's ONLY reel lane is **formula**: both flows `fxbyfx_r2` 13:00 and `fxbyfx_r4` order it (r4: 22:00 → 18:00 on 12-08 → ⟨2026-12-08⟩ 10:00 for a 3-day test 12-09..12-11, BEFORE r2; the two of a day stay two different formulas); macro/skill/case/psychology only when an order names them)
 - **macro** — central banks, CPI/NFP, rates, the dollar, gold: what it means for a trader, today's real
