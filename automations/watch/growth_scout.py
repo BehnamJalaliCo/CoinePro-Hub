@@ -77,7 +77,7 @@ SELECT username, day, followers, f_change, reels FROM (
   FROM account_days d JOIN ig_accounts a ON a.id = d.account_id
   WHERE (a.status <> 'paused' OR a.closed_at IS NOT NULL) AND d.day > current_date - 16
 ) t WHERE day > current_date - 15 ORDER BY username, day;
-\echo '## Reels and posts of the last 14 days (Tehran time), newest first; len_s = the reel''s length in seconds (the hub''s own rendered file), watch_% = watch_s as a % of len_s (- = not a hub publication or no length)'
+\echo '## Reels and posts of the last 14 days (Tehran time), newest first; flow = the hub flow that published the reel (- = not a hub publication); len_s = the reel''s length in seconds (the hub''s own rendered file), watch_% = watch_s as a % of len_s (- = not a hub publication or no length)'
 SELECT p.id AS media_id, a.username, to_char(p.posted_at AT TIME ZONE 'Asia/Tehran','MM-DD HH24:MI') AS at_teh, p.media_type, p.product_type,
   p.views, p.reach, p.like_count AS likes, p.comments_count AS comments, p.saved, p.shares, p.follows, p.profile_visits,
   round(p.watch_avg_ms/1000.0,1) AS watch_s, left(regexp_replace(coalesce(p.caption,''),'\s+',' ','g'),110) AS caption, p.permalink
@@ -218,6 +218,28 @@ def reel_lengths() -> dict[str, float]:
     return out
 
 
+def reel_flows() -> dict[str, str]:
+    """⟨2026-12-09⟩ Each hub-published reel's flow (source.flow_key), keyed by IG media id and permalink shortcode.
+    The scout's 12-09 11:30Z brief read the flows table's TODAY hours and took bitmart's 19:44 reel of 12-08 for a
+    wrong mapping: bitmart_reels still had 19:45 then (bitmart_reels_2 took 19:45/22:10 from 12-09). Each reel now
+    names its own flow, and the flows table says when each row last changed."""
+    rows = sql_hub(
+        "SELECT coalesce(external_id, ''), coalesce(url, ''), coalesce(source->>'flow_key', '(no flow)') "
+        "FROM media.publications WHERE channel = 'instagram' AND kind = 'reel' AND at > now() - interval '20 days'")
+    out: dict[str, str] = {}
+    for ln in rows.splitlines():
+        parts = ln.split("|")
+        if len(parts) != 3:
+            continue
+        ext, url, flow = (x.strip() for x in parts)
+        if ext.isdigit():
+            out[ext] = flow
+        m = re.search(r"/(?:reels?|p)/([^/?#]+)", url)
+        if m:
+            out[m.group(1)] = flow
+    return out
+
+
 def with_lengths(ig: str) -> str:
     """Put len_s and watch_% next to watch_s in the pack's «Reels and posts» section (and drop its media_id)."""
     head = "## Reels and posts of the last 14 days"
@@ -225,13 +247,14 @@ def with_lengths(ig: str) -> str:
     if at < 0:
         return ig
     lengths = reel_lengths()
+    flows = reel_flows()
     lines = ig[at:].split("\n")
     for i, ln in enumerate(lines[1:], 1):
         parts = ln.split("|", 14)
         if len(parts) < 15:
             continue
         if parts[0] == "media_id":
-            lines[i] = "|".join(parts[1:14] + ["len_s", "watch_%", parts[14]])
+            lines[i] = "|".join(parts[1:2] + ["flow"] + parts[2:14] + ["len_s", "watch_%", parts[14]])
             continue
         m = re.search(r"/(?:reels?|p)/([^/?#]+)", parts[14])
         dur = lengths.get(parts[0]) or (lengths.get(m.group(1)) if m else None)
@@ -239,7 +262,8 @@ def with_lengths(ig: str) -> str:
             pct = f"{100 * float(parts[13]) / dur:.0f}" if dur else "-"
         except ValueError:
             pct = "-"
-        lines[i] = "|".join(parts[1:14] + [f"{dur:.1f}" if dur else "-", pct, parts[14]])
+        flow = flows.get(parts[0]) or (flows.get(m.group(1)) if m else None) or "-"
+        lines[i] = "|".join(parts[1:2] + [flow] + parts[2:14] + [f"{dur:.1f}" if dur else "-", pct, parts[14]])
     return ig[:at] + "\n".join(lines)
 
 
@@ -248,7 +272,8 @@ def pack() -> str:
     ig = r.stdout.decode("utf-8", "replace") or f"(IG-Hub data unavailable: {r.stderr.decode()[:200]})"
     ig = with_lengths(ig)
     flows = sql_hub("SELECT key, account, state, kind, schedule->'hours' AS hours, "
-                    "jsonb_array_length(coalesce(schedule->'stories','[]')) AS stories, cycle "
+                    "jsonb_array_length(coalesce(schedule->'stories','[]')) AS stories, cycle, "
+                    "schedule->>'start' AS start, to_char(updated_at, 'MM-DD HH24:MI') AS changed_utc "
                     "FROM automations.flows WHERE state <> 'off' ORDER BY account, key")
     yt = sql_hub("SELECT to_char(at,'MM-DD HH24:MI') AS at, channel, account, outcome, url FROM media.publish_log "
                  "WHERE at > now() - interval '7 days' AND channel ILIKE '%youtube%' ORDER BY at DESC LIMIT 40")
@@ -261,7 +286,8 @@ def pack() -> str:
             f"the running totals above\n{at_age}\n\n## Dead at 3 h, last 7 days, per flow (reels under {DEAD_3H} "
             f"views at ~3 h; a slot that keeps dying = rotate its lane or hour, never cut volume)\n{dead}\n\n"
             f"## The hub's flows (what each page "
-            f"posts; hours in Tehran)\n{flows}\n\n## YouTube publishes logged by the hub, 7 days (DotCoin "
+            f"posts; hours in Tehran, as of NOW — a row may have had other hours before `changed_utc`; a reel's own "
+            f"flow is the `flow` column of «Reels and posts», never inferred from these hours)\n{flows}\n\n## YouTube publishes logged by the hub, 7 days (DotCoin "
             f"and bjtech longs publish through host uploaders NOT logged here)\n{yt}\n")
 
 
