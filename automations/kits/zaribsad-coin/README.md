@@ -50,6 +50,8 @@ rules, not suggestions.
 The growth scout's 12-08 11:30Z brief #1: the exchange campaigns left the noon slot (noon is the page's only daily
 reach: campaign reels there did 123–178 views against ~1.7k for market reels). **Once a week this flow's 19:00 reel
 is the page's campaign reel** (the flow's cycle names the day; the coin profile runs on the others).
+**⟨2026-12-09⟩ Next campaign: Sunday 12-20 (۲۹ آذر) 19:00, WEEX** (NOON/README.md «THE NEXT CAMPAIGN»); 12-13's
+campaign day has no eligible offer unless WEEX shows a new official event with other terms (then «معرفی کوین»).
 - **«معرفی کوین»:** the coin profile, every rule and step of this kit as written.
 - **«کمپین صرافی»:** NO coin. NOON = /home/studio/kits/zaribsad-noon (read only). Read NOON/README.md's «کمپین صرافی»
   section, THE CAMPAIGN RULE and THE CHECKLIST FORMAT whole: they are today's rulebook and override this kit's
@@ -64,7 +66,8 @@ is the page's campaign reel** (the flow's cycle names the day; the coin profile 
   - **Step 2 (facts):** every amount, date and condition from those pages → `qc/facts.json` (keys) and the links
     with `fetched_utc` in NOTES.md; `tools/coin_facts.py` is not used. The tape as usual.
   - **Step 3 (script):** THE CHECKLIST FORMAT — the voice's first sentence «قبل از ثبت‌نام در <X>، این‌ها رو بدون»,
-    the gain as ONE BIG NUMBER in the first 2 s, «پولت توی حساب خودت می‌مونه» only when true, the conditions said
+    ⟨2026-12-09⟩ then NOON's THE TRUST-FACT OPENING (ONE fact from the exchange's own official page opened today:
+    card 1, said by ~3 s; never invented), then the gain as ONE BIG NUMBER (card 2, by ~4 s), «پولت توی حساب خودت می‌مونه» only when true, the conditions said
     plainly; 55–80 s. The comment word = «هدیه» + ONE short variant word with a ZWNJ, new, never plain «هدیه», not
     holding a word of NOON/bank/story_words.txt nor an earlier «هدیه‌…» of your order's topic list.
   - **Steps 5–7 (direction, plates, build):** the 4–6 numbered ✅ cards on THE DESK (each ≥ 2.5 s, readable at

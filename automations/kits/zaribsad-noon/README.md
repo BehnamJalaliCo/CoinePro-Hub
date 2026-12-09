@@ -130,6 +130,30 @@ follows them. An order of this kit that still names «کمپین صرافی» (a
     `out/topic.txt` = «کمپین: <exchange> <date> · <offer key> · <the comment word>».
   - The format stays THE CHECKLIST FORMAT below (dot.coin.me's «قبل از ثبت‌نام در ویکس…» 1,869 views and 22
     comments, the hub's best campaign reel), the comment word «هدیه‌<variant>» (never plain «هدیه»: below).
+  **⟨2026-12-09⟩ THE TRUST-FACT OPENING — every campaign reel (the growth scout's 12-09 05:30Z brief #4; it comes
+  before THE CAMPAIGN RULE's «frame 0 = the gain» below and is part of THE CHECKLIST FORMAT).** The result is in:
+  dot.coin.me's checklist (12-07 20:36) did 1,949 views and 24 comments — it opened on «ویکس یه صندوق محافظت با
+  پشتوانه‌ی ۱٬۰۰۰ بیت‌کوین داره» and the gift came SECOND; zarib's Ourbit VIP-50 (12-08) did 133 views, 0 comments,
+  dead at 1 h; 3 of zarib's 5 campaign reels died (133, 171, 178). So:
+  - **✅ card 1 = ONE verified trust fact** about the exchange — its protection fund, its proof-of-reserves ratio,
+    a licence / registration, its years or users — taken from **the exchange's OWN official page, opened TODAY**
+    (curl the page; its URL, the exact sentence and `fetched_utc` in NOTES.md and `qc/facts.json`). The number is
+    the page's own, written as the page writes it; never from a blog, a review, our older reels or memory, never
+    rounded up, never invented. Up at 0.0 s under the checklist title and said in the voice's first ~3 s, right
+    after «قبل از ثبت‌نام در <X>، این‌ها رو بدون» (e.g. «ویکس یه صندوق محافظت با پشتوانه‌ی ۱٬۰۰۰ بیت‌کوین داره» — only
+    if today's page still says so).
+  - **✅ card 2 = the gift** (THE CAMPAIGN RULE's ONE BIG NUMBER, by ~4 s), then the conditions cards as before.
+  - **The caption:** line 1 the title, line 2 «🛡 <the trust fact>», line 3 «🎁 <today's gift>», then the rest.
+    The cover keeps the gift as its key chip.
+  - **No trust fact on the official page today** (no such page, or it no longer says it): the reel opens on the gift
+    as before (THE CAMPAIGN RULE), one line why in NOTES.md — never a fact from elsewhere.
+  - **Measure (the lead):** views at 3 h above 300 and 10 or more comments.
+  **⟨2026-12-09⟩ THE NEXT CAMPAIGN: Sunday 12-20 (۲۹ آذر) 19:00 Tehran, `zaribsad_coin` «کمپین صرافی» day — WEEX**
+  (`weex_bonus`: its last run here was 12-05, so it is eligible again from 12-19; `vip50` ran 12-08 and is eligible
+  from 12-22). Its terms come from WEEX's official pages opened that day (the bank's WEEX `until` 1405-08-30 has
+  passed: a new official event with its own terms, or the referral sign-up itself is the offer), opened by THE
+  TRUST-FACT OPENING. The «کمپین صرافی» day before it, Sunday 12-13: no offer is eligible (WEEX 12-05, vip50 12-08)
+  unless WEEX's official page shows a NEW event with other terms → that day is «معرفی کوین».
   **⟨2026-12-07⟩ THE CAMPAIGN RULE (the growth scout's second pack; also dotcoin-reels' «کمپین صرافی»):** the page's
   own numbers — LBank «۵۰ تتر توی حساب خودت = VIP رایگان» 2,018 views and 70 saves; WEEX «اولین معامله‌ی فیوچرزت ضرر
   داد؟ تا ۵۰ تتر برمی‌گرده» 168 views. Open on the GAIN, never on the loss:
@@ -151,7 +175,8 @@ follows them. An order of this kit that still names «کمپین صرافی» (a
   - **The frame is a checklist: «قبل از ثبت‌نام در <X>، این‌ها رو بدون 👇»** (X = the exchange's Persian name) —
     the cover's title (the gain as its key chip), the caption's first line, and the voice's first sentence.
   - **The gain comes first:** card 1 = the gain as ONE BIG NUMBER (the rule above), already up at 0.0 s under the
-    title and said in the voice's first 2 s, right after the title line.
+    title and said in the voice's first 2 s, right after the title line. ⟨2026-12-09⟩ Now card 1 = THE TRUST-FACT
+    OPENING's verified fact and card 2 = the gain (by ~4 s); no trust fact on the official page today = the gain first.
   - **The facts go on cards**, 4–6 in all, one fact each, numbered ✅ ۱ … ✅ n, each held ≥ 2.5 s and readable at
     phone size, every fact from the official page opened today: ✅ the gain → ✅ «پولت توی حساب خودت می‌مونه»
     (only when true) → ✅ each real condition (the minimum deposit or volume, the end date, who qualifies, how the
