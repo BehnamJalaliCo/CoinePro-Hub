@@ -22,6 +22,16 @@ clashes and wakes its session to make another topic, FAMILY_WAKES times; after t
 all the same (the owner: volume never goes down). The old bjtech «PDF saturation» check is one case
 of this rule (docs-chore within 48 h). theprochart is outside it (its video making is the owner's,
 locked); a breaking-news reel and an exchange campaign (the owner's rota) are never held by it.
+
+⟨2026-12-09⟩ The growth scout's 12-09 17:30Z brief:
+- #5 READS: fxbyfx reads theprochart's reels of the 72 h around its hour and avoids their concept (fxbyfx's
+  second drawdown reel and theprochart's «ریاضی جبران ضرر» ran 7 hours apart). One way only: theprochart stays
+  outside the rule and nothing of it changes; its reels carry no tags, so their topics are read through
+  CONCEPT_HINTS and the topic-words match (topics.same).
+- #7 THE PAIR OFFER RULE: dot.coin.me and zarib100x run ONE exchange offer at a time between them, at most once
+  every OFFER_HOURS (the LBank VIP-50 ran on zarib 12-08 and on dot.coin.me 12-09, 32 h apart, to one audience).
+  A campaign reel (family exchange-campaign, or a «کمپین:» topic) within 7 days of the pair's other campaign is
+  held like a family clash; every order of the pair lists the pair's campaigns of OFFER_LIST_DAYS.
 """
 
 from __future__ import annotations
@@ -33,6 +43,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from hq_api.db import Tx
+from hq_api.domain import topics as TP
 
 FAMILY_HOURS = 48
 SISTER_HOURS = 72
@@ -41,6 +52,15 @@ SISTERS: dict[str, tuple[str, ...]] = {
     "dot.coin.me": ("zarib100x",),
     "zarib100x": ("dot.coin.me",),
 }
+# ⟨2026-12-09⟩ one-way reads (brief #5): the page avoids what these pages ran within SISTER_HOURS; they never read back
+READS: dict[str, tuple[str, ...]] = {"fxbyfx": ("theprochart",)}
+OFFER_HOURS = (
+    7 * 24
+)  # ⟨2026-12-09⟩ brief #7: one exchange offer across the SISTERS pair at most once in 7 days
+OFFER_LIST_DAYS = 14
+# ⟨2026-12-09⟩ a viral sequel («پارت ۲: …») keeps part 1's family by design: never held for it
+SEQUEL_TOPIC = re.compile(r"(?:^|[:：]\s*)پارت\s*[0-9۰-۹]+")
+OFFER_TOPIC = re.compile(r"(?:^|\s)کمپین\s*[:：]")
 EXEMPT_ACCOUNTS = frozenset({"theprochart"})  # the owner's locked video making: never touched
 FREE_FAMILIES = frozenset({"exchange-campaign"})  # the owner's campaign rota decides those days
 # the hub-wide list (a session may coin a short new slug only when none fits); the subject, not the lane
@@ -64,6 +84,49 @@ ALIASES = {
     "stablecoin": "stablecoins", "pdf": "docs-chore", "pdf-chore": "docs-chore",
     "slides-chore": "docs-chore", "fraud": "fraud-story", "scam-story": "fraud-story",
 }  # fmt: skip
+# ⟨2026-12-09⟩ a READS page's reels carry no tags: the trading concepts their topics name (casefolded, ZWNJ as a
+# space; a Latin pattern is a whole word). Applied to both sides: this reel's topic, family and about slugs too.
+CONCEPT_HINTS: dict[str, tuple[str, ...]] = {
+    "drawdown": ("drawdown", "جبران ضرر", "جبران افت", "افت سرمایه", "دراودان", "دراوداون"),
+    "bollinger": ("bollinger", "بولینگر"),
+    "rsi": ("rsi", "آر اس آی"),
+    "macd": ("macd", "مکدی"),
+    "atr": ("atr",),
+    "dmi-adx": ("dmi", "adx"),
+    "ichimoku": ("ichimoku", "ایچیموکو"),
+    "moving-average": ("moving average", "moving-average", "ema", "sma", "میانگین متحرک"),
+    "fibonacci": ("fibonacci", "فیبوناچی"),
+    "doji": ("doji", "دوجی"),
+    "divergence": ("divergence", "واگرایی"),
+    "support-resistance": ("support", "resistance", "حمایت", "مقاومت"),
+    "channel": ("channel", "کانال"),
+    "higher-highs": ("higher high", "higher-highs", "سقف ها و کف ها", "سقف های بالاتر", "کف های بالاتر"),
+    "risk-reward": ("risk reward", "risk-reward", "ریسک به ریوارد", "ریوارد"),
+    "leverage": ("leverage", "اهرم", "لوریج"),
+    "margin": ("margin", "مارجین"),
+    "stop-loss": ("stop loss", "stop-loss", "حد ضرر", "استاپ لاس"),
+    "pip": ("pip", "pips", "پیپ"),
+    "spread": ("spread", "اسپرد"),
+    "position-size": ("position size", "position-size", "position-sizing", "حجم معامله", "حجم پوزیشن"),
+    "expectancy": ("expectancy", "امید ریاضی"),
+    "52-week": ("52-week", "52 week", "۵۲ هفته"),
+    "timeframe": ("timeframe", "تایم فریم", "تایم‌فریم"),
+}  # fmt: skip
+
+
+def _zw(text: str) -> str:
+    return text.replace("\u200c", " ")
+
+
+_HINT_RES = {
+    k: [
+        re.compile(
+            rf"(?<![a-z0-9]){re.escape(p)}(?![a-z0-9])" if p.isascii() else re.escape(_zw(p))
+        )
+        for p in v
+    ]
+    for k, v in CONCEPT_HINTS.items()
+}
 FAMILY_LINE = re.compile(r"^\s*(?:family|خانواده)\s*[:：]\s*(.+?)\s*$", re.I)
 ABOUT_LINE = re.compile(r"^\s*(?:about|درباره)\s*[:：]\s*(.+?)\s*$", re.I)
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
@@ -97,6 +160,17 @@ SISTER_FA = (
     "\nپیج خواهر @{sister}: همان کوین یا همان مفهوم تا ۷۲ ساعت روی هر دو پیج نمی‌آید. ریلزهای @{sister} "
     "در ۷۲ ساعت دور از این انتشار: {theirs} — کوین‌ها و مفهوم‌های این‌ها امروز اینجا نه."
 )
+READ_FA = (
+    "\nپیج @{other} (فقط خواندنی؛ پیشنهاد دیده‌بان رشد ۱۸ آذر): مفهوم و موضوع ریلزهای @{other} در ۷۲ ساعت دور از "
+    "این انتشار اینجا نمی‌آید (نه همان فرمول، نه همان اندیکاتور یا الگو، نه همان حساب): {theirs}."
+)
+OFFER_FA = (
+    "\nقاعده‌ی یک پیشنهاد (ستاد، پیشنهاد دیده‌بان رشد ۱۸ آذر): @dot.coin.me و @zarib100x با هم فقط یک پیشنهاد "
+    "صرافی در یک زمان دارند، حداکثر هر ۷ روز یک بار بین هر دو پیج (پیام کمپین هر پیج به همان مخاطب مشترک "
+    "میرسد). اگر نوع امروز «کمپین صرافی» است و کمپینی از هر کدام از دو پیج در ۷ روز دور از ساعت این انتشار "
+    "هست، امروز کمپین نیست: نوع عادی همین اسلات را بساز (کیت). کمپین‌های دو پیج در {days} روز اخیر و "
+    "زمان‌بندی‌شده: {offers}."
+)
 HOLD_FA = (
     "این ریلز («{topic}») منتشر نشد: خانواده‌اش «{family}» است و @{account} در ۴۸ ساعت دور از ساعت "
     "انتشارش ریلز هم‌خانواده دارد («{seen}»، {at}). قاعده‌ی خانواده‌ی ستاد: یک خانواده در یک پیج تا ۴۸ "
@@ -107,6 +181,16 @@ SISTER_HOLD_FA = (
     "این ریلز («{topic}») منتشر نشد: «{what}» در ۷۲ ساعت دور از ساعت انتشارش روی پیج خواهر "
     "@{account} هم هست («{seen}»، {at}). قاعده‌ی ستاد: همان کوین یا مفهوم تا ۷۲ ساعت روی هر دو پیج "
     "نمی‌آید. موضوع دیگری بردار (ثبت موضوع) و ریلز، کپشن، کاور و topic.txt را دوباره بساز و تحویل بده."
+)
+READ_HOLD_FA = (
+    "این ریلز («{topic}») منتشر نشد: «{what}» در ۷۲ ساعت دور از ساعت انتشارش روی @{account} هم هست («{seen}»، "
+    "{at}). قاعده‌ی ستاد: این پیج مفهوم ریلزهای آن پیج را در ۷۲ ساعت تکرار نمی‌کند. موضوع و مفهوم دیگری بردار "
+    "(ثبت موضوع) و ریلز، کپشن، کاور و topic.txt را دوباره بساز و تحویل بده."
+)
+OFFER_HOLD_FA = (
+    "این ریلز کمپین («{topic}») منتشر نشد: @{account} در ۷ روز دور از ساعت انتشارش کمپین دارد («{seen}»، {at}). "
+    "قاعده‌ی یک پیشنهاد: @dot.coin.me و @zarib100x با هم حداکثر هر ۷ روز یک پیشنهاد صرافی. امروز کمپین نیست: "
+    "ریلز نوع عادی همین اسلات را طبق کیت (موضوع تازه، ثبت موضوع) بساز و تحویل بده."
 )
 MISSING_FA = (
     "topic.txt این ریلز خط «family: …» نداشت (قاعده‌ی خانواده در فرمان)، پس دروازه‌ی خانواده آن را "
@@ -144,6 +228,22 @@ def of_topic(lines: list[str]) -> tuple[str, list[str]]:
     return fam, list(dict.fromkeys(about))[:8]
 
 
+def _norm(text: Any) -> str:
+    t = str(text or "").replace("\u200c", " ").replace("ي", "ی").replace("ك", "ک").casefold()
+    return " ".join(t.replace("_", " ").split())
+
+
+def concepts(*texts: Any) -> set[str]:
+    """⟨2026-12-09⟩ The CONCEPT_HINTS keys the texts name (a READS page's untagged topic; this reel's own)."""
+    t = " ".join(_norm(x) for x in texts)
+    return {k for k, res in _HINT_RES.items() if any(r.search(t) for r in res)}
+
+
+def is_offer(family: str, topic: Any = "") -> bool:
+    """⟨2026-12-09⟩ An exchange campaign reel: its family, or its topic's «کمپین:» label (rows before the tags)."""
+    return family == "exchange-campaign" or bool(OFFER_TOPIC.search(str(topic or "")))
+
+
 def _about(v: Any) -> list[str]:
     if isinstance(v, str):
         try:
@@ -160,9 +260,8 @@ def _at_fa(at: datetime) -> str:
 async def rows_near(tx: Tx, account: str, at: datetime, work_ref: str = "") -> list[dict[str, Any]]:
     """The page's and its sister's reels within SISTER_HOURS of `at` (this work's own left out)."""
     span = timedelta(hours=max(FAMILY_HOURS, SISTER_HOURS))
-    rows = await tx.all(
-        ROWS_SQL, a=[account, *SISTERS.get(account, ())], w=work_ref, lo=at - span, hi=at + span
-    )
+    pages = [account, *SISTERS.get(account, ()), *READS.get(account, ())]
+    rows = await tx.all(ROWS_SQL, a=pages, w=work_ref, lo=at - span, hi=at + span)
     out = []
     for r in rows:
         d = dict(r)
@@ -170,6 +269,30 @@ async def rows_near(tx: Tx, account: str, at: datetime, work_ref: str = "") -> l
         d["about"] = _about(d.get("about"))
         out.append(d)
     return out
+
+
+OFFERS_SQL = """SELECT p.account, coalesce(nullif(p.topic_fa, ''), p.title_fa, '') AS t,
+       coalesce(nullif(p.source ->> 'family', ''), w.run_meta -> 'flow' ->> 'family', '') AS family,
+       coalesce(p.published_at, p.scheduled_at, p.created_at) AS at,
+       coalesce(p.source ->> 'work', '') AS work
+  FROM media.publications p
+  LEFT JOIN work.work w ON w.ref = p.source ->> 'work'
+ WHERE p.account = ANY(:a) AND p.kind = 'reel' AND p.state NOT IN ('cancelled', 'failed')
+   AND NOT p.source ? 'trial_of' AND coalesce(p.source ->> 'work', '') <> :w
+   AND coalesce(p.published_at, p.scheduled_at, p.created_at) BETWEEN :lo AND :hi
+ ORDER BY 4 DESC LIMIT 400"""
+
+
+async def offers_near(
+    tx: Tx, account: str, at: datetime, back: timedelta, ahead: timedelta, work_ref: str = ""
+) -> list[dict[str, Any]]:
+    """⟨2026-12-09⟩ The SISTERS pair's campaign reels from `at - back` to `at + ahead` (this work's left out)."""
+    if account not in SISTERS:
+        return []
+    rows = await tx.all(
+        OFFERS_SQL, a=[account, *SISTERS[account]], w=work_ref, lo=at - back, hi=at + ahead
+    )
+    return [dict(r) for r in rows if is_offer(slug(r["family"]), r["t"])]
 
 
 async def brief(tx: Tx, account: str, at: datetime) -> str:
@@ -193,22 +316,60 @@ async def brief(tx: Tx, account: str, at: datetime) -> str:
             if r["account"] == sister and abs(r["at"] - at) < timedelta(hours=SISTER_HOURS)
         ]  # fmt: skip
         text += SISTER_FA.format(sister=sister, theirs="؛ ".join(theirs) or "هیچ")
+    for other in READS.get(account, ()):
+        theirs = [
+            f"«{' '.join(str(r['t']).split())[:70]}» ({_at_fa(r['at'])})"
+            for r in rows
+            if r["account"] == other and abs(r["at"] - at) < timedelta(hours=SISTER_HOURS)
+        ]
+        text += READ_FA.format(other=other, theirs="؛ ".join(theirs) or "هیچ")
+    if account in SISTERS:
+        offers = await offers_near(
+            tx, account, at, timedelta(days=OFFER_LIST_DAYS), timedelta(hours=OFFER_HOURS)
+        )
+        listed = [
+            f"@{r['account']} «{' '.join(str(r['t']).split())[:60]}» ({_at_fa(r['at'])})"
+            for r in offers
+        ]
+        text += OFFER_FA.format(days=OFFER_LIST_DAYS, offers="؛ ".join(listed) or "هیچ")
     return text
 
 
 async def clash(
-    tx: Tx, account: str, work_ref: str, at: datetime, family: str, about: list[str]
-) -> dict[str, Any] | None:
-    """The page's reel of the same family within FAMILY_HOURS of `at` (`why` family), else the
-    sister page's reel on one of the same coins / concepts within SISTER_HOURS (`why` sister)."""
+    tx: Tx, account: str, work_ref: str, at: datetime, family: str, about: list[str],
+    topic: str = "",
+) -> dict[str, Any] | None:  # fmt: skip
+    """⟨2026-12-09⟩ A campaign reel's pair campaign within OFFER_HOURS of `at` (`why` offer); else the
+    page's reel of the same family within FAMILY_HOURS (`why` family), else the sister page's reel
+    on one of the same coins / concepts within SISTER_HOURS (`why` sister), else a READS page's reel
+    of the same concept or topic within SISTER_HOURS (`why` read)."""
+    if is_offer(family, topic) and account in SISTERS:
+        span = timedelta(hours=OFFER_HOURS)
+        if offers := await offers_near(tx, account, at, span, span, work_ref):
+            near = min(offers, key=lambda r: abs(r["at"] - at))
+            return {**near, "why": "offer", "what": "exchange-campaign"}
     mine = {x for x in [family, *about] if x and x not in FREE_FAMILIES}
-    if not mine:
+    reads = READS.get(account, ())
+    sequel = bool(SEQUEL_TOPIC.search(str(topic or "").strip()))
+    if not mine and not (reads and topic):
         return None
+    head = re.split(r"\s[—–-]\s*(?:style|سبک)\s*[:：]", str(topic or ""), maxsplit=1)[0]
+    my_concepts = concepts(head, family, " ".join(about)) if reads else set()
+    my_words = TP.words(TP.unlabel(head)) if reads and head else []
     for r in await rows_near(tx, account, at, work_ref):
+        if r["account"] in reads:
+            if abs(r["at"] - at) >= timedelta(hours=SISTER_HOURS):
+                continue
+            if same := sorted(my_concepts & concepts(r["t"], r["family"], " ".join(r["about"]))):
+                return {**r, "why": "read", "what": "، ".join(same)}
+            if my_words and TP.same(my_words, TP.words(TP.unlabel(str(r["t"])))):
+                return {**r, "why": "read", "what": " ".join(str(r["t"]).split())[:60]}
+            continue
         gap = abs(r["at"] - at)
         if r["account"] == account:
             if (
-                family
+                not sequel
+                and family
                 and family not in FREE_FAMILIES
                 and r["family"] == family
                 and gap < timedelta(hours=FAMILY_HOURS)
@@ -224,7 +385,9 @@ async def clash(
 def hold_text(topic: str, seen: dict[str, Any]) -> str:
     at = seen.get("at")
     when = _at_fa(at) if isinstance(at, datetime) else "—"
-    fmt = HOLD_FA if seen.get("why") == "family" else SISTER_HOLD_FA
+    fmt = {"family": HOLD_FA, "read": READ_HOLD_FA, "offer": OFFER_HOLD_FA}.get(
+        str(seen.get("why")), SISTER_HOLD_FA
+    )
     return fmt.format(
         topic=topic[:120], family=seen.get("what", ""), what=seen.get("what", ""),
         account=seen.get("account", ""), seen=" ".join(str(seen.get("t") or "").split())[:90], at=when,

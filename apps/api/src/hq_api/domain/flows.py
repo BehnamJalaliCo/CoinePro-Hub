@@ -1582,6 +1582,7 @@ async def _family_gate(
     title = topic[0] if topic else ""
     last_call = now >= at - FAMILY_LAST_CALL
     held = meta.get("family_hold") or {}
+    account = str(meta.get("account") or "")
     if not family:
         # (no tag, nothing to compare: it goes out; its report says the tag was missing)
         if meta.get("families") and not meta.get("family_missing"):
@@ -1591,8 +1592,11 @@ async def _family_gate(
             if rep is not None:
                 await OR._append_steps(tx, rep["id"], [OR._step("سامانه", FM.MISSING_FA)])
             log.warning("flow reel without a family line", extra={"work": str(w["ref"])})
-        return None
-    seen = await FM.clash(tx, str(meta.get("account") or ""), str(w["ref"]), at, family, about)
+        # ⟨2026-12-09⟩ still checked untagged: the pair's one-offer rule (a «کمپین:» topic) and a READS page's
+        # topic (fxbyfx <- theprochart)
+        if not (FM.is_offer("", title) and account in FM.SISTERS) and account not in FM.READS:
+            return None
+    seen = await FM.clash(tx, account, str(w["ref"]), at, family, about, title)
     if seen is None:
         return None
     why = f"{seen['why']} {seen.get('what')} ~ {seen.get('work') or seen.get('t')}"[:200]

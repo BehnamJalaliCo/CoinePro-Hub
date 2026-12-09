@@ -61,14 +61,18 @@ async def test_a_family_twice_in_48h_and_a_sisters_coin_in_72h_clash(
     async with hub.db.tx(await hub.companies.ids()) as tx:
         got = await FM.clash(tx, page, "W-9", at, "stablecoins", ["usdt"])
         assert got is not None and got["why"] == "family" and got["work"] == "W-1"
-        # 60 h ago, cancelled, the campaign rota: no clash
+        # 60 h ago, cancelled: no clash
         assert await FM.clash(tx, page, "W-9", at, "exchange-custody", []) is None
         assert await FM.clash(tx, page, "W-9", at, "wallet-keys", []) is None
-        assert await FM.clash(tx, page, "W-9", at, "exchange-campaign", []) is None
+        # ⟨2026-12-09⟩ a campaign 10 h after the pair's other campaign: the one-offer rule holds it
+        got = await FM.clash(tx, page, "W-9", at, "exchange-campaign", [])
+        assert got is not None and got["why"] == "offer" and got["work"] == "W-4"
         # the sister's coin 50 h AFTER this reel: clash; 80 h before: none
         got = await FM.clash(tx, page, "W-9", at, "coin-token-basics", ["aave"])
         assert got is not None and got["why"] == "sister" and got["what"] == "aave"
         assert await FM.clash(tx, page, "W-9", at, "coin-token-basics", ["sol"]) is None
+        # ⟨2026-12-09⟩ a viral sequel keeps part 1's family: never held for it
+        assert await FM.clash(tx, page, "W-9", at, "stablecoins", [], "پارت ۲: سه کیف دیگر") is None
         # its own earlier send is no clash
         assert await FM.clash(tx, page, "W-1", at, "stablecoins", []) is None
         text = await FM.brief(tx, page, at)
@@ -181,3 +185,59 @@ async def test_a_free_family_an_untagged_reel_and_a_breaking_one_are_never_held(
         near = at - timedelta(minutes=5)
         assert await FL._family_gate(tx, w, dict(held), ["t"], at, near) is None
         assert await FL._family_gate(tx, w, dict(held, event=True), ["t"], at) is None
+
+
+def test_concept_hints_read_an_untagged_pages_topic() -> None:
+    assert FM.concepts("ریاضی جبران ضرر") == {"drawdown"}
+    assert FM.concepts("FXbyFX فرمول: جبران افت سرمایه (Drawdown)") == {"drawdown"}
+    assert FM.concepts("باندهای بولینگر") == {"bollinger"} and FM.concepts(
+        "", "bollinger-bands"
+    ) == {"bollinger"}
+    assert FM.concepts("سقف‌ها و کف‌های بالاتر") == {"higher-highs"}
+    assert FM.concepts("pipeline and atrium") == set()  # (a Latin hint is a whole word)
+    assert FM.is_offer("", "دات‌کوین کمپین: ال‌بنک ۱۸ آذر · هدیه‌ال‌بنک") and FM.is_offer(
+        "", "کمپین: اوربیت"
+    )
+    assert FM.is_offer("exchange-campaign") and not FM.is_offer("", "کمپینی که شکست خورد")
+
+
+async def test_fxbyfx_reads_theprochart_one_way_and_the_pair_keeps_one_offer_a_week(
+    hub: Hub, new_company: Callable[..., Any], su: Any
+) -> None:
+    pc = await new_company()
+    at = datetime.now(UTC) + timedelta(days=400 + uuid.uuid4().int % 300)  # (clear of real rows)
+    for account, topic, ago_h, src in (
+        ("theprochart", "ریاضی جبران ضرر", -7, {"work": "W-1"}),
+        ("theprochart", "باندهای بولینگر", 80, {"work": "W-2"}),
+        ("zarib100x", "کمپین: اوربیت ۱۷ آذر", 32, {"work": "W-3"}),
+        ("dot.coin.me", "دات‌کوین کمپین: ویکس ۱۶ آذر", 200, {"work": "W-4"}),
+    ):
+        await su.execute(PUB, pc["id"], account, "published", topic, at - timedelta(hours=ago_h),
+                         json.dumps(src))  # fmt: skip
+    async with hub.db.tx(await hub.companies.ids()) as tx:
+        # fxbyfx: theprochart's drawdown reel 7 h AFTER it is a clash, even untagged on both sides
+        got = await FM.clash(
+            tx, "fxbyfx", "W-9", at, "", [], "FXbyFX فرمول: جبران افت سرمایه (Drawdown)"
+        )
+        assert got is not None and got["why"] == "read" and got["what"] == "drawdown"
+        got = await FM.clash(tx, "fxbyfx", "W-9", at, "drawdown-maths", [], "فرمول: پیپ")
+        assert got is not None and got["why"] == "read"
+        # 80 h before: out of the 72 h; another concept: none
+        assert (
+            await FM.clash(tx, "fxbyfx", "W-9", at, "indicators", ["bollinger"], "بولینگر") is None
+        )
+        assert await FM.clash(tx, "fxbyfx", "W-9", at, "trading-costs", ["spread"], "اسپرد") is None
+        # theprochart never reads back and stays outside the rule
+        assert await FM.brief(tx, "theprochart", at) == ""
+        text = await FM.brief(tx, "fxbyfx", at)
+        assert "@theprochart" in text and "«ریاضی جبران ضرر»" in text and "بولینگر" not in text
+        # the pair: dot.coin.me's campaign 32 h after zarib's is held; 200 h after dot.coin.me's own: free
+        got = await FM.clash(tx, "dot.coin.me", "W-9", at, "", [], "دات‌کوین کمپین: ال‌بنک ۱۸ آذر")
+        assert got is not None and got["why"] == "offer" and got["account"] == "zarib100x"
+        assert "@zarib100x" in FM.hold_text("دات‌کوین کمپین: ال‌بنک", got)
+        later = at + timedelta(hours=7 * 24 - 31)
+        assert await FM.clash(tx, "dot.coin.me", "W-9", later, "exchange-campaign", []) is None
+        # a non-campaign reel is not held by it
+        assert await FM.clash(tx, "dot.coin.me", "W-9", at, "wallet-keys", ["seed-phrase"]) is None
+        text = await FM.brief(tx, "dot.coin.me", at)
+        assert "قاعده‌ی یک پیشنهاد" in text and "کمپین: اوربیت" in text and "ویکس ۱۶ آذر" in text
