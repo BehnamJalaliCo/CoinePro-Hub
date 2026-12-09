@@ -74,7 +74,7 @@
   multi-speaker connected dialogue, only marked pauses, picture = line, sound locked to cuts, colour as drawn).
   Owner posts it on IG himself; the hub posts it as YouTube Short 1. Next: Long 1 on the same rules, «۱۰ برابر بهتر و
   پیوسته‌تر و با کیفیت‌تر» — script first (owner OK), then build.
-- 12-08 ~21:05 Tehran: Short 1 PUBLIC on @dontcallzero (UC0BNoFURWhgqemsPBBK2F2Q): https://youtube.com/shorts/mjwFQ6QX-Fw (id mjwFQ6QX-Fw; not for kids, altered/AI = Yes, Film & Animation, 12 tags). Custom thumbnail (cover.jpg) NOT set: the channel's intermediate features need phone verification, and only the channel owner can do that; set the cover after the owner verifies.
+- 12-08 ~21:05 Tehran: Short 1 PUBLIC on @dontcallzero (UC0BNoFURWhgqemsPBBK2F2Q): https://youtube.com/shorts/mjwFQ6QX-Fw (id mjwFQ6QX-Fw; not for kids, altered/AI = Yes, Film & Animation, 12 tags). 12-09 ~17:38 Tehran: owner phone-verified the channel (intermediate features Enabled), custom thumbnail = cover.jpg set (public sardefault SSIM 0.989). Description has per-line LRM/RLM marks (STYLE_BIBLE).
 - 12-08 Owner APPROVED the Long 1 script («کاملا مورد تایید منه… یه کار خفن تحویل من بده»):
   /home/Hub/dontcallzero/storyboards/ep01-long-script.md (21 scenes, ≈15.5–17 min, 265 pictures). With it the lead's
   recommendations stand: 16:9 cinematic pictures — the reused reel pictures are REDRAWN wide from their originals (no
