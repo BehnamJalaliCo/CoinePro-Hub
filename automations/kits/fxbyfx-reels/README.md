@@ -42,8 +42,8 @@ FATYPE = /home/studio/kits/fa-type (the Persian typography gate; read its README
    exact, numbered notes (shot, time, what is wrong, what it must become) → `BUILD build build/notes.md
    --resume <AGY_CONVERSATION_ID> --detach` → wait → review again (≤ 3 rounds).
 7. **Cover:** COMMON/cover/COVER_SYSTEM.md «How» → check face, every letter, the family → out/cover.jpg 1080×1920.
-8. **Caption** out/caption.txt, **comment.txt** out/comment.txt (`keyword:` / `reply:` ×4 / `public:` ×10;
-   no link inside the reply text) — their language and content: the differences below; out/topic.txt
+8. **Caption** out/caption.txt, **comment.txt** out/comment.txt (`keyword:` / `reply:` lines (a formula reel:
+   THE DM GIFT below) / `public:` ×10; no link inside the reply text) — their language and content: the differences below; out/topic.txt
    (title + "style: …"). Copy build/out/video.mp4 → out/video.mp4.
 9. **Deliver:** out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, topic.txt (a «سؤال شما» day also
    first_comment.txt). Last
@@ -84,7 +84,7 @@ the weakest signal on our pages; a recurring reply series turns them into the ne
   own words and spelling; only an emoji the font lacks is dropped, «…» for a cut after 2 lines), and a small label
   «سؤال شما». It is up at 0.0 s and held ≥ 2 s while the voice asks the question (its core, in our voice); then
   the answer in the page's normal format: THE formula reel (the kind below: the mistake → the one formula → a worked example in real
-  numbers → the takeaway → the share line → the CTA «فرمول»), the asker's question as its mistake. Hydrogen builds the
+  numbers → the takeaway → the share line → the CTA with THE DM GIFT's «هدیه‌<variant>» word), the asker's question as its mistake. Hydrogen builds the
   card from your brief like any shot (its exact text, the blur, the hold).
 - **Caption:** line 1 the question as the hook (the viewer's words or their gist in «…»); line 2 exactly
   «سؤالت رو بنویس، جواب بعدی مال توئه»; then the usual lines, the comment word and the hashtags as the page's
@@ -107,12 +107,37 @@ the weakest signal on our pages; a recurring reply series turns them into the ne
   139). Every formula reel: the hook names the common mistake to the viewer's face («حد ضررت رو بیست پیپ می‌ذاری
   چون عدد رُندیه؟», «اول حجم رو انتخاب می‌کنی بعد حد ضرر؟ دقیقاً برعکسه») → why it costs him → THE ONE FORMULA,
   big on screen, one line («حجم (لات) = ریسک دلاری ÷ (حد ضرر به پیپ × ارزش هر پیپ)») → a worked example with
-  real numbers, step by step → the takeaway → the share line («اینو بفرست برای رفیقی که …», above) → CTA: «کلمه‌ی «فرمول» رو کامنت کن تا ماشین‌حساب این فرمول رو برات
-  دایرکت کنم». Topics, one formula each, never a repeat: KIT/bank/formulas.json (⟨2026-12-07⟩ 37 formulas with
+  real numbers, step by step → the takeaway → the share line («اینو بفرست برای رفیقی که …», above) → CTA: «کلمه‌ی «هدیه‌<variant>» رو کامنت کن تا
+  جدول ارزش پیپ و فرمول حجم رو برات دایرکت کنم» (⟨2026-12-09⟩ THE DM GIFT below; before: «فرمول»). Topics, one formula each, never a repeat: KIT/bank/formulas.json (⟨2026-12-07⟩ 37 formulas with
   the mistake, the formula and a worked example; the first whose `used` is empty, topic.claim «FXbyFX فرمول:
   <title>», refused = the next). Check the example's maths yourself in qc/facts.md before the script. The two
   reels of one day are two different formulas; never the same formula as any earlier FXbyFX reel (the older
   reels on lot size, ATR stop, breakeven, swap, spread, correlation and gaps count as used).
-  `out/comment.txt`: `keyword: فرمول, فرمولش`; `reply:` lines = the calculator in text: the formula, then
-  «۱) … رو بنویس ۲) … ۳) …» with blanks for the viewer's own numbers and one filled example (no link in a
-  reply line; no broker, ever); ten `public:` lines. Cover: the mistake in 3–5 words + the formula chip.
+  `out/comment.txt`: ⟨2026-12-09⟩ THE DM GIFT below (it replaces `keyword: فرمول, فرمولش` and the text calculator);
+  ten `public:` lines. Cover: the mistake in 3–5 words + the formula chip.
+  **⟨2026-12-09⟩ THE DM GIFT — every formula reel (the growth scout's 12-09 05:30Z brief #5).** The formula reels are
+  the page's comment magnets (ATR 26 comments, pip value 14, break-even 11); a tool the viewer KEEPS makes the
+  comment pay off. So the DM is a table he can use right away:
+  - **The table:** `python3 -I KIT/tools/pip_table.py` (from the day's folder; it fetches the European Central
+    Bank's reference rates of the latest business day — official, free, no key) prints the `reply:` lines: the
+    pip value in dollars of the 8 major pairs (EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCHF, USDCAD, EURGBP) at
+    1 / 0.1 / 0.01 lot with the ECB date, then the lot-size formula «لات = ریسک دلاری ÷ (حد ضرر به پیپ × ارزش یک
+    پیپِ ۱ لات)» and a worked example. Paste them VERBATIM (the rows are Latin on purpose: one reading order on any
+    phone); `--json` → its numbers in qc/facts.md. The fetch fails = run it again; never type pip values yourself
+    (fix-then-build: no DM from memory).
+  - **`out/comment.txt` `reply:` lines, in order:** one warm line tied to today's reel; today's formula filled in
+    with the reel's own example in ONE line («فرمول امروز: … → …»; skip it when today's formula IS the lot size or
+    the pip value: the table already holds it); then the pip_table.py lines. The whole reply ≤ 950 characters; no
+    link, no broker, ever; no `button:` line.
+  - **The comment word: ONE per topic, «هدیه‌<variant>»** — «هدیه» + a ZWNJ + one short Persian word of today's
+    formula (Persian only: «هدیه‌پیپ», «هدیه‌نوسان», «هدیه‌مارجین»; never Latin like «هدیه‌ATR»), NEW every
+    reel: IG-Hub matches a story reply or a DM by CONTAINS (the oldest rule whose word the text holds answers), so a
+    shared word («فرمول» on every reel) or a word that holds an earlier one fires the wrong reel's DM. With spaces
+    and the ZWNJ removed, the word must not hold, or be held by, any earlier «هدیه‌…» word of your order's topic
+    list (this page's topics end with « · <word>»), and never plain «هدیه». `keyword: <هدیه‌…>, <it without the
+    ZWNJ>, <it with a space>`. The word on the cover's pill (if the cover has one), the last frame, the caption's
+    ask («کلمه‌ی «هدیه‌…» رو کامنت کن تا جدول ارزش پیپ ۸ جفت‌ارز اصلی و فرمول حجم رو دایرکت بگیری») and the voice's
+    CTA. `out/topic.txt` line 1 = «FXbyFX فرمول: <title> · <the word>».
+  - The page is SUSPENDED (under appeal) as of 12-09: make and deliver as always; the hub and IG-Hub hold the
+    publication and its rule until the page is back (nothing here changes that).
+  - **Measure (the lead):** comments and follows on the formula days (the ATR day: +32 followers).
