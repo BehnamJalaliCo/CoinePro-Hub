@@ -77,8 +77,8 @@ SELECT username, day, followers, f_change, reels FROM (
   FROM account_days d JOIN ig_accounts a ON a.id = d.account_id
   WHERE (a.status <> 'paused' OR a.closed_at IS NOT NULL) AND d.day > current_date - 16
 ) t WHERE day > current_date - 15 ORDER BY username, day;
-\echo '## Reels and posts of the last 14 days (Tehran time), newest first'
-SELECT a.username, to_char(p.posted_at AT TIME ZONE 'Asia/Tehran','MM-DD HH24:MI') AS at_teh, p.media_type, p.product_type,
+\echo '## Reels and posts of the last 14 days (Tehran time), newest first; len_s = the reel''s length in seconds (the hub''s own rendered file), watch_% = watch_s as a % of len_s (- = not a hub publication or no length)'
+SELECT p.id AS media_id, a.username, to_char(p.posted_at AT TIME ZONE 'Asia/Tehran','MM-DD HH24:MI') AS at_teh, p.media_type, p.product_type,
   p.views, p.reach, p.like_count AS likes, p.comments_count AS comments, p.saved, p.shares, p.follows, p.profile_visits,
   round(p.watch_avg_ms/1000.0,1) AS watch_s, left(regexp_replace(coalesce(p.caption,''),'\s+',' ','g'),110) AS caption, p.permalink
 FROM account_posts p JOIN ig_accounts a ON a.id=p.account_id
@@ -189,9 +189,64 @@ def dead_at_3h_table(days: int = 7) -> str:
     return "\n".join(out)
 
 
+def reel_lengths() -> dict[str, float]:
+    """⟨2026-12-09⟩ Each hub-published reel's length in seconds, keyed by its IG media id and by its permalink's
+    shortcode (the scout's 12-09 05:30Z brief #2: watch_s alone cannot tell short reels from early exits). IG's
+    API gives no video length, so it comes from the hub's own rendered file (files.files.duration_s of the
+    publication's video)."""
+    rows = sql_hub(
+        "SELECT coalesce(p.external_id, ''), coalesce(p.url, ''), f.duration_s FROM media.publications p "
+        "JOIN files.files f ON f.id = (SELECT (e->>'file_id')::uuid FROM jsonb_array_elements(p.files) e "
+        "WHERE e->>'role' = 'video' LIMIT 1) "
+        "WHERE p.channel = 'instagram' AND p.kind = 'reel' AND p.at > now() - interval '20 days' "
+        "AND f.duration_s IS NOT NULL")
+    out: dict[str, float] = {}
+    for ln in rows.splitlines():
+        parts = ln.split("|")
+        if len(parts) != 3:
+            continue
+        ext, url, dur = (x.strip() for x in parts)
+        try:
+            d = float(dur)
+        except ValueError:
+            continue
+        if ext.isdigit():
+            out[ext] = d
+        m = re.search(r"/(?:reels?|p)/([^/?#]+)", url)
+        if m:
+            out[m.group(1)] = d
+    return out
+
+
+def with_lengths(ig: str) -> str:
+    """Put len_s and watch_% next to watch_s in the pack's «Reels and posts» section (and drop its media_id)."""
+    head = "## Reels and posts of the last 14 days"
+    at = ig.find(head)
+    if at < 0:
+        return ig
+    lengths = reel_lengths()
+    lines = ig[at:].split("\n")
+    for i, ln in enumerate(lines[1:], 1):
+        parts = ln.split("|", 14)
+        if len(parts) < 15:
+            continue
+        if parts[0] == "media_id":
+            lines[i] = "|".join(parts[1:14] + ["len_s", "watch_%", parts[14]])
+            continue
+        m = re.search(r"/(?:reels?|p)/([^/?#]+)", parts[14])
+        dur = lengths.get(parts[0]) or (lengths.get(m.group(1)) if m else None)
+        try:
+            pct = f"{100 * float(parts[13]) / dur:.0f}" if dur else "-"
+        except ValueError:
+            pct = "-"
+        lines[i] = "|".join(parts[1:14] + [f"{dur:.1f}" if dur else "-", pct, parts[14]])
+    return ig[:at] + "\n".join(lines)
+
+
 def pack() -> str:
     r = subprocess.run(IGQ, input=PACK_SQL.encode(), capture_output=True, timeout=300)
     ig = r.stdout.decode("utf-8", "replace") or f"(IG-Hub data unavailable: {r.stderr.decode()[:200]})"
+    ig = with_lengths(ig)
     flows = sql_hub("SELECT key, account, state, kind, schedule->'hours' AS hours, "
                     "jsonb_array_length(coalesce(schedule->'stories','[]')) AS stories, cycle "
                     "FROM automations.flows WHERE state <> 'off' ORDER BY account, key")
@@ -259,6 +314,8 @@ Do this run:
    (hook, topic, format, length, hour), what failed, the trend (followers, reach). Be specific, cite the posts.
    Follows: the per-reel `follows` column is empty; judge follows by the «Followers by day» table (the day's
    follower change next to that day's reels).
+   Length: `len_s` is each reel's length (the hub's rendered file) and `watch_%` its average watch time as a % of
+   it; judge retention on both (a short reel with a low watch_s may still be watched through).
 2. Market: at most {web} web lookups in total (WebSearch/WebFetch). Look for what is winning NOW in our niches
    (Persian crypto Instagram, US crypto reels, Arabic crypto, AI/tech news reels, cartoon drama Shorts): formats,
    hooks, trends, sounds, series ideas, and one or two named competitors and their winning card. Spend lookups only
