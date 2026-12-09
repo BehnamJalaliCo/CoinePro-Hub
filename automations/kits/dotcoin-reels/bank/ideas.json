@@ -62,9 +62,11 @@
   {
    "id": 8,
    "pillar": "security",
-   "title": "سید فریز رو کجا نگه داریم؟",
-   "hook": "این ۱۲ کلمه یعنی همه‌ی دارایی تو",
-   "angle": "روی کاغذ یا فلز، آفلاین، هیچ‌وقت عکس و فضای ابری"
+   "title": "کلمات بازیابیت خودِ کیف پولته، نه رمزش",
+   "hook": "اپ کیف پولت رو پاک کنی، پولت هنوز سر جاشه؛ ولی اون ۱۲ کلمه رو کسی ببینه، دیگه مال تو نیست",
+   "angle": "THE HELD THING: his 12/24 recovery words. The surprising truth: the words ARE the wallet (the keys come from them; the app is only a window, the coins live on the chain): restore them on any phone and the money is there; whoever has them owns it, no password asked; the app's PIN only locks this phone. Never re-teach 11-29's tips (no photo / no cloud / fake support) as the lesson: at most one closing line.",
+   "hold": "کلمات بازیابی کیف پولت",
+   "brief": "⟨2026-12-09⟩ growth scout 05:30Z brief #3 (topic 3 of 3; topics 1 «تترت توکنه، نه کوین» and 2 «موجودی صرافیت در واقع یه قول‌نامه‌ست» dropped by the repeat check: 12-03 coin vs token used Tether as the token, 12-02 «پولی که توی صرافی داری، واقعاً مال خودته؟»)"
   },
   {
    "id": 9,
@@ -97,16 +99,18 @@
   {
    "id": 13,
    "pillar": "security",
-   "title": "تأییدیه‌ی قرارداد (Approve) چیه؟",
-   "hook": "یه کلیک می‌تونه کل موجودی رو خالی کنه",
-   "angle": "Approve نامحدود، چطور بررسی و لغوش کنیم"
+   "title": "تأییدی که یه بار زدی، هنوز اجازه‌ی خرج توکن‌هات رو داره",
+   "hook": "اون «Approve» که ماه پیش زدی هنوز روشنه",
+   "angle": "THE HELD THING: the approvals his wallet already gave. The truth: an approval does not end with the swap; an unlimited one lets that contract move his tokens later; how to see and revoke them (the wallet's own approvals page / revoke.cash), real numbers only from a source checked today.",
+   "hold": "تأییدهایی که کیف پولت قبلاً داده"
   },
   {
    "id": 14,
    "pillar": "security",
-   "title": "آدرس مسموم (Address Poisoning)",
-   "hook": "آدرس رو از تاریخچه کپی نکن",
-   "angle": "آدرس شبیه، کپی از تاریخچه، همیشه اول و آخر را چک کن"
+   "title": "آدرسی که از تاریخچه‌ت کپی می‌کنی شاید مال تو نباشه",
+   "hook": "آدرس توی تاریخچه‌ی کیف پولت ممکنه کار یه کلاهبردار باشه",
+   "angle": "THE HELD THING: his transaction history. The truth: scammers send a tiny/zero transfer from a look-alike address so it sits in his history; copied next time = money gone; check the WHOLE address, not the first and last characters.",
+   "hold": "تاریخچه‌ی تراکنش‌های کیف پولت"
   },
   {
    "id": 15,
@@ -283,14 +287,16 @@
    "pillar": "myths",
    "title": "«ارز ارزون یعنی سود بیشتر»",
    "hook": "قیمت یه سنتی یعنی ارزون؟",
-   "angle": "عرضه و ارزش بازار، نه قیمت تنها"
+   "angle": "عرضه و ارزش بازار، نه قیمت تنها",
+   "used": "⟨2026-12-09⟩ a repeat: 12-01's «ارز یک‌دلاری همیشه ارزون‌تر نیست» (مارکت‌کپ) taught it; never an «آموزشی»"
   },
   {
    "id": 40,
    "pillar": "myths",
-   "title": "«بیت‌کوین ناشناسه»",
-   "hook": "تراکنش‌هات واقعاً مخفین؟",
-   "angle": "شبه‌ناشناس بودن و ردیابی"
+   "title": "آدرس کیف پولت ناشناس نیست؛ هر کی داشته باشدش، همه‌چی رو می‌بینه",
+   "hook": "آدرس کیف پولت رو به کسی دادی؟ حالا موجودی و همه‌ی تراکنش‌هات رو می‌بینه",
+   "angle": "THE HELD THING: his own wallet address. The truth: a blockchain is public; one address = its balance and its whole history in any explorer (show it on a public address, never a viewer's); pseudonymous, not anonymous.",
+   "hold": "آدرس کیف پولت"
   },
   {
    "id": 41,
@@ -320,5 +326,12 @@
    "hook": "ایردراپ واقعی چطور کار می‌کنه؟",
    "angle": "ایردراپ، شرایط، و نشانه‌های واقعی بودن"
   }
- ]
+ ],
+ "hold_queue": [
+  8,
+  13,
+  40,
+  14
+ ],
+ "hold_note": "⟨2026-12-09⟩ The 13:00 «آموزشی» lane (growth scout 05:30Z brief #3): take hold_queue in order first (the first id not on your order's no-repeat list), then the other free ideas reframed the same way (README «THE HELD-THING RULE»)."
 }

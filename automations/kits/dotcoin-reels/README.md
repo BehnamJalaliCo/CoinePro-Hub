@@ -23,6 +23,23 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
 - **آموزشی (educational):** KIT/bank/ideas.json — the first idea not used yet whose pillar differs
   from the page's last reel: `topic.claim` «دات‌کوین: <title>» (refused = the next one). Used up:
   invent one in the same spirit, claim it the same way. Teach ONE thing so a beginner gets it.
+  **⟨2026-12-09⟩ THE HELD-THING RULE (the growth scout's 12-09 05:30Z brief #3; every «آموزشی», also a «سؤال شما»
+  day that falls back to it):** start from something the viewer ALREADY HOLDS — his 12 words, his exchange balance,
+  his Tether, his wallet address, the approvals his wallet gave, his transaction history — and show the SURPRISING
+  TRUTH about it («the thing you hold isn't what you think»). The page's three best reels all said exactly that:
+  coin vs token 4,631 views, 139 saves, +49 followers that day; «پولی که توی صرافی داری، واقعاً مال خودته؟» 2,647
+  (+21); stablecoin 2,522 (+24). The weakest taught how a process works: market vs limit 1,209 (9.2 s watch), gas
+  fee 1,372, hot/cold wallet 1,376.
+  - **Which idea:** `bank/ideas.json` → `hold_queue` IN ORDER first (8 «کلمات بازیابیت خودِ کیف پولته، نه رمزش», 13
+    approvals, 40 your address is public, 14 poisoned address in your history): the first id not on your order's
+    no-repeat list; its `hold` names the held thing, `hook` / `angle` the truth. Queue used up: the next free idea
+    by the old pillar rule, REFRAMED this way (its title says what he holds and the truth about it); an idea that
+    can only be a how-it-works lesson goes after every idea that can be reframed. (The scout's other two topics,
+    «تترت توکنه، نه کوین» and «موجودی صرافیت در واقع یه قول‌نامه‌ست», are REPEATS of 12-03 and 12-02: never.)
+  - **The reel:** frame 0 and the first sentence put the held thing in his hand («همین ۱۲ کلمه‌ای که یه جا
+    نوشتی…») and say the truth as the hook; then why it is true (one picture he remembers), what it means for him
+    TODAY (one concrete do / don't), the share line, the comment word. Never a fear reel: the truth gives him
+    control. Measure (the lead): the 13:00 median against ~1.4k, and the day's follower change.
 - **مقایسه (X vs Y; ⟨2026-12-06⟩ a kind of the educational lane, every other day in `dotcoin_reels`):** the
   page's best reels were all comparisons (coin vs token 4.6k views and 139 saves, exchange vs your own wallet
   2.6k, hot vs cold wallet 1.3k). KIT/bank/versus.json — the first pair not used yet: `topic.claim` «دات‌کوین
