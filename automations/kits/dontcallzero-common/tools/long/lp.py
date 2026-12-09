@@ -6,7 +6,7 @@ script's BEAT number: pics/L001.png … L265.png (beat 46 = L046 even when the s
 - REUSE beats: the reel picture is REDRAWN WIDE — the reel prompt's own body + the original picture attached.
 - A memory beat that reuses a reel picture a second time (again_of) gets the SAME wide picture as its first use.
 State: episodes/ep01-long/state.json → PICS_LOG.md (rendered, one row per beat)."""
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 
 sys.path.insert(0, "/home/Hub/dontcallzero/tools/reelpics")
@@ -21,6 +21,10 @@ STATE, LOG = E / "state.json", E / "PICS_LOG.md"
 AVATAR = B.AVATAR
 SHEET = dict(B.SHEET)
 SHEET.update({k: CH / k / "sheet-v1.png" for k in ("VINCENT", "FELIX", "ADELA")})
+
+# 2026-12-09: DCZ_GPT_MODE=work draws in ChatGPT's «کار» (Work) mode (its own usage limit; sheetjob.py sends style «کار»
+# to the chatgpt-web recipe); default «چت». Same engine and prompts; compare the look with the kept pictures first.
+GPT_MODE = os.environ.get("DCZ_GPT_MODE", "chat").strip().lower() or "chat"
 
 BEATS = json.loads((E / "beats.json").read_text())
 BY_G = {b["g"]: b for b in BEATS["beats"]}
@@ -167,7 +171,8 @@ RESUME = ("(after the ChatGPT image quota resets: 2026-12-09 16:57Z) cd /home/Hu
 def render_log(st: dict) -> None:
     L = ["# EP01 · Long 1 — picture log (approved script storyboards/ep01-long-script.md, 21 scenes, 265 beats, 16:9)", "",
          "**RESUME:** `" + RESUME + "`", "",
-         "Engine: ChatGPT web ONLY (hub egress chatgpt-web, player gpt, task slides, limit 1), one job at a time, the hub gpt "
+         "Engine: ChatGPT web ONLY (hub egress chatgpt-web, player gpt, task slides, limit 1; DCZ_GPT_MODE=work = its «کار» "
+         "mode, same engine), one job at a time, the hub gpt "
          "gate (no queued/running hub call, player not held) checked before every job. Never another engine: if ChatGPT is "
          "limited the run waits for the reset (logged below).",
          "Files: pics/Lnnn.png (nnn = the script's BEAT number, # column) · prompts/Lnnn.txt + .refs (+ .fix for a retry) · "

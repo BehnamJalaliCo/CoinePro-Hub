@@ -2,11 +2,16 @@
 """One character-sheet job through the hub's egress (ChatGPT web, task `slides`, limit 1).
 usage: sheetjob.py PROMPT_FILE OUT_PNG REF1 [REF2 ...]
 Waits (max 20 min) until no hub gpt call is queued/running and the player is not held.
+DCZ_GPT_MODE=work (2026-12-09): the picture is drawn in ChatGPT's «کار» (Work) mode, which has its own usage limit: the
+job carries style «کار» (chatgpt-web recipe 2026-12-09.1 switches to it; the default stays «چت»), and the gate then
+ignores a QUOTA hold on gpt (that is the chat image limit) and hub calls parked behind it; hub calls due now still go first.
 Prints only a short status line; never prints cookies/secrets or the image."""
-import base64, json, subprocess, sys, time
+import base64, json, os, subprocess, sys, time
 from pathlib import Path
 
 WORKER, PG = "coinepro-hq-worker-1", "coinepro-hq-postgres-1"
+MODE = os.environ.get("DCZ_GPT_MODE", "chat").strip().lower() or "chat"
+assert MODE in ("chat", "work"), "DCZ_GPT_MODE is chat or work"
 CLIENT = r"""
 import json, os, sys, httpx
 job = json.loads(sys.stdin.readline())
@@ -24,7 +29,11 @@ GATE_SQL = """SELECT json_build_object(
  'lock', (SELECT control.lock_state(c.id) FROM core.companies c WHERE c.kind='holding' ORDER BY c.created_at LIMIT 1),
  'active', (SELECT count(*) FROM substitutes.calls WHERE player='gpt' AND state IN ('queued','running','claimed')),
  'held', (SELECT coalesce(web_error_until > now(), false) OR coalesce(limited_until > now(), false) OR status <> 'ready'
-          FROM substitutes.players WHERE player='gpt'))"""
+          FROM substitutes.players WHERE player='gpt'),
+ 'due', (SELECT count(*) FROM substitutes.calls WHERE player='gpt' AND (state IN ('running','claimed')
+          OR (state = 'queued' AND coalesce(queued_at, now()) <= now()))),
+ 'held_not_quota', (SELECT coalesce(web_error_until > now() AND coalesce(web_last_failure, '') <> 'limited', false)
+          OR status NOT IN ('ready', 'limited') FROM substitutes.players WHERE player='gpt'))"""
 
 
 def gate() -> dict:
@@ -40,13 +49,18 @@ def main() -> None:
     end = time.time() + 1200
     while True:
         g = gate()
-        if g["lock"] is None and not g["active"] and not g["held"]:
+        if MODE == "work":
+            if g["lock"] is None and not g["due"] and not g["held_not_quota"]:
+                break
+        elif g["lock"] is None and not g["active"] and not g["held"]:
             break
         if time.time() > end:
             print("GATE_TIMEOUT", json.dumps(g)); sys.exit(2)
         time.sleep(30)
     job = {"account": "chatgpt-web", "task": "slides", "prompt": prompt, "limit": 1, "timeout_s": 900,
            "files": [{"name": p.name, "b64": base64.b64encode(p.read_bytes()).decode()} for p in refs]}
+    if MODE == "work":
+        job["style"] = "کار"  # the recipe's opt-in Work step (chatgpt-web 2026-12-09.1)
     t0 = time.time()
     r = subprocess.run(["docker", "exec", "-i", WORKER, "python", "-c", CLIENT],
                        input=(json.dumps(job) + "\n").encode(), capture_output=True, timeout=1200)

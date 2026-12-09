@@ -56,10 +56,17 @@ def job(g: int, t: int, st: dict) -> bool:
             time.sleep(60)
             continue
         limited = "gate_timeout" in low or "quota" in low or "limit" in low
+        if limited and lp.GPT_MODE == "work" and "gate_timeout" not in low:
+            # Work mode («کار», DCZ_GPT_MODE=work): its limit's end is a Persian date egress misreads (12-09: «۱۹ آذر، ۸:۱۳»
+            # came back as 12-10 00:00): stop, never sit idle (the owner: no idle background tasks); the log keeps the answer
+            st = lp.load_state()
+            st["events"].append(f"{now()} ChatGPT Work mode («کار») LIMITED before L{g:03d} t{t} — run stopped: {o[-220:]}")
+            lp.save_state(st)
+            raise SystemExit(f"[{now()}] Work mode limited — stopped")
         if limited:
             st = lp.load_state()
             if waited == 0:
-                st["events"].append(f"{now()} ChatGPT held/limited before L{g:03d} t{t} — waiting for the reset (no other engine): {o[-160:]}")
+                st["events"].append(f"{now()} ChatGPT{' Work mode' if lp.GPT_MODE == 'work' else ''} held/limited before L{g:03d} t{t} — waiting for the reset (no other engine): {o[-160:]}")
                 lp.save_state(st)
             m = re.search(r'"retry_at": "([^"]+)"', o)
             # a gate timeout only means hub gpt calls are queued (hub first): look again soon; a real limit waits 15 min

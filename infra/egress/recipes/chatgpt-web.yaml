@@ -70,8 +70,15 @@
 # one by one until the real reset (14:08Z). The newest answer (and a notice) is now read for a usage limit
 # (`quota`, matched by hq_egress.quota): the picture waits end at once on it, and the job answers `quota`
 # with the reset time the page said; the hub holds ChatGPT until then and the call waits in its queue.
+# 2026-12-09.1 (DCZ long pictures, the owner: Work mode «کار» may have its own limit): seen live through egress
+# web.browse: the page's «چت | کار» toggle is kept in the profile (a mode chosen once stays for every later page), the
+# 12-06.2 «چت» click never landed while the page was in «کار» (the image, cover and slides tasks stayed in «کار»), and
+# switching «کار» → «چت» breaks the page once. Those tasks now click «چت» unless it is the selected side, then load their
+# page again; the text task (a temporary chat, answered even in «کار») is unchanged.
+# The slides task takes an opt-in «کار»: a job with style «کار» draws there (not verified yet: on 12-09 00:00Z «کار»
+# said «سهمیه استفاده از Codex و کار تمام شده است … در ۱۹ آذر، ۸:۱۳ بازنشانی می‌شود», i.e. 2026-12-10 08:13).
 key: chatgpt-web
-version: "2026-12-08.1"
+version: "2026-12-09.1"
 site: chatgpt.com
 # A temporary chat: nothing of the job stays in the account's history.
 start_url: "https://chatgpt.com/?temporary-chat=true"
@@ -149,7 +156,19 @@ tasks:
       - {do: goto, url: "https://chatgpt.com/"}
       # 2026-12-06.2: the page can open in «کار» (Work) mode, whose own quota ran out (send greyed out,
       # «سهمیه استفاده از Work شما تمام شده است»): every task goes back to «چت» first
-      - {do: click, selector: "button:text-is('چت'), [role=tab]:text-is('چت'), [role=radio]:text-is('چت'), button:text-is('Chat'), [role=tab]:text-is('Chat')", optional: true}
+      # 2026-12-09.1: seen live, on a page in «کار» the old optional click (5 s) never landed: the toggle's «چت» takes
+      # no click until the «کار» page has loaded (~10 s). The selected side is aria-pressed (and disabled), so «چت» is
+      # clicked only when it is NOT the selected one (up to 25 s); a page already in «چت» goes on at once. Switching
+      # back from «کار» breaks the page once («ChatGPT با مشکلی مواجه شد»), so the page is loaded again after it
+      # (in the mode just chosen: ChatGPT keeps the mode in the profile)
+      - {do: wait, selector: "button:text-is('چت'), button:text-is('Chat')", timeout_s: 15, optional: true}
+      - do: click_unless
+        selector: "button:text-is('چت'):visible, button:text-is('Chat'):visible"
+        unless: "button:text-is('چت')[aria-pressed=true], button:text-is('Chat')[aria-pressed=true]"
+        timeout_s: 25
+        optional: true
+      - {do: pause, ms: 1500}
+      - {do: goto, url: "https://chatgpt.com/"}
       - {do: wait, selector: "div[contenteditable=true]", timeout_s: 30}
       - {do: fill, selector: "div[contenteditable=true]", text: "{prompt}"}
       - {do: press, selector: "div[contenteditable=true]", key: Enter}
@@ -183,7 +202,19 @@ tasks:
       - {do: goto, url: "https://chatgpt.com/"}
       # 2026-12-06.2: the page can open in «کار» (Work) mode, whose own quota ran out (send greyed out,
       # «سهمیه استفاده از Work شما تمام شده است»): every task goes back to «چت» first
-      - {do: click, selector: "button:text-is('چت'), [role=tab]:text-is('چت'), [role=radio]:text-is('چت'), button:text-is('Chat'), [role=tab]:text-is('Chat')", optional: true}
+      # 2026-12-09.1: seen live, on a page in «کار» the old optional click (5 s) never landed: the toggle's «چت» takes
+      # no click until the «کار» page has loaded (~10 s). The selected side is aria-pressed (and disabled), so «چت» is
+      # clicked only when it is NOT the selected one (up to 25 s); a page already in «چت» goes on at once. Switching
+      # back from «کار» breaks the page once («ChatGPT با مشکلی مواجه شد»), so the page is loaded again after it
+      # (in the mode just chosen: ChatGPT keeps the mode in the profile)
+      - {do: wait, selector: "button:text-is('چت'), button:text-is('Chat')", timeout_s: 15, optional: true}
+      - do: click_unless
+        selector: "button:text-is('چت'):visible, button:text-is('Chat'):visible"
+        unless: "button:text-is('چت')[aria-pressed=true], button:text-is('Chat')[aria-pressed=true]"
+        timeout_s: 25
+        optional: true
+      - {do: pause, ms: 1500}
+      - {do: goto, url: "https://chatgpt.com/"}
       - {do: wait, selector: "div[contenteditable=true]", timeout_s: 30}
       - {do: attach, selector: "input[type=file]"}
       - {do: pause, ms: 3000}
@@ -221,7 +252,23 @@ tasks:
       - {do: goto, url: "https://chatgpt.com/"}
       # 2026-12-06.2: the page can open in «کار» (Work) mode, whose own quota ran out (send greyed out,
       # «سهمیه استفاده از Work شما تمام شده است»): every task goes back to «چت» first
-      - {do: click, selector: "button:text-is('چت'), [role=tab]:text-is('چت'), [role=radio]:text-is('چت'), button:text-is('Chat'), [role=tab]:text-is('Chat')", optional: true}
+      # 2026-12-09.1: seen live, on a page in «کار» the old optional click (5 s) never landed: the toggle's «چت» takes
+      # no click until the «کار» page has loaded (~10 s). The selected side is aria-pressed (and disabled), so «چت» is
+      # clicked only when it is NOT the selected one (up to 25 s); a page already in «چت» goes on at once. Switching
+      # back from «کار» breaks the page once («ChatGPT با مشکلی مواجه شد»), so the page is loaded again after it
+      # (in the mode just chosen: ChatGPT keeps the mode in the profile)
+      - {do: wait, selector: "button:text-is('چت'), button:text-is('Chat')", timeout_s: 15, optional: true}
+      - do: click_unless
+        selector: "button:text-is('چت'):visible, button:text-is('Chat'):visible"
+        unless: "button:text-is('چت')[aria-pressed=true], button:text-is('Chat')[aria-pressed=true]"
+        timeout_s: 25
+        optional: true
+      - {do: pause, ms: 1500}
+      - {do: goto, url: "https://chatgpt.com/"}
+      # 2026-12-09.1: OPT-IN «کار» (Work) mode, which has its own usage limit (shared with Codex): a job whose `style`
+      # is «کار» switches to it here (seen live: the toggle's visible «کار»); every other job (the hub never sends a
+      # style to chatgpt-web) skips this step at once and stays in «چت». The next job's «چت» step above switches back.
+      - {do: click, selector: "text=\"{style}\" >> visible=true", optional: true}
       - {do: wait, selector: "div[contenteditable=true]:visible", timeout_s: 30}
       - {do: attach, selector: "input[type=file]", optional: true}
       - {do: pause, ms: 3000}
