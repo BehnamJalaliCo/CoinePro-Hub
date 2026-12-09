@@ -531,6 +531,9 @@ async def _source(
         "output": s.get("output"),
         "session": order if by_owner and order else None,
         "job_id": str(j["id"]),
+        # ⟨2026-12-09⟩ the same-family gate's tags (families.py): the reel's family and what it is about
+        **({"family": str(extra["family"])} if extra.get("family") else {}),
+        **({"about": list(extra["about"])} if extra.get("about") else {}),
     }, flow
 
 

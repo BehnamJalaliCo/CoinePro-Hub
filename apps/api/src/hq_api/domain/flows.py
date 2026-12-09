@@ -31,6 +31,7 @@ from zoneinfo import ZoneInfo
 
 from hq_api import audit
 from hq_api.db import Tx
+from hq_api.domain import families as FM
 from hq_api.domain import order_report as OR
 from hq_api.domain import session_publish as SPB
 from hq_api.principal import Principal
@@ -566,6 +567,7 @@ DONE_KINDS = {
     "tg_post": ("tg_post",),
 }
 DONE_MAX_CHARS = 4500  # (the order's text is at most 10 000 characters)
+ORDER_TEXT_MAX = 9900
 DONE_SQL = """SELECT coalesce(nullif(topic_fa, ''), title_fa) AS t, max(at) AS at
     FROM media.publications WHERE account = :a AND kind = ANY(:k)
       AND state IN ('scheduled', 'publishing', 'published', 'held') AND NOT source ? 'trial_of'
@@ -735,11 +737,12 @@ def article_brief(flow: Flow, day: date, at: datetime) -> str:
 
 def brief_of(
     flow: Flow, day: date, at: datetime, used: list[str] | None = None,
-    done: list[str] | None = None, ig: list[str] | None = None,
+    done: list[str] | None = None, ig: list[str] | None = None, family: str = "",
 ) -> str:  # fmt: skip
     """The order's text: what the day's session makes, from the kit, and when it goes out.
     `done`: the page's topics already out or queued (⟨2026-11-18⟩ never a second time); `ig`: a
-    Telegram day's page's own recent reels (⟨2026-11-19⟩ never their copy)."""
+    Telegram day's page's own recent reels (⟨2026-11-19⟩ never their copy); `family`: a reel day's
+    same-family block (⟨2026-12-09⟩ families.brief)."""
     if flow.kind == "tg_post":
         from hq_api.domain import tg_posts as TG
 
@@ -773,6 +776,7 @@ def brief_of(
         )
         + f"\n{NEVER_SILENT_FA}"
         + no_repeat(done)
+        + family
         + (f"\n\n{flow.note_fa}" if flow.note_fa else "")
     )
 
@@ -872,8 +876,16 @@ async def start(
         used = await story_words(tx, flow.account) if flow.stories and not flow.story_word else []
         # (a site's SEO day keeps its pages unique by the site's own rules, not by the page's posts)
         done = await published_topics(tx, flow) if flow.account and flow.kind != "article" else []
+        # ⟨2026-12-09⟩ THE SAME-FAMILY GATE: a reel day's order carries the page's (and its sister's)
+        # recent reels with their families
+        reel_day = flow.kind == "reel" and not flow.stories
+        family = await FM.brief(tx, flow.account, at) if reel_day else ""
+    text = brief_of(flow, the_day, at, used, done, ig, family)
+    while len(text) > ORDER_TEXT_MAX and done:  # (the order's text holds 10 000 characters)
+        done = done[: max(0, len(done) - 5)]
+        text = brief_of(flow, the_day, at, used, done, ig, family)
     body = OrderIn(
-        text=brief_of(flow, the_day, at, used, done, ig),
+        text=text[:ORDER_TEXT_MAX],
         company=flow.company,
         route=D.Route(
             companies=[flow.company],
@@ -895,7 +907,8 @@ async def start(
             "account": flow.account, "story": flow.story, "order": ref,
             **({"kind": flow.kind} if flow.kind in OFF_IG_KINDS else {}),
             **({"model": model} if model else {}),
-            **({"effort": flow.effort} if flow.effort else {})}  # fmt: skip
+            **({"effort": flow.effort} if flow.effort else {}),
+            **({"families": True} if family else {})}  # fmt: skip
     async with ctx.hub.db.tx(await ctx.hub.companies.ids()) as tx:
         if work_ref:
             await tx.exec(
@@ -1425,6 +1438,9 @@ async def _ask_for_cover(tx: Tx, w: dict[str, Any]) -> bool:
 # lane) a topic of the same words (topics.same, lane labels dropped) or a caption that opens with
 # the same CAPTION_CHARS letters (topics.caption_key).
 REPEAT_WAKES = 2
+FAMILY_LAST_CALL = timedelta(
+    minutes=25
+)  # ⟨2026-12-09⟩ a family-held reel this near its hour goes out
 REPEAT_SCAN = 500
 REPEAT_DAYS = 30
 CAPTION_CHARS = 60
@@ -1546,6 +1562,78 @@ async def _hold_repeat(
         extra={"work": str(w["ref"]), "account": meta.get("account"), "of": seen.get("work")},
     )
     return "repeat"
+
+
+async def _family_gate(
+    tx: Tx, w: dict[str, Any], meta: dict[str, Any], topic: list[str], at: datetime,
+    now: datetime | None = None,
+) -> str | None:  # fmt: skip
+    """⟨2026-12-09⟩ THE SAME-FAMILY GATE (families.py). None = the reel goes on. A day ordered under
+    the rule whose topic.txt has no family line goes out (its report says so); a reel of the family its page
+    had within 48 h (or a coin / concept its sister page had within 72 h) is not sent and its
+    session woken to make another topic, FM.FAMILY_WAKES times. The same package seen again (the
+    keeper's passes) waits without a new wake; it goes out all the same once the wakes are spent
+    or its hour is FAMILY_LAST_CALL away (the owner: volume never goes down). A breaking-news day
+    is never held by it."""
+    if meta.get("event"):
+        return None
+    now = now or datetime.now(UTC)
+    family, about = meta.get("family") or "", list(meta.get("about") or [])
+    title = topic[0] if topic else ""
+    last_call = now >= at - FAMILY_LAST_CALL
+    held = meta.get("family_hold") or {}
+    if not family:
+        # (no tag, nothing to compare: it goes out; its report says the tag was missing)
+        if meta.get("families") and not meta.get("family_missing"):
+            meta["family_missing"] = True
+            order = str(meta.get("order") or "")
+            rep = await OR.ensure(tx, order) if order else None
+            if rep is not None:
+                await OR._append_steps(tx, rep["id"], [OR._step("سامانه", FM.MISSING_FA)])
+            log.warning("flow reel without a family line", extra={"work": str(w["ref"])})
+        return None
+    seen = await FM.clash(tx, str(meta.get("account") or ""), str(w["ref"]), at, family, about)
+    if seen is None:
+        return None
+    why = f"{seen['why']} {seen.get('what')} ~ {seen.get('work') or seen.get('t')}"[:200]
+    asked = int(meta.get("family_wakes") or 0)
+    same = held.get("topic") == title
+    if last_call or (asked >= FM.FAMILY_WAKES and not same):
+        order = str(meta.get("order") or "")
+        rep = await OR.ensure(tx, order) if order else None
+        if rep is not None:
+            said = FM.PASSED_FA.format(n=asked, why=why[:120])
+            await OR._append_steps(tx, rep["id"], [OR._step("سامانه", said)])
+        log.warning("flow reel family clash let through", extra={"work": str(w["ref"]), "why": why})
+        return None
+    if same:
+        return "family"  # (its session was woken for this package already)
+    meta["family_wakes"] = asked + 1
+    meta["family_hold"] = {"topic": title, "why": seen["why"]}
+    return await _family_wake(tx, w, meta, FM.hold_text(title, seen), f"family {why}", title)
+
+
+async def _family_wake(
+    tx: Tx, w: dict[str, Any], meta: dict[str, Any], said: str, why: str, title: str
+) -> str:
+    await tx.exec(
+        "UPDATE work.work SET run_meta = jsonb_set(run_meta, '{flow}', CAST(:m AS jsonb))"
+        " WHERE id = :w",
+        w=w["id"],
+        m=_json(meta),
+    )
+    order = str(meta.get("order") or "")
+    rep = await OR.ensure(tx, order) if order else None
+    if rep is not None:
+        await OR._append_steps(tx, rep["id"], [OR._step("سامانه", said)])
+    await audit.record(
+        tx, FLOW, company_id=w["company_id"], action="flow.family_hold", action_class="A1",
+        target_kind="work", target_ref=str(w["ref"]),
+        summary=f"{meta.get('account')}: «{title[:100]}» held ({why})"[:500],
+    )  # fmt: skip
+    await tx.scalar("SELECT work.wake_assignee(:w, :r)", w=w["id"], r=f"family:{order or w['ref']}")
+    log.warning("flow reel held by the family gate", extra={"work": str(w["ref"]), "why": why})
+    return "family"
 
 
 # ⟨2026-11-27⟩ THE ART GATE. The owner, after DotCoin's stories went out with a set the session drew itself
@@ -1783,6 +1871,11 @@ async def _publish(tx: Tx, hub: Any, work_id: UUID) -> str | None:
                 tx, w, meta, topic[0] if topic else caption.splitlines()[0][:120], seen
             )
     at = datetime.fromisoformat(str(meta["publish_at"]))
+    family, about = FM.of_topic(topic)
+    if family or about:
+        meta["family"], meta["about"] = family, about
+    if FM.gated(account, meta) and (held := await _family_gate(tx, w, meta, topic, at)) is not None:
+        return held
     when = at if at > datetime.now(UTC) + timedelta(minutes=2) else None
     order = str(meta.get("order") or "") or None
     sent = []
@@ -1803,7 +1896,9 @@ async def _publish(tx: Tx, hub: Any, work_id: UUID) -> str | None:
             comment=comment if what == "reel" else None,
             first_comment=(first_comment or None) if what == "reel" else None,
             publication={"flow_key": meta.get("key"), "day": meta.get("day"),
-                         "topic_fa": topic[0] if topic else None},
+                         "topic_fa": topic[0] if topic else None,
+                         **({"family": family} if family else {}),
+                         **({"about": about} if about else {})},
         )  # fmt: skip
         sent.append((what, str(j["id"])))
     meta["sent"] = datetime.now(UTC).isoformat()
