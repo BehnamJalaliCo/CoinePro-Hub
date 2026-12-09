@@ -138,6 +138,45 @@ ALREADY HAS sit at 1.3k and up. The chore lands when it is one of these five:
   when nothing else fits), not from the 16:30 pool, not the 16:30 reel itself; a viral Part 2 of a PDF reel is the
   only exception. Don't wait for stats.json: the verdict stands. The chore rule itself works beyond PDF (agent-browser,
   code and testing: 1,349 views at 3 h). From 12-17 PDF is an allowed chore again (never two PDF reels in a row).
+- **⟨2026-12-09⟩ THE PDF CHECK IS NOW THE HUB'S SAME-FAMILY GATE (the scout's 12-09 11:30Z brief #2).** Every order
+  carries the hub's family rule: `out/topic.txt` gets «family: <slug>» and «about: …» after its topic line (the
+  chore's family: PDF / documents / slides = `docs-chore`, writing = `writing-chore`, research = `research-chore`,
+  code = `code-tool`, an agent = `ai-agent`, a chat / text model = `ai-chat-model`, voice = `voice-audio`), and
+  the hub never lets one family run twice on the page within 48 h (any flow: 16:30, 22:00, breaking). So «never two
+  PDF reels in a row» is now «never two reels of one family within 48 h», for every chore. The verdict above
+  (no PDF / documents chore through 12-16) still stands on top of it.
+
+## ⟨2026-12-14⟩ «جایگزین رایگانِ X پولی» — the 22:00 series (the growth scout's 12-09 11:30Z brief #3; BY DATE)
+Free + a chore is the page's winning pair (Granite 59.6k, Ergo 8k, PPT Master 1.7k, agent-browser 1.4k), and many
+Iranians cannot pay for foreign subscriptions, so «free» is worth more here than anywhere. A NAMED paid tool gives
+the viewer something concrete to compare against.
+- **When:** the 22:00 reel (`bjtech_reels_2`) whose «انتشار خودکار …» date is **12-14, 12-16, 12-18 or 12-20**
+  (۲۳، ۲۵، ۲۷، ۲۹ آذر) — every other day, so the «خبر داغ» chore reel keeps the days between as the baseline
+  (1,404 median). A due VIRAL SEQUEL still comes first (it takes the day; the series moves to the next even day).
+  After 12-20 the lead judges it (below) and rewrites this line; until then nothing else changes.
+- **The pair:** a PAID tool the viewer already knows by name (Acrobat, Grammarly, Otter, DeepL Pro, Notion AI,
+  Gamma, Cursor Pro, Copilot …) and a FREE or open tool that does THE SAME CHORE (THE CHORE RULE's five; never an
+  image / video maker or a device; the PDF verdict and the hub's family gate apply as to any 22:00 reel). The free
+  one really free: open source, or a free tier that does today's chore without a card; opened today on its own
+  page / repo.
+- **Frame 0 (HARD):** the paid tool's REAL price, from ITS OWN pricing page opened today (`curl` or the render
+  Chromium; the plan name, the amount, the currency and the period exactly as the page shows them, e.g.
+  «۱۲ دلار در ماه، سالانه»), drawn CROSSED OUT, next to the free tool's name and «رایگان». The pricing URL, the
+  plan and the price go in NOTES.md with the time you read them. No price on its own page (a «contact sales» tool),
+  a page that will not open, or a price you cannot read exactly = another pair. Never a price from a review site
+  or from memory. The cover carries the same crossed price.
+- **Never claim a tool works from Iran** (no «از ایران کار می‌کنه», «بدون فیلترشکن», «بدون تحریم», «با کارت
+  ایرانی») and never claim the opposite either; say nothing about access. «رایگان» means only the price.
+- **The reel:** frame 0 above while the hook says the swap («<paid> ماهی <price>؛ این یکی همون کار رو مجانی
+  می‌کنه»), then THE PROOF SHOT of the FREE tool doing the chore on a Persian example, one honest line on what the
+  paid one still does better (if anything real), the share line, the CTA — the kit's normal length (40–62 s) and
+  every other rule of the 22:00 reel. `topic.claim` «bjtech: جایگزین رایگان <paid>: <free>»; `out/topic.txt` line 1
+  the same, then «سبک: …» and the hub's family lines (the chore's family; `about:` both tools' names as slugs).
+  Caption line 1: «جایگزین رایگانِ <paid> 👇». A pair already on the page (either tool's name in your order's
+  no-repeat list) is a repeat: take another.
+- **Measure (the lead, 12-21):** the series' median views against 1,404 (the 22:00 baseline), and saves per 1,000
+  views against the baseline's. Better on either and not worse on the other = it keeps its days; else back to
+  «خبر داغ» every day.
 
 ## THE PROOF SHOT — «I ran it» (⟨2026-12-07⟩, the growth scout's 4th pack; every repo / model / tool reel, both flows and bjtech-breaking)
 Since April 2026 Instagram stops recommending to non-followers the accounts that mostly rework other people's
