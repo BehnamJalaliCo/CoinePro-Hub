@@ -113,7 +113,8 @@ an end-loop promised by 30 s, a cliffhanger at every chapter's end, re-hooks at 
   the hook.
 - Names as SPOKEN in Persian letters in voice.txt («کلود فِیبل پنج و دو», «جی‌پی‌تی شش و دو آسترا»); on screen the
   real Latin name (`CONFIG.caps`). Numbers spoken in words, shown in digits.
-- 110–135 words for a reel (Arlo reads about 2.25 words a second; 45–60 s), one line per beat.
+- 110–135 words for a reel (Arlo reads about 2.25 words a second; 45–60 s), one line per beat ⟨2026-12-09⟩ The 16:30 reel of
+  12-10..12-13: 75–95 words, 25–35 s (bjtech-reels/README.md «THE 25–35 s TEST»).
 - **The ending (hard rule):** after the payoff, 2–3 short lines: where it stands today / what it means for you /
   one closing line (a takeaway, a full circle to the hook). Then the call to action line (the comment word).
 - True facts only, every number from a source checked TODAY (the vendor's own page first); when sources disagree

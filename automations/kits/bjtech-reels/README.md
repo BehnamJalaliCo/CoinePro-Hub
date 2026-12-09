@@ -21,6 +21,34 @@ Two reels a day on @behnamjalali.tech (company IG, IG-Hub account 3):
   the Telegram post only. A product already on the page is a repeat
   under any wording: check the product NAME against your order's no-repeat list, not only the topic line.
 
+## ⟨2026-12-09⟩ THE 25–35 s TEST — the 16:30 reel only (the growth scout's 12-09 05:30Z brief #1)
+Average watch time fell from ~13 s (11-26..11-29: 14.5, 16.1, 14.0, 13.5, 13.9) to 7.7–10.6 s on all 8 reels of
+12-03..12-08, while the reels run 56–62 s: viewers now watch ~15 % of a reel. The breakouts held 2–3× longer
+(Granite 18.5 s at 59k views, Ergo 22.4 s, Gemini Carbon 16.3 s). Watch time is one of Instagram's top signals.
+So for FOUR days the 16:30 reel is cut short and the 22:00 reel stays as it is, as the control:
+- **Which reel:** your order's title is «ریلز اول بهنام جلالی تک» (flow `bjtech_reels`, published 16:30 Tehran) and
+  its day (the «انتشار خودکار …» date) is **12-10, 12-11, 12-12 or 12-13** (19, 20, 21, 22 آذر). The 22:00 reel
+  (`bjtech_reels_2`, «ریلز دوم … خبر داغ») is the CONTROL: 40–62 s and every rule below exactly as before; never cut.
+  From the 12-14 order on, the 16:30 reel is 40–62 s again unless this section has been rewritten with the verdict.
+- **Length: 25–35 s**, the delivered file's own length (`ffprobe` out/video.mp4, end card included). Script **75–95
+  words** (aim at 75–85: Arlo reads ~2.25 words a second); `voice_seams.py pauses … 0.30` (not 0.40). Over 35 s =
+  cut a line and make the WHOLE script again with `speech.make` (never speed the voice up, never trim by hand);
+  under 25 s = add one fact line. NOTES.md records the word count and the file's length.
+- **The proof or the result is on screen by 3.0 s.** The hook (THE HOOK's formula: free / open + the job + the giant
+  number) is drawn at 0.0 s and spoken in the first ~2.5 s; by 3.0 s the screen already shows THE PROOF SHOT (the
+  real capture of the tool doing the job, or its official demo) or the finished result (the clean document, the
+  slide deck, the passing test, the answer). THE PROOF SHOT is not «the middle» in this cut: it starts at ≤ 3.0 s
+  and runs 8–12 s, the voice saying what happens on it. On the «سؤال شما» day (12-13) the comment card is up
+  0.0–2.0 s and the answer's result by 3.0 s.
+- **No setup lines.** Nothing that delays the proof: no «تا حالا شده …», «بذار بگم …», «یه ابزار جدید اومده …», no
+  who-made-it / what-it-is sentence before the proof (a name and a number ride inside the hook or the proof lines).
+  Every line after the hook is a new fact the viewer sees happening.
+- **Kept, every one:** THE ENDING (2 short lines: the owner's rule), the spoken share line «اینو بفرست برای رفیقی
+  که …», the comment-word line (shortened: «کلمه‌ی «<word>» رو کامنت کن»), and the «سیوش کن» save prompt on the last
+  frame (`CONFIG.save`); the cover, the caption, comment.txt and the DM as always.
+- **Measure (the lead, growth-scout JOURNAL, decide on 12-13):** average watch time 12 s or more, and views at 3 h
+  of 16:30 against 22:00. Watch time up but views not = back to 40–62 s.
+
 ## ⟨2026-12-08⟩ «سؤال شما» — the weekly reply reel (the growth scout's 12-08 17:30Z brief #3)
 Once a week your order names the kind «سؤال شما» (`bjtech_reels`, on Sundays, in place of one of its three «ریپو» days), INSIDE the page's 14 reels (that day's lane is
 replaced, no slot is added): today's reel answers ONE REAL question a viewer asked under our own posts. Comments are
@@ -40,7 +68,7 @@ the weakest signal on our pages; a recurring reply series turns them into the ne
   own words and spelling; only an emoji the font lacks is dropped, «…» for a cut after 2 lines), and a small label
   «سؤال شما». It is up at 0.0 s and held ≥ 2 s while the voice asks the question (its core, in our voice); then
   the answer in the page's normal format: THE HOOK's formula still holds when the answer is a free tool's job (and THE PROOF SHOT: run the asker's own
-  kind of example, e.g. a Persian table through the tool they asked about); the 16:30 reel's length, look and rules.
+  kind of example, e.g. a Persian table through the tool they asked about); the 16:30 reel's length (during THE 25–35 s TEST: 25–35 s), look and rules.
 - **Caption:** line 1 the question as the hook (the viewer's words or their gist in «…»); line 2 exactly
   «سؤالت رو بنویس، جواب بعدی مال توئه»; then the usual lines, the comment word and the hashtags as the page's
   normal lane. `out/first_comment.txt`, one line: «سؤالت رو بنویس، جواب بعدی مال توئه 👇» — the hub posts it as the
@@ -104,12 +132,18 @@ ALREADY HAS sit at 1.3k and up. The chore lands when it is one of these five:
     PDF / documents, not even from the 16:30 pool; a viral Part 2 of a PDF reel is the only exception.
   - **`age_h` ≥ 24 and `views` 800 or more:** PDF stays an allowed chore (still never two PDF reels in a row).
   The lead also checks the 24 h number (growth-scout JOURNAL, due 12-09 ~16:30 Tehran) and writes the verdict here.
+  **⟨2026-12-09⟩ VERDICT: SATURATED.** BentoPDF had 261–265 views (12 comments) at ~13–15 h — far under 800, and it
+  cannot reach 800 by 24 h (the scout's 12-09 05:30Z brief #7). So **through 12-16 Tehran (orders of 12-09 … 12-16)
+  no reel of this kit has a PDF / documents chore** — not the 22:00 reel (slides, code or research; writing only
+  when nothing else fits), not from the 16:30 pool, not the 16:30 reel itself; a viral Part 2 of a PDF reel is the
+  only exception. Don't wait for stats.json: the verdict stands. The chore rule itself works beyond PDF (agent-browser,
+  code and testing: 1,349 views at 3 h). From 12-17 PDF is an allowed chore again (never two PDF reels in a row).
 
 ## THE PROOF SHOT — «I ran it» (⟨2026-12-07⟩, the growth scout's 4th pack; every repo / model / tool reel, both flows and bjtech-breaking)
 Since April 2026 Instagram stops recommending to non-followers the accounts that mostly rework other people's
 announcements; a real demo is original footage no rival has. The winners held 14–22 s of watch time (the rest
 8–11 s), and Granite was saved 62 times per 1,000 views. So the MIDDLE 10–15 s of the reel (after the hook and
-what it is, before the ending) is **a real screen capture of the tool doing its job on a Persian example**, made
+what it is, before the ending; ⟨2026-12-09⟩ in THE 25–35 s TEST's 16:30 reel: from ≤ 3.0 s, 8–12 s) is **a real screen capture of the tool doing its job on a Persian example**, made
 by you in the day's folder (Granite turning a Persian PDF into a clean document, an agent tool running on a
 Persian task). The voice says what is on screen («اینجا خودم یه PDF فارسی بهش دادم…») — only what really happened.
 - **Can it be run here, safely? (decide in step 2, write the answer and why in NOTES.md)** Yes only when ALL hold:
@@ -209,7 +243,8 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
   (≤ 90 characters, a hook that stands alone without Instagram), the caption's other lines its description
   (call-to-action lines «کامنت / دایرکت / فالو» and link lines are left out, the Telegram and Instagram links are
   added). Never upload anything to YouTube yourself.
-- **Length 40–62 s** (110–135 words), 1080×1920, 60 fps; Estedad / Geist / Geist Mono only; Persian digits on
+- **Length 40–62 s** (110–135 words; ⟨2026-12-09⟩ the 16:30 reel of 12-10..12-13: 25–35 s, 75–95 words — THE 25–35 s
+  TEST above), 1080×1920, 60 fps; Estedad / Geist / Geist Mono only; Persian digits on
   screen; no full stop, «،» or «؛» at the end of on-screen text.
 
 ## The day, step by step (`order.ack` these steps at the start; `order.progress` each one)
@@ -237,7 +272,8 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
    pages) and ONE `substitute.call` seat `quick_search` (player deepseek) for the key numbers with their sources;
    a repo: its README, stars and last commit today (`https://api.github.com/repos/<o>/<r>`). Write every fact you
    will use and its link in NOTES.md. A fact you cannot confirm is left out.
-3. **Script** (yours): `script/voice.txt`, one line per beat, 110–135 words: the hook (THE HOOK's formula: free /
+3. **Script** (yours): `script/voice.txt`, one line per beat, 110–135 words (the 16:30 reel of 12-10..12-13: 75–95,
+   THE 25–35 s TEST: no setup line, the proof by 3 s): the hook (THE HOOK's formula: free /
    open + the viewer's job + the giant number — the first words), the open question by a third, a new fact every
    line, the payoff, THE ENDING (2–3 short lines), the share line «اینو بفرست برای رفیقی که …», then the
    call-to-action line «… کلمه‌ی «<word>» رو کامنت کن …» (the word: one short Persian word
@@ -250,7 +286,7 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
    - `ASR -I tools/asr_words.py $M in/<take> qc/asr.txt qc/asr.json` → `python3 -I tools/qc_compare.py
      script/voice.txt qc/asr.txt qc/qc.json`: every line heard (a WHOLE line missing = remake); `tools/word_probe.py`
      on every name you are unsure of (Whisper writes «کود» for «کد» and digits for numbers: that is the ASR);
-   - `ASR -I tools/voice_seams.py pauses in/<take> qc/voice_raw.wav 0.40`;
+   - `ASR -I tools/voice_seams.py pauses in/<take> qc/voice_raw.wav 0.40` (THE 25–35 s TEST reel: 0.30);
    - `ASR -I tools/assemble_voice.py qc/voice_raw.wav qc/asr.json - qc/voice_final.wav` → audio_qc on it: 0/0/0;
    - `ASR -I tools/asr_words.py $M qc/voice_final.wav qc/asr_final.txt qc/asr_final.json` →
      `ASR -I tools/word_times.py script/voice.txt qc/asr_final.json qc/voice_final.wav direction/word_times.json`.
