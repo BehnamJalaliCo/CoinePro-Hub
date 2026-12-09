@@ -52,6 +52,10 @@ reach: campaign reels there did 123–178 views against ~1.7k for market reels).
 is the page's campaign reel** (the flow's cycle names the day; the coin profile runs on the others).
 **⟨2026-12-09⟩ Next campaign: Sunday 12-20 (۲۹ آذر) 19:00, WEEX** (NOON/README.md «THE NEXT CAMPAIGN»); 12-13's
 campaign day has no eligible offer unless WEEX shows a new official event with other terms (then «معرفی کوین»).
+**⟨2026-12-09⟩ THE PAIR OFFER RULE** (NOON/README.md, HARD): one offer at a time across @Zarib100x and @dot.coin.me,
+at most once every 7 days, the two pages in turn; the latest was dot.coin.me 12-09 20:35, so **12-13 is never a
+campaign** (within 7 days) and the next turn is this flow's Sunday 12-20 19:00 (WEEX). Read that rule with the rest
+of NOON's rulebook on a «کمپین صرافی» day; not a campaign = «معرفی کوین».
 - **«معرفی کوین»:** the coin profile, every rule and step of this kit as written.
 - **«کمپین صرافی»:** NO coin. NOON = /home/studio/kits/zaribsad-noon (read only). Read NOON/README.md's «کمپین صرافی»
   section, THE CAMPAIGN RULE and THE CHECKLIST FORMAT whole: they are today's rulebook and override this kit's
@@ -80,6 +84,25 @@ campaign day has no eligible offer unless WEEX shows a new official event with o
     `comment.txt` = THE CHECKLIST FORMAT's DM (`keyword: <هدیه‌…>, <it without the ZWNJ>, <it with a space>`, the
     warm line, «✅ گرفتن هدیه در ۳ قدم:», «📌 شرط‌ها:», the follow line) and the bank's `link` / `button` with
     `{slug}` = `zc<NNN>_<exchange>`; ten `public:` lines.
+
+## ⟨2026-12-10⟩ «معرفی کوین» FRAME 0 = AN IDENTITY METAPHOR (the growth scout's 12-09 17:30Z brief #6; HARD, from the 12-10 order)
+The coin reels that lived opened on WHO the coin is: TAO «بیت‌کوینِ هوش مصنوعی» 1,874, TRX «ترون سبز موند» 1,353,
+AAVE «بانکی که حتی یه بانکدار نداره» 1,263, LINK 1,218. The ones that died opened on trivia or on the LOSS: NEAR's
+trivia hook 165, ETH «۷۲٪ زیر سقفشه» 153 at 1.6 h (the loss-first opening already dropped for campaigns). So, for
+every «معرفی کوین» order dated 12-10 (۱۹ آذر) or later:
+- **Frame 0, the voice's first sentence, the cover's title and the caption's first line = «<coin> همون <Y> ـِه که …»**
+  — Y a thing every Persian viewer already knows, that says what the coin IS or DOES (a bank, a post office, a
+  toll road, a notary, an exchange's own currency, «بیت‌کوینِ …»): «چین‌لینک همون پیک موتوریِ بلاک‌چینه که خبر رو از
+  دنیای واقعی میاره», «آوه همون بانکیه که حتی یه بانکدار نداره». True to the coin's real function (its own docs /
+  whitepaper / CoinGecko description, link in NOTES.md); never a promise, never «بیت‌کوین بعدی» as a price claim.
+- **The second card (by ~3 s) = ONE real figure** from `qc/facts.json` that proves the metaphor (its TVL, its users,
+  its transactions, its rank, its market cap — said «در لحظه‌ی ساخت این ویدیو»), drawn on THE DESK's instrument.
+- **Never the drop from its peak at frame 0 or on the cover** («۷۲٪ زیر سقفشه», «از سقفش ۸۰٪ ریخته»), never a
+  trivia question («می‌دونستی …؟») as the opening. The price, the year's return and the distance from the ATH stay
+  inside the reel, honestly, where the kit's steps put them (after the identity and the figure).
+- Step 3's ChatGPT ask carries this template as the hook; the session checks the metaphor is true before the voice.
+- `out/topic.txt` and the claim unchanged («معرفی <name_fa> (<symbol>)»).
+- **Measure (the lead):** the coin reels' median at 1.2k or more.
 
 ## Spend wisely, render safely
 - Keep command output short (`| tail -5`, `-q`, `-v error`). Record the plan with `order.ack` (the steps below) at

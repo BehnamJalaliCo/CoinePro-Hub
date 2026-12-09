@@ -130,6 +130,24 @@ follows them. An order of this kit that still names «کمپین صرافی» (a
     `out/topic.txt` = «کمپین: <exchange> <date> · <offer key> · <the comment word>».
   - The format stays THE CHECKLIST FORMAT below (dot.coin.me's «قبل از ثبت‌نام در ویکس…» 1,869 views and 22
     comments, the hub's best campaign reel), the comment word «هدیه‌<variant>» (never plain «هدیه»: below).
+  **⟨2026-12-09⟩ THE PAIR OFFER RULE — ONE offer at a time across @dot.coin.me and @zarib100x, at most once every 7
+  days (the growth scout's 12-09 17:30Z brief #7; HARD, on top of THE 14-DAY OFFER RULE).** The LBank VIP-50 ran on
+  zarib 12-08 (135 views, 0 comments) and on dot.coin.me 12-09 20:35, ~32 h apart, to one overlapping audience;
+  dot.coin.me's WEEX checklist with no overlap did 1,961 views and 24 comments.
+  - **7 days:** a «کمپین صرافی» day is a campaign ONLY when neither page has a campaign reel within 7 days (168 h)
+    before or after its hour. Your order's family block lists the pair's campaign reels of the last 14 days and the
+    scheduled ones («قاعده‌ی یک پیشنهاد»); the hub holds a campaign that breaks it at the last gate.
+  - **The pages alternate:** a campaign day is a campaign only when the pair's LATEST campaign (that list) was the
+    SISTER page's. Your own page ran the latest = not your turn.
+  - **Not a campaign today** (either rule) = the slot's normal kind, every rule of it as written (zarib: «معرفی کوین»;
+    dot.coin.me 20:30: «اطلاع‌رسانی»), one line why in NOTES.md and `order.progress`. Nothing replaces it as a
+    substitute campaign.
+  - **The calendar now:** the pair's latest = dot.coin.me 12-09 20:35 (LBank, `vip50`). **Next turn = zarib100x,
+    Sunday 12-20 19:00, WEEX** (THE NEXT CAMPAIGN). dot.coin.me's campaign days 12-12, 12-15 and 12-18 are NOT
+    campaigns (within 7 days of 12-09 or of zarib's 12-20 turn, and not its turn); its next turn is its first
+    campaign day at least 7 days after zarib's 12-20 reel: **12-27 20:30**. After that, zarib's first Sunday 7+ days
+    later (01-10), and so on.
+  - **Measure (the lead):** comments on the 12-09 LBank checklist against 24.
   **⟨2026-12-09⟩ THE TRUST-FACT OPENING — every campaign reel (the growth scout's 12-09 05:30Z brief #4; it comes
   before THE CAMPAIGN RULE's «frame 0 = the gain» below and is part of THE CHECKLIST FORMAT).** The result is in:
   dot.coin.me's checklist (12-07 20:36) did 1,949 views and 24 comments — it opened on «ویکس یه صندوق محافظت با

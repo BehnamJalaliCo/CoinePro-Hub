@@ -120,6 +120,12 @@ cover. If anything you make could pass for a Pro-Chart or Zarib×100 reel, redo 
   «دات‌کوین کمپین: <exchange> <date>». Teach while you offer: what the bonus/offer is, who it suits, the honest
   catch, how to join in 3 steps. In DotCoin's own look (never Zarib×100's). The comment word sends the steps + the
   bank's referral `link`/`button` in the DM. Cover tag «کمپین · <exchange>», the exchange's real logo or a gift box.
+  ⟨2026-12-09⟩ **FIRST THE PAIR OFFER RULE in /home/studio/kits/zaribsad-noon/README.md (HARD; the growth scout's 12-09
+  17:30Z brief #7):** ONE exchange offer at a time across @dot.coin.me and @Zarib100x, at most once every 7 days,
+  the two pages in turn (your order's family block lists the pair's campaigns: «قاعده‌ی یک پیشنهاد»). The latest was
+  THIS page's LBank on 12-09 20:35 and zarib's turn is Sunday 12-20 19:00, so **12-12, 12-15 and 12-18 are NOT
+  campaigns: today is «اطلاع‌رسانی»** (every rule of it; one line why in NOTES.md); this page's next campaign is
+  **12-27 20:30** (its first campaign day 7+ days after zarib's 12-20 reel). Not a campaign by that rule = «اطلاع‌رسانی».
   ⟨2026-12-07⟩ **Follow THE CAMPAIGN RULE in /home/studio/kits/zaribsad-noon/README.md («کمپین صرافی»)**: open on
   the GAIN as one big number at frame 0 (and on the cover), «پولت توی حساب خودت می‌مونه» when true, never open on
   a loss; every real condition on screen in a readable card; the comment word → DM stays.
