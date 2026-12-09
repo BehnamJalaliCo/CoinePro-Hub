@@ -44,7 +44,7 @@ import sys
 import tempfile
 import urllib.error
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 WT = Path(os.environ.get("DOTCOIN_CONTENT_WT", "/home/Hub/sites/dotcoin-content"))
@@ -497,16 +497,37 @@ def fingerprint() -> str:
     return f"{git('rev-parse', 'HEAD')}:{media_print()}"
 
 
+def token_print() -> str:
+    """The Cloudflare token file's fingerprint (size + mtime; never its content)."""
+    f = Path(os.environ.get("DOTCOIN_SECRETS", "/home/Hub/.secrets/dotcoin")) / "cloudflare.token"
+    try:
+        st = f.stat()
+        return f"{st.st_size}:{int(st.st_mtime)}"
+    except OSError:
+        return "missing"
+
+
 def deploy(state: dict) -> None:
     fp = fingerprint()
     if state.get("deployed") == fp:
         return
+    now = datetime.now(timezone.utc)
+    if str(state.get("deploy_hold_until") or "") > now.isoformat(timespec="seconds"):
+        return  # ⟨2026-12-02⟩ after a failed deploy: a pause, so Cloudflare's auth lockout is never prolonged
+    if state.get("token_refused") and state["token_refused"] == token_print():
+        return  # the Cloudflare token was refused: wait for a new one (the next pass after it changes deploys)
     log("deploy …")
     r = run(["bash", str(SITE / "deploy.sh")], cwd=SITE, env=dict(os.environ, DOTCOIN_MEDIA=str(MEDIA)), timeout=1500)
     out = (r.stdout or b"") + (r.stderr or b"")
     if r.returncode:
-        log(f"deploy failed (retry next run): {tail(out, 2)}")
+        state["deploy_hold_until"] = (now + timedelta(minutes=30)).isoformat(timespec="seconds")
+        if re.search(rb"Authentication error|code: 10000|Invalid API Token|Too many authentication failures", out):
+            state["token_refused"] = token_print()
+            log("Cloudflare refused the token: no deploy until the token file changes")
+        log(f"deploy failed (retry in 30 min): {tail(out, 2)}")
         return
+    state.pop("deploy_hold_until", None)
+    state.pop("token_refused", None)
     url = re.findall(rb"https://[0-9a-f]{8}\.dotcoin\.pages\.dev", out)
     state["deployed"] = fp
     log(f"deployed {fp[:8]}" + (f" ({url[-1].decode()})" if url else ""))
@@ -789,13 +810,10 @@ def one_pass(args) -> int:
 
 
 def quiet_now() -> bool:
-    """⟨2026-11-26⟩ The owner: nothing goes out between 00:00 and 08:00 Tehran (any channel); the
-    morning opens at 08:10, like the hub's quiet_hours. Making things in the night is fine."""
-    from datetime import datetime as _dt
-    from datetime import time as _time
-    from zoneinfo import ZoneInfo as _Z
-
-    return _dt.now(_Z("Asia/Tehran")).time() < _time(8, 10)
+    """⟨2026-12-02⟩ The owner: «در رابطه با سئو و سایت ها زمان انتشار محدودیت ساعتی ندارند» — the site
+    (its deploys, IndexNow, Search Console requests) runs at any hour. The night rule (00:00–08:00
+    Tehran) stays for the social channels only (youtube.py, youtube_long.py, IG-Hub, Telegram)."""
+    return False
 
 
 def main() -> int:
