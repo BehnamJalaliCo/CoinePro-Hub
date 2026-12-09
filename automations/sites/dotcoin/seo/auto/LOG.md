@@ -448,3 +448,45 @@ the next day's input pack (applied.json); the session copies the outcome here th
 - **For a later day:** swing-trading (suggest 10/10 + 7/7) and stochastic (7/7) are the strongest open clusters.
 - **For the hub:** the -1 review blocked 2 of the last 5 days (12-04, 12-07) with clean content; today's package
   touches 5 lessons + seo/auto only (few pages for the phone review).
+
+## 2026-12-09 — the daily session (F-0575)
+- **Yesterday (applied.json):** 2026-12-08 (W-001783) done and **deployed**: 10 files applied, /learn/leverage/ live,
+  IndexNow 200, «Request indexing» requested for leverage, /glossary/, risk-reward. Nothing left out. Read errors today: none.
+- **Data (Search Console, 28 days to the 2026-12-08 export):** 36 impressions, 1 click, CTR 2.8%, position 41.8; daily
+  rows 11-23…12-06 = 0 except 11-29 = 1. Week over week: «lbank site:play.google.com» 1 → 0. No striking-distance or
+  CTR row, no new queries. Pages: /exchanges/lbank/ 15 (pos 56), /learn/usdt-networks/ 7 (1 click, pos 6.4), ourbit 6,
+  weex 3, bitcoin-halving 2 (26), glossary 2 (48.5), /exchanges/ 2, hash 1 (2). Index: 31 of 75 on Google; the home page
+  still not on Google (inspected 12-07); sitemap last read by Google 2026-11-25 (37 discovered); page report 04/12:
+  indexed 31, not indexed 19 (robots 9 = /go/, crawled-not-indexed 6, discovered 4). Indexing phase.
+- **Health:** build + audit 0 errors / 0 warnings (76 pages with today's); live_check 0 FAIL (/vip/ record ۱۳ آذر ۱۴۰۵,
+  /go/vip-*, robots); Lighthouse mobile /exchanges/lbank/ 98/100/100/100, /learn/leverage/ 96/100/100/100,
+  /vip/ 98/100/100/100.
+- **Experiments judged (due 2026-12-08):** exp-2026-11-24-01…04 all **keep** (too little data, under 50 impressions).
+  Index since: crypto-signal and blackrock-ibit-outflows now on Google; smart-contract still crawled-not-indexed (12 links
+  in, last crawl 11-20: waits for a recrawl, not more links); glossary 1 → 2 impressions, position 88 → 48.5.
+- **New page:** /learn/swing-trading/ «سوئینگ تریدینگ چیست و سوئینگ تریدر کیست؟ نوسان‌گیری چندروزه در ارز دیجیتال
+  به زبان ساده» (TOPIC_MAP #19). Evidence: suggest «سوئینگ ترید» 10/10, «سوئینگ تریدینگ» 7/7, --deep: سوئینگ تریدر
+  کیست/یعنی چه، سوئینگ در ترید/ارز دیجیتال، سوئینگ های و سوئینگ لو، سوئینگ پوینت، ماژور و مینور، سوئینگ گیری.
+  Top Persian results (nobitex 1405, arzdigital 1403, bitpin 1400…) skip funding, the 24/7 market, how a swing point is
+  confirmed, stop placement and position sizing. Ours: the hiking-trail example, swing high/low by the left/right-candle
+  rule (TradingView Pivot Points High Low) and why it confirms late, major/minor, a style table (scalp/day/swing/long
+  term), crypto differences (24/7; Binance funding every 8 h at 00/08/16 UTC = 03:30/11:30/19:30 Tehran, who pays, a
+  10-day hold = 30 fundings, hypothetical 0.01% on 1,000 USDT = 3 USDT; leverage vs multi-day pullbacks), three
+  strategy frames (pullback, range, breakout + Bollinger squeeze), a worked sizing example (1,000 USDT, 1% risk, 4% stop
+  → 250 USDT, 8% target → 1:2, 5x → 50 margin, liquidation ~20% away), six mistakes, 6 FAQ. 2,357 words, no price
+  numbers. Sources: Binance Academy swing trading (updated 2026-07-06), Binance funding FAQ, TradingView pivot help.
+  Rejected today: واگرایی (9/9, but rsi/macd are long videos not yet live; next), سبک های معاملاتی (a hub over #18-20,
+  on hold #45), اسکالپینگ/دی تریدینگ (rows in today's table; own pages later), خط روند / حمایت و مقاومت (gold, SIM noise).
+  Glossary: + swing-trading, swing-point, funding-rate.
+- **Changes (link additions; no `updated:`):**
+  - /learn/crypto-signal/ signal-duration paragraph: +1 sentence → /learn/swing-trading/ (exp-01).
+  - /learn/price-action/ «سقف‌ها و کف‌ها»: +1 sentence → /learn/swing-trading/ (exp-01).
+  - /learn/risk-reward/ «بهترین ریسک به ریوارد» take-profit bullet: +1 sentence → /learn/swing-trading/ (exp-01).
+  - /learn/usdt-networks/ (on Google, the site's only click) fee bullet: +1 sentence → /learn/network-fee/ (0 links in,
+    not on Google; exp-02).
+  - /learn/bitcoin/ (on Google) «استخراج» section: +1 sentence → /learn/bitcoin-energy/ (0 links in, not on Google; exp-03).
+- **Index requests first:** /learn/swing-trading/, /learn/network-fee/, /learn/bitcoin-energy/.
+- **Measure (2026-12-23):** exp-2026-12-09-01…03; exp-2026-11-24-* again at +28 (2026-12-22).
+- **For a later day:** divergence (#14, 9/9) once rsi-indicator is live, else as its own page linking swing-trading;
+  stochastic (#17, 7/7); scalping (#18) and day-trading (#20), then the #45 hub. Still 0 content links in: nft, xrp and
+  the news lessons (bitcoin-quantum-security-plan, brazil-b3-stablecoin, south-korea-bank-stablecoin-bill …).

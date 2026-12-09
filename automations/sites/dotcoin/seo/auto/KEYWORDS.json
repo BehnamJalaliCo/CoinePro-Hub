@@ -697,9 +697,9 @@
   "واگرایی چیست": {
    "page": null,
    "cluster": "divergence",
-   "suggest": "suggest «واگرایی» 9 (rsi، مخفی، مثبت و منفی): candidate #14",
+   "suggest": "suggest «واگرایی» 9 (rsi، مخفی، مثبت و منفی): candidate #14; 2026-12-09 again 9/9 on-topic (چیست، یعنی چه، مخفی مثبت، منفی چیست)",
    "gsc": null,
-   "updated": "2026-12-03"
+   "updated": "2026-12-09"
   },
   "etf بیت کوین چیست": {
    "page": null,
@@ -912,11 +912,46 @@
    "updated": "2026-12-08"
   },
   "سوئینگ ترید چیست": {
+   "page": "/learn/swing-trading/",
+   "cluster": "swing-trading",
+   "suggest": "suggest «سوئینگ ترید» 10/10, «سوئینگ تریدینگ» 7/7 on-topic (چیست، سوئینگ تریدر، آموزش، استراتژی; some forex) — 2026-12-08; --deep 2026-12-09: «سوئینگ ترید چیست» listed",
+   "gsc": null,
+   "updated": "2026-12-09"
+  },
+  "سوئینگ تریدینگ چیست": {
+   "page": "/learn/swing-trading/",
+   "cluster": "swing-trading",
+   "suggest": "primary: in «سوئینگ ترید» and «سوئینگ تریدینگ» lists (2nd); --deep «سوئینگ تریدینگ/تریدر/در» 145 lines, trading-related: سوئینگ تریدر چیست/کیست/یعنی چه، سوئینگ در ترید چیست، معنی سوئینگ در ترید، سوئینگ در ارز دیجیتال چیست، سوئینگ در بازار مالی، سوئینگ در تحلیل تکنیکال، سوئینگ در چارت، سوئینگ های و سوئینگ لو، سوئینگ پوینت چیست، سوئینگ ماژور و مینور، سوئینگ سقف و کف، سوئینگ گیری در ترید، استراتژی/آموزش/کتاب سوئینگ تریدینگ (the bare «سوئینگ» tail is fitness/music) — 2026-12-09",
+   "gsc": null,
+   "updated": "2026-12-09"
+  },
+  "سوئینگ های و سوئینگ لو": {
+   "page": "/learn/swing-trading/",
+   "cluster": "swing-trading",
+   "suggest": "--deep «سوئینگ در»: «سوئینگ های و سویینگ لو»، «سوئینگ های چیست»، «سوئینگ لو چیست»، «سوئینگ پوینت چیست» — 2026-12-09 (H2 + FAQ on the page)",
+   "gsc": null,
+   "updated": "2026-12-09"
+  },
+  "اسکالپینگ چیست": {
+   "page": null,
+   "cluster": "scalping",
+   "suggest": "suggest «اسکالپینگ» 9: چیست، در ترید چیست، در ارز دیجیتال، ترید، در فارکس (1 off-topic: لاغری; «اسکالپ» alone = cosmetics) — 2026-12-09; one row in swing-trading's table",
+   "gsc": null,
+   "updated": "2026-12-09"
+  },
+  "دی تریدینگ چیست": {
+   "page": null,
+   "cluster": "day-trading",
+   "suggest": "suggest «دی ترید» 9: دی تریدر (چیست، کیست)، دی تریدینگ چیست، دی ترید چیست; «دی تریدینگ» 8 with TradingView noise — 2026-12-09; one row in swing-trading's table",
+   "gsc": null,
+   "updated": "2026-12-09"
+  },
+  "سبک های معاملاتی ارز دیجیتال": {
    "page": null,
    "cluster": null,
-   "suggest": "suggest «سوئینگ ترید» 10/10, «سوئینگ تریدینگ» 7/7 on-topic (چیست، سوئینگ تریدر، آموزش، استراتژی; some forex) — 2026-12-08",
+   "suggest": "suggest «سبک های معاملاتی» 9 all on-topic (فارکس، ترید، پرایس اکشن، کریپتو، ارز دیجیتال، انواع، بهترین) — 2026-12-09; a hub over #18/#19/#20, not built (would compete with them)",
    "gsc": null,
-   "updated": "2026-12-08"
+   "updated": "2026-12-09"
   },
   "استوکاستیک چیست": {
    "page": null,
