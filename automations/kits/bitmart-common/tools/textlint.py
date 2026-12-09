@@ -100,7 +100,10 @@ def main() -> int:
             for ln in txt.splitlines():
                 if ln.startswith("button:") and len(ln.split("|")[0][7:].strip()) > 20:
                     problems.append(f"comment.txt: button title over 20 characters: {ln[:50]}")
-        if p.name == "first_comment.txt":  # ⟨2026-12-07⟩ the page's own comment: the two one-word answers
+        if p.name == "caption.txt" and re.search(r"آره\s*(یا|·|/)\s*نه", p.read_text(encoding="utf-8")):
+            # ⟨2026-12-09⟩ the closing line is the page's side (DIRECTION §2b), never the two-word yes/no ask
+            problems.append("caption.txt: «آره یا نه» — the closing line is the page's side («… تو چی؟»)")
+        if p.name == "first_comment.txt":  # ⟨2026-12-07⟩ the page's own comment: two reactions (12-09: موافقم / مخالفم)
             txt = p.read_text(encoding="utf-8").strip()
             lines = [ln for ln in txt.splitlines() if ln.strip()]
             if len(lines) != 2 or not all("👈" in ln for ln in lines):

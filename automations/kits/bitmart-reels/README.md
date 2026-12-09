@@ -20,8 +20,9 @@ The owner, 2026-11-26: «سبک محتوایی صد برابر بهتر», «م�
   headless Chromium + ffmpeg. NO video from any AI video model, ever. AI STILL images are your plates (DIRECTION §2).
 - **60–90 s, the whole story** (DIRECTION §0.12). Never cut short, never padded.
 - **Made to be commented** (DIRECTION §2b): ONE human dilemma, planted early, sharpened at the turn, asked at the
-  end in the voice and on screen, and again in the caption — ⟨2026-12-06⟩ as a BINARY question answered in ONE
-  word («تو بودی نگهش می‌داشتی؟ آره یا نه»).
+  end in the voice and on screen, and again in the caption — ⟨2026-12-09⟩ as THE PAGE'S SIDE, which viewers can
+  argue with («به نظر ما مقصر خودِ مردم بودن، نه پانزی؛ تو چی؟»; DIRECTION §2b; it replaced the 12-06 two-word
+  «آره یا نه» ask: 0 comments on Apple's 1,859 views). Still no quiz, no comment word, no DM (§0.12).
 - **The premium edit** (DIRECTION §2c, the owner 2026-12-06: «cheap / amateur» no more): open on the story's REAL
   artifact, ONE colour grade for the whole reel, AI stills ≤ 3, ≤ 3 things on screen, cuts on the voice.
 - ⟨2026-12-08⟩ **THE PREMIUM EDIT PACKAGE** (DIRECTION §2d, fixed, every reel): a money story opens on the «then →
@@ -29,7 +30,7 @@ The owner, 2026-11-26: «سبک محتوایی صد برابر بهتر», «م�
   ONE title face (Anjoman Max), the library's light film grain, slow push-ins only on stills, ONE music bed, no
   emoji stickers. Topics unchanged.
 - **No DM, no comment word** (owner: «چیزی برای کاربر بفرستی هر کلیپ نیاز نیست بجز موارد تبلیغاتی»).
-- ⟨2026-12-08⟩ **One spoken share line, every reel**, just before the closing binary question: «اینو بفرست برای
+- ⟨2026-12-08⟩ **One spoken share line, every reel**, just before the closing line (the page's side): «اینو بفرست برای
   کسی که …» naming who this story is for, new per story («… فکر می‌کنه رمزش رو هیچ‌وقت یادش نمی‌ره», «… هنوز
   می‌گه اپل فقط یه برند گرونه»). Only that: no DM, no comment word, no «کامنت کن تا بفرستم» (the rule above). One
   short line inside the 60–90 s; on screen in the captions; never the caption's first line, never on the cover.
@@ -41,8 +42,8 @@ The owner, 2026-11-26: «سبک محتوایی صد برابر بهتر», «م�
 - Voice: `speech.make` with voice **"Sadaltager"** only, NO style, NO narrator.set. Warm, casual Persian with «تو»,
   a storyteller at night. Every foreign name written as it is SPOKEN in Persian letters in `script/voice.txt`
   (مدوف، لازلو هانیچ، لمن برادرز، اف‌تی‌ایکس …); never Latin letters in the voice text.
-- Caption: a first line that stops the scroll, the story in 3–5 short human lines, the binary dilemma question
-  (two one-word answers) as the last line, **exactly 3 hashtags** (one broad, one on the topic, and **#bitmart**), no link.
+- Caption: a first line that stops the scroll, the story in 3–5 short human lines, the page's side on the dilemma
+  («… تو چی؟», DIRECTION §2b) as the last line, **exactly 3 hashtags** (one broad, one on the topic, and **#bitmart**), no link.
 - Fonts: the owner's Anjoman Max + Ravagh (fonts-bitmart) and IBM Plex Mono (COMMON/fonts). 1080×1920, 60 fps.
 
 ## Today's kind — your order names it: «سقوط»، «کلاهبرداری»، «راز ثروت»، «فکت عجیب پول» or «گنج گمشده‌ی کریپتو»
@@ -52,7 +53,7 @@ landfill reel did 44.2k views and 37.7 s watch, 12× everything else. A series: 
 REAL artifact (the article, the regulator's report, the GitHub issue, the block explorer page) with the fortune as
 one giant number at 0.0 s; the hud's title starts «گنج گمشده‌ی کریپتو #<n>» (n = this series' reels already out
 + 1: count the page's earlier «گنج گمشده‌ی کریپتو:» topics in your order's list). James Howells' landfill drive is
-DONE — never again, under any wording. The binary question stays («تو بودی باز هم دنبالش می‌گشتی؟ آره یا نه»).
+DONE — never again, under any wording. The closing line is the page's side (⟨2026-12-09⟩: «به نظر ما ارزش نداشت عمرشو پاش بذاره؛ تو چی؟»).
 ⟨2026-12-06⟩ The bank is ordered by what works on this page (the growth scout's first pack: the 8,000-BTC landfill
 43.5k views, FTX 2.0k; Zimbabwe 199, Ponzi 152): **crypto and money stories with a real artifact first** (the
 photo, the document, the forum post, the headline you can open on), old non-crypto history last. Keep that order:
@@ -92,8 +93,8 @@ short. `order.ack` the plan at the start (the steps below); mark each done with 
    `substitute.call` (player gpt) with the story, its sourced facts, the dilemma and DIRECTION §2/§2b, for: a
    200–280 word script (60–90 s) — a hook built on ONE unbelievable true number or contradiction (≤ 2 s) said over
    the real artifact, an open loop, three short chapters, the turn, the lesson in one line, the share line
-   «اینو بفرست برای کسی که …» (above), the closing BINARY
-   question (two named answers, one word each: DIRECTION §2b); the caption; 10
+   «اینو بفرست برای کسی که …» (above), ⟨2026-12-09⟩ the closing
+   line = THE PAGE'S SIDE on the dilemma, arguable, «… تو چی؟» (DIRECTION §2b; never the old «آره یا نه»); the caption; 10
    short public replies (all different) for the hub's public comment replies. While it is queued: the plate briefs,
    the cover brief, the contract. Then make every fact match SOURCES.md and the Persian warm and human yourself
    → `script/voice.txt`.
@@ -117,7 +118,7 @@ short. `order.ack` the plan at the start (the steps below); mark each done with 
    `direction/sound.json`.
 7. **Build** `motion/scene.js` on THE FILE (COMMON/motion/README.md; the sample in COMMON/motion/sample/): your
    shots, plates, documents and numbers; `hud: {file: <NNN>, title: <the file's short Persian title>}`; the
-   captions from the word times; `end: {line: <the dilemma question>, sub: <a two-sided prompt>, at}`. Never
+   captions from the word times; `end: {line: <the page's side, «… تو چی؟»>, sub: «موافقی یا مخالف؟ دلیلت رو کامنت کن», at}`. Never
    restyle story.js; never copy it to change its look.
 8. **Sound:** `build/asr/venv/bin/python -I COMMON/motion/story_audio.py direction/sound.json qc/voice_final.wav build/mix.wav`.
 9. **QC — the gate of DIRECTION §6:** `PY -I COMMON/motion/story_engine.py --test <≥ 24 times>`; read
@@ -130,16 +131,15 @@ short. `order.ack` the plan at the start (the steps below); mark each done with 
 11. **Cover:** COMMON/cover/COVER_SYSTEM.md — DotCoin's package in bitmart's colours, ChatGPT draws the WHOLE
     cover from the nine files; every letter and his face checked; `PY -I COMMON/tools/cover_sheet.py out/cover.jpg
     qc/cover_sheet.jpg` → ground ok, words ok, read the row; `cp out/cover.jpg qc/bitmart_cover.jpg`.
-12. **Texts:** `out/caption.txt` (exactly 3 hashtags, #bitmart among them; the dilemma question as its last line
+12. **Texts:** `out/caption.txt` (exactly 3 hashtags, #bitmart among them; the page's side («… تو چی؟») as its last line
     before the hashtags; no link). `out/comment.txt`: ten `public: <reply>` lines only (warm, human, each different,
     never a DM promise) — no keyword, no reply, no link: the page sends nothing in private.
     ⟨2026-12-07⟩ `out/first_comment.txt`: the page's OWN first comment under the reel (the hub sends it as the
-    publish job's `first_comment`; IG-Hub posts it as soon as the reel is out). Exactly two lines, the closing
-    question's two one-word answers, each with «👈» and a short human tail, the same two words as the end slate's
-    `sub` and the caption's last line:
+    publish job's `first_comment`; IG-Hub posts it as soon as the reel is out). Exactly two lines (⟨2026-12-09⟩), the two
+    reactions to the page's side, each with «👈» and a short human tail tied to the story:
     ```
-    آره 👈 اگه تو هم بودی باز دنبالش می‌گشتی، همین‌جا بنویس
-    نه 👈 اگه تو بودی بی‌خیالش می‌شدی، اینجا بنویس
+    موافقم 👈 اگه تو هم فکر می‌کنی مقصر خودِ مردم بودن، همین‌جا بنویس چرا
+    مخالفم 👈 اگه به نظرت تقصیر پانزی بود، دلیلت رو اینجا بنویس
     ```
     No link, no hashtag, no comment word, no DM promise, no @mention, ≤ 200 characters. Then
     `python3 -I COMMON/tools/textlint.py out/caption.txt out/comment.txt out/first_comment.txt out/topic.txt` → clean.

@@ -85,7 +85,7 @@ reports tech; **bitmart tells stories.** Nothing of their colours, layouts, voic
 | **Evidence moments** | ≥ 3 a reel | Built from the evidence types: a `clipping` or `doc` that lands, a `stamp`, a `counter` with its unit, `bars`, `dotGrid` (scale made visible), `lineChart` with event pins (a real series), `timeline`, `mapMarks` on a map plate, `quote`, `versus`. Every number from `qc/facts.json` (sourced, §0.3); hold a landed number ≥ 1.2 s. |
 | **The turn** | ~70 % in | The twist or the real cause — the moment the viewer says «عجب». A change of light/world (a `zoom` or `page` transition, a `slam`). |
 | **The lesson** | | ONE line the viewer will repeat, set big with the marker (`headline`), said by the voice. Never financial advice. |
-| **End slate** | last ≥ 3 s | `endSlate` with the reel's own closing line (end: {line, sub}): a BINARY question answered in one word (§2b: «تو جای لازلو بودی، می‌خریدی یا نه؟» · sub «آره · نه — کامنت کن») or the follow line for the next file; `@bitmart`; the voice says it; the sonic logo once more (≥ 2.5 s before the end). **No comment word and no DM** (owner, 2026-11-26: «چیزی برای کاربر بفرستی هر کلیپ نیاز نیست بجز موارد تبلیغاتی»): only a reel the owner orders as an ad gets a word (end: {word}) and a DM. |
+| **End slate** | last ≥ 3 s | `endSlate` with the reel's own closing line (end: {line, sub}): ⟨2026-12-09⟩ the page's SIDE, arguable (§2b: «ما می‌گیم اون پیتزا ارزششو داشت؛ تو چی؟» · sub «موافقی یا مخالف؟ دلیلت رو کامنت کن»; no longer the binary «آره · نه») or the follow line for the next file; `@bitmart`; the voice says it; the sonic logo once more (≥ 2.5 s before the end). **No comment word and no DM** (owner, 2026-11-26: «چیزی برای کاربر بفرستی هر کلیپ نیاز نیست بجز موارد تبلیغاتی»): only a reel the owner orders as an ad gets a word (end: {word}) and a DM. |
 
 **The pictures — driven by the SCRIPT** (owner, 2026-11-26: «برای ساخت ویدیو باید از متن ویدیو الهام گرفته بشه و
 هر المانی که لازمش هست گذاشته بشه؛ از تصاویر واقعی میشه استفاده کرد، از تصاویری که ChatGPT و Gemini میسازن،
@@ -121,19 +121,31 @@ Comments are the page's growth engine. A FILE is built around ONE human dilemma 
   the viewer himself — «تو جای لازلو بودی، پیتزا رو می‌خریدی یا نه؟», «مدوف مقصر بود یا اونایی که ۴۰ سال سؤال
   نکردن؟», «یه میلیون دلار امروز یا یه دلار که هر روز دو برابر میشه تا یه ماه؟». Never a yes/no quiz with one right
   answer, never «نظرت چیه؟» alone, never politics, religion, ethnicity or a real private person.
-- ⟨2026-12-06⟩ **The closing ask is BINARY and answerable in ONE word** (the growth scout's first pack: comments
+- ⟨2026-12-09⟩ **THE CLOSING LINE = A SIDE THE PAGE TAKES, which viewers can argue with** (the growth scout's 12-09
+  05:30Z brief #6; it REPLACES the 12-06 binary «آره یا نه» ask below). Seven days of the two-word question brought
+  0 comments on Apple (1,859 views) and 1 on Stefan Thomas: an answer in one word is not worth typing; an opinion
+  to push back on is. So the last line states the page's OWN verdict on the dilemma, short and arguable, then hands
+  the floor to the viewer: «به نظر ما مقصر خودِ مردم بودن، نه پانزی؛ تو چی؟», «ما می‌گیم اون پیتزا ارزششو داشت؛
+  تو چی؟», «به نظر ما اپل شانسی برنده نشد؛ قبول داری؟». Rules: the side is ONE defensible view of the story's own
+  dilemma (the other side stays defensible: write both in CONTRACT.md, then pick the one most viewers will want to
+  answer); said as «به نظر ما / ما می‌گیم», never as a fact; never mocking a victim, never politics, religion,
+  ethnicity or a real private person; still NOT a quiz with a right answer, and still **no comment word and no DM**
+  (§0.12). The end slate's `line` = this closing line, its `sub` «موافقی یا مخالف؟ دلیلت رو کامنت کن»; the voice
+  says it; the caption's last line (before the hashtags) says it again in other words. The page's own first
+  comment (below) holds the two reactions: «موافقم 👈 …» / «مخالفم 👈 …».
+- ⟨2026-12-06, REPLACED 12-09 by the line above⟩ **The closing ask is BINARY and answerable in ONE word** (the growth scout's first pack: comments
   ≈ 0 because the closing dilemma was too open). The last line names both answers: «تو بودی نگهش می‌داشتی؟ آره یا
   نه», «می‌خریدی یا نمی‌خریدی؟ یک کلمه بگو», «مقصر: مدوف یا سرمایه‌گذارها؟». The end slate's `sub` shows the two
   words («آره · نه — کامنت کن»), the voice says it, the caption's last line asks the same two-word choice. Both
   sides stay defensible (still never a quiz); still no comment word and no DM (§0.12).
 - ⟨2026-12-07⟩ **The page answers first: its own first comment holds the two answers** (the growth scout's third
   pack: 44k views brought 5 comments; the spoken binary question alone brought 0). `out/first_comment.txt`, two
-  lines, one per answer: «آره 👈 …» / «نه 👈 …» (the same two words as the end slate and the caption), so a viewer
-  replies or likes in one tap. Not a comment word, not a DM (§0.12); it cannot be pinned through the API.
+  lines, one per reaction to the page's side (⟨2026-12-09⟩): «موافقم 👈 …» / «مخالفم 👈 …» with a short human tail
+  each, so a viewer replies or likes in one tap. Not a comment word, not a DM (§0.12); it cannot be pinned through the API.
 - **Where it lives:** (1) planted early — the cold open or the first chapter raises it («ولی صبر کن، قبل از اینکه
   جواب رو بگم، تو بودی چیکار می‌کردی؟»); (2) the turn sharpens it with the fact nobody expects; (3) the end slate
-  asks it in the voice and on screen (end: {line: the question, sub: a two-sided prompt such as
-  «یک: می‌خریدم · دو: نگه می‌داشتم — کامنت کن»}); (4) the caption's last line asks it again, in other words.
+  answers it with the page's SIDE in the voice and on screen (⟨2026-12-09⟩ end: {line: «به نظر ما …؛ تو چی؟», sub:
+  «موافقی یا مخالف؟ دلیلت رو کامنت کن»}); (4) the caption's last line says it again, in other words.
 - **Human, not corporate:** the narrator speaks like a friend telling a story at night — «باورت میشه؟»,
   «من اولش فکر می‌کردم…», a short laugh in the words, a confession, a challenge («شرط می‌بندم ۹۰ درصد آدما اشتباه
   جواب میدن»). Never a lecture, never «در این ویدیو قصد داریم».
