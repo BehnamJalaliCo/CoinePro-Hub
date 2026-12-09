@@ -171,6 +171,11 @@ RESUME = ("(after the ChatGPT image quota resets: 2026-12-09 16:57Z) cd /home/Hu
 def render_log(st: dict) -> None:
     L = ["# EP01 · Long 1 — picture log (approved script storyboards/ep01-long-script.md, 21 scenes, 265 beats, 16:9)", "",
          "**RESUME:** `" + RESUME + "`", "",
+         "**THEN (12-09, edit ready):** when all 265 pictures are kept, ONE command makes the final episode + QC + YouTube "
+         "deliverables: `/home/Hub/CoinePro-Hub/automations/kits/dontcallzero-common/tools/long/make_long.sh final` "
+         "(→ final/ep01-long.mp4, QC.md, youtube_long.json, description, thumbnail). Voices + sound are done (edit/takes, "
+         "edit/mix); a missing picture renders as a marked PLACEHOLDER, so the same command also makes drafts "
+         "(`make_long.sh draft`).", "",
          "Engine: ChatGPT web ONLY (hub egress chatgpt-web, player gpt, task slides, limit 1; DCZ_GPT_MODE=work = its «کار» "
          "mode, same engine), one job at a time, the hub gpt "
          "gate (no queued/running hub call, player not held) checked before every job. Never another engine: if ChatGPT is "
