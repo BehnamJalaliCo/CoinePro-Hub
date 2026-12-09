@@ -197,6 +197,8 @@ not change (the bank, the topic gate, §2c.9 all stand). bitmart's winners all h
    in the landfill rolling to its dollars today), never on an empty field; ≤ 3 elements still hold (the object, the
    counter with its label, the stamp). The labels carry ONE number each («۸٬۰۰۰ بیت‌کوین در سال ۲۰۱۳» → «همون‌ها،
    امروز»). A story with no then-and-now value (a fraud's mechanism, a strange fact) opens as §2 «Cold open» says.
+   ⟨2026-12-09⟩ Exception: the FIRST slot's reel of the 12-10 and 12-11 orders (bitmart-reels README, THE 2-DAY
+   SLOT TEST) opens WITHOUT the counter, as §2 «Cold open» says.
 2. **ONE title font: Anjoman Max** (the owner's licensed display face: every hook, headline, number and kicker, in
    its two heavy weights only, SuperHeavy 990 / Black 900); Ravagh stays the text face for captions, labels and
    body; IBM Plex Mono only for `FILE NNN` and Latin archive dates. No other face, ever, and no third weight in a

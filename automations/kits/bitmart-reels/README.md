@@ -69,6 +69,31 @@ in NOTES.md. The gate is the FIRST line: the voice's first sentence, the frame-0
 caption's first line name the coin / crypto thing or the brand (`first_line` in the entry where the title does not)
 — «یه هارد دیسک با ۸۰۰۰ بیت‌کوین…», «اپل ۹۰ روز تا ورشکستگی…», never «یه مرد توی قرن نوزدهم…» with the brand
 coming later. A story you cannot open that way = the next one.
+⟨2026-12-09⟩ **CRYPTO OR A FAMOUS BRAND, ALTERNATING** (the growth scout's 12-09 17:30Z brief #1; it reverses the
+crypto-first habit of 12-08: since 12-01 crypto-loss stories lived 2 of 5 — FTX 2,058, landfill 45k; pizza 256,
+Stefan Thomas 151, LUNA 165 — and brand / finance stories 7 of 9 — Lehman 3,768, Eiffel 2,358, Rolex 1,966, Enron
+1,923, Apple 1,862). The bank's crypto entries come first in each kind, but that order no longer decides the anchor:
+**each reel takes the OTHER anchor than the page's latest bitmart reel in your order's list** (its topic names a
+coin / crypto thing = crypto → you take «brand»; a brand = you take «crypto»), the first free entry of that anchor in
+today's kind (none free = that anchor in the cycle's next kind; say so in NOTES.md). The first-line gate above stands.
+**THE 2-DAY SLOT TEST — orders of 12-10 and 12-11 ONLY (۱۹ and ۲۰ آذر), it overrides the alternation those days.**
+On 12-08 four things changed at once (the premium package's counter, the page's own first comment actually posting,
+the crypto-first topics, the side-taking closer) and every reel since stopped at ~150 views (~140 at 1 h, then flat:
+shown to followers only) though watch stayed high (32.7 s, 27.8 s). The two daily flows split them:
+- **Your order's title is «قصه‌ی پول bitmart» (the day's FIRST slot, flow `bitmart_reels`, 12:40 / 14:55 / 17:20) =
+  THE APPLE / ENRON RECIPE, exactly:** (a) a FAMOUS NON-CRYPTO BRAND story (anchor «brand», a household name at the
+  level of Apple, Rolex, Lehman, Enron, the Eiffel Tower; today's kind, else the cycle's next kind); (b) **NO
+  `out/first_comment.txt`** — step 12 writes none, step 13 delivers without it; (c) **the OLD frame 0, NOT the
+  then → today counter**: DIRECTION §2 «Cold open» over the story's real artifact with the hook's number ON its
+  object (§2c.1, §2c.9) — no `STORY.thenNow`, no «در لحظه‌ی ساخت» stamp (DIRECTION §2d.1 does not apply to this
+  reel; §2d.2–6 are the library's and stay). The closing line stays the page's side (§2b).
+- **Your order's title is «قصه‌ی پول bitmart (عصر)» (the SECOND slot, flow `bitmart_reels_2`, 19:45 / 22:10) = the
+  CURRENT package unchanged** (DIRECTION §2d whole, counter on frame 0 for a money story, `out/first_comment.txt`
+  as step 12 says) **on a BRAND story** (anchor «brand», a famous name; never a crypto story these two days).
+- Write «SLOT TEST 12-10/12-11: first / second slot» in NOTES.md and in the `order.progress` done line.
+Measure (lead): views at 1 h and 3 h per slot; the slot that clears 300 at 3 h shows which change to undo; both dead
+= the account's restriction, and the 19:45 watch rule (JOURNAL) goes on as written. **From the 12-12 order both slots
+are back to the current package + the alternation above** unless a verdict is written here.
 **Frame 0's number is tied to an OBJECT the viewer can picture** (DIRECTION §2c.9): «یه هارد دیسک توی زباله‌دونی
 با ۸۰۰۰ بیت‌کوین», «برج ایفل… دو بار فروخته شد», «بانکی که ۱۵۸ سال دوام آورد». Never an abstract big number
 alone («۲۷ هزار کوپن», «۱۶۰ میلیون», «۱۰۰ تریلیون»): no picturable object for the hook = the next story.
@@ -141,7 +166,8 @@ short. `order.ack` the plan at the start (the steps below); mark each done with 
     موافقم 👈 اگه تو هم فکر می‌کنی مقصر خودِ مردم بودن، همین‌جا بنویس چرا
     مخالفم 👈 اگه به نظرت تقصیر پانزی بود، دلیلت رو اینجا بنویس
     ```
-    No link, no hashtag, no comment word, no DM promise, no @mention, ≤ 200 characters. Then
+    No link, no hashtag, no comment word, no DM promise, no @mention, ≤ 200 characters. (⟨2026-12-09⟩ the FIRST
+    slot of the 12-10 and 12-11 orders writes NO first_comment.txt: THE 2-DAY SLOT TEST above.) Then
     `python3 -I COMMON/tools/textlint.py out/caption.txt out/comment.txt out/first_comment.txt out/topic.txt` → clean.
 13. **Deliver:** out/ holds ONLY video.mp4, cover.jpg, caption.txt, comment.txt, first_comment.txt, topic.txt. `order.progress` done,
     with the topic, the dilemma, the day's look and the shot scores (min / average, two rounds) in one short
