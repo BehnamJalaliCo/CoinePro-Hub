@@ -1,0 +1,35 @@
+{
+  "_doc": "⟨2026-12-09⟩ THE CASE QUEUE of the «case» lane (README «⟨2026-12-12⟩ THE LATER SLOT = «case»»). Take the first row whose `used` is empty; mark `used` with the publish date when it is delivered. Every number on screen and in the voice comes from `facts` (each checked against its `sources`) or from a source you open today and write into qc/facts.md; a number you cannot source is left out. `family` = the topic.txt family line (the hub's same-family gate: never two of one family on the page within 48 h — the next row of another family when it clashes).",
+  "cases": [
+    {
+      "id": "snb-2015",
+      "title": "SNB 2015 — the franc floor dropped without warning",
+      "family": "central-bank-shock",
+      "about": ["chf", "eurchf", "snb"],
+      "facts": [
+        "15 January 2015: the Swiss National Bank discontinued the minimum exchange rate of CHF 1.20 per euro with immediate effect and stopped the currency purchases that defended it; the floor had stood since September 2011.",
+        "The same day it cut the interest rate on sight deposits to -0.75 % (effective 22 January 2015).",
+        "The franc rose as much as 41 % against the euro that Thursday — the largest gain on record (Bloomberg, via Swissinfo, 16 Jan 2015).",
+        "Alpari (UK) Ltd said it had entered insolvency, citing exceptional volatility and an extreme lack of liquidity, with client losses passed on to the firm.",
+        "FXCM said its clients owed it about $225 million in negative equity balances (accounts that lost more than their deposits).",
+        "On 16 January 2015 Leucadia National (the parent of Jefferies) gave FXCM a $300 million two-year rescue loan; FXCM's shares fell about 85-87 % at the next open.",
+        "Others hit: IG Group estimated up to £30 million; Global Brokers NZ said it would shut down; Swissquote set aside CHF 25 million."
+      ],
+      "the_rule": "حد ضرر قیمت تضمینی نیست: بازار می‌تونه از روی حد ضررت بپره. حجم رو طوری بگیر که اگه بازار یه شکاف بزرگ زد هم حسابت زنده بمونه — هیچ‌وقت با اهرم بالا روی قیمتی که یه بانک مرکزی «نگه داشته» معامله نکن.",
+      "not_verified_do_not_say": "the exact intraday low of EUR/CHF, the exact minute of the announcement, any single trader's loss",
+      "sources": [
+        "https://www.snb.ch/en/publications/communication/press-releases/2015/pre_20150115",
+        "https://www.bis.org/review/r150116a.htm",
+        "https://www.swissinfo.ch/eng/fxcm-faces-losses-as-swiss-shock-leaves-alpari-uk-insolvent/41219974",
+        "https://www.financemagnates.com/forex/brokers/snb-crisis-anniversary-a-timeline-of-panic/",
+        "https://money.cnn.com/2015/01/16/investing/swiss-currency-fxcm/",
+        "https://www.financemagnates.com/forex/brokers/breaking-leucadia-hands-fxcm-300-mln-life-line/"
+      ],
+      "used": ""
+    },
+    {"id": "black-wednesday-1992", "title": "Black Wednesday 1992 — the pound leaves the ERM", "family": "central-bank-shock", "about": ["gbp", "boe"], "facts": [], "sources": [], "used": ""},
+    {"id": "barings-1995", "title": "Barings 1995 — one trader sinks a 233-year-old bank", "family": "rogue-trader", "about": ["barings", "nikkei"], "facts": [], "sources": [], "used": ""},
+    {"id": "gbp-flash-crash-2016", "title": "The pound's flash crash, October 2016", "family": "crash-story", "about": ["gbp", "flash-crash"], "facts": [], "sources": [], "used": ""},
+    {"id": "carry-unwind-2008", "title": "The yen carry-trade unwind of 2008", "family": "leverage-blowup", "about": ["jpy", "carry-trade"], "facts": [], "sources": [], "used": ""}
+  ]
+}

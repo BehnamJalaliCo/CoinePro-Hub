@@ -95,7 +95,34 @@ the weakest signal on our pages; a recurring reply series turns them into the ne
   « · q<id>» (the id from questions.json: the hub reads it to leave this question out from now on). out/ also
   holds first_comment.txt on this day.
 
-## Kinds (the order names one; ⟨2026-12-07⟩ the page's ONLY reel lane is **formula**: both flows `fxbyfx_r2` 13:00 and `fxbyfx_r4` order it (r4: 22:00 → 18:00 on 12-08 → ⟨2026-12-08⟩ 10:00 for a 3-day test 12-09..12-11, BEFORE r2; the two of a day stay two different formulas); macro/skill/case/psychology only when an order names them)
+## ⟨2026-12-12⟩ THE LATER SLOT = «case» (the growth scout's 12-09 11:30Z brief #1; BY DATE, no flow row changed)
+Whichever fxbyfx reel posts SECOND in a day dies, at any hour: 12-09 10:00 got 1,340 and 13:00 had 121 at ~2 h;
+before the swap 15:40 got 1,284 and 22:05 got 126, 13:03 got 1,449 and 18:06 got 152 — while the second reels
+held viewers fine (18:06: 14.5 s, 28 %). The cause is the same lane and the same formula card twice a day (the two
+lanes of dot.coin.me and bjtech both live). So, **for every order whose «انتشار خودکار …» date is 12-12 (۲۱ آذر)
+or later:**
+- **The FIRST reel of the day keeps «formula»** (every rule of that kind; on a Saturday it is the «سؤال شما» reel
+  when KIT/questions.json has a usable question, else formula).
+- **The LATER reel of the day is «case», whatever kind the order names** (formula or «سؤال شما» included). Later =
+  the order whose hour is the later of the day's two fxbyfx hours: today `fxbyfx_r4` 10:00 and `fxbyfx_r2` 13:00,
+  so **13:00 (`fxbyfx_r2`) is the case reel**. If the 12-12 decision moves r4 back to 18:00, 18:00 is the later
+  slot and this line is rewritten then; until it is, 13:00 = case.
+- Before 12-12 (the 12-09..12-11 swap test) nothing changes: both reels formula.
+- **The case reel** (the «case» kind below, told as a STORY like bitmart's that hold people 21–45 s): a real FX
+  disaster from `KIT/bank/cases.json` — the first row whose `used` is empty (**the first is SNB 2015**, its facts
+  checked against the sources in the row; never say what its `not_verified_do_not_say` lists). Shape: the calm
+  before (one line, a real number) → the moment it broke (the date, what the institution did) → what it did to
+  real traders and brokers (the row's facts only) → **close on THE ONE RULE that would have saved the account**
+  (the row's `the_rule`, said plainly) → the share line → the CTA. Its visual is NOT the formula card: a timeline /
+  a chart of the move / headline cards in the page's own type; one fact per card. 90–110 words, the page's voice
+  and Persian rules. `topic.claim` «FXbyFX کیس: <title>»; `out/topic.txt` line 1 = «FXbyFX کیس: <title> · <the
+  word>», then the hub's family lines (the row's `family` and `about`). The comment word «هدیه‌<variant>» (one per
+  reel, THE DM GIFT's rules) and the DM: one warm line, THE ONE RULE in one line, then the pip_table.py lines (the
+  tool that sizes a position so a gap does not kill it). Mark the row's `used` with the publish date.
+- **Measure (the scout):** the second slot at 300+ views at 3 h on 2 of 3 days, and the first slot still at 1.2k or
+  more. Volume stays at 14 a week.
+
+## Kinds (the order names one; ⟨2026-12-12⟩ from that date the later reel is «case», above; ⟨2026-12-07⟩ the page's ONLY reel lane is **formula**: both flows `fxbyfx_r2` 13:00 and `fxbyfx_r4` order it (r4: 22:00 → 18:00 on 12-08 → ⟨2026-12-08⟩ 10:00 for a 3-day test 12-09..12-11, BEFORE r2; the two of a day stay two different formulas); macro/skill/case/psychology only when an order names them)
 - **macro** — central banks, CPI/NFP, rates, the dollar, gold: what it means for a trader, today's real
   numbers. **skill** — sizing in lots/pips, R:R, sessions, correlations, carry, spreads/swaps, reading the
   calendar. **case** — a famous FX event (Black Wednesday, SNB 2015, yen interventions, the 2008 carry
