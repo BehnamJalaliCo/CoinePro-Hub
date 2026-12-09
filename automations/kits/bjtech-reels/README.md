@@ -103,6 +103,51 @@ Mistral crash 428, Gemini Live 402).
   watched (Docling 3,623 saves, Superpowers 257): the tool is something to come back to — say so in the ending.
 (The breaking news — a new model the moment it lands — has its own kit, bjtech-breaking.)
 
+## ⟨2026-12-09⟩ BRAND FIRST — the 16:30 and 22:00 hook (the growth scout's 12-09 17:30Z brief #2)
+The page's three biggest reels all open on a household tech giant that GAVE something free that runs for YOU: IBM
+Granite 59,572 views, Amazon Ergo 8,020, Google Gemma 4 4,437 and climbing (3,702 at 3 h: 2.7× the week's next
+best). Free tools from small makers stop near 1.3k (Worktrunk 1,337, gstack 1,287, agent-browser 1,436), and the
+giant's name alone fails without «free + yours» (Microsoft «ساخت» Sico-GUI 356; Meta's $299 Muse Charm 316 / 240).
+- **When the subject comes from گوگل، آمازون، مایکروسافت، IBM، متا، OpenAI، Nvidia or اپل** (its maker, as its own
+  page / repo / model card says), in `bjtech_reels` (16:30) or `bjtech_reels_2` (22:00): **that name is the FIRST
+  WORD** of frame 0, the voice, the cover's title and the caption's first line, followed by the verb **«مجانی داد»**
+  (when it really is free for the viewer: open weights, a free tier with no card, a free app) and **where it runs for
+  you** (روی گوشیت / روی لپ‌تاپت / توی مرورگرت): «گوگل یه هوش مصنوعی رو مجانی داد که بدون اینترنت روی گوشیت کار
+  می‌کنه»، «مایکروسافت یه ابزار رو مجانی داد که روی لپ‌تاپت …». THE HOOK's formula still holds (the job + one
+  giant number) after it.
+- **Real release facts only:** that the giant made it, that it is free, and where it runs come from its own release
+  page / model card / store listing opened today (link and `fetched_utc` in NOTES.md). Not free for the viewer = no
+  «مجانی داد» (the name still leads with the job: «اپل یه قابلیت به آیفون داد که …»); not runnable by a normal viewer
+  (a paper, a lab demo, an enterprise-only service) = THE CHORE RULE / topic rules decide, never this opening.
+- The 16:30 25–35 s test (above) stays as planned; this is only the opening. Never a giant's name on a small maker's
+  tool (a repo that only USES a Google model is the repo's, not Google's).
+- **Measure (the lead):** median views of brand-first reels against 1,404.
+
+## ⟨2026-12-09⟩ «بدون اینترنت» — AI that runs fully on YOUR device (the growth scout's 12-09 17:30Z brief #4)
+Offline was the one feature of Gemma 4 every viewer felt (4.4k views, 213 saves, +62 followers that day). It is a
+checkable product fact. **2 a week in the 16:30 reel (`bjtech_reels`): the flow's cycle names «بدون اینترنت» on the two
+days that were «معرفی مدل»** (the first: 12-11 and 12-16).
+- **The pool:** AI that runs with NO internet once installed, on the viewer's own phone or laptop: on-phone LLMs and
+  chat apps, offline translate, offline voice typing / speech-to-text, offline OCR, laptop models (e.g. Gemma 4 12B
+  on macOS), local image-to-text. Each from its official page / repo / store listing opened today: that it runs
+  fully offline (the vendor's own words), on which devices, its size on disk and the RAM it needs.
+- **Topic:** `python3 -I KIT/tools/topic.py free --lane model --lane tool` → the first free row that truly runs
+  offline on a phone or laptop; none = `topic.py add model|tool …` with its official source (opened today), then
+  claim and mark it. `topic.claim` «bjtech: بدون اینترنت: <product>: <the job>». Never Gemma 4 / AI Edge Gallery
+  again (the 12-09 reel; its Part 2 belongs to THE VIRAL SEQUEL), never a product in your order's no-repeat list.
+- **Frame 0 and the proof:** the device offline (airplane mode / Wi-Fi off shown ON) and the job still happening —
+  THE PROOF SHOT when it runs safely here (a laptop model under `proof_rec.py term` with the network not used),
+  else the vendor's OFFICIAL demo footage labelled as such; never a faked screen. The voice says only what is on
+  screen. BRAND FIRST applies when the maker is one of the giants. The 16:30 length rules hold (THE 25–35 s TEST on
+  12-11).
+- **Never any claim about Iran** (no «از ایران کار می‌کنه», «بدون فیلترشکن», «وقتی اینترنت قطعه», «تحریم» …, and
+  never the opposite): «بدون اینترنت» means only that the model runs on the device. The caption's first line =
+  the hook; the series label «بدون اینترنت #<n>» (n = the series' reels already out + 1, from your order's list)
+  sits in the hud title and the caption's second line, not as the hook.
+- `out/topic.txt` line 1: the claim's text; the hub's family lines as always (family: the chore's — e.g.
+  `ai-chat-model`, `voice-audio`; about: the product's slug and `offline`).
+- **Measure (the lead):** the series' median against 1,404, and saves per 1,000 views against Gemma's 48.
+
 ## THE CHORE RULE — the 22:00 «خبر داغ» reel (⟨2026-12-08⟩, the growth scout's 12-08 brief #4; also bjtech-breaking 0b)
 «Free» alone is not enough: the free-but-useless reels sit at ~250 views, the free ones that do a job the viewer
 ALREADY HAS sit at 1.3k and up. The chore lands when it is one of these five:
@@ -245,6 +290,33 @@ at once:
   and the hook still lands in the first 2 s.
 - **topic.txt:** «پارت ۲: <the new tools / items> برای <the chore>» (not the part-1 product's name: that is a
   repeat to the hub). `topic.py`: claim a matching free row if one exists, else no row (write why in NOTES.md).
+- **⟨2026-12-09⟩ GEMMA 4's PART 2 = THE PROOF, not more news (the growth scout's 12-09 17:30Z brief #3).** When
+  `sequel.due` is for the Gemma 4 reel (12-09 16:35, IG id 18439424227149526, «گوگل یه هوش مصنوعی رو مجانی داد که
+  بدون اینترنت روی گوشیت کار می‌کنه…»; 4,437 views at 3.9 h against a viral line of 6,405), its Part 2 is NOT
+  «new tools for the same chore»: it is **«install it offline in 3 taps»** — Google's AI Edge Gallery app (in Google
+  Play and the App Store; runs Gemma 4 E2B / E4B fully offline, no Hugging Face account) — the one exception to
+  «never the part-1 product again»:
+  - **Facts (opened today, links + `fetched_utc` in NOTES.md):** both store listings (the app's name, maker = Google,
+    free), the model choice inside it (E2B for older phones, E4B for newer), the download size / free space each
+    needs, and that it answers with the internet off — from Google's own pages (the Developers Blog post on Gemma 4
+    at the edge, the store listings, the app's GitHub / help page). Anything you cannot read there is not said.
+  - **Frame 0:** airplane mode switched ON on a phone, then the answer typing out. The phone footage is Google's
+    OFFICIAL demo (the listing's / blog's own video or screenshots, labelled «دموی رسمی Google»); this workshop has no
+    phone, so never claim «I ran it» and never fake a screen recording — airplane mode may be drawn in code as the
+    phone's status bar over the official footage. The 3 taps on screen as 3 numbered steps (store → choose E2B / E4B →
+    turn the internet off and ask), each a real step from the listing.
+  - **Cover:** the page's cover with the chip «پارت ۲». **Caption:** «پارت ۲: <the hook>» (exactly so), line 2 points
+    to part 1 («پارت ۱ رو دیدی؟ همون هوش مصنوعی مجانی گوگل که بدون اینترنت کار می‌کنه»).
+  - **Comment word «هدیه‌جما»** (with the ZWNJ; `keyword: هدیه‌جما, هدیه جما, هدیهجما` in comment.txt) → the DM: both
+    store links (from the listings you opened), which model to pick (E2B for older phones, E4B for newer), the space
+    each needs, and «اینترنت رو خاموش کن و ازش بپرس». No other link.
+  - **Never «امروز»، «جدید»، «تازه»، «همین الان اومد» or any news wording:** Gemma 4 shipped in April 2026 and the app
+    has been in the stores since then; what won was evergreen value. BRAND FIRST stands («گوگل …»).
+  - **topic.txt:** «پارت ۲: AI Edge Gallery، نصب آفلاین در ۳ لمس» (no «Gemma 4» words: the no-repeat gate), family =
+    part 1's (`ai-chat-model`), about: `ai-edge-gallery, gemma-4, offline` — the hub never holds a «پارت» reel for
+    its family.
+  - The owner links Part 1 in the app (Link a Reel: his own tap, already asked); never ask for it.
+  - **Measure (the lead):** Part 2's views against 1,404 and the day's follower change against +62.
 - **Not due** (or stats stale): reel 2 is «خبر داغ» as below. Reel 1 (16:30) never changes for a sequel.
 
 You are the day's session on the holding's workshop, Opus 5.5 at extra-high effort. Work alone: never `order.ask`,
@@ -291,7 +363,8 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
    `cp PCKIT/tools/{asr_words,qc_compare,word_times,assemble_voice,audio_qc,voice_seams,word_probe}.py tools/`;
    `ln -sfn PCKIT/asr build/asr && ln -sfn PCKIT/venv-render build/.venv`.
 1. **Topic.** The day's kind → lane: ریپو `repo`, معرفی مدل `model` (a free / open-weights model or a free tier
-   first; never an image / video maker or a device, ⟨2026-12-07⟩), ابزار `tool`. ⟨2026-12-06⟩ `trick` and `explain` are retired from the cycle (THE HOOK above); an order
+   first; never an image / video maker or a device, ⟨2026-12-07⟩), ابزار `tool`, ⟨2026-12-09⟩ بدون اینترنت = `model` or
+   `tool` rows that run fully offline on the device («بدون اینترنت» above). ⟨2026-12-06⟩ `trick` and `explain` are retired from the cycle (THE HOOK above); an order
    that still names «ترفند» or «پشت صحنه» takes a `tool` row. In every lane prefer the row that fits THE HOOK.
    `python3 -I KIT/tools/topic.py next --lane <lane>` → check it against your order's no-repeat list and
    `topic.py find <name>` → `topic.claim` «bjtech: <topic>» (refused: `topic.py mark <#> taken`, next) →
