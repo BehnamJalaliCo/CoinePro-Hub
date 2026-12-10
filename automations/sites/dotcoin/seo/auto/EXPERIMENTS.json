@@ -107,7 +107,11 @@
   },
   "opened": "2026-11-24",
   "judge_on": "2026-12-08",
-  "verdict": {"on": "2026-12-09", "result": "keep", "note": "too little data (site 36 impressions in 28 days to the 2026-12-08 export; page 0); index: /learn/crypto-signal/ now on Google. Judged again with impressions at +28 (2026-12-22)."}
+  "verdict": {
+   "on": "2026-12-09",
+   "result": "keep",
+   "note": "too little data (site 36 impressions in 28 days to the 2026-12-08 export; page 0); index: /learn/crypto-signal/ now on Google. Judged again with impressions at +28 (2026-12-22)."
+  }
  },
  {
   "id": "exp-2026-11-24-02",
@@ -121,7 +125,11 @@
   },
   "opened": "2026-11-24",
   "judge_on": "2026-12-08",
-  "verdict": {"on": "2026-12-09", "result": "keep", "note": "too little data (page 0 impressions); index: still not on Google (inspected 2026-12-05, last crawl 2026-11-20) though 12 content links in now. More links will not help: it waits for a recrawl (the hub's index request after 14:00 and IndexNow)."}
+  "verdict": {
+   "on": "2026-12-09",
+   "result": "keep",
+   "note": "too little data (page 0 impressions); index: still not on Google (inspected 2026-12-05, last crawl 2026-11-20) though 12 content links in now. More links will not help: it waits for a recrawl (the hub's index request after 14:00 and IndexNow)."
+  }
  },
  {
   "id": "exp-2026-11-24-03",
@@ -135,7 +143,11 @@
   },
   "opened": "2026-11-24",
   "judge_on": "2026-12-08",
-  "verdict": {"on": "2026-12-09", "result": "keep", "note": "too little data (page 0 impressions); index: now on Google (the link in worked with the index request)."}
+  "verdict": {
+   "on": "2026-12-09",
+   "result": "keep",
+   "note": "too little data (page 0 impressions); index: now on Google (the link in worked with the index request)."
+  }
  },
  {
   "id": "exp-2026-11-24-04",
@@ -152,7 +164,11 @@
   },
   "opened": "2026-11-24",
   "judge_on": "2026-12-08",
-  "verdict": {"on": "2026-12-09", "result": "keep", "note": "too little data: /glossary/ 2 impressions, 0 clicks, position 48.5 (28d to 2026-12-08; was 1 at 88). Still on Google. Judged again at +28 (2026-12-22)."}
+  "verdict": {
+   "on": "2026-12-09",
+   "result": "keep",
+   "note": "too little data: /glossary/ 2 impressions, 0 clicks, position 48.5 (28d to 2026-12-08; was 1 at 88). Still on Google. Judged again at +28 (2026-12-22)."
+  }
  },
  {
   "id": "exp-2026-11-26-01",
@@ -732,6 +748,51 @@
   },
   "opened": "2026-12-09",
   "judge_on": "2026-12-23",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-10-01",
+  "page": "/learn/divergence/",
+  "query": "واگرایی چیست",
+  "change": "new page (TOPIC_MAP #14) + links in from /learn/swing-trading/ (after the market-structure list), /learn/price-action/ («پرایس اکشن یا اندیکاتور؟») and /learn/bollinger-bands/ (RSI item of «ترکیب باند بولینگر با RSI و مکدی»), anchor «واگرایی»; glossary + divergence, hidden-divergence, rsi, macd",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "ctr": null,
+   "position": null,
+   "window": "28d to 2026-12-09",
+   "note": "page did not exist; suggest «واگرایی» --deep ~60 on-topic, «واگرایی چیست» 30, «واگرایی rsi» 42"
+  },
+  "opened": "2026-12-10",
+  "judge_on": "2026-12-24",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-10-02",
+  "page": "/learn/satoshi-nakamoto/",
+  "query": null,
+  "change": "first contextual link in, from /learn/bitcoin/ (on Google; whitepaper paragraph of «بیت‌کوین از کجا آمد», anchor «ساتوشی ناکاموتو», existing words linked)",
+  "baseline": {
+   "index": "URL is not on Google (inspected 2026-12-09)",
+   "impressions": 0,
+   "content_links_in": 0
+  },
+  "opened": "2026-12-10",
+  "judge_on": "2026-12-24",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-10-03",
+  "page": "/learn/xrp/",
+  "query": null,
+  "change": "first contextual link in, from /learn/blockchain/ (on Google; «نودها و اجماع», +1 sentence after the PoS bullet: XRPL validators, 80% agreement, a ledger every 3–5 s; anchor «ریپل و XRP»)",
+  "baseline": {
+   "index": "URL is not on Google (inspected 2026-12-06)",
+   "impressions": 0,
+   "content_links_in": 0
+  },
+  "opened": "2026-12-10",
+  "judge_on": "2026-12-24",
   "verdict": null
  }
 ]

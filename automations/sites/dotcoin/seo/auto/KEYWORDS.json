@@ -695,11 +695,11 @@
    "updated": "2026-12-03"
   },
   "واگرایی چیست": {
-   "page": null,
+   "page": "/learn/divergence/",
    "cluster": "divergence",
-   "suggest": "suggest «واگرایی» 9 (rsi، مخفی، مثبت و منفی): candidate #14; 2026-12-09 again 9/9 on-topic (چیست، یعنی چه، مخفی مثبت، منفی چیست)",
+   "suggest": "primary; 2026-12-10 suggest --deep: «واگرایی» ~60 trading lines (rsi، چیست، مخفی، مثبت و منفی، مخفی مثبت، منفی چیست، یعنی چه، فرق مخفی و معمولی، فرق مثبت و منفی، فرق واگرایی و همگرایی، مکدی، استوکاستیک، ایچیموکو، تشخیص بدون اندیکاتور، سه پوش/تری پوش، اغراق آمیز، در ارز دیجیتال، بیت کوین، در پرایس اکشن، پنهان، صعودی/نزولی، حجم); off-topic dropped: سیاسی، اجتماعی، پیاژه، عصبی، نور، خاک، تکاملی",
    "gsc": null,
-   "updated": "2026-12-09"
+   "updated": "2026-12-10"
   },
   "etf بیت کوین چیست": {
    "page": null,
@@ -973,6 +973,55 @@
    "suggest": "suggest «اسکالپ» 9: hair/cosmetics only — 2026-12-08",
    "gsc": null,
    "updated": "2026-12-08"
+  },
+  "واگرایی مثبت و منفی": {
+   "page": "/learn/divergence/",
+   "cluster": "divergence",
+   "suggest": "in «واگرایی» list (1st screen) + «فرق واگرایی مثبت و منفی» — 2026-12-10",
+   "gsc": null,
+   "updated": "2026-12-10"
+  },
+  "واگرایی مخفی": {
+   "page": "/learn/divergence/",
+   "cluster": "divergence",
+   "suggest": "in «واگرایی» list (1st screen); «واگرایی مخفی چیست»، «واگرایی مخفی مثبت»، «فرق واگرایی مخفی و معمولی» — 2026-12-10",
+   "gsc": null,
+   "updated": "2026-12-10"
+  },
+  "واگرایی rsi": {
+   "page": "/learn/divergence/",
+   "cluster": "divergence",
+   "suggest": "1st of «واگرایی»; «واگرایی rsi» --deep 42 (چیست، مخفی، مثبت/منفی، در تریدینگ ویو، و macd، تایید، فیلتر، نمونه) — 2026-12-10",
+   "gsc": null,
+   "updated": "2026-12-10"
+  },
+  "واگرایی یعنی چه": {
+   "page": "/learn/divergence/",
+   "cluster": "divergence",
+   "suggest": "in «واگرایی» list; «واگرایی منفی/مثبت یعنی چی» — 2026-12-10",
+   "gsc": null,
+   "updated": "2026-12-10"
+  },
+  "واگرایی در ارز دیجیتال": {
+   "page": "/learn/divergence/",
+   "cluster": "divergence",
+   "suggest": "«واگرایی ارز دیجیتال», «واگرایی در ارز دیجیتال چیست», «واگرایی بیت کوین» — 2026-12-10",
+   "gsc": null,
+   "updated": "2026-12-10"
+  },
+  "واگرایی مکدی": {
+   "page": "/learn/divergence/",
+   "cluster": "divergence",
+   "suggest": "«واگرایی مکدی چیست», «واگرایی با macd» — a section of /learn/divergence/ (macd is a long video's slug) — 2026-12-10",
+   "gsc": null,
+   "updated": "2026-12-10"
+  },
+  "سه پوش واگرایی": {
+   "page": "/learn/divergence/",
+   "cluster": "divergence",
+   "suggest": "«سه پوش واگرایی چیست», «تری پوش واگرایی» — H3 of /learn/divergence/ — 2026-12-10",
+   "gsc": null,
+   "updated": "2026-12-10"
   }
  }
 }
