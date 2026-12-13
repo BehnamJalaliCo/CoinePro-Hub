@@ -490,3 +490,41 @@ the next day's input pack (applied.json); the session copies the outcome here th
 - **For a later day:** divergence (#14, 9/9) once rsi-indicator is live, else as its own page linking swing-trading;
   stochastic (#17, 7/7); scalping (#18) and day-trading (#20), then the #45 hub. Still 0 content links in: nft, xrp and
   the news lessons (bitcoin-quantum-security-plan, brazil-b3-stablecoin, south-korea-bank-stablecoin-bill …).
+
+## 2026-12-13 — the daily session (F-0673)
+
+- **Latest outcome in applied.json:** 2026-12-10, W-001848, deployed /learn/divergence/. 10 files applied, none left out;
+  IndexNow 200, sitemap submitted. Google indexing requests accepted for divergence, blockchain and swing-trading.
+  The swing-trading request failed on 12-09; the 12-10 retry was accepted. No entries for 12-11 or 12-12. Input read errors: 0.
+- **Data:** 28-day export 2026-12-12: 36 impressions, 1 click, 2.8% CTR, average position 41.8.
+  Dec 9 → 10: 0 → 0 clicks and impressions. 7-day query export: lbank site:play.google.com 1 → 0,
+  no new queries. No matching striking-distance queries or CTR gaps under kit thresholds. LBank leads with 15
+  impressions, and usdt-networks has the only click (7 impressions). URL inspection: 36/79 indexed. The separate
+  Pages snapshot dated 12-07 reports 31 indexed and 19 unindexed (9 robots exclusion, 6 crawled, 4 discovered).
+  Google last read the sitemap on 11-25 (37 discovered), separately from the latest submission. Home is reachable (200,
+  self-canonical) and last inspected as not indexed (12-07); current sample is too thin for title experiments.
+- **16 judgements due (11-26 through 11-29): keep, too little data.** LBank page 14 → 15 impressions,
+  Ourbit 6 → 6, bitcoin-halving 2 → 2, USDT networks 7 → 7 (1 click both windows), other experiments had no
+  reported page rows. USDC, Proof of Stake and KYC currently indexed; Trust Wallet, pump-and-dump, spot-vs-futures,
+  fear-and-greed news, coin-vs-token and margin-trading still not indexed in the provided inspections.
+  No causal lift claimed. Each experiment has its own +28-day recheck (12-24 through 12-27).
+- **New lesson /learn/bitcoin-etf/, TOPIC_MAP #9:** main intent «etf بیت کوین چیست». The mixed seed returned 9 base
+  and 16 distinct expanded suggestions; the full Persian seed returned 0. Educational coverage: share vs transferable
+  BTC, spot and dated futures, asset value vs transaction price (worked percentage and timing example), order hours,
+  rolls, secondary-market volume vs creation/redemption (worked share example), 5 FAQs. Primary sources: iShares IBIT,
+  ProShares BITO and CFTC futures primer. No new cluster promoted without evidence. The article distinguishes the
+  evergreen intent from the historical IBIT outflow news (before: the news metadata and H2 targeted the ETF definition).
+- **Existing pages changed:**
+  - /learn/bitcoin/: keys subsection previously ended after explaining addresses; added a link to the new ETF lesson
+    when describing what the reader receives with direct ownership (exp-02, indexed source).
+  - /learn/blackrock-ibit-outflows-end-2026-11/: generic ETF keyword/H2 and flow explanation → news-specific metadata,
+    H2, step and FAQs focused on IBIT and net basket creations/redemptions; added prospectus citation and link to the
+    evergreen lesson; updated the review date for this substantive correction (exp-03).
+  - /learn/blockchain/: examples section previously had zero links to /learn/nft/; added one editorial link to the
+    token-ownership example. Target had zero incoming editorial links and was not on Google (12-08) (exp-04).
+  - /glossary/: added definitions of Bitcoin ETF and NAV; the ETF term's slug points to the new lesson (exp-05).
+- **Index queue priorities:** the ETF lesson, NFT, and refreshed IBIT news. Measurements 12-27 and 01-10:
+  URL inspection and crawl date, page/query impressions and position, clicks and CTR once sample is adequate.
+- **Health:** live-check 0 failures and six VIP redirect hops validated without following the tracker. Lighthouse mobile
+  LBank 94/100/100/100, divergence and VIP 98/100/100/100; no SEO failures. Full local site build and SEO audit:
+  80 pages, 0 errors, 0 warnings.

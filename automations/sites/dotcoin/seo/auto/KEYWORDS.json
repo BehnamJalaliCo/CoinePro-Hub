@@ -41,81 +41,91 @@
    "cluster": "exchange-lbank",
    "suggest": "suggest: کد رفرال ال بانک / کجاست",
    "gsc": {
-    "7d_impressions": 2,
-    "position": 53.0,
-    "export": "2026-11-28"
+    "clicks": 0.0,
+    "impressions": 7.0,
+    "ctr": 0.0,
+    "position": 60.14,
+    "window": "28-day export 2026-12-12"
    },
-   "updated": "2026-11-29"
+   "updated": "2026-12-13"
   },
   "کد رفرال اوربیت": {
    "page": "/exchanges/ourbit/",
    "cluster": "exchange-ourbit",
    "suggest": "suggest «کد رفرال» #3",
    "gsc": {
-    "7d_impressions": 2,
-    "position": 41.5,
-    "export": "2026-11-28"
+    "clicks": 0.0,
+    "impressions": 6.0,
+    "ctr": 0.0,
+    "position": 46.33,
+    "window": "28-day export 2026-12-12"
    },
-   "updated": "2026-11-29"
+   "updated": "2026-12-13"
   },
   "صرافی weex": {
    "page": "/exchanges/weex/",
    "cluster": "exchange-weex",
    "suggest": null,
    "gsc": {
-    "7d_to": "2026-11-27",
-    "impressions": 1,
-    "clicks": 0,
-    "position": 67.0
+    "clicks": 0.0,
+    "impressions": 2.0,
+    "ctr": 0.0,
+    "position": 63.5,
+    "window": "28-day export 2026-12-12"
    },
-   "updated": "2026-11-28"
+   "updated": "2026-12-13"
   },
   "ال بانک ثبت نام": {
    "page": "/exchanges/lbank/",
    "cluster": "exchange-lbank",
    "suggest": null,
    "gsc": {
-    "7d_impressions": 2,
-    "position": 56.5,
-    "export": "2026-11-28"
+    "clicks": 0.0,
+    "impressions": 4.0,
+    "ctr": 0.0,
+    "position": 65.25,
+    "window": "28-day export 2026-12-12"
    },
-   "updated": "2026-11-29"
+   "updated": "2026-12-13"
   },
   "ثبت نام در lbank": {
    "page": "/exchanges/lbank/",
    "cluster": "exchange-lbank",
    "suggest": null,
    "gsc": {
-    "7d_to": "2026-11-27",
-    "impressions": 1,
-    "clicks": 0,
-    "position": 52.0
+    "clicks": 0.0,
+    "impressions": 1.0,
+    "ctr": 0.0,
+    "position": 52.0,
+    "window": "28-day export 2026-12-12"
    },
-   "updated": "2026-11-28"
+   "updated": "2026-12-13"
   },
   "صرافی ویکس": {
    "page": "/exchanges/weex/",
    "cluster": "exchange-weex",
    "suggest": null,
    "gsc": {
-    "7d_to": "2026-11-27",
-    "impressions": 1,
-    "clicks": 0,
-    "position": 65.0
+    "clicks": 0.0,
+    "impressions": 1.0,
+    "ctr": 0.0,
+    "position": 65.0,
+    "window": "28-day export 2026-12-12"
    },
-   "updated": "2026-11-28"
+   "updated": "2026-12-13"
   },
   "دپوزیت چیست": {
    "page": "/glossary/#deposit",
    "cluster": "deposit (longform exchange-withdrawal-guide owns واریز و برداشت)",
    "suggest": null,
    "gsc": {
-    "7d_to": "2026-11-27",
-    "impressions": 1,
-    "clicks": 0,
-    "position": 88.0
+    "clicks": 0.0,
+    "impressions": 1.0,
+    "ctr": 0.0,
+    "position": 88.0,
+    "window": "28-day export 2026-12-12"
    },
-   "updated": "2026-11-28",
+   "updated": "2026-12-13",
    "note": "suggest «دپوزیت» 2026-11-28 mostly hotel/car/rent; the crypto how-to is longform #92 exchange-withdrawal-guide (reserved)"
   },
   "سیگنال ارز دیجیتال چیست": {
@@ -214,23 +224,26 @@
    "cluster": "bitcoin-halving",
    "suggest": null,
    "gsc": {
-    "7d_impressions": 1,
+    "clicks": 0.0,
+    "impressions": 1.0,
+    "ctr": 0.0,
     "position": 8.0,
-    "export": "2026-11-28"
+    "window": "28-day export 2026-12-12"
    },
-   "updated": "2026-11-29"
+   "updated": "2026-12-13"
   },
   "دانلود صرافی ال بانک": {
    "page": "/exchanges/lbank/",
    "cluster": "exchange-lbank",
    "suggest": null,
    "gsc": {
-    "7d_to": "2026-11-27",
-    "impressions": 1,
-    "clicks": 0,
-    "position": 93.0
+    "clicks": 0.0,
+    "impressions": 1.0,
+    "ctr": 0.0,
+    "position": 93.0,
+    "window": "28-day export 2026-12-12"
    },
-   "updated": "2026-11-28"
+   "updated": "2026-12-13"
   },
   "usdc چیست": {
    "page": "/learn/usdc/",
@@ -702,11 +715,11 @@
    "updated": "2026-12-10"
   },
   "etf بیت کوین چیست": {
-   "page": null,
+   "page": "/learn/bitcoin-etf/",
    "cluster": "bitcoin-etf",
-   "suggest": "suggest «etf بیت کوین» 9 (incl. «در ایران»، «در بورس ایران»: legal intent) — #9 held: news lesson blackrock-ibit holds keyword «ای تی اف بیت کوین»",
+   "suggest": "Google autocomplete «etf بیت کوین», first result, 2026-12-13; 9 base / 16 expanded. The full Persian seed returned 0.",
    "gsc": null,
-   "updated": "2026-12-03"
+   "updated": "2026-12-13"
   },
   "باند بولینگر چیست": {
    "page": "/learn/bollinger-bands/",
@@ -1022,6 +1035,69 @@
    "suggest": "«سه پوش واگرایی چیست», «تری پوش واگرایی» — H3 of /learn/divergence/ — 2026-12-10",
    "gsc": null,
    "updated": "2026-12-10"
+  },
+  "lbank site:play.google.com": {
+   "page": null,
+   "cluster": null,
+   "suggest": null,
+   "gsc": {
+    "clicks": 0.0,
+    "impressions": 2.0,
+    "ctr": 0.0,
+    "position": 6.5,
+    "window": "28-day export 2026-12-12"
+   },
+   "updated": "2026-12-13"
+  },
+  "صندوق etf بیت کوین چیست": {
+   "page": "/learn/bitcoin-etf/",
+   "cluster": "bitcoin-etf",
+   "suggest": "Google autocomplete «etf بیت کوین», 2026-12-13.",
+   "gsc": null,
+   "updated": "2026-12-13"
+  },
+  "نمودار etf بیت کوین": {
+   "page": "/learn/bitcoin-etf/",
+   "cluster": "bitcoin-etf",
+   "suggest": "Google autocomplete «etf بیت کوین», 2026-12-13.",
+   "gsc": null,
+   "updated": "2026-12-13"
+  },
+  "نماد etf بیت کوین": {
+   "page": "/learn/bitcoin-etf/",
+   "cluster": "bitcoin-etf",
+   "suggest": "Google autocomplete «etf بیت کوین», 2026-12-13.",
+   "gsc": null,
+   "updated": "2026-12-13"
+  },
+  "خرید etf بیت کوین": {
+   "page": "/learn/bitcoin-etf/",
+   "cluster": "bitcoin-etf",
+   "suggest": "Google autocomplete «etf بیت کوین» and «etf بیت کوین چگونه», 2026-12-13; article covers the purchase/ownership distinction.",
+   "gsc": null,
+   "updated": "2026-12-13"
+  },
+  "etf اسپات بیت کوین": {
+   "page": "/learn/bitcoin-etf/",
+   "cluster": "bitcoin-etf",
+   "suggest": "Farsi search result subheadings, 2026-12-13; topical variant, no autocomplete count claimed.",
+   "gsc": null,
+   "updated": "2026-12-13"
+  },
+  "etf فیوچرز بیت کوین": {
+   "page": "/learn/bitcoin-etf/",
+   "cluster": "bitcoin-etf",
+   "suggest": "Farsi search result subheadings, 2026-12-13; topical variant, no autocomplete count claimed.",
+   "gsc": null,
+   "updated": "2026-12-13"
+  },
+  "خروج پول از صندوق بیت کوین بلک راک": {
+   "page": "/learn/blackrock-ibit-outflows-end-2026-11/",
+   "cluster": "ibit-outflows-news",
+   "suggest": null,
+   "gsc": null,
+   "updated": "2026-12-13",
+   "note": "Historical news focus, separate from the evergreen ETF definition."
   }
  }
 }
