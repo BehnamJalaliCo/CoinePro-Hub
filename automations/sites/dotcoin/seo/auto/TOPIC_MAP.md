@@ -49,7 +49,7 @@ instead of writing a second one.
 | 30 | `bitcoin-address-types` | انواع آدرس بیت کوین | آدرس سگویت، تپروت، legacy | info | security | wallet-address (video), send-bitcoin-guide (video) | P3 | candidate |
 | 31 | `honeypot-token` | توکن هانی پات چیست | ارز هانی پات، تشخیص هانی پات | safety | security | rug-pull (video), crypto-scams (video) | P2 | candidate |
 | 32 | `crypto-faucet` | فاست ارز دیجیتال چیست | faucet | info | basics | airdrop | P3 | candidate |
-| 33 | `testnet` | تست نت چیست | تست نت و مین نت | info | basics | ethereum | P3 | candidate |
+| 33 | `testnet` | تست نت چیست | شبکه تست نت، تست نت ارز دیجیتال، فاست تست نت، تست نت و مین نت | info / first transfer practice | basics | blockchain, ethereum, crypto-wallet, metamask-guide, network-fee, block-explorer-guide, smart-contract, glossary; links in: blockchain, crypto-wallet | P3 | live:2026-12-14 (root seed is noisy; deep suggestions include the exact crypto definition, network, faucet and testnet-airdrop queries; same-address/different-ledger walkthrough) |
 | 34 | `crypto-glossary-beginner` | اصطلاحات ارز دیجیتال | واژه های ارز دیجیتال برای مبتدی | hub | terms | /glossary/ | P3 | candidate |
 | 35 | `crypto-exchange-guide` | صرافی ارز دیجیتال چیست | صرافی ارز دیجیتال چطور کار می کند | info | exchange | cex-vs-dex, /exchanges/ | P2 | candidate |
 | 36 | `referral-code` | کد رفرال چیست | کد دعوت صرافی، رفرال | info | exchange | /exchanges/, /vip/ | P2 | live:2026-11-22 |

@@ -643,7 +643,12 @@
   },
   "opened": "2026-11-30",
   "judge_on": "2026-12-14",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-14",
+   "result": "keep",
+   "note": "Too little data: no reported page row in the 2026-12-13 28-day export; site impressions 36. URL not on Google as of 2026-12-11. Retain until +28-day check on 2026-12-28; no effect attributed."
+  },
+  "review_28d_on": "2026-12-28"
  },
  {
   "id": "exp-2026-11-30-02",
@@ -656,7 +661,12 @@
   },
   "opened": "2026-11-30",
   "judge_on": "2026-12-14",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-14",
+   "result": "keep",
+   "note": "Too little data: no reported page row in the 2026-12-13 28-day export; site impressions 36. URL not on Google as of 2026-12-11. Retain until +28-day check on 2026-12-28; no effect attributed."
+  },
+  "review_28d_on": "2026-12-28"
  },
  {
   "id": "exp-2026-11-30-03",
@@ -669,7 +679,12 @@
   },
   "opened": "2026-11-30",
   "judge_on": "2026-12-14",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-14",
+   "result": "keep",
+   "note": "Too little data: no reported page row in the 2026-12-13 28-day export; site impressions 36. URL not on Google as of 2026-12-10. Retain until +28-day check on 2026-12-28; no effect attributed."
+  },
+  "review_28d_on": "2026-12-28"
  },
  {
   "id": "exp-2026-11-30-04",
@@ -682,7 +697,12 @@
   },
   "opened": "2026-11-30",
   "judge_on": "2026-12-14",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-14",
+   "result": "keep",
+   "note": "Too little data: no reported page row in the 2026-12-13 28-day export; site impressions 36. URL not on Google as of 2026-12-10. Retain until +28-day check on 2026-12-28; no effect attributed."
+  },
+  "review_28d_on": "2026-12-28"
  },
  {
   "id": "exp-2026-11-30-05",
@@ -695,7 +715,12 @@
   },
   "opened": "2026-11-30",
   "judge_on": "2026-12-14",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-14",
+   "result": "keep",
+   "note": "Too little data: no reported page row in the 2026-12-13 28-day export; site impressions 36. URL not on Google as of 2026-12-10. Retain until +28-day check on 2026-12-28; no effect attributed."
+  },
+  "review_28d_on": "2026-12-28"
  },
  {
   "id": "exp-2026-12-01-01",
@@ -1125,5 +1150,184 @@
   "review_28d_on": "2027-01-10",
   "measure": "Glossary stays indexed; track ETF discovery and page impressions.",
   "verdict": null
+ },
+ {
+  "id": "exp-2026-12-14-01",
+  "page": "/learn/testnet/",
+  "query": "تست نت چیست",
+  "change": "New standalone lesson on testnet, mainnet, faucet, and a worked Sepolia transfer.",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-13",
+   "in_export": false,
+   "indexed": null,
+   "inspected_on": null,
+   "query": {
+    "term": "تست نت چیست",
+    "metrics": null
+   },
+   "note": "Page did not exist."
+  },
+  "opened": "2026-12-14",
+  "judge_on": "2026-12-28",
+  "review_28d_on": "2027-01-11",
+  "measure": "Inspect discovery, indexing and crawl date; compare primary/related query impressions, position, clicks and CTR when available.",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-14-02",
+  "page": "/learn/blockchain/",
+  "query": null,
+  "change": "Added one contextual link from the shared-ledger examples to the separate practice ledger.",
+  "baseline": {
+   "impressions": null,
+   "clicks": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-13",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-11",
+   "query": null,
+   "note": "No page row in this export."
+  },
+  "opened": "2026-12-14",
+  "judge_on": "2026-12-28",
+  "review_28d_on": "2027-01-11",
+  "measure": "Check source remains indexed and testnet is discovered; track page/query rows when reported.",
+  "verdict": null,
+  "target": {
+   "page": "/learn/testnet/",
+   "baseline": {
+    "impressions": 0,
+    "clicks": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-13",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": null,
+    "note": "Page did not exist."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-14-03",
+  "page": "/learn/crypto-wallet/",
+  "query": null,
+  "change": "Added one contextual practice link after the wallet send/receive walkthrough.",
+  "baseline": {
+   "impressions": null,
+   "clicks": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-13",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-12",
+   "query": null,
+   "note": "No page row in this export."
+  },
+  "opened": "2026-12-14",
+  "judge_on": "2026-12-28",
+  "review_28d_on": "2027-01-11",
+  "measure": "Check source remains indexed and testnet is discovered; track page/query rows when reported.",
+  "verdict": null,
+  "target": {
+   "page": "/learn/testnet/",
+   "baseline": {
+    "impressions": 0,
+    "clicks": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-13",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": null,
+    "note": "Page did not exist."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-14-04",
+  "page": "/learn/usdt-networks/",
+  "query": "bnb چیست",
+  "change": "Linked the existing BNB fee-currency mention to the BNB lesson, its first contextual inbound lesson link.",
+  "baseline": {
+   "clicks": 1.0,
+   "impressions": 7.0,
+   "ctr": 14.29,
+   "position": 6.43,
+   "window": "28-day export 2026-12-13",
+   "in_export": true,
+   "indexed": true,
+   "inspected_on": "2026-12-11",
+   "query": {
+    "term": "bnb چیست",
+    "metrics": null
+   }
+  },
+  "opened": "2026-12-14",
+  "judge_on": "2026-12-28",
+  "review_28d_on": "2027-01-11",
+  "measure": "Check BNB crawl/index status against 12-10 and note its 12-11 accepted request; track source impressions/clicks and target query rows.",
+  "verdict": null,
+  "target": {
+   "page": "/learn/bnb/",
+   "baseline": {
+    "impressions": null,
+    "clicks": null,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-13",
+    "in_export": false,
+    "indexed": false,
+    "inspected_on": "2026-12-10",
+    "query": null,
+    "note": "No page row in this export."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-14-05",
+  "page": "/glossary/",
+  "query": null,
+  "change": "Added Testnet, Mainnet and Testnet faucet definitions.",
+  "baseline": {
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "ctr": 0.0,
+   "position": 48.5,
+   "window": "28-day export 2026-12-13",
+   "in_export": true,
+   "indexed": true,
+   "inspected_on": "2026-12-08",
+   "query": null
+  },
+  "opened": "2026-12-14",
+  "judge_on": "2026-12-28",
+  "review_28d_on": "2027-01-11",
+  "measure": "Check glossary stays indexed, its page impressions/clicks, and discovery rows for the testnet cluster.",
+  "verdict": null,
+  "target": {
+   "page": "/learn/testnet/",
+   "baseline": {
+    "impressions": 0,
+    "clicks": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-13",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": null,
+    "note": "Page did not exist."
+   }
+  }
  }
 ]

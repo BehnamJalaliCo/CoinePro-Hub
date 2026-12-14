@@ -45,9 +45,9 @@
     "impressions": 7.0,
     "ctr": 0.0,
     "position": 60.14,
-    "window": "28-day export 2026-12-12"
+    "window": "28-day export 2026-12-13"
    },
-   "updated": "2026-12-13"
+   "updated": "2026-12-14"
   },
   "کد رفرال اوربیت": {
    "page": "/exchanges/ourbit/",
@@ -58,9 +58,9 @@
     "impressions": 6.0,
     "ctr": 0.0,
     "position": 46.33,
-    "window": "28-day export 2026-12-12"
+    "window": "28-day export 2026-12-13"
    },
-   "updated": "2026-12-13"
+   "updated": "2026-12-14"
   },
   "صرافی weex": {
    "page": "/exchanges/weex/",
@@ -71,9 +71,9 @@
     "impressions": 2.0,
     "ctr": 0.0,
     "position": 63.5,
-    "window": "28-day export 2026-12-12"
+    "window": "28-day export 2026-12-13"
    },
-   "updated": "2026-12-13"
+   "updated": "2026-12-14"
   },
   "ال بانک ثبت نام": {
    "page": "/exchanges/lbank/",
@@ -84,9 +84,9 @@
     "impressions": 4.0,
     "ctr": 0.0,
     "position": 65.25,
-    "window": "28-day export 2026-12-12"
+    "window": "28-day export 2026-12-13"
    },
-   "updated": "2026-12-13"
+   "updated": "2026-12-14"
   },
   "ثبت نام در lbank": {
    "page": "/exchanges/lbank/",
@@ -97,9 +97,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 52.0,
-    "window": "28-day export 2026-12-12"
+    "window": "28-day export 2026-12-13"
    },
-   "updated": "2026-12-13"
+   "updated": "2026-12-14"
   },
   "صرافی ویکس": {
    "page": "/exchanges/weex/",
@@ -110,9 +110,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 65.0,
-    "window": "28-day export 2026-12-12"
+    "window": "28-day export 2026-12-13"
    },
-   "updated": "2026-12-13"
+   "updated": "2026-12-14"
   },
   "دپوزیت چیست": {
    "page": "/glossary/#deposit",
@@ -123,9 +123,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 88.0,
-    "window": "28-day export 2026-12-12"
+    "window": "28-day export 2026-12-13"
    },
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "note": "suggest «دپوزیت» 2026-11-28 mostly hotel/car/rent; the crypto how-to is longform #92 exchange-withdrawal-guide (reserved)"
   },
   "سیگنال ارز دیجیتال چیست": {
@@ -228,9 +228,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 8.0,
-    "window": "28-day export 2026-12-12"
+    "window": "28-day export 2026-12-13"
    },
-   "updated": "2026-12-13"
+   "updated": "2026-12-14"
   },
   "دانلود صرافی ال بانک": {
    "page": "/exchanges/lbank/",
@@ -241,9 +241,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 93.0,
-    "window": "28-day export 2026-12-12"
+    "window": "28-day export 2026-12-13"
    },
-   "updated": "2026-12-13"
+   "updated": "2026-12-14"
   },
   "usdc چیست": {
    "page": "/learn/usdc/",
@@ -1045,9 +1045,9 @@
     "impressions": 2.0,
     "ctr": 0.0,
     "position": 6.5,
-    "window": "28-day export 2026-12-12"
+    "window": "28-day export 2026-12-13"
    },
-   "updated": "2026-12-13"
+   "updated": "2026-12-14"
   },
   "صندوق etf بیت کوین چیست": {
    "page": "/learn/bitcoin-etf/",
@@ -1098,6 +1098,48 @@
    "gsc": null,
    "updated": "2026-12-13",
    "note": "Historical news focus, separate from the evergreen ETF definition."
+  },
+  "تست نت چیست": {
+   "page": "/learn/testnet/",
+   "cluster": "testnet",
+   "suggest": "Google suggest --deep for «تست نت», suffix چ; also the exact seed yielded 1 extension «ایردراپ تست نت چیست» (2026-12-14)",
+   "gsc": null,
+   "updated": "2026-12-14"
+  },
+  "شبکه تست نت": {
+   "page": "/learn/testnet/",
+   "cluster": "testnet",
+   "suggest": "Google suggest --deep for «تست نت», suffix ش (2026-12-14)",
+   "gsc": null,
+   "updated": "2026-12-14"
+  },
+  "تست نت ارز دیجیتال": {
+   "page": "/learn/testnet/",
+   "cluster": "testnet",
+   "suggest": "Google suggest --deep for «تست نت», suffix ا (2026-12-14)",
+   "gsc": null,
+   "updated": "2026-12-14"
+  },
+  "فاست تست نت": {
+   "page": "/learn/testnet/",
+   "cluster": "testnet",
+   "suggest": "Google suggest --deep for «تست نت», suffix ف (2026-12-14)",
+   "gsc": null,
+   "updated": "2026-12-14"
+  },
+  "ایردراپ تست نت چیست": {
+   "page": "/learn/testnet/",
+   "cluster": "testnet",
+   "suggest": "Google suggest for exact seed «تست نت چیست» and the deep root run (2026-12-14)",
+   "gsc": null,
+   "updated": "2026-12-14"
+  },
+  "تست نت و مین نت": {
+   "page": "/learn/testnet/",
+   "cluster": "testnet",
+   "suggest": "Related comparison intent in reviewed Persian results; 0 direct Google suggestions for this seed (2026-12-14)",
+   "gsc": null,
+   "updated": "2026-12-14"
   }
  }
 }
