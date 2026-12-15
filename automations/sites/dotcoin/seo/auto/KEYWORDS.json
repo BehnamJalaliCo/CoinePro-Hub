@@ -45,9 +45,9 @@
     "impressions": 7.0,
     "ctr": 0.0,
     "position": 60.14,
-    "window": "28-day export 2026-12-13"
+    "window": "28-day export 2026-12-14"
    },
-   "updated": "2026-12-14"
+   "updated": "2026-12-15"
   },
   "کد رفرال اوربیت": {
    "page": "/exchanges/ourbit/",
@@ -58,9 +58,9 @@
     "impressions": 6.0,
     "ctr": 0.0,
     "position": 46.33,
-    "window": "28-day export 2026-12-13"
+    "window": "28-day export 2026-12-14"
    },
-   "updated": "2026-12-14"
+   "updated": "2026-12-15"
   },
   "صرافی weex": {
    "page": "/exchanges/weex/",
@@ -71,9 +71,9 @@
     "impressions": 2.0,
     "ctr": 0.0,
     "position": 63.5,
-    "window": "28-day export 2026-12-13"
+    "window": "28-day export 2026-12-14"
    },
-   "updated": "2026-12-14"
+   "updated": "2026-12-15"
   },
   "ال بانک ثبت نام": {
    "page": "/exchanges/lbank/",
@@ -84,9 +84,9 @@
     "impressions": 4.0,
     "ctr": 0.0,
     "position": 65.25,
-    "window": "28-day export 2026-12-13"
+    "window": "28-day export 2026-12-14"
    },
-   "updated": "2026-12-14"
+   "updated": "2026-12-15"
   },
   "ثبت نام در lbank": {
    "page": "/exchanges/lbank/",
@@ -97,9 +97,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 52.0,
-    "window": "28-day export 2026-12-13"
+    "window": "28-day export 2026-12-14"
    },
-   "updated": "2026-12-14"
+   "updated": "2026-12-15"
   },
   "صرافی ویکس": {
    "page": "/exchanges/weex/",
@@ -110,9 +110,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 65.0,
-    "window": "28-day export 2026-12-13"
+    "window": "28-day export 2026-12-14"
    },
-   "updated": "2026-12-14"
+   "updated": "2026-12-15"
   },
   "دپوزیت چیست": {
    "page": "/glossary/#deposit",
@@ -123,9 +123,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 88.0,
-    "window": "28-day export 2026-12-13"
+    "window": "28-day export 2026-12-14"
    },
-   "updated": "2026-12-14",
+   "updated": "2026-12-15",
    "note": "suggest «دپوزیت» 2026-11-28 mostly hotel/car/rent; the crypto how-to is longform #92 exchange-withdrawal-guide (reserved)"
   },
   "سیگنال ارز دیجیتال چیست": {
@@ -228,9 +228,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 8.0,
-    "window": "28-day export 2026-12-13"
+    "window": "28-day export 2026-12-14"
    },
-   "updated": "2026-12-14"
+   "updated": "2026-12-15"
   },
   "دانلود صرافی ال بانک": {
    "page": "/exchanges/lbank/",
@@ -241,9 +241,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 93.0,
-    "window": "28-day export 2026-12-13"
+    "window": "28-day export 2026-12-14"
    },
-   "updated": "2026-12-14"
+   "updated": "2026-12-15"
   },
   "usdc چیست": {
    "page": "/learn/usdc/",
@@ -967,11 +967,11 @@
    "updated": "2026-12-09"
   },
   "استوکاستیک چیست": {
-   "page": null,
-   "cluster": null,
-   "suggest": "suggest «استوکاستیک» 7/7 on-topic (اسیلاتور، rsi، اندیکاتور) — 2026-12-08",
+   "page": "/learn/stochastic/",
+   "cluster": "stochastic",
+   "suggest": "Google suggest «استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
    "gsc": null,
-   "updated": "2026-12-08"
+   "updated": "2026-12-15"
   },
   "آلت سیزن چیست": {
    "page": null,
@@ -1045,9 +1045,9 @@
     "impressions": 2.0,
     "ctr": 0.0,
     "position": 6.5,
-    "window": "28-day export 2026-12-13"
+    "window": "28-day export 2026-12-14"
    },
-   "updated": "2026-12-14"
+   "updated": "2026-12-15"
   },
   "صندوق etf بیت کوین چیست": {
    "page": "/learn/bitcoin-etf/",
@@ -1140,6 +1140,76 @@
    "suggest": "Related comparison intent in reviewed Persian results; 0 direct Google suggestions for this seed (2026-12-14)",
    "gsc": null,
    "updated": "2026-12-14"
+  },
+  "اندیکاتور استوکاستیک چیست": {
+   "page": "/learn/stochastic/",
+   "cluster": "stochastic",
+   "suggest": "Google suggest «استوکاستیک چیست» (expanded probe from «استوکاستیک») (prepared 2026-12-14 for 2026-12-15)",
+   "gsc": null,
+   "updated": "2026-12-15"
+  },
+  "تنظیمات اندیکاتور استوکاستیک": {
+   "page": "/learn/stochastic/",
+   "cluster": "stochastic",
+   "suggest": "Google suggest «اندیکاتور استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
+   "gsc": null,
+   "updated": "2026-12-15"
+  },
+  "فرمول اندیکاتور استوکاستیک": {
+   "page": "/learn/stochastic/",
+   "cluster": "stochastic",
+   "suggest": "Google suggest «اندیکاتور استوکاستیک ف» (prepared 2026-12-14 for 2026-12-15)",
+   "gsc": null,
+   "updated": "2026-12-15"
+  },
+  "اندیکاتور استوکاستیک rsi": {
+   "page": "/learn/stochastic/",
+   "cluster": "stochastic",
+   "suggest": "Google suggest «اندیکاتور استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
+   "gsc": null,
+   "updated": "2026-12-15"
+  },
+  "اندیکاتور استوکاستیک در تریدینگ ویو": {
+   "page": "/learn/stochastic/",
+   "cluster": "stochastic",
+   "suggest": "Google suggest «اندیکاتور استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
+   "gsc": null,
+   "updated": "2026-12-15"
+  },
+  "واگرایی استوکاستیک": {
+   "page": "/learn/stochastic/",
+   "cluster": "stochastic",
+   "suggest": "Google suggest «استوکاستیک و» (prepared 2026-12-14 for 2026-12-15)",
+   "gsc": null,
+   "updated": "2026-12-15"
+  },
+  "خطوط استوکاستیک": {
+   "page": "/learn/stochastic/",
+   "cluster": "stochastic",
+   "suggest": "Google suggest «استوکاستیک خ» (prepared 2026-12-14 for 2026-12-15)",
+   "gsc": null,
+   "updated": "2026-12-15"
+  },
+  "بهترین تنظیمات استوکاستیک": {
+   "page": "/learn/stochastic/",
+   "cluster": "stochastic",
+   "suggest": "Google suggest «استوکاستیک ت» (prepared 2026-12-14 for 2026-12-15)",
+   "gsc": null,
+   "updated": "2026-12-15"
+  },
+  "آموزش اندیکاتور استوکاستیک": {
+   "page": "/learn/stochastic/",
+   "cluster": "stochastic",
+   "suggest": "Google suggest «اندیکاتور استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
+   "gsc": null,
+   "updated": "2026-12-15"
+  },
+  "اعداد اندیکاتور استوکاستیک": {
+   "page": "/learn/stochastic/",
+   "cluster": "stochastic",
+   "suggest": "Google suggest «اندیکاتور استوکاستیک ا» (prepared 2026-12-14 for 2026-12-15)",
+   "gsc": null,
+   "updated": "2026-12-15"
   }
  }
 }

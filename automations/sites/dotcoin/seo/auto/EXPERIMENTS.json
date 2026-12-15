@@ -737,7 +737,10 @@
   },
   "opened": "2026-12-01",
   "judge_on": "2026-12-15",
-  "verdict": null
+  "verdict": "keep",
+  "judged_on": "2026-12-15",
+  "review_28d_on": "2026-12-29",
+  "result": "Too little data (36 property impressions in the 28-day export, no page row). URL was not on Google on 2026-12-13. No crawl was listed in that inspection."
  },
  {
   "id": "exp-2026-12-01-02",
@@ -750,7 +753,10 @@
   },
   "opened": "2026-12-01",
   "judge_on": "2026-12-15",
-  "verdict": null
+  "verdict": "keep",
+  "judged_on": "2026-12-15",
+  "review_28d_on": "2026-12-29",
+  "result": "Too little data (36 property impressions in the 28-day export, no page row). URL was not on Google on 2026-12-11. No crawl was listed in that inspection."
  },
  {
   "id": "exp-2026-12-01-03",
@@ -763,7 +769,10 @@
   },
   "opened": "2026-12-01",
   "judge_on": "2026-12-15",
-  "verdict": null
+  "verdict": "keep",
+  "judged_on": "2026-12-15",
+  "review_28d_on": "2026-12-29",
+  "result": "Too little data (36 property impressions in the 28-day export, no page row). URL was not on Google on 2026-12-11. Latest crawl recorded: 11 Dec 2026, 11:16:51."
  },
  {
   "id": "exp-2026-12-02-01",
@@ -1326,6 +1335,195 @@
     "indexed": null,
     "inspected_on": null,
     "query": null,
+    "note": "Page did not exist."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-15-01",
+  "page": "/learn/stochastic/",
+  "query": "اندیکاتور استوکاستیک چیست",
+  "change": "New evergreen lesson on the Stochastic Oscillator (TOPIC_MAP #17).",
+  "baseline": {
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-14",
+   "in_export": false,
+   "indexed": null,
+   "inspected_on": null,
+   "query": {
+    "term": "اندیکاتور استوکاستیک چیست",
+    "metrics": null
+   },
+   "note": "Page did not exist."
+  },
+  "opened": "2026-12-15",
+  "judge_on": "2026-12-29",
+  "review_28d_on": "2027-01-12",
+  "measure": "Check URL inspection and crawl date at +14 days; compare page and query impressions and position, clicks and CTR at +28 if sample is adequate.",
+  "verdict": null
+ },
+ {
+  "id": "exp-2026-12-15-02",
+  "page": "/learn/divergence/",
+  "query": null,
+  "change": "Replaced an unsupported speed and failure-rate claim with a verifiable description of how matching points are compared and a new lesson link; updated the revision date.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-14",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-10",
+   "query": null,
+   "note": "No page row in this export."
+  },
+  "opened": "2026-12-15",
+  "judge_on": "2026-12-29",
+  "review_28d_on": "2027-01-12",
+  "measure": "Check URL inspection and crawl date at +14 days; compare page and query impressions and position, clicks and CTR at +28 if sample is adequate.",
+  "verdict": null,
+  "target": {
+   "page": "/learn/stochastic/",
+   "baseline": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-14",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": {
+     "term": "اندیکاتور استوکاستیک چیست",
+     "metrics": null
+    },
+    "note": "Page did not exist."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-15-03",
+  "page": "/learn/bollinger-bands/",
+  "query": null,
+  "change": "Linked the existing Stochastic mention to the new lesson.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-14",
+   "in_export": false,
+   "indexed": false,
+   "inspected_on": "2026-12-12",
+   "query": null,
+   "note": "No page row in this export."
+  },
+  "opened": "2026-12-15",
+  "judge_on": "2026-12-29",
+  "review_28d_on": "2027-01-12",
+  "measure": "Check URL inspection and crawl date at +14 days; compare page and query impressions and position, clicks and CTR at +28 if sample is adequate.",
+  "verdict": null,
+  "target": {
+   "page": "/learn/stochastic/",
+   "baseline": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-14",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": {
+     "term": "اندیکاتور استوکاستیک چیست",
+     "metrics": null
+    },
+    "note": "Page did not exist."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-15-04",
+  "page": "/learn/crypto-signal/",
+  "query": null,
+  "change": "Linked the existing slippage FAQ to the Order Book lesson to explain multi-level fills.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-14",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-10",
+   "query": null,
+   "note": "No page row in this export."
+  },
+  "opened": "2026-12-15",
+  "judge_on": "2026-12-29",
+  "review_28d_on": "2027-01-12",
+  "measure": "Check URL inspection and crawl date at +14 days; compare page and query impressions and position, clicks and CTR at +28 if sample is adequate.",
+  "verdict": null,
+  "target": {
+   "page": "/learn/order-book/",
+   "baseline": {
+    "clicks": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-14",
+    "in_export": false,
+    "indexed": false,
+    "inspected_on": "2026-12-13",
+    "query": {
+     "term": "اوردر بوک چیست",
+     "metrics": null
+    },
+    "note": "No page row in this export."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-15-05",
+  "page": "/glossary/",
+  "query": null,
+  "change": "Added Stochastic Oscillator and Stochastic RSI definitions.",
+  "baseline": {
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "ctr": 0.0,
+   "position": 48.5,
+   "window": "28-day export 2026-12-14",
+   "in_export": true,
+   "indexed": true,
+   "inspected_on": "2026-12-08",
+   "query": null
+  },
+  "opened": "2026-12-15",
+  "judge_on": "2026-12-29",
+  "review_28d_on": "2027-01-12",
+  "measure": "Check URL inspection and crawl date at +14 days; compare page and query impressions and position, clicks and CTR at +28 if sample is adequate.",
+  "verdict": null,
+  "target": {
+   "page": "/learn/stochastic/",
+   "baseline": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-14",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": {
+     "term": "اندیکاتور استوکاستیک چیست",
+     "metrics": null
+    },
     "note": "Page did not exist."
    }
   }
