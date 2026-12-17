@@ -13,7 +13,7 @@ motif: vault
 description: آدرس کیف پول مقصد چیست؟ ببین آدرس بدل چطور وارد تاریخچه می‌شود، از کجا آدرس درست گیرنده را بگیری و پیش از تأیید انتقال کدام بخش‌ها را تطبیق بدهی.
 lead: اگر برای یک گیرندهٔ آشنا دوباره ارز می‌فرستی، تاریخچه ممکن است دو آدرس با ظاهر یکسان نشان بدهد. با دو مثال تمرین می‌کنی که مرجع مقصد را از کجا بگیری و تفاوت را روی صفحهٔ تأیید پیدا کنی.
 answer: آدرس کیف پول مقصد چیست؟ نشانی گیرنده روی شبکهٔ انتقال است. در مسمومیت آدرس، نشانی شبیه مقصد در تاریخچه ظاهر می‌شود و ممکن است ابتدا و انتهای آن با آدرس اصلی یکسان باشد. آدرس کامل را از صفحهٔ دریافت گیرنده بگیر و همهٔ کاراکترهای آن را با مقصدِ صفحهٔ تأیید تطبیق بده.
-reel:
+reel: https://www.instagram.com/reel/DhC2smTOHBg/
 sources:
 - راهنمای تشخیص مسمومیت آدرس ترزور | https://trezor.io/support/troubleshooting/coins-tokens/what-are-address-poisoning-attacks-and-how-to-avoid-them
 - راهنمای لجر دربارهٔ مسمومیت آدرس | https://www.ledger.com/academy/topics/security/what-are-address-poisoning-attacks-in-crypto-and-how-to-avoid-them
