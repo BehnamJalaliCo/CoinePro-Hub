@@ -618,6 +618,9 @@ services:
       # ⟨2026-12-17⟩ the owner's engine switch, codex | claude (hq_api.engine; set by
       # /home/Hub/bin/hub-engine in infra/compose/.env)
       HQ_ENGINE: ${HQ_ENGINE:-codex}
+      # helpers beside the primary (codex, claude) and the no-room order (codex, claude, hydrogen)
+      HQ_ENGINE_HELPERS: ${HQ_ENGINE_HELPERS:-}
+      HQ_ENGINE_FALLBACK: ${HQ_ENGINE_FALLBACK:-}
       HQ_WEBAUTHN_RP_ID: ${HQ_WEBAUTHN_RP_ID:-}
       HQ_FILES_ROOT: /data/files
       # Audit chain anchors (prompt 04.1 §1.11): the worker appends, the api reads.

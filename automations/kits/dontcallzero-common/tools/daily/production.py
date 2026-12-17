@@ -519,8 +519,14 @@ def refine(ep, shot, record, *, staging_note=None):
     direction,_=director.request_direction(ep,shot,base)
     if direction and direction not in base.splitlines():
         base=base.rstrip()+"\n"+direction+"\n"
+    camera_note=None
+    if staging_note is None and scene.get('episode')==2:
+        from frame_plan import EP02_RETRY_CUES
+        camera=read(ep/'production/director/previs-v1/index.json',{}).get('shots',{}).get(name,{})
+        if camera.get('map') and camera['map']!=record.get('cinema',{}).get('map'):
+            camera_note=EP02_RETRY_CUES.get(name)
     context=""
-    if staging_note is None:
+    if staging_note is None and camera_note is None:
         from shot_focus import prior_staging
         context=prior_staging(ep,shot,record)
     prior=brief.read_text()[-500:]
@@ -531,7 +537,8 @@ def refine(ep, shot, record, *, staging_note=None):
         prior="\n".join(consistent_note(name,line) for line in prior.splitlines())
         repairs={k:reconcile_feedback(name,v) for k,v in repairs.items()}
         observation=reconcile_feedback(name,observation)
-    change={"still":staging_note} if staging_note is not None else codex(brief.parent, DIRECTORS + """
+    known_note=staging_note if staging_note is not None else camera_note
+    change={"still":known_note} if known_note is not None else codex(brief.parent, DIRECTORS + """
 As art director, give one concrete corrective staging note in JSON key still (25-450 characters).
 Preserve the fixed action, exact identity, set, time, clothing, prop state and references.
 Stage the action in the wide master. For a subtitle collision allow continuous in-set foreground below
@@ -866,7 +873,10 @@ def image_order(ep,queue,approved,pending,next_turn,*,support=None):
         return bool(row and row.get("ok") is False and row.get("response_files")==2 and
                     row.get("selected_file_index")==1 and row.get("alternative_sha256") and
                     row.get("attempt") in (1,2))
-    return sorted(order,key=lambda item: not option(item))
+    from advance import image_priority
+    focus=image_priority(ep).get('shots') or ()
+    rank={key:i for i,key in enumerate(focus)}
+    return sorted(order,key=lambda item: (rank.get(item[0]['id'],len(rank)),not option(item)))
 
 
 def track_review(ep,name,task):
@@ -1004,8 +1014,9 @@ def images(ep):
     deadline = time.monotonic() + 3 * 3600
     loaded=worker_version()
     verified={}
-    # One browser request, one pending review and at most one independent
-    # advance direction. On a constrained worker serialize all preparation.
+    # One browser request and at most two reviews of separate delivered files
+    # on a healthy worker. Review publication and priority updates still follow
+    # the existing order below. A constrained worker keeps one review slot.
     pending={}
     prepared=set()
     rechecked=set()
@@ -1025,7 +1036,8 @@ def images(ep):
     from capacity_watch import headroom
     ahead=None
     handoff=True
-    with ThreadPoolExecutor(max_workers=1) as pool, ThreadPoolExecutor(max_workers=1) as preflight, \
+    review_workers=2 if headroom() else 1
+    with ThreadPoolExecutor(max_workers=review_workers) as pool, ThreadPoolExecutor(max_workers=1) as preflight, \
             ThreadPoolExecutor(max_workers=1) as future_unit:
         try:
             while time.monotonic() < deadline:

@@ -406,16 +406,27 @@ async def runner_next(
             # while no Claude account has room (the owner's Hydrogen fallback, on by default)
             agy = slots > 0 and request.headers.get("x-hq-runner-agy") == "1"
             codex = slots > 0 and request.headers.get("x-hq-runner-codex") == "1"
-            hydrogen = (
-                agy and not SV.claude_has_room(hub, pick) and await SV.hydrogen_fallback_on(tx)
-            )
+            no_room = not SV.claude_has_room(hub, pick)
+            hydrogen = agy and no_room and await SV.hydrogen_fallback_on(tx)
+            # ⟨2026-12-17⟩ the owner's hybrid engines: no Claude room and Codex comes first in the
+            # fallback order -> this Codex runner takes the Claude turn (hq_api.engine)
+            codex_fb = codex and no_room and SV.engine.codex_fallback()
             job = (
-                await SV.dispatch(tx, r, hold_claude=pick.hold, agy=agy, hydrogen=hydrogen, codex=codex)
+                await SV.dispatch(
+                    tx, r, hold_claude=pick.hold, agy=agy, hydrogen=hydrogen, codex=codex,
+                    codex_fallback=codex_fb,
+                )  # fmt: skip
                 if slots > 0
                 else None
             )
             is_codex = job is not None and SV.is_codex_job(job)
-            if job is not None and job["kind"] == "claude" and not is_codex and not SV.is_agy_job(job) and hydrogen:
+            plain_claude = (
+                job is not None and job["kind"] == "claude" and not is_codex and not SV.is_agy_job(job)
+            )
+            if plain_claude and codex_fb and not (hydrogen and SV.engine.hydrogen_first()):
+                job = await SV.to_codex(tx, job, "no_room")
+                is_codex = True
+            elif plain_claude and hydrogen:
                 job = await SV.to_hydrogen(tx, job, "no_room")
             if is_codex:
                 pick = SV.NO_PICK

@@ -114,10 +114,11 @@ def inspect(ep, shot, candidate, refs, old):
 def recheck(ep, name):
     """Only call under the normal episode image lock."""
     live, old, candidate, prior, lock, shot, refs, restore = reviewed_files(ep, name)
+    scope=3 if ep.name=='ep02-long' and name=='L025' else SCOPE_REVISION
     evidence = dict(shot=name, candidate=daily.sha(candidate), review_hash=daily.sha(prior),
-                    direction=daily.sha(lock), brief=old["brief"], policy=POLICY, scope=SCOPE_REVISION)
+                    direction=daily.sha(lock), brief=old["brief"], policy=POLICY, scope=scope)
     book = ep / "production/director"
-    run = book / "playback_reviews" / f"{name}-{prior.stem}.r{SCOPE_REVISION}.json"
+    run = book / "playback_reviews" / f"{name}-{prior.stem}.r{scope}.json"
     if run.resolve() != run:
         raise daily.Waiting("Unexpected playback review path")
     data = daily.read(run, {})

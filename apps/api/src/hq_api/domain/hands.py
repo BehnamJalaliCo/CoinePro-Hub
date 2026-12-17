@@ -50,7 +50,8 @@ MODEL = engine.build_model()
 # (company-runner agy_job.py, >= AGY_RUNNER_MIN), never on Claude Code.
 HYDROGEN = "gemini-4-hydrogen-medium"
 HYDROGEN_MODELS = ("gemini-4-hydrogen-medium", "gemini-4-hydrogen-high", "gemini-4-hydrogen-xhigh")
-MODELS = (MODEL, *HYDROGEN_MODELS)
+# ⟨2026-12-17⟩ + the helper engines' models (hq_api.engine: HQ_ENGINE_HELPERS)
+MODELS = (*engine.lane_models(), *HYDROGEN_MODELS)
 AGY_RUNNER_MIN = "0.4.0"  # the runner with the agy executor
 
 
@@ -187,7 +188,8 @@ async def workshop_server(
         open=list(SV.OPEN),
     )
     rows = [r for r in rows if WS.version_ok(r["runner_version"], RUNNER_MIN)]
-    needs_codex = w is None or await model_of(tx, w) == SV.CODEX_MODEL
+    # ⟨2026-12-17⟩ engine switch: a turn with no work runs on the primary engine's model
+    needs_codex = (await model_of(tx, w) if w is not None else MODEL) == SV.CODEX_MODEL
     if needs_codex:
         rows = [r for r in rows if r["state"] == "online" and _labels(r).get("codex")]
     if not rows:

@@ -324,8 +324,9 @@ FLOWS = {
 def model_on(flow: Flow, day: date) -> str:
     """⟨2026-11-15⟩ The model a flow's day is made on ("" = the workshop's own)."""
     selected = flow.model if flow.model_from is None or day >= flow.model_from else ""
-    other = engine.is_claude_name(selected) if engine.is_codex() else engine.is_codex_name(selected)
-    return DEFAULT_BUILD_MODEL if other else selected
+    # ⟨2026-12-17⟩ a model of an engine that is off now (neither primary nor helper) runs on the
+    # primary; a helper's model stays (the owner: Codex can help beside Claude, like Hydrogen)
+    return DEFAULT_BUILD_MODEL if engine.foreign(selected) else selected
 
 
 # --------------------------------------------------------- ⟨1.39⟩ the rows --

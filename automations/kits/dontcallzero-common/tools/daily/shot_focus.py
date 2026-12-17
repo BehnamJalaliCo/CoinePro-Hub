@@ -711,6 +711,14 @@ def review_spec(ep,shot,brief):
     if evidence:lines.append('Visible story evidence: '+evidence)
     if b['episode']==2:
         k=p['id']
+        from frame_plan import EP02_RETRY_CUES
+        if k in EP02_RETRY_CUES:
+            lines.append(EP02_RETRY_CUES[k])
+        if k=='L025':
+            lines.append('The story evidence in this insert is the thumb opening the old handset, the hinge crossing '
+                         'the tabletop mark, the hidden display and the single yellow cord. The brief does not '
+                         'reveal or identify a ring. If overlapping fingers hide its exact placement, record that '
+                         'as optional polish. A visible wrong placement or impossible grip still fails.')
         # Facts visible in the locked still, independent of production hints.
         if k in ('L021','L030'):
             lines.append("The bank letter must read as a folded letter or show partial print. The name is never in view.")
@@ -823,14 +831,21 @@ def prior_staging(ep,shot,record):
 # These are projections of original, approved references only. The reviewer
 # always compares the untouched sheets, complete anchor and exact strip.
 ACCOUNT_GRID='e9e4087895f9fce4bdf717fee48647edd1e20d3237d63d33c5ba6eff25bf37c0'
-PROJECTIONS={'L100':'hands-only-v1','L299':'accounts-only-v1'}
+MATERIAL_CROPS = {
+    'L014': (1, 'L002', ('ZERO',), '520:210:1105:728', 'tabletop grain, scratch and dawn light'),
+    'L111': (6, 'L106', ('ZERO','MAX'), '230:350:644:315', 'the original single bench and its slatted seat'),
+    'L116': (6, 'L106', ('ZERO',), '230:350:644:315', 'the original bench back and seat materials'),
+    'L195': (10, 'L183', ('MAX',), '470:520:590:140', 'wood, scuffed glass and satchel materials'),
+}
+PROJECTIONS={'L100':'hands-only-v1','L195':'bench-material-only-v1','L299':'accounts-only-v1',
+             'L014':'table-material-only-v1','L111':'laundry-seat-only-v1','L116':'laundry-seat-only-v1'}
 def projected_inputs(ep,shot,inputs,tmp,projection):
     if projection is None:
         return inputs
     key=shot['id']
     b,p=get_panel(ep,shot)
     if (b['episode']!=2 or not projection or PROJECTIONS.get(key)!=projection
-            or b['scene'] not in (5,15)):
+            or b['scene'] not in (1,5,6,10,15)):
         raise Waiting('Unrecognized staging projection')
     if key=='L100':
         if (p['visible']!=['ZERO','EVA'] or list(shot['anchors'])!=['L099'] or len(inputs)!=3
@@ -838,6 +853,21 @@ def projected_inputs(ep,shot,inputs,tmp,projection):
                 or not pinned(inputs[-1],shot['anchors'],'L099')):
             raise Waiting('Unverified receipt-box reference')
         return [inputs[-1]]
+    if key in MATERIAL_CROPS:
+        scene,anchor,cast,crop,_=MATERIAL_CROPS[key]
+        src=ep/'pics'/(anchor+'.png')
+        row=read(ep/'production/images'/(anchor+'.json'),{})
+        if (b['scene']!=scene or tuple(p['visible'])!=cast or list(shot['anchors'])!=[anchor]
+                or len(inputs)!=len(cast)+1 or inputs[-1]!=src or src.is_symlink() or not approved_chat(row)
+                or row.get('sha256')!=shot['anchors'][anchor] or not pinned(src,row,'sha256')):
+            raise Waiting('Unverified material reference')
+        # A previous camera or body pose cannot dictate the new composition.
+        # Send only the locked set detail, preserving the original art hash as evidence.
+        picture=tmp/(anchor+'.png')
+        subprocess.run(['ffmpeg','-nostdin','-v','error','-threads','1','-i',str(src),'-filter_threads','1',
+                        '-vf','crop='+crop+':exact=1','-frames:v','1','-threads','1',str(picture)],
+                       check=True,timeout=25)
+        return [*inputs[:-1],picture]
     src=ep/'pics/L298.png'
     proof=read(ep/'production/images/L298.json',{})
     if (len(inputs)!=2 or inputs[1]!=src or p['portrait']!=['MAX'] or src.is_symlink()

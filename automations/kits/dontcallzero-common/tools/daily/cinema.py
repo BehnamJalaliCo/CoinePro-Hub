@@ -280,7 +280,7 @@ def camera_copy(body,episode,key):
     # On a redesigned master or second setup a previous pose can conflict
     # with the new blocking. The director sees all notes, Chat gets one pose.
     from shot_layout import _MASTER
-    if episode!=2 or (key not in _MASTER and key not in {'L036','L038','L062','L122','L205'}):
+    if episode!=2 or (key not in _MASTER and key not in {'L014','L025','L036','L038','L062','L111','L116','L122','L195','L205'}):
         return body,[]
     cues=[]
     kept=[]
@@ -376,6 +376,8 @@ def gesture(b,p,plan,body):
         notes.append(frame_plan.LAUNDRY_WIDE_CUE)
         notes.append('Two people, both in the middle distance. Their reflections are partial warped traces, '
                      'one in each curved door. Zero has empty hands, a ring only where naturally legible in this wide.')
+    if b.get('episode')==2 and p.get('id') in frame_plan.EP02_RETRY_CUES:
+        notes.append(frame_plan.EP02_RETRY_CUES[p['id']])
     if b.get('episode')==2 and b.get('scene')==8 and p.get('id')=='L141':
         notes.append('The map lies flat on the acrylic. Its only lifting corner is the upper right, '
                      'right beneath the heel of Max’s actual palm. The paper edge disappears under the palm, '
@@ -453,6 +455,12 @@ def anchor_role(b,p,shot,index,files,layout,names,body):
         return body
     before=index[src]
     here=index[p['id']]
+    material=shot_focus.MATERIAL_CROPS.get(p['id'])
+    if material and src==material[1] and layout.get('projection')==shot_focus.PROJECTIONS[p['id']]:
+        tag='Image '+str(pos+1)
+        role=material[-1]+' only. Derive camera, posture and action from the current plan.'
+        names[pos]=str(pos+1)+' = '+role
+        return re.sub(r'^'+tag+r' is approved for continuity of .*$',tag+' supplies '+role,body,flags=re.M)
     if b['episode']==2 and src=='L228' and p['id'] in ('L234','L235','L236','L237'):
         names[pos]=str(pos+1)+' = table and dish finishes only. Use the present lid, drive and dish states.'
         return body.replace('is approved for continuity of shared objects and set. Keep their shapes, materials and handedness.',
@@ -572,6 +580,13 @@ def concise_direction(body,b,p):
                   'From this angle the bench is side-on and faces the machines.')
         if key=='L062' and line==sl.foreground(key):
             line='At mid-height the lit shoulder crest meets the shadow below it. Keep the shut glass seam above that level.'
+        if key=='L025' and line==sl.foreground(key):
+            line='Keep the whole hand and handset above the empty near tabletop. The scratch lies in the wood beneath the hinge.'
+        if key=='L014' and line in (sl.DESIGN_PREFIX+sl.staging()[key],
+                                    'Staging refinement. '+sl.DESIGN_PREFIX+sl.staging()[key]):
+            line=sl.DESIGN_PREFIX+frame_plan.EP02_RETRY_CUES[key]
+        if key=='L014':
+            line=line.replace('blinds left and door right','blinds left and open doorway to the dark hallway at right')
         if key=='L122' and line in (sl.DESIGN_PREFIX+sl.staging()[key],
                                    'Staging refinement. '+sl.DESIGN_PREFIX+sl.staging()[key]):
             line=('Shot design: Back of LEFT hand toward lens. Wrist enters from left and four spread fingers point right. '

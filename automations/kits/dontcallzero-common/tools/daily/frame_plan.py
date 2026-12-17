@@ -18,6 +18,44 @@ LAUNDRY_WIDE_CUE = (
     "Let Zero tip his lowered chin diagonally toward that seat in the gap between the figures. "
     "Max stands farther to the right of Zero's line of sight."
 )
+EP02_RETRY_CUES = {
+    'L014': ('From standing Eva’s eye height look down enough to see the crown, shoulders and the broad top surface '
+             'of the table. Seated Zero’s eyes rise to meet Eva just beside the lens. His raised bare right '
+             'fingertips cast a separated shadow on the paper. Keep the whole envelope at midframe and the rust '
+             'tea spot above his cuff button. At right keep the doorway open to the dark hallway.'),
+    'L025': ('The open handset is edge-on, display turned away. See both ends of the diagonal tabletop scratch '
+             'and air between it and the suspended hinge. One continuous yellow cord leaves the hinge to the right '
+             'and curls outward across the far side of the table. It ends in one frayed tip far right. The cord '
+             'stays on that side so the wood and air directly under the hinge remain clear.'),
+    'L071': ('Camera on the yard side looks through the closed passenger pane. Vincent’s right sleeve, pinky ring '
+             'and card are all inside the car and behind the blue pane. Put a faint yard-light reflection on '
+             'the pane in front of the card corners. See the passenger-side frame outside the grip. Keep the '
+             'card blank, its near edge lifted against the inner side of the glass.'),
+    **dict.fromkeys(('L081', 'L082', 'L099', 'L100'),
+                    'Use the same low, plain rectangular warm tan kraft receipt box throughout this action. '
+                    'Its flat unlabelled face has only simple folded board seams. Keep the cream papers and '
+                    'envelope from the signed action. No wooden slats, brass plate, hardware or card dividers.'),
+    'L111': ('Only one long bench. Follow its single seat from the empty near end to the far slats directly under '
+             'Zero’s hips. Both knees and soles extend screen left toward the window-side washers. He turns his upper '
+             'chest and head back toward Max. Each empty open hand stays on its own knee. '
+             'Max holds both raised coins together in one pinch. Separate their exposed rims above the same '
+             'thumb and fingertip, with both coins clear of the washer and its slot.'),
+    'L116': ('The window-side washers are across the aisle outside this reverse. Behind Zero’s shoulders use '
+             'the solid-wall side and none of the front windows. Let any visible chrome catch different '
+             'soft blue glints, with no second readable profile of Zero. The phone is just outside the picture '
+             'and its glow lands on the upper jacket below his beard.'),
+    'L119': ('All of these are the same silver nickel-colored coins already seen dropping in the chrome return tray. '
+             'Use neutral bright silver rims under cold shop light. In Max’s cupped hand and on the lip they '
+             'remain one silver set, with one flat coin left at the lip.'),
+    'L195': ('Show Max from his left side, with only his near eye fully visible. He faces seated Zero offscreen right. His eyes angle slightly '
+             'down toward Zero. His strap fist sits on the outside knee, clutching the doubled short strap near '
+             'the buckle. The far knee hides his free hand. Frame the full hanging bag with clear air below and a '
+             'generous margin on the left. Keep the bag base above the seat edge and the bench gap open on the right.'),
+    'L278': ('From pavement behind Max, both same railings converge at the short landing directly beneath the '
+             'apartment entrance from the scene master. Include the doorway at the top inside that frame '
+             'and its warm light spilling onto the landing, while the near steps stay in blue street spill. '
+             'He climbs toward that doorway, phone to his left ear, overnight bag brushing his right leg.'),
+}
 _ACTORS = {"Z":"Zero", "F":"Eva", "M":"Max", "E":"Ellis", "A":"Adela", "V":"Vincent"}
 # One row per signed panel. Percentages for compact review against the board.
 # Z32,21,18,r[,65] = Zero head centre x,y, height, look right, [body base].
@@ -39,7 +77,7 @@ _EP2 = """
 011 F58,20,17,dl hand62,43,6,10 phone47,53,13,6
 012 Z41,21,20,dr hand46,44,9,9 envelope54,48,23,12
 013 hand30,26,21,16 hand70,44,21,16 envelope50,34,28,27
-014 Z43,21,21,u hand48,43,9,9 envelope52,55,26,11
+014 door84,23,15,32 Z43,24,20,ur hand48,36,9,7 envelope53,46,24,13 table50,73,100,54
 015 F60,30,45,l
 016 F60,23,24,l
 017 hand36,25,26,22 phone57,45,26,16
@@ -51,7 +89,7 @@ _EP2 = """
 022 E42,20,19,r receiver36,41,9,20 hand35,43,7,9 letter57,43,14,16 hand52,38,7,8
 023 phone45,37,31,17 cord69,41,16,12
 024 Z38,23,13,r hand43,44,7,6 envelope54,45,14,8 hall79,26,23,49
-025 hand38,39,25,23 phone52,31,19,36 cord65,45,10,15
+025 hand36,38,25,23 phone51,30,19,34 hinge51,45,5,4 scratch51,51,25,8 cord74,43,22,10
 026 E43,28,35,r receiver31,29,8,36 hand29,39,9,14
 027 Z56,24,24,l phone47,25,5,22 hand45,32,7,10
 028 cup40,30,19,31 crescent56,44,13,10 letter63,47,38,12
@@ -99,7 +137,7 @@ _EP2 = """
 068 Z58,25,34,l mirror28,43,17,11
 069 wire49,31,14,22 fence21,31,34,62
 070 Z56,17,15,ul pocket47,46,7,9 pocket65,46,7,9
-071 hand35,39,23,21 card54,30,27,17
+071 glass56,31,76,53 hand35,39,23,21 card54,30,27,17
 072 V46,21,24,r card49,42,13,9 hand40,43,9,9
 073 Z58,17,15,dl pocket50,46,7,9 pocket67,46,7,9 card31,38,10,5
 074 V42,21,22,dr card49,40,12,10 hand42,41,9,9 pocket53,46,11,6
@@ -110,8 +148,8 @@ _EP2 = """
 079 Z47,17,16,l card57,41,8,8 pocket57,45,12,8 hand48,41,8,7
 080 lamp53,44,30,12 glass60,25,77,50
 
-081 F55,21,15,dl box51,43,18,13 hand40,43,6,7 hand62,43,6,7
-082 box62,30,25,29 envelope33,27,26,24
+081 F55,21,15,dl box51,44,21,11 hand39,43,6,7 hand63,43,6,7
+082 box62,31,32,27 envelope32,28,25,24
 083 Z35,20,13,dr jacket45,40,15,20 box68,45,19,13
 084 F57,22,20,l hand59,43,7,8 envelope53,48,22,10
 085 jacket54,34,38,40 hand40,32,14,15 pocket52,35,18,11
@@ -128,8 +166,8 @@ _EP2 = """
 096 hand36,28,21,21 card55,34,22,13 envelope54,49,35,10
 097 hand32,31,18,14 card46,34,16,8 box57,42,32,25
 098 hand37,20,15,13 bill49,36,26,29 box53,36,34,32
-099 hand35,23,13,12 hand71,43,12,9 bill46,37,22,28 box54,37,31,30
-100 hand35,32,14,12 hand69,23,14,12 box54,36,28,29 bill46,37,19,25
+099 hand35,23,13,12 hand71,43,12,9 bill46,36,20,25 box55,46,34,11
+100 hand35,32,14,12 hand69,23,14,12 box54,46,33,12 bill46,36,19,24
 
 101 drum51,34,34,56 cuff50,16,12,11
 102 M63,19,16,dl slot46,34,2,10 coin47,34,4,6 hand53,34,8,6 tray43,47,15,5
@@ -141,15 +179,15 @@ _EP2 = """
 108 Ms89 Z30,19,10,r,65 hand23,42,5,6 hand37,42,5,6 hand69,34,12,12 coins62,34,7,7 slot62,46,5,13
 109 M64,21,21,l hand50,32,9,8 coins46,32,5,5 slot44,41,6,10 door20,30,18,46
 110 latch47,41,19,11 door47,24,50,47
-111 Z27,29,10,ur,63 M71,17,9,l,64 hand21,44,5,5 hand33,44,5,5 hand78,32,5,6 coins78,29,5,4 slot82,34,4,7
+111 bench32,47,19,14 Z32,26,10,ur,58 M71,17,9,l,64 hand20,42,5,5 hand26,45,5,5 hand75,32,6,6 coin74,29,3,4 coin76,28,3,4 slot82,34,4,7
 112 Z43,25,29,ur
 113 hand34,31,20,17 coin49,34,9,15 coins65,25,17,20 tray50,36,61,35
 114 Ms89 Z30,24,12,dr hand23,46,5,5 hand37,46,5,5 phone57,37,11,22 hand66,43,10,10
 115 M57,19,21,l phone49,40,9,19 hand56,45,8,9
-116 Z41,25,29,ur
+116 Z41,26,29,ur bench45,55,70,8 reflection82,35,10,12
 117 Z28,30,11,ur,64 M69,16,10,dl,65 phone48,38,6,11 hand53,38,6,6
 118 M59,22,24,l phone45,36,8,18 hand51,39,7,10
-119 hand50,24,21,17 coin32,29,9,6 hand54,48,23,18 coins54,45,14,9 tray46,33,56,8
+119 hand50,24,21,17 coin32,29,8,6 hand54,48,23,18 coins54,45,13,8 tray46,33,56,8
 120 Z35,23,10,c,52 M63,23,10,c,52 hand60,40,5,5 coin49,48,11,6 tray49,53,52,8
 
 121 A44,15,8,r,62 bag52,42,10,16 rail71,33,32,5
@@ -229,7 +267,7 @@ _EP2 = """
 192 hand43,34,19,16 sleeve55,38,33,17
 193 M38,20,17,r hand49,46,7,8 strap59,47,10,9
 194 M36,23,11,r,62 Z68,23,11,l,62 hand45,32,5,6 strap45,38,8,8 bag45,48,13,14
-195 M41,20,16,r hand51,38,7,8 strap51,44,10,9 bag51,54,18,12
+195 bench65,59,46,8 M49,23,16,dr hand38,45,7,6 strap35,48,7,6 bag30,52,15,12
 196 Z57,21,21,l hand47,45,8,7
 197 Ms12 Z62,23,20,l bench45,48,26,5
 198 boot42,37,24,15 bag61,34,25,24 strap72,44,18,8 bench49,17,71,7
@@ -316,7 +354,7 @@ _EP2 = """
 275 Z41,17,14,r phone36,17,5,14 hand35,21,5,6 hand52,42,7,10
 276 M58,17,15,dl phone64,17,5,15 hand65,22,5,6 hand48,36,7,7 envelope47,43,16,13 bag49,51,25,12
 277 M54,18,12,ul,59 phone59,18,4,12 hand60,22,5,6 hand46,29,5,6 strap43,35,5,13 bag40,46,13,16 boot58,56,10,6
-278 Mb56,16,8,-,62 phone53,16,4,9 hand52,19,4,5 bag65,40,11,16 strap62,28,4,14
+278 door57,17,25,33 step52,55,80,10 Mb56,20,8,-,62 phone53,19,4,9 hand52,22,4,5 bag65,42,11,16 strap62,31,4,14
 279 Z43,21,21,r phone35,21,6,20 hand34,27,7,9
 280 notch50,39,9,7 step50,42,72,7
 
@@ -765,6 +803,13 @@ def plan(board,panel):
         result['pivot']='right-hinge'
         result['cue']+=' Only the lower right tip touches the stop. Cord returns into the notch opening left.'
     if board.get('episode')==2:
+        if shot in EP02_RETRY_CUES:
+            result['cue']+=' '+EP02_RETRY_CUES[shot]
+        if shot=='L025':
+            result['hinge_crossing']=True
+        if shot=='L014':
+            next(b for b in boxes if b['label']=='table')['foreground']=True
+            result['horizon']=None
         if shot in ('L119','L235'):
             result['in_palm']='coins' if shot=='L119' else 'drive'
         if shot in ('L078','L079'):
@@ -950,6 +995,11 @@ def png(data):
         return page.encode()
     if data["horizon"] is not None:
         page.rect(0,round(data["horizon"]*_H/1000),_W,2,_PLANE)
+    if data.get('hinge_crossing'):
+        scratch=next(b for b in data['boxes'] if b['label']=='scratch')
+        x,y,w,h=(round(scratch[k]*scale/1000) for k,scale in
+                 (("x",_W),("y",_H),("w",_W),("h",_H)))
+        page.line(x,y+h,x+w,y,_SET_INK,3)
     depth=data.get('depth')
     if depth=='pane-right-end':
         # Wide right post at x=.68. Backrest and sill share the same vanishing
@@ -977,6 +1027,8 @@ def png(data):
         z=6.5 if b['label']==data.get('in_palm') else order[b["role"]]
         return z,-b['w']*b['h']
     for b in sorted(data["boxes"],key=depth_order):
+        if data.get('hinge_crossing') and b['label']=='scratch':
+            continue
         if depth and b['role']=='set' and b['label'] in ('glass','fence'):
             continue
         if b['role']=='hand' and data.get('slot_plane') and masks==['slot','coin']:

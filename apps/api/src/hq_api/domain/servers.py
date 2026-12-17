@@ -969,7 +969,7 @@ async def create_job(
     if state_of(server) == "revoked":
         raise ApiError(409, "validation_failed", fields={"server": "detached (revoked)"})
     if (
-        engine.is_codex() and kind == "claude" and not is_agy_model(args.get("model"))
+        not engine.lane_on(engine.CLAUDE) and kind == "claude" and not is_agy_model(args.get("model"))
         and args.get("model") != CODEX_MODEL
     ):  # fmt: skip
         # ⟨2026-12-17⟩ the owner's engine switch: only on Codex. "claude" is a wire job kind shared
@@ -1261,6 +1261,7 @@ async def dispatch(
     agy: bool = False,
     hydrogen: bool = False,
     codex: bool = False,
+    codex_fallback: bool = False,
 ) -> dict[str, Any] | None:
     """The oldest queued job of the runner's server, now running; None when
     there is none (or the company is locked: nothing new starts).
@@ -1269,7 +1270,11 @@ async def dispatch(
     ⟨2026-11-27⟩ `agy`: the runner runs Gemini (Hydrogen) turns; a turn on a gemini-* model goes
     only to such a runner, whatever the Claude accounts. `hydrogen`: the Claude accounts have no
     room and the owner's fallback is on: a Claude turn is not held (the caller moves it to
-    Hydrogen, to_hydrogen)."""
+    Hydrogen, to_hydrogen).
+    ⟨2026-12-17⟩ `codex_fallback`: Claude is the primary engine, Codex a helper first in the fallback
+    order, the Claude accounts have no room and this runner runs Codex: a Claude turn is not held
+    (the caller moves it to Codex, to_codex). A turn the hub already moved (`usage.codex`) goes
+    only to a Codex runner."""
     lock = await tx.scalar("SELECT control.lock_state(:co)", co=runner["company_id"])
     if lock in ("holding", "company"):
         return None
@@ -1285,10 +1290,11 @@ async def dispatch(
              LEFT JOIN work.work w ON w.ref = j.work_ref
             WHERE j.server_id = :s AND j.state = 'queued'
              AND (j.kind <> 'claude' OR CASE
-                    WHEN j.args ->> 'model' = :sol THEN CAST(:codex AS boolean)
+                    WHEN j.args ->> 'model' = :sol OR j.usage ? 'codex' THEN CAST(:codex AS boolean)
                     WHEN CAST(:claude_engine AS boolean)
                          AND lower(btrim(coalesce(j.args ->> 'model', ''))) ~ :retired_opus
                     THEN NOT CAST(:hold AS boolean) OR CAST(:hydro AS boolean)
+                         OR CAST(:codex_fb AS boolean)
                     WHEN lower(btrim(coalesce(j.args ->> 'model', ''))) ~ :retired_opus
                     THEN CAST(:codex AS boolean) AND coalesce(j.args ->> 'workspace', '') ~ :codex_workspace
                     WHEN coalesce(j.args ->> 'model', '') LIKE 'gemini-%' OR j.usage ? 'hydrogen'
@@ -1302,9 +1308,11 @@ async def dispatch(
            LIMIT 1 FOR UPDATE OF j SKIP LOCKED""",
         s=runner["server_id"],
         agy=agy,
-        # ⟨2026-12-17⟩ engine switch: on Claude a Claude Code job runs as before Codex
-        claude_engine=not engine.is_codex(),
+        # ⟨2026-12-17⟩ engine switch: while Claude is on (primary or helper) a Claude Code job runs
+        # as before Codex
+        claude_engine=engine.lane_on(engine.CLAUDE),
         hold=hold_claude,
+        codex_fb=codex_fallback and codex and engine.codex_fallback(),
         hydro=hydrogen and agy,
         sol=CODEX_MODEL,
         retired_opus=RETIRED_OPUS_PATTERN,
@@ -1564,9 +1572,9 @@ def is_codex_job(j: dict[str, Any]) -> bool:
     if j.get("kind") != "claude" or not isinstance(args, dict):
         return False
     model = args.get("model")
-    return model == CODEX_MODEL or (
-        engine.is_codex() and retired_opus(model) and codex_workspace(args)
-    )
+    if model == CODEX_MODEL or bool(_book(j).get("codex")):  # ⟨2026-12-17⟩ moved to Codex by the hub
+        return True
+    return not engine.lane_on(engine.CLAUDE) and retired_opus(model) and codex_workspace(args)
 
 
 async def codex_ready(tx: Tx) -> bool:
@@ -1660,15 +1668,56 @@ async def to_hydrogen(tx: Tx, j: dict[str, Any], why: str) -> dict[str, Any]:
     return await load_job(tx, j["id"])
 
 
+CODEX_FA = "این نوبت روی Codex اجرا می‌شود (حساب‌های Claude جا نداشتند)."
+CODEX_MOVED_FA = "سهمیه‌ی Claude تمام شد؛ همین نوبت روی Codex دوباره اجرا می‌شود."
+
+
+async def server_runs_codex(tx: Tx, server_id: Any) -> bool:
+    return bool(
+        await tx.scalar(
+            """SELECT s.state = 'online' AND s.last_seen_at > now() - interval '90 seconds'
+                      AND coalesce((s.labels ->> 'codex')::boolean, false)
+                 FROM infra.servers s WHERE s.id = :s""",
+            s=server_id,
+        )
+    )
+
+
+async def to_codex(tx: Tx, j: dict[str, Any], why: str) -> dict[str, Any]:
+    """⟨2026-12-17⟩ The owner's hybrid engines: a dispatched Claude turn runs on Codex instead (no
+    Claude account has room; Codex is a helper first in HQ_ENGINE_FALLBACK). Booked on the job
+    (`usage.codex`: the api may not rewrite a job's args, runner_job hands the runner Sol), on its
+    work (run_meta.codex), its session and in Audit, as a move to Hydrogen is."""
+    args = j["args"] if isinstance(j["args"], dict) else json.loads(j["args"] or "{}")
+    mark = hydrogen_mark(args, why)
+    await tx.exec(
+        """UPDATE infra.server_jobs
+           SET usage = (COALESCE(usage, '{}'::jsonb) - 'account')
+                       || jsonb_build_object('codex', CAST(:m AS jsonb))
+           WHERE id = :id""",
+        m=json.dumps(mark),
+        id=j["id"],
+    )
+    await _record_move(tx, j, why, mark["from"], lane="codex", model=CODEX_MODEL, text_fa=CODEX_FA)
+    return await load_job(tx, j["id"])
+
+
 async def _record_hydrogen(tx: Tx, j: dict[str, Any], why: str, was: str) -> None:
+    await _record_move(tx, j, why, was, lane="hydrogen", model=HYDROGEN, text_fa=HYDROGEN_FA)
+
+
+async def _record_move(
+    tx: Tx, j: dict[str, Any], why: str, was: str, *, lane: str, model: str, text_fa: str
+) -> None:
     mark = {"job": str(j["id"]), "why": why, "from": was, "at": now().isoformat()}
     if j.get("work_ref"):
         await tx.exec(
             """UPDATE work.work SET run_meta = coalesce(run_meta, '{}'::jsonb)
-                   || jsonb_build_object('hydrogen', CAST(:m AS jsonb))
+                   || jsonb_build_object(CAST(:lane AS text), CAST(:m AS jsonb))
                WHERE ref = :w""",
             w=j["work_ref"],
             m=json.dumps(mark),
+            lane=lane,
         )
     if j.get("session_id"):
         from hq_api.workshop import domain as WD
@@ -1678,11 +1727,13 @@ async def _record_hydrogen(tx: Tx, j: dict[str, Any], why: str, was: str) -> Non
         except ApiError:
             sess = None
         if sess is not None:
-            await WD.append(tx, sess, "state", HYDROGEN_FA, {"executor": "agy", **mark})
+            await WD.append(
+                tx, sess, "state", text_fa, {"executor": "agy" if lane == "hydrogen" else "codex", **mark}
+            )
     await audit.record(
         tx, SERVICE, company_id=j["company_id"], action="server.job", action_class="A1",
         target_kind="server_job", target_ref=str(j["id"]),
-        summary=f"claude turn moved to {HYDROGEN} ({why}; was {was}); work {j.get('work_ref')}",
+        summary=f"claude turn moved to {model} ({why}; was {was}); work {j.get('work_ref')}",
     )  # fmt: skip
 
 
@@ -1698,7 +1749,8 @@ def _book(j: dict[str, Any]) -> dict[str, Any]:
             u = None
     if not isinstance(u, dict):
         return {}
-    return {k: u[k] for k in ("account", "retry_of", "avoid", "hydrogen") if k in u}
+    # ⟨2026-12-17⟩ + `codex`: a Claude turn the hub moved to Codex (to_codex)
+    return {k: u[k] for k in ("account", "retry_of", "avoid", "hydrogen", "codex") if k in u}
 
 
 async def claim_account(tx: Tx, hub: Any, j: dict[str, Any], pick: AccountPick) -> AccountPick:
@@ -1993,7 +2045,11 @@ def runner_job(j: dict[str, Any], hub: Any, *, claude_token: str = "") -> dict[s
         ]
     hydro = _book(j).get("hydrogen") if j["kind"] == "claude" else None
     if is_codex_job(j):
+        moved = _book(j).get("codex")
         args["model"] = CODEX_MODEL
+        if isinstance(moved, dict):  # ⟨2026-12-17⟩ a Claude turn the hub moved to Codex
+            args["effort"] = engine.codex_effort(args.get("effort"))
+            args["fallback"] = moved
     elif isinstance(hydro, dict):
         args = hydrogen_args(args, hydro)  # ⟨2026-11-27⟩ moved to Hydrogen by the hub
     out = {
@@ -2007,8 +2063,8 @@ def runner_job(j: dict[str, Any], hub: Any, *, claude_token: str = "") -> dict[s
         "server": str(j["server_id"]),
         "company": j["company"],
     }
-    if not engine.is_codex():
-        # ⟨2026-12-17⟩ engine switch, Claude: as before Codex. ⟨2026-11-09⟩ the owner: the companies
+    if engine.lane_on(engine.CLAUDE):
+        # ⟨2026-12-17⟩ engine switch, Claude on (primary or helper): as before Codex. ⟨2026-11-09⟩ the owner: the companies
         # have no Claude subscription of their own. A Claude Code job runs on the hub's account of
         # the moment (runner_claude_account): its token goes with the job at pickup (over the
         # runner's HTTPS), only into that process's environment; never in the job's stored args,
@@ -2198,6 +2254,7 @@ async def finish(
     # runs again on the other account while that one has room
     moved: AccountPick | None = None
     hydro = False
+    to_cx = False  # ⟨2026-12-17⟩ the same turn again on Codex (the owner's hybrid engines)
     if await usage_limited(tx, j, ok, data):
         ok, state, err = False, "failed", USAGE_LIMIT
         if book.get("account"):
@@ -2209,17 +2266,25 @@ async def finish(
         summary_fa = (
             MOVED_FA if moved is not None else MIDWAY_FA if other is not None else LIMIT_FAILED_FA
         )
-        # ⟨2026-11-27⟩ no other account: the same turn on Hydrogen at once (never a wait)
+        # ⟨2026-11-27⟩ no other account: the same turn on Hydrogen at once (never a wait).
+        # ⟨2026-12-17⟩ or on Codex, in the owner's fallback order (hq_api.engine.claude_out_order)
         if (
             other is None
             and not book.get("retry_of")
             and j["actor_code"] not in NO_REQUEUE_ACTORS
-            and await hydrogen_fallback_on(tx)
-            and await server_runs_agy(tx, j["server_id"])
             and await _untouched(tx, j, data)
         ):
-            hydro = True
-            summary_fa = HYDROGEN_MOVED_FA
+            for lane in engine.claude_out_order():
+                if lane == engine.CODEX and engine.lane_on(engine.CODEX):
+                    if await server_runs_codex(tx, j["server_id"]):
+                        to_cx = True
+                        summary_fa = CODEX_MOVED_FA
+                        break
+                elif lane == engine.HYDROGEN:
+                    if await hydrogen_fallback_on(tx) and await server_runs_agy(tx, j["server_id"]):
+                        hydro = True
+                        summary_fa = HYDROGEN_MOVED_FA
+                        break
     if ok:
         result = await _apply(tx, hub, j, data)
     elif j["kind"] == "publish":
@@ -2266,11 +2331,14 @@ async def finish(
         from hq_api.domain import payments
 
         await payments.on_job_finished(tx, j)
-    if moved is not None or hydro:
+    if moved is not None or hydro or to_cx:
         # the same turn, queued again for the other account (or on Hydrogen): its session and
         # workspace go on with the new job; this one is only the record of the refused attempt
         await emit_call(tx, j, exit_code=exit_code, ms=ms)
-        return {**j, "requeued_as": await _requeue_claude(tx, hub, j, moved, hydrogen=hydro)}
+        return {
+            **j,
+            "requeued_as": await _requeue_claude(tx, hub, j, moved, hydrogen=hydro, codex=to_cx),
+        }
     if j["session_id"]:
         if ok:
             await _session_end(tx, j, "idle", None, j["summary_fa"] or "")
@@ -2380,13 +2448,20 @@ async def _untouched(tx: Tx, j: dict[str, Any], data: dict[str, Any]) -> bool:
 
 
 async def _requeue_claude(
-    tx: Tx, hub: Any, j: dict[str, Any], to: AccountPick | None, *, hydrogen: bool = False
+    tx: Tx,
+    hub: Any,
+    j: dict[str, Any],
+    to: AccountPick | None,
+    *,
+    hydrogen: bool = False,
+    codex: bool = False,
 ) -> str:
     """The refused turn again, as a new queued job of the same server, session and workspace (a
     fresh job: its events and transcript are its own); returns the new job's id. Called in the
     job's own company scope (the runner's result route). ⟨2026-11-27⟩ `hydrogen`: on Hydrogen."""
     args = j["args"] if isinstance(j["args"], dict) else json.loads(j["args"] or "{}")
-    mark = hydrogen_mark(args, "limit") if hydrogen else None
+    mark = hydrogen_mark(args, "limit") if hydrogen or codex else None
+    lane = "codex" if codex else "hydrogen"
     new = await tx.scalar(
         """INSERT INTO infra.server_jobs (company_id, server_id, kind, actor_kind, actor_code,
                on_behalf_code, work_ref, args, args_sha256, summary_in, state, category, pattern,
@@ -2397,12 +2472,13 @@ async def _requeue_claude(
                   jsonb_build_object('retry_of', CAST(id AS text),
                                      'avoid', jsonb_build_array(CAST(:acct AS text)))
                   || CASE WHEN CAST(:m AS jsonb) IS NULL THEN '{}'::jsonb
-                          ELSE jsonb_build_object('hydrogen', CAST(:m AS jsonb)) END
+                          ELSE jsonb_build_object(CAST(:lane AS text), CAST(:m AS jsonb)) END
            FROM infra.server_jobs WHERE id = :id
            RETURNING id""",
         id=j["id"],
         acct=str(_book(j).get("account") or ""),
         m=json.dumps(mark) if mark else None,
+        lane=lane,
     )
     # a workshop turn's workspace is its work's company's (the workshop is the holding's server):
     # seen in every company's view for this one statement, as the workshop's own poll reads
@@ -2423,7 +2499,7 @@ async def _requeue_claude(
         target_ref=str(new),
         summary=f"{j['server_name']} claude queued again after a usage limit on "
         f"{_book(j).get('account')}: job {j['id']} -> "
-        f"{HYDROGEN if hydrogen else (to.key if to else '')}",
+        f"{HYDROGEN if hydrogen else CODEX_MODEL if codex else (to.key if to else '')}",
     )
     if hydrogen:
         await tx.rescope(await hub.companies.ids())
