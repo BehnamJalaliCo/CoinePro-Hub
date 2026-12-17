@@ -615,8 +615,24 @@ def plan_for(primary: str, helpers: list[str], fallback: list[str] | None) -> di
             "env": want_env(primary, helpers, fallback)}
 
 
+def admin_token_ok() -> bool:
+    """The hq-admin OpenBao token answers (and is renewed: it is periodic, 32 days)."""
+    import urllib.request
+
+    try:
+        req = urllib.request.Request(BAO + "auth/token/renew-self", data=b"{}", method="POST",
+                                     headers={"X-Vault-Token": BAO_TOKEN.read_text().strip()})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return r.status == 200
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def preflight(plan: dict) -> list[str]:
     problems = []
+    if not admin_token_ok():
+        problems.append("the OpenBao admin token (~/.secrets/openbao-admin.token) is expired or refused: "
+                        "reissue it as infra/openbao/provision.sh does (root token -> hq-admin, period 768h)")
     missing = code_guard()
     if missing:
         problems.append("the live checkout lost switch code (Codex may have edited it); restore it from "
@@ -793,6 +809,7 @@ def status(as_json: bool = False) -> int:
         "workshops without claude": workshops_claude_missing() or "none",
         "host / free GiB": round(host_root_free_gib(), 1),
         "last journal": (load_journal() or {}).get("status", "-"),
+        "openbao admin token": "valid (renewed)" if admin_token_ok() else "EXPIRED/REFUSED",
     }
     drift = []
     for c in ("api reads", "worker reads"):
