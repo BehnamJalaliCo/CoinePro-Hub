@@ -787,7 +787,10 @@
   },
   "opened": "2026-12-02",
   "judge_on": "2026-12-16",
-  "verdict": null
+  "verdict": "keep",
+  "judged_on": "2026-12-17",
+  "review_28d_on": "2026-12-30",
+  "result": "Too little data: 36 property impressions in the 28-day export and no page row. URL inspection 2026-12-15: not on Google. No lift inferred."
  },
  {
   "id": "exp-2026-12-02-02",
@@ -800,7 +803,10 @@
   },
   "opened": "2026-12-02",
   "judge_on": "2026-12-16",
-  "verdict": null
+  "verdict": "keep",
+  "judged_on": "2026-12-17",
+  "review_28d_on": "2026-12-30",
+  "result": "Too little data: 36 property impressions in the 28-day export and no page row. URL inspection 2026-12-12: not on Google. No lift inferred."
  },
  {
   "id": "exp-2026-12-02-03",
@@ -813,7 +819,10 @@
   },
   "opened": "2026-12-02",
   "judge_on": "2026-12-16",
-  "verdict": null
+  "verdict": "keep",
+  "judged_on": "2026-12-17",
+  "review_28d_on": "2026-12-30",
+  "result": "Too little data: 36 property impressions in the 28-day export and no page row. URL inspection 2026-12-13: not on Google. No lift inferred."
  },
  {
   "id": "exp-2026-12-03-01",
@@ -827,7 +836,10 @@
   },
   "opened": "2026-12-03",
   "judge_on": "2026-12-17",
-  "verdict": null
+  "verdict": "keep",
+  "judged_on": "2026-12-17",
+  "review_28d_on": "2026-12-31",
+  "result": "Too little data: 36 property impressions in the 28-day export and no page row. URL inspection 2026-12-13: not on Google. No lift inferred."
  },
  {
   "id": "exp-2026-12-03-02",
@@ -840,7 +852,10 @@
   },
   "opened": "2026-12-03",
   "judge_on": "2026-12-17",
-  "verdict": null
+  "verdict": "keep",
+  "judged_on": "2026-12-17",
+  "review_28d_on": "2026-12-31",
+  "result": "Too little data: 36 property impressions in the 28-day export and no page row. URL inspection 2026-12-14: not on Google. No lift inferred."
  },
  {
   "id": "exp-2026-12-03-03",
@@ -853,7 +868,10 @@
   },
   "opened": "2026-12-03",
   "judge_on": "2026-12-17",
-  "verdict": null
+  "verdict": "keep",
+  "judged_on": "2026-12-17",
+  "review_28d_on": "2026-12-31",
+  "result": "Too little data: 36 property impressions in the 28-day export and no page row. URL inspection 2026-12-15: not on Google. No lift inferred."
  },
  {
   "id": "exp-2026-12-05-01",
@@ -1525,6 +1543,196 @@
      "metrics": null
     },
     "note": "Page did not exist."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-17-01",
+  "page": "/learn/ichimoku/",
+  "query": "ایچیموکو چیست",
+  "change": "New educational page: five lines, chart alignment, worked examples and five FAQs.",
+  "baseline": {
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-16",
+   "in_export": false,
+   "indexed": null,
+   "inspected_on": null,
+   "query": {
+    "term": "ایچیموکو چیست",
+    "metrics": null
+   },
+   "note": "New URL."
+  },
+  "opened": "2026-12-17",
+  "judge_on": "2026-12-31",
+  "review_28d_on": "2027-01-14",
+  "verdict": null,
+  "measure": "Check source/target URL inspection and crawl date at +14; compare page and query impressions and position, clicks and CTR at +28 if sample is adequate."
+ },
+ {
+  "id": "exp-2026-12-17-02",
+  "page": "/learn/price-action/",
+  "query": null,
+  "change": "Added an in-paragraph pathway from price action to cloud alignment.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-16",
+   "in_export": false,
+   "indexed": false,
+   "inspected_on": "2026-12-11",
+   "query": null,
+   "note": "No page row."
+  },
+  "opened": "2026-12-17",
+  "judge_on": "2026-12-31",
+  "review_28d_on": "2027-01-14",
+  "verdict": null,
+  "measure": "Check source/target URL inspection and crawl date at +14; compare page and query impressions and position, clicks and CTR at +28 if sample is adequate.",
+  "target": {
+   "page": "/learn/ichimoku/",
+   "baseline": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-16",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": {
+     "term": "ایچیموکو چیست",
+     "metrics": null
+    },
+    "note": "New URL."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-17-03",
+  "page": "/learn/stochastic/",
+  "query": null,
+  "change": "Added a contextual comparison link from Stochastic to Ichimoku.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-16",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-15",
+   "query": null,
+   "note": "No page row."
+  },
+  "opened": "2026-12-17",
+  "judge_on": "2026-12-31",
+  "review_28d_on": "2027-01-14",
+  "verdict": null,
+  "measure": "Check source/target URL inspection and crawl date at +14; compare page and query impressions and position, clicks and CTR at +28 if sample is adequate.",
+  "target": {
+   "page": "/learn/ichimoku/",
+   "baseline": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-16",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": {
+     "term": "ایچیموکو چیست",
+     "metrics": null
+    },
+    "note": "New URL."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-17-04",
+  "page": "/learn/how-to-buy-crypto/",
+  "query": null,
+  "change": "Linked account registration to the phishing and fake-page lesson.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-16",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-13",
+   "query": null,
+   "note": "No page row."
+  },
+  "opened": "2026-12-17",
+  "judge_on": "2026-12-31",
+  "review_28d_on": "2027-01-14",
+  "verdict": null,
+  "measure": "Check source/target URL inspection and crawl date at +14; compare page and query impressions and position, clicks and CTR at +28 if sample is adequate.",
+  "target": {
+   "page": "/learn/crypto-scams/",
+   "baseline": {
+    "clicks": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-16",
+    "in_export": false,
+    "indexed": false,
+    "inspected_on": "2026-12-16",
+    "query": {
+     "term": "کلاهبرداری ارز دیجیتال چیست",
+     "metrics": null
+    },
+    "note": "No page row."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-17-05",
+  "page": "/glossary/",
+  "query": null,
+  "change": "Added Ichimoku and Kumo definitions with stable glossary anchors.",
+  "baseline": {
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "ctr": 0.0,
+   "position": 48.5,
+   "window": "28-day export 2026-12-16",
+   "in_export": true,
+   "indexed": true,
+   "inspected_on": "2026-12-15",
+   "query": null,
+   "note": null
+  },
+  "opened": "2026-12-17",
+  "judge_on": "2026-12-31",
+  "review_28d_on": "2027-01-14",
+  "verdict": null,
+  "measure": "Check source/target URL inspection and crawl date at +14; compare page and query impressions and position, clicks and CTR at +28 if sample is adequate.",
+  "target": {
+   "page": "/learn/ichimoku/",
+   "baseline": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-16",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": {
+     "term": "ایچیموکو چیست",
+     "metrics": null
+    },
+    "note": "New URL."
    }
   }
  }

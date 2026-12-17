@@ -45,9 +45,9 @@
     "impressions": 7.0,
     "ctr": 0.0,
     "position": 60.14,
-    "window": "28-day export 2026-12-14"
+    "window": "28-day export 2026-12-16"
    },
-   "updated": "2026-12-15"
+   "updated": "2026-12-17"
   },
   "کد رفرال اوربیت": {
    "page": "/exchanges/ourbit/",
@@ -58,9 +58,9 @@
     "impressions": 6.0,
     "ctr": 0.0,
     "position": 46.33,
-    "window": "28-day export 2026-12-14"
+    "window": "28-day export 2026-12-16"
    },
-   "updated": "2026-12-15"
+   "updated": "2026-12-17"
   },
   "صرافی weex": {
    "page": "/exchanges/weex/",
@@ -71,9 +71,9 @@
     "impressions": 2.0,
     "ctr": 0.0,
     "position": 63.5,
-    "window": "28-day export 2026-12-14"
+    "window": "28-day export 2026-12-16"
    },
-   "updated": "2026-12-15"
+   "updated": "2026-12-17"
   },
   "ال بانک ثبت نام": {
    "page": "/exchanges/lbank/",
@@ -84,9 +84,9 @@
     "impressions": 4.0,
     "ctr": 0.0,
     "position": 65.25,
-    "window": "28-day export 2026-12-14"
+    "window": "28-day export 2026-12-16"
    },
-   "updated": "2026-12-15"
+   "updated": "2026-12-17"
   },
   "ثبت نام در lbank": {
    "page": "/exchanges/lbank/",
@@ -97,9 +97,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 52.0,
-    "window": "28-day export 2026-12-14"
+    "window": "28-day export 2026-12-16"
    },
-   "updated": "2026-12-15"
+   "updated": "2026-12-17"
   },
   "صرافی ویکس": {
    "page": "/exchanges/weex/",
@@ -110,9 +110,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 65.0,
-    "window": "28-day export 2026-12-14"
+    "window": "28-day export 2026-12-16"
    },
-   "updated": "2026-12-15"
+   "updated": "2026-12-17"
   },
   "دپوزیت چیست": {
    "page": "/glossary/#deposit",
@@ -123,9 +123,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 88.0,
-    "window": "28-day export 2026-12-14"
+    "window": "28-day export 2026-12-16"
    },
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "note": "suggest «دپوزیت» 2026-11-28 mostly hotel/car/rent; the crypto how-to is longform #92 exchange-withdrawal-guide (reserved)"
   },
   "سیگنال ارز دیجیتال چیست": {
@@ -228,9 +228,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 8.0,
-    "window": "28-day export 2026-12-14"
+    "window": "28-day export 2026-12-16"
    },
-   "updated": "2026-12-15"
+   "updated": "2026-12-17"
   },
   "دانلود صرافی ال بانک": {
    "page": "/exchanges/lbank/",
@@ -241,9 +241,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 93.0,
-    "window": "28-day export 2026-12-14"
+    "window": "28-day export 2026-12-16"
    },
-   "updated": "2026-12-15"
+   "updated": "2026-12-17"
   },
   "usdc چیست": {
    "page": "/learn/usdc/",
@@ -785,11 +785,11 @@
    "updated": "2026-12-05"
   },
   "ایچیموکو چیست": {
-   "page": null,
+   "page": "/learn/ichimoku/",
    "cluster": "ichimoku",
-   "suggest": "suggest «ایچیموکو» 9 (chiefly course/teacher names; «چیست» first) (2026-12-05)",
+   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو»)",
    "gsc": null,
-   "updated": "2026-12-05"
+   "updated": "2026-12-17"
   },
   "اسمارت مانی چیست": {
    "page": null,
@@ -1045,9 +1045,9 @@
     "impressions": 2.0,
     "ctr": 0.0,
     "position": 6.5,
-    "window": "28-day export 2026-12-14"
+    "window": "28-day export 2026-12-16"
    },
-   "updated": "2026-12-15"
+   "updated": "2026-12-17"
   },
   "صندوق etf بیت کوین چیست": {
    "page": "/learn/bitcoin-etf/",
@@ -1210,6 +1210,55 @@
    "suggest": "Google suggest «اندیکاتور استوکاستیک ا» (prepared 2026-12-14 for 2026-12-15)",
    "gsc": null,
    "updated": "2026-12-15"
+  },
+  "اندیکاتور ایچیموکو چیست": {
+   "page": "/learn/ichimoku/",
+   "cluster": "ichimoku",
+   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو چیست»)",
+   "gsc": null,
+   "updated": "2026-12-17"
+  },
+  "ابر ایچیموکو چیست": {
+   "page": "/learn/ichimoku/",
+   "cluster": "ichimoku",
+   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو چیست»)",
+   "gsc": null,
+   "updated": "2026-12-17"
+  },
+  "اعداد ایچیموکو چیست": {
+   "page": "/learn/ichimoku/",
+   "cluster": "ichimoku",
+   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو چیست»)",
+   "gsc": null,
+   "updated": "2026-12-17"
+  },
+  "تنظیمات ایچیموکو": {
+   "page": "/learn/ichimoku/",
+   "cluster": "ichimoku",
+   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو ت»)",
+   "gsc": null,
+   "updated": "2026-12-17"
+  },
+  "ایچیموکو به زبان ساده": {
+   "page": "/learn/ichimoku/",
+   "cluster": "ichimoku",
+   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو ب»)",
+   "gsc": null,
+   "updated": "2026-12-17"
+  },
+  "کراس صعودی ایچیموکو چیست": {
+   "page": "/learn/ichimoku/",
+   "cluster": "ichimoku",
+   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو چیست»)",
+   "gsc": null,
+   "updated": "2026-12-17"
+  },
+  "ایچیموکو در تریدینگ ویو": {
+   "page": "/learn/ichimoku/",
+   "cluster": "ichimoku",
+   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو د»)",
+   "gsc": null,
+   "updated": "2026-12-17"
   }
  }
 }
