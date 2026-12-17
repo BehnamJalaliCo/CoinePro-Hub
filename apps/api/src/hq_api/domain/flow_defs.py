@@ -726,6 +726,8 @@ def merged(before: dict[str, Any], patch: FlowDefPatch) -> dict[str, Any]:
         if v is None and k not in ("story_word", "note_fa"):
             continue
         after[k] = v
+    if after.get("model") == FL.RETIRED_BUILD_MODEL:
+        after["model"] = FL.DEFAULT_BUILD_MODEL
     if isinstance(after.get("title_fa"), str):
         after["title_fa"] = " ".join(after["title_fa"].split())
     if after.get("story_word_mode") == "fresh":

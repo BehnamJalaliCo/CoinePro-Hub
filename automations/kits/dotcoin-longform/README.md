@@ -1,14 +1,26 @@
 # DotCoin.me (Instagram @dot.coin.me since 2026-11-29) — the long YouTube videos — the kit, v2 (owner 2026-11-17)
 
+**New episodes · 2026-12-14** Use the speech-v1 chapter format below. Keep the existing grade, artwork,
+layout, voices and motion vocabulary. Before delivery run
+`build/asr/venv/bin/python -I /home/studio/kits/prochart-reels/tools/motion_sync.py build/voice_track.wav out/video.mp4 qc/motion-sync.json`.
+Read the sync report, then review the opening, chart reveals and chapter joins in real time. Correct and recheck failures.
+
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 The owner: «ویدیو بلند … پرمیوم و سطح بالا ، ۸ الی ۱۰ دقیقه … کپشن و کاور و همه چیزش کامله کامل»; then, the
 same evening: «از فردا هر روز منتشر بشه … ساخت موشنگرافیشو خیلی قویتر از اینی که است بکن … جذابیت ویدیو باید
 تا لحظه آخر برای مخاطب باشه». One video **every day** (flow `dotcoin_long`, AF-0015: build 08:00, YouTube
 18:30 Tehran), 8–10 minutes, rendered 1920×1080 30 fps and delivered 2560×1440 (owner 2026-11-26: the highest
 quality; `render.py --concat` lifts it), Persian voice-over (Arlo), complete: title, description with
 chapters, tags, thumbnail, subtitles and its own NEW lesson on dotcoin.me. The bar: `example/` (v2, a 89 s
-sample: `example/contact_every2s.jpg`, one frame every 2 s) — every 2 seconds something new happens.
+sample: `example/contact_every2s.jpg`, one frame every 2 s) — the sheet samples progress inside the shots. Use the spoken idea to decide each cut.
 
-You are the day's session on the holding's workshop (user `studio`), **Opus 5.5 at extra-high effort**.
+You are the day's session on the holding's workshop (user `studio`), **GPT-6.2 Sol with extra-high effort**.
 Work alone: never `order.ask`, never wait for an approval, NEVER call `workshop.run` (you ARE on it). A turn
 has at most 60 minutes, so the video is made over several turns; every step writes its result to the folder
 and `NOTES.md` (read it first every turn) says what is done and what is next.
@@ -45,18 +57,24 @@ official site when the topic is that coin).
    - the last chapter: the takeaways, the open loops closed, the article on dotcoin.me, subscribe;
    - 1,250–1,400 words (Arlo reads about 2.45 words a second) = 8.5–9.8 minutes with the cards; «تو»,
      everyday examples, true facts from primary sources only (numbers you checked today), names as spoken.
-   - **Every sentence carries its `shots`** (below). Plan the pictures while you write.
+   - Use **`shots` or `"hold": true`** as described below. Plan the pictures while you write.
 3. **YouTube text:** `script/youtube.json` (title ≤ 100 characters with the primary query first, intro, learn,
    15–20 tags, 3 hashtags).
 4. **The voice:** one `speech.make` per chapter, voice **"Arlo"**, no style, no narrator.set, the chapter's
    sentences one per line → `voice/chNN.wav` (48 kHz mono). Never cut, splice or trim a voice yourself:
    `tools/voice_seams.py` is the only tool for that; a wrong word = remake that chapter. QC each: ASR
    (`tools/asr_words.py`) → `tools/qc_compare.py` → `tools/audio_qc.py` = **clicks 0, cuts 0, bursts 0** →
-   `tools/word_times.py voice/chNN.txt qc/chNN.asr.json voice/chNN.wav voice/chNN.times.json`.
+   `tools/word_times.py voice/chNN.txt qc/chNN.asr.json voice/chNN.wav voice/chNN.times.json --require-final --chapter`.
 
 ## The shots (engine v2) — attention to the last second
-Each sentence: `"shots": [{"type", "p": {…}, "w"?, "tr"?, "cam"?, "bgk"?}]`. The first shot starts with the
-sentence, a later one on the spoken word `w`. `build2.py` places them on the voice's real times and REFUSES:
+For every new episode set `"timing":"speech-v1"` at the root of `script/chapters.json`.
+Align each finished chapter WAV with the current tools. Keep its exact ASR and time map.
+For a short continuation use `"hold":true` without shots to extend the preceding view. Keep the entire spoken
+line and its subtitle. Introduce a number or diagram element on its actual word within the view, and let it settle.
+For a new view use `"shots": [{"type", "p": {…}, "w"?, "tr"?, "cam"?, "bgk"?}]`. The first shot starts with the
+sentence (omit w/wi). Each later shot uses a unique spoken word `w` or its zero-based index `wi` within the sentence.
+Transition centres follow speech. `--estimate` can only plan a preview. Run the normal build to completion before render,
+review the approved timeline and use fresh segments after an edit. The builder rejects shots below 2.5 s as well as
 a shot longer than 8.5 s (no layout held longer than ~8 s), an unknown type. Aim at a new shot every 4–6 s
 and a **pattern interrupt every 6–10 s**: a layout change, a camera move, a scale jump, a colour-layer switch,
 a full-bleed picture or a kinetic-type beat.
@@ -89,8 +107,8 @@ a full-bleed picture or a kinetic-type beat.
   and a slow push, a `zoom` into the screenshot's field with a callout, the logo built in with a light sweep,
   the chart drawing itself. Every real picture's source → `direction/SOURCES.md` (link + licence); never a
   watermark, never a fake «screenshot» made by AI.
-- **AI stills only where no real picture exists** (an idea, a metaphor): 2–4 a video, from BOTH ChatGPT and
-  Gemini: `substitute.call` seat creative, kind image, player gpt (and again player gemini), photoreal or 3D,
+- **AI stills only where no real picture exists** (an idea, a metaphor). Generate 2–4 stills in ChatGPT
+  Chat with `substitute.call` seat creative, kind image, player gpt, placement banner, photoreal or 3D,
   16:9, ALWAYS "no text, no letters, no numbers, no logos, no watermark"; look at each (Read), wrong = again
   (≤ 2 more); save in `assets/<name>.png` and use as `still` (`frame: true` when it is under 1600 px wide:
   never blown up soft). No invented faces: people only as silhouettes or hands.

@@ -120,6 +120,36 @@ CONTINUE_MAX = 6
 # ⟨2026-11-13⟩ a flow's day (domain/flows.py) has no owner's word between its steps
 FLOW_CONTINUE_MAX = 16
 
+CHAT_IMAGES_FA = (
+    "تمام تصاویر جدید، کاورها، عکس‌های داستان و استوری فقط با تولید تصویر داخلی Chat در ChatGPT هاب "
+    "و از مسیر substitute.call با seat=creative و kind=image و player=gpt ساخته شوند. "
+    "برای هر تصویر مستقل فایل واقعی بگیر و رسید CR را در NOTES.md ثبت کن. "
+    "از Work، Gemini، API تصویر، کد محلی، تصویر جایگزین و فایل ساختگی استفاده نکن. "
+    "اگر مرورگر مشغول است یا سهمیه موقتاً پر شده، همان درخواست را پیگیری کن و دوباره نساز. "
+    "فقط پس از دریافت عکس واقعی و کنترل کیفیت آن، نوشته و لوگو و تدوین را طبق کیت اضافه کن. "
+    "در صورت انتظار پیشرفت را ذخیره کن و در نوبت بعد ادامه بده. این قاعده برای صدا تغییری ایجاد نمی‌کند."
+)
+
+FLOW_DELIVERY_FA = (
+    "این سفارش در اتوماسیون فعال ستاد است. مسئولیت تو ساخت و تحویل محلی است. "
+    "تمام کنترل‌های واقعی کیت از جمله تازگی، تکراری نبودن، صدا، تصویر و کاور را انجام بده. "
+    "پس از قبولی، فایل‌های نهایی را با نام‌های دقیق سفارش و جداگانه در ریشهٔ out/ قرار بده. "
+    "اگر قبلاً فقط در پوشهٔ بازبینی یا ZIP مانده‌اند، نسخهٔ سالم همان فایل‌ها را تحویل بده. "
+    "فقط اگر خود قرارداد فایل ZIP خواسته آن را فشرده کن. برای تحویل عادی مجوز دوباره نخواه. "
+    "ثبت متن در deliver یا گذاشتن بستهٔ بازبینی به تنهایی تحویل نیست. "
+    "ستاد پس از دریافت فایل‌ها طبق برنامه و کنترل‌های خودش انتشار و پاسخ خودکار را انجام می‌دهد. "
+    "این اثر تحویل محلی از پیش مجاز است. خودت به حساب یا ابزار انتشار دسترسی نگیر، "
+    "چیزی منتشر نکن، به بیرون پیام نده، پول نده و محیط تولید را تغییر نده. "
+    "توقف صریح مدیر کل را رعایت کن. اگر کنترل کیفی رد شد، پیش‌نویس را بیرون out/ نگه دار، "
+    "نقص را برطرف کن و مانع باقی‌مانده را دقیق در گزارش جلسه ثبت کن."
+)
+FLOW_RULES_FA = (
+    "سفارش روزانه را مستقیماً با ابزارهای مجاز ستاد و کیت خودش انجام بده. "
+    "نتیجهٔ واقعی را کوتاه و فارسی گزارش کن و NOTES.md را به‌روز نگه دار. "
+    "هرگز رمز یا کلید را چاپ نکن. کنترل دسترسی و مجوز دستورهای ویرانگر را رعایت کن. "
+    "رندر با حداکثر دو پردازش همزمان و بستن مرورگرهای همان رندر پس از پایان انجام شود.",
+    FLOW_DELIVERY_FA,
+)
 RULES_FA = (
     "قاعده‌های این جلسه:",
     "- پاسخ نهایی هر نوبت همان حرف تو به مدیر کل در جلسه است: فارسی، ساده، کوتاه و مناسب گوشی. "
@@ -262,6 +292,7 @@ def compose(
     reason: str,
     first: bool,
     inputs: list[dict[str, Any]],
+    flow_delivery: bool = False,
 ) -> str:
     """The turn's brief. The first turn of a session says who it is, the rules, its role's own
     guide and its tools; a later turn of the same Claude session only what is new (it remembers
@@ -281,7 +312,7 @@ def compose(
             "IRANYekanX و اینترنت؛ هر چه کم داری در همین پوشه نصب کن، بی sudo) و با ابزارهای ستاد.",
             f"پوشه‌ی ماندگار این جلسه: {WS.path_of(w['ref'])}. نوبت بعد همین پوشه و همین نشست را میبیند.",
             "",
-            *RULES_FA,
+            *(FLOW_RULES_FA if flow_delivery else RULES_FA),
             "",
             "## ابزارهای ستاد",
             f"ابزارهای نقش خودت با نام mcp__{SERVER_NAME}__<نام> در دسترس تو هستند (نقطه‌ی نام "
@@ -304,7 +335,15 @@ def compose(
             ]
         if brief.get("memory_md"):
             lines += ["", "## تا اینجا (حافظه‌ی جلسه)", str(brief["memory_md"])[:6000]]
-        lines += ["", "## فرمان مدیر کل", str(brief.get("text") or "")[:1500]]
+        order_text = w.get("brief") if flow_delivery else brief.get("text")
+        lines += ["", "## فرمان مدیر کل", str(order_text or "")[:10000 if flow_delivery else 1500]]
+    elif flow_delivery:
+        lines += [
+            f"# ادامهٔ تولید خودکار {brief.get('order')} · {w['title']}",
+            "",
+            FLOW_DELIVERY_FA,
+            str(w.get("brief") or "")[:1500],
+        ]
     else:
         lines += [
             f"# ادامه‌ی جلسه‌ی {brief.get('order')} (همان نشست، همان پوشه)",
@@ -313,24 +352,28 @@ def compose(
             "نکن؛ هر چه از ستاد است از ابزارهای ستاد؛ خروجی ابزار کوتاه؛ در پایان نوبت "
             f"{NOTES_FILE} را به‌روز کن.",
         ]
-    if brief.get("wake"):
+    if brief.get("wake") and not flow_delivery:
         # ⟨2026-11-11⟩ the hub woke this turn because nothing of the order runs: read it first
         lines[1:1] = ["", "## بیدارباش ستاد (اول این را بخوان)", str(brief["wake"])]
     if inputs:
         lines += [
             "",
             f"**فایل‌های ورودی این نوبت در پوشه‌ی {HANDS.IN_DIR}/ هستند** (از ستاد رسیده‌اند):",
-            # ⟨2026-11-17⟩ with its file id: a picture a turn received (a Gemini illustration, a
+            # ⟨2026-11-17⟩ with its file id: a picture a turn received (a ChatGPT illustration, a
             # slide) can go with a ChatGPT image as a reference (substitute.call file_ids)
             *[f"- {HANDS.IN_DIR}/{i['name']} ({i['mime']}{fid(i)})" for i in inputs],
         ]
     packed = json.dumps(state, ensure_ascii=False, default=str)
     lines += ["", "## وضع جلسه", packed[:BRIEF_JSON_CHARS]]
-    if brief.get("direct_rule") and first:
+    if brief.get("direct_rule") and first and not flow_delivery:
         lines += ["", str(brief["direct_rule"])]
     if brief.get("async_rule"):
         lines += ["", str(brief["async_rule"])]
-    lines += ["", "## چرا این نوبت", why_fa(reason)]
+    if flow_delivery:
+        lines += ["", "## دستور جاری ساخت تصویر", CHAT_IMAGES_FA]
+        lines += ["", "## اقدام این نوبت", "قدم بعدی تولید را اجرا کن و بستهٔ سالم را در out/ تحویل بده."]
+    else:
+        lines += ["", "## چرا این نوبت", why_fa(reason)]
     if said:
         lines += ["", "## حرف مدیر کل (آخرین‌ها، آخری پایین)", *[f"- {s}" for s in said[-3:]]]
     return "\n".join(lines)
@@ -507,6 +550,23 @@ async def hand_over(hub: Any, run: dict[str, Any], emp: dict[str, Any]) -> str |
     return None
 
 
+async def flow_delivery_allowed(tx: Tx, w: dict[str, Any], order: dict[str, Any], rep: dict[str, Any]) -> bool:
+    """Only live automatic orders get the outbox contract, including resumed turns."""
+    from hq_api.domain import flows as FL
+
+    meta = (OR._j(w.get("run_meta")) or {}).get("flow")
+    if not isinstance(meta, dict) or meta.get("sent") or meta.get("order") != order.get("ref"):
+        return False
+    if order.get("pace") != "auto" or rep.get("closed_at") or rep.get("talk_stopped_at"):
+        return False
+    flow = await FL.flow_by_key(tx, str(meta.get("key") or ""))
+    return bool(
+        flow and flow.ref and flow.state == "on"
+        and flow.account == meta.get("account") and flow.company == w["company"]
+        and not any(day.isoformat() == meta.get("day") for day in flow.skips)
+    )
+
+
 async def _hand_over(
     tx: Tx, hub: Any, run: dict[str, Any], emp: dict[str, Any], reason: str
 ) -> str | None:
@@ -573,10 +633,11 @@ async def _hand_over(
     who = principal(emp, rid)
     tools = tools_of(lib, emp["role"])
     files = await _new_files(tx, dict(rep), ws)
+    flow_delivery = await flow_delivery_allowed(tx, w, order, rep)
 
     def text_of(first: bool, inputs: list[dict[str, Any]]) -> str:
         return compose(w, emp, brief, charter=charter, tools=tools, reason=reason, first=first,
-                       inputs=inputs)  # fmt: skip
+                       inputs=inputs, flow_delivery=flow_delivery)  # fmt: skip
 
     try:
         async with tx.conn.begin_nested():
@@ -598,8 +659,8 @@ async def _hand_over(
 # ⟨2026-11-13⟩ the F-0018 usage audit (P1), the owner's word: «max» only where the video is made
 # (a flow's day, which is the build), «xhigh» for a session's talk and plan. One effort for a
 # whole session: changing it mid-session would throw the prompt cache away.
-DIRECT_EFFORT = "xhigh"
-BUILD_EFFORT = "max"
+DIRECT_EFFORT = "high"
+BUILD_EFFORT = "xhigh"
 FLOW_EFFORTS = ("high", "xhigh", "max")
 
 

@@ -4,7 +4,7 @@
 ⟨2026-12-06⟩ The owner: in a published long, hands sat in odd, unnatural places; a bad picture found after the render
 costs the whole build. So every picture is looked at by a second pair of eyes THE MOMENT IT LANDS, before anyone
 builds on it: this pass shows each new picture of an open long (its folder's pics/NNN.png, vNNN.png, cover_*.png) to
-Claude (Opus 5.5, Read only) with a defects checklist (hands, limbs, bodies, faces, text, a prop the shot does not
+GPT-6.2 Sol (extra-high effort, read only) with a defects checklist (hands, limbs, bodies, faces, text, a prop the shot does not
 name, glitches) and writes the verdict, bound to the file's sha256, into the long's build/pics_qc.json:
     {"001": {"sha": "…", "ok": false, "problems": ["…"], "at": "…", "model": "…"}}
 A picture that fails is marked `redo` in the long's ledger at once (`pics.py redo NNN "QC: …"`), so the session asks
@@ -27,10 +27,7 @@ Configuration (environment; the defaults are the hub's shared infrastructure):
     PICQC_OFF_KEY        the flows_off key that turns the pass off (default pic_qc)
     PICQC_PG             the Postgres container read for the off switch (default coinepro-hq-postgres-1)
     PICQC_STYLE_FILE     a text file whose words replace the checklist's style description (the series' look)
-    CLAUDE_BIN           the Claude Code binary (default /home/Hub/.local/bin/claude)
-    OPENBAO_ADDR         the OpenBao address (default http://127.0.0.1:8200)
-    OPENBAO_TOKEN_FILE   the host's OpenBao token file (default /home/Hub/.secrets/openbao-admin.token)
-The model is claude-opus-5-5 (never a Fable model).
+Picture review uses GPT-6.2 Sol with Extra High reasoning via codex-text.
 """
 from __future__ import annotations
 
@@ -56,8 +53,8 @@ PICS = Path(os.environ.get("CRAFT_PICS") or Path(__file__).resolve().parent / "s
 STUDIO = os.environ.get("CRAFT_STUDIO_USER", "studio")
 WORK_GLOB = os.environ.get("CRAFT_WORK_GLOB", "W-*")
 OFF_KEY = os.environ.get("PICQC_OFF_KEY", "pic_qc")
-MODEL = "claude-opus-5-5"  # (owner: never a Fable model)
-CLAUDE = os.environ.get("CLAUDE_BIN", "/home/Hub/.local/bin/claude")
+MODEL = "gpt-6.2-sol"
+CODEX = "/opt/hq-codex/bin/codex-text"
 BUDGET = 16  # pictures a pass (4 calls of 4; a pass fits in the 3-minute beat)
 PER_CALL = 4
 MAX_AGE_H = 96  # a ledger untouched this long is a closed long: not looked at
@@ -87,30 +84,6 @@ Images:
 {items}
 Answer with ONLY a JSON array (no prose, no code fence), one object per image, in the same order:
 [{{"id": "<the id>", "ok": true or false, "problems": ["<short English: what is wrong and where in the picture>"]}}]"""
-
-
-# The workshop's Claude accounts (the same tokens the hub hands a workshop's Claude Code job: kv/claude-runtime/
-# oauth-2 = the second subscription, oauth = the main one), read from the hub's OpenBao with the host's admin token
-# like the other host scripts (hz.sh); kept in this process only, never printed nor written.
-BAO = os.environ.get("OPENBAO_ADDR", "http://127.0.0.1:8200").rstrip("/") + "/v1/kv/data/claude-runtime/"
-BAO_TOKEN = Path(os.environ.get("OPENBAO_TOKEN_FILE", "/home/Hub/.secrets/openbao-admin.token"))
-ACCOUNTS = ("oauth-2", "oauth")
-_tokens: list[str] = []
-
-
-def tokens() -> list[str]:
-    if not _tokens:
-        import urllib.request
-        for name in ACCOUNTS:
-            try:
-                req = urllib.request.Request(BAO + name, headers={"X-Vault-Token": BAO_TOKEN.read_text().strip()})
-                with urllib.request.urlopen(req, timeout=20) as r:
-                    tok = str(((json.loads(r.read()).get("data") or {}).get("data") or {}).get("token") or "")
-            except (OSError, ValueError):
-                tok = ""
-            if tok:
-                _tokens.append(tok)
-    return _tokens
 
 
 def style() -> str:
@@ -214,31 +187,26 @@ def todo(cwd: Path) -> list[tuple[str, str]]:
 
 
 def look(batch: list[dict]) -> list[dict] | None:
-    """One Claude call over up to PER_CALL pictures (copied into a private temp folder it may read)."""
+    """One Codex call over up to PER_CALL pictures (copied into a private temp folder it may read)."""
     tmp = Path(tempfile.mkdtemp(prefix="picqc-"))
     try:
         items = []
+        images = []
         for i, b in enumerate(batch, 1):
             dst = tmp / f"{b['ref']}_{b['id']}.png"
             r = studio("cat", str(b["path"]), timeout=60)
             if r.returncode:
                 return None
             dst.write_bytes(r.stdout)
+            images += ["--image", str(dst)]
             items.append(f"{i}. id {b['id']}: {dst}" + (f" — shot line: {b['line']}" if b.get("line") else ""))
         prompt = CHECKLIST.format(items="\n".join(items), style=style())
-        if not tokens():
-            log("no Claude account token readable: the pictures wait for the next pass")
-            return None
-        for tok in tokens():  # the second subscription first, the main one when it is refused
-            r = run([CLAUDE, "-p", prompt, "--model", MODEL, "--allowedTools", "Read", "--add-dir", str(tmp),
-                     "--max-turns", "12", "--output-format", "text"], stdin=b"", timeout=600, cwd=str(tmp),
-                    env=dict(os.environ, CLAUDE_CODE_OAUTH_TOKEN=tok))
-            text = r.stdout.decode("utf-8", "replace")
-            m = re.search(r"\[.*\]", text, re.S)
-            if r.returncode == 0 and m:
-                break
-            log(f"QC call failed (rc {r.returncode}): {tail(r.stdout + r.stderr)}")
-        else:
+        r = run([CODEX, "--effort", "xhigh", "--dir", str(tmp), "--timeout", "580", *images],
+                stdin=prompt.encode(), timeout=600, cwd=str(tmp))
+        text = r.stdout.decode("utf-8", "replace")
+        m = re.search(r"\[.*\]", text, re.S)
+        if r.returncode or not m:
+            log(f"Codex QC call failed (rc {r.returncode})")
             return None
         got = json.loads(m.group(0))
         by = {str(x.get("id")): x for x in got if isinstance(x, dict)}

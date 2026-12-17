@@ -91,6 +91,19 @@ def _model_call(status_code: int, body: Any, retry: str | None = None) -> ModelC
     )
 
 
+def _current_model(body: dict[str, Any]) -> dict[str, Any]:
+    """Normalize saved model choices for both regular and streamed calls: ⟨2026-12-17⟩ the owner's
+    engine switch (hq_api.engine) maps the other engine's names onto this one's."""
+    from hq_api import engine
+
+    if not body.get("model"):
+        return body
+    model, effort = engine.normalize(body.get("model"), body.get("effort"))
+    if model == body.get("model"):
+        return body
+    return {**body, "model": model, **({"effort": effort} if effort is not None else {})}
+
+
 class Router:
     """llm-router's /v1/run and /v1/run/stream as the caller hq-agents."""
 
@@ -112,7 +125,7 @@ class Router:
     async def run(self, body: dict[str, Any], timeout_s: int) -> ModelCall:
         try:
             resp = await self._http.post(
-                "/v1/run", json=body, headers=self._headers(), timeout=timeout_s + ROUTER_MARGIN_S
+                "/v1/run", json=_current_model(body), headers=self._headers(), timeout=timeout_s + ROUTER_MARGIN_S
             )
         except httpx.TimeoutException:
             return ModelCall(False, "timeout", "router_timeout", None, None, None, None, None, None)
@@ -134,7 +147,7 @@ class Router:
             async with self._http.stream(
                 "POST",
                 "/v1/run/stream",
-                json=body,
+                json=_current_model(body),
                 headers=self._headers(),
                 timeout=timeout_s + ROUTER_MARGIN_S,
             ) as resp:

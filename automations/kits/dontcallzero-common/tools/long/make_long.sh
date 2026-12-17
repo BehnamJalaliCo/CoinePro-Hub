@@ -29,7 +29,12 @@ run timeline && echo "== $(date -u +%H:%M:%S) timeline" && python3 "$K/timeline.
 run overlays && echo "== $(date -u +%H:%M:%S) overlays" && "${API[@]}" /k/tools/long/overlays_long.py /e
 run mix && echo "== $(date -u +%H:%M:%S) mix" && "${API[@]}" /k/tools/long/mix_long.py /e
 run master && echo "== $(date -u +%H:%M:%S) master" && bash "$K/../reel/master.sh" "$ED/mix/premix.wav" "$ED/mix/master"
-run render && echo "== $(date -u +%H:%M:%S) render ($PRESET)" && "${API[@]}" /k/tools/long/render_long.py /e /pics "/f/$(basename "$OUT")" /e/mix/master.wav --preset "$PRESET"
+if run render; then
+    echo "== $(date -u +%H:%M:%S) render ($PRESET)"
+    TEMP_OUT="${OUT%.mp4}.rendering.mp4"
+    "${API[@]}" /k/tools/long/render_long.py /e /pics "/f/$(basename "$TEMP_OUT")" /e/mix/master.wav --preset "$PRESET"
+    mv -T -- "$TEMP_OUT" "$OUT"
+fi
 Q=$FD/qc_$(basename "$OUT" .mp4)
 run qc && echo "== $(date -u +%H:%M:%S) qc" && "${API[@]}" /k/tools/long/qc_long.py /e /pics "/f/$(basename "$OUT")" "/f/$(basename "$Q").json" \
   && ffmpeg -nostdin -v error -y -i "$OUT" -ac 1 -ar 16000 -c:a pcm_s16le "$ED/mix/qc_a16.wav" \

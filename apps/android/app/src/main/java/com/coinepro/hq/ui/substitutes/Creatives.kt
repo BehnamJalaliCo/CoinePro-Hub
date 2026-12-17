@@ -132,7 +132,7 @@ fun CreativesCard(open0: String? = null) {
         }
     }
     open?.let { ref -> HqSheet({ open = null }, "درخواست تبلیغ", sub = "متن فارسی هرگز ساخته‌ی مدل نیست: هاب آن را با IRANYekanX و پالت برند، در حاشیه‌ی امن جای انتشار، روی نتیجه میچیند.", ref = ref) { CreativeView(ref) { open = null } } }
-    if (making) HqSheet({ making = false }, "عکس یا ویدیوی تبلیغ", sub = "ایجنت Claude مسئول همان شرکت prompt را از روی brief، جای انتشار و برند مینویسد و «بی‌متن» میخواهد؛ بازیکن ذخیره فقط میسازد.") {
+    if (making) HqSheet({ making = false }, "عکس یا ویدیوی تبلیغ", sub = "دستیار مسئول همان شرکت prompt را از روی brief، جای انتشار و برند مینویسد و «بی‌متن» میخواهد؛ بازیکن ذخیره فقط میسازد.") {
         NewCreative { ref -> making = false; open = ref }
     }
 }
@@ -205,7 +205,7 @@ fun CreativeView(ref: String, onDone: () -> Unit = {}) {
                 }
             }
         }
-        Block("prompt (نوشته‌ی ایجنت Claude مسئول)") {
+        Block("prompt (نوشته‌ی دستیار مسئول)") {
             Fig(x.promptMd, Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.tile).padding(12.dp), style = Divan.type.figureSmall, color = c.textSecondary, maxLines = 20)
         }
         x.reviewMd?.let { Block("بازبینی") { Md(it, color = c.textPrimary) } }
@@ -250,7 +250,6 @@ fun NewCreative(onMade: (String) -> Unit) {
     val c = Divan.colors
     val action = rememberAction()
     val companies = rememberCompanies().filter { it.kind != "holding" }
-    val settings = rememberQuery("owner-settings", "settings") { ownerSettings() }
     val key = remember { UUID.randomUUID().toString() }
     var company by rememberSaveable { mutableStateOf<String?>(null) }
     var kind by rememberSaveable { mutableStateOf("image") }
@@ -261,9 +260,7 @@ fun NewCreative(onMade: (String) -> Unit) {
     var cta by rememberSaveable { mutableStateOf("") }
     var mark by rememberSaveable { mutableStateOf(true) }
     var dur by rememberSaveable { mutableIntStateOf(8) }
-    var player by rememberSaveable { mutableStateOf<String?>(null) }
-    val def = settings.data?.substitutes?.creativeDefaultImage ?: "gpt"
-    val who = if (kind == "video") "gemini" else player ?: def
+    val who = if (kind == "video") "gemini" else "gpt"
     val ok = company != null && brief.trim().length >= 8 && (kind == "image" || dur in 1..10)
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         ChipRow {
@@ -302,14 +299,12 @@ fun NewCreative(onMade: (String) -> Unit) {
             Text("مدت", style = Divan.type.small, color = c.textSecondary)
             HqTextField(dur.toString(), { v -> dur = minOf(10, v.filter(Char::isDigit).take(2).toIntOrNull() ?: 0) }, "8", Modifier.width(64.dp), figure = true, maxLength = 2)
             Text("ثانیه", style = Divan.type.small, color = c.textSecondary)
-        } else ChipRow {
-            Text("بازیکن:", style = Divan.type.caption, color = c.textSecondary)
-            FilterChip("پیش‌فرض (${if (def == "gpt") "ChatGPT" else "Gemini"})", player == null, { player = null })
-            for (p in listOf("gpt", "gemini")) Chip(player == p, { player = p }) { ink -> PlayerName(p, size = 12.dp, color = ink) }
+        } else {
+            Text("ساخت تصویر فقط در ChatGPT Chat", style = Divan.type.caption, color = c.textSecondary)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             DIcon(DivanIcon.GLOBE, size = 13.dp, tint = c.textMuted)
-            Text("از مرورگر لاگین‌شده‌ی هاب، با اشتراک نامحدود تو:", style = Divan.type.micro, color = c.textMuted)
+            Text("در مرورگر هاب با ", style = Divan.type.micro, color = c.textMuted)
             PlayerName(who, size = 11.dp, color = c.textMuted)
         }
         HqButton("بفرست", {
@@ -318,7 +313,7 @@ fun NewCreative(onMade: (String) -> Unit) {
                 val out = env.api.createCreative(
                     co, kind, brief.trim(), placement,
                     title.trim().takeIf { it.isNotEmpty() }?.let { Overlay(it, body.trim().ifEmpty { null }, cta.trim().ifEmpty { null }, mark) },
-                    if (kind == "video") dur else null, if (kind == "image") player else null, key,
+                    if (kind == "video") dur else null, if (kind == "image") "gpt" else null, key,
                 )
                 env.cache.invalidate("creatives", "substitutes")
                 toasts.ok("درخواست ${out.ref} رفت؛ ایجنت مسئول prompt را مینویسد.")

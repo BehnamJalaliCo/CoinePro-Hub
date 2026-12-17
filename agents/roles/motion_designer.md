@@ -5,8 +5,8 @@ title_en: Motion Designer
 kind: employee
 scope: company
 department: MEDIA
-model: claude-opus-5-5
-effort: high
+model: gpt-6.2-sol
+effort: xhigh
 priority: P3
 tools: [work.get, knowledge.search, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, inquiry.answer, finding.update, files.read, media.item, media.render, substitute.call, connection.read, speech.make]
 limits: {steps_per_run: 8, tokens_per_step: 40000, tokens_per_run: 200000}

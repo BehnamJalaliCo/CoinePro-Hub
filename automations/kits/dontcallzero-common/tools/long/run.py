@@ -44,7 +44,9 @@ def job(g: int, t: int, st: dict) -> bool:
     out = lp.TRIES / f"L{g:03d}-t{t}.png"
     lp.TRIES.mkdir(parents=True, exist_ok=True)
     waited = 0
+    fails = 0  # real failures only: gate timeouts, busy answers and limits wait without using the one retry
     for attempt in range(40):
+        time.sleep(20)  # ≥ 20 s idle between series jobs (sheetjob.py also waits 20 s + pauses 6 min after a hub «busy» fail)
         r = subprocess.run(["timeout", "1500", "python3", str(TOOLS / "sheetjob.py"), str(lp.PROMPTS / f"L{g:03d}.txt"), str(out)]
                            + [str(p) for p in refs], capture_output=True, text=True, cwd=str(TOOLS))
         o = (r.stdout + r.stderr).strip()
@@ -80,7 +82,8 @@ def job(g: int, t: int, st: dict) -> bool:
             waited += pause
             time.sleep(pause)
             continue
-        if attempt >= 1:
+        fails += 1
+        if fails >= 2:
             return False
         time.sleep(60)
     return False

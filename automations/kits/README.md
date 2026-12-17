@@ -1,5 +1,12 @@
 # Kits of the daily flows (domain/flows.py)
 
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 A kit is what a flow's day is made from on the holding's workshop: its recipe (README.md, the
 day step by step) and its tools. The source is here; the workshop runs the copy in
 /home/studio/kits/<kit>, with what is too big or licensed for git beside it there: the fonts
@@ -15,12 +22,11 @@ A kit with a topic bank keeps the workshop's topic statuses on `sync.sh`.
 
 dotcoin-reels (+ dotcoin-common): the page @dotcoin.me («Dot Coin | بهنام جلالی»), under IG-Hub (owner,
 2026-11-16), designed anew: educational / informational reels, each with its own look from its own
-Pinterest references, Opus 5.5 at extra-high effort (11-17; was Fable 5.2), the narrator Arlo, IRANYekanX Pro
+Pinterest references, GPT-6.2 Sol with extra-high effort, the narrator Arlo, IRANYekanX Pro
 (/home/studio/kits/fonts-pro), colour in three layers (mustard + black brand, full-colour content, green
 up / red down), and the owner's own cover system (he is on every cover).
-dotcoin-stories (2026-11-17): the day's educational lesson in twelve story slides, designed by ChatGPT
-in ONE chat (substitute.call `images: 12`) with Gemini's art; tools/slide_frame.py puts the page's
-mark, the slide's number and the day's reply word on each.
+dotcoin-stories: one scheduled slide per ChatGPT Chat call, with the approved first slide as the style
+reference for the rest. tools/slide_frame.py adds the page mark, slide number and reply word.
 dotcoin-longform (2026-11-17): DotCoin's long YouTube videos, three a week (8–10 min, 16:9, Arlo, the reels'
 look in a Swiss grid × isometric engine), each with its thumbnail (the owner's cover system, 16:9), YouTube
 text with chapters, sidecar subtitles and a new lesson on dotcoin.me; rendered chapter by chapter over
@@ -46,8 +52,8 @@ fa-type (2026-11-27): Persian typography and the TYPE GATE every page's picture 
 number rules, and before a picture is written Chrome's own report of the font that drew every glyph (a system
 font = fail), text out of its box / chip / over other text = fail. Born from DotCoin's stories of 11-27
 (F-0246: figures drawn by a system font). The owner's rule of the same day: NO substitute, ever — when
-ChatGPT/Gemini or any step fails, nothing is drawn in its place: the real path is retried, the error reported
-and fixed, then the day is made (late is fine). deliver_check.py refuses a set the gate did not pass or that
+ChatGPT Chat or any step fails, nothing is drawn in its place. Retry the original route, report the error
+and finish the day after recovery. deliver_check.py refuses a set the gate did not pass or that
 is not ChatGPT's own; the hub refuses a stories day without its ChatGPT pictures (flows.ART_FROM).
 
 _craft (2026-12-07): CARTOON_DRAMA_CRAFT.md (how to make an animated story series people watch to the end: the

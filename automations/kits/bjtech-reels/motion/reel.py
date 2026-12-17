@@ -114,6 +114,19 @@ def logo(name="profile_round.png", size=400):
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+
+def motion_gate():
+    # A legacy workspace has no speech plan. Leave existing orders on their original path.
+    folder = os.path.join(ROOT, "direction")
+    if not os.path.isfile(os.path.join(folder, "motion-plan.json")):
+        path = os.path.join(folder, "word_times.json")
+        if os.path.isfile(path) and json.load(open(path, encoding="utf-8")).get("speech_plan"):
+            raise SystemExit("Run motion_timing.py plan before building the scenes")
+        return None
+    import runpy
+    return runpy.run_path("/home/studio/kits/prochart-reels/tools/motion_timing.py")["RenderGate"](ROOT, SEG)
+
+
 def build():
     wt = json.load(open(os.path.join(ROOT, "direction", "word_times.json"), encoding="utf-8"))
     vb = os.path.join(ROOT, "direction", "videobar.json")  # a long video's chapter: its place in the whole (long.py bar)
@@ -121,6 +134,9 @@ def build():
             "videobar": json.load(open(vb, encoding="utf-8")) if os.path.exists(vb) else None,
             "lines": [{"n": l["n"], "text": l.get("text", ""), "s": l["start"], "e": l["end"],
                        "words": [{"w": w["w"], "s": w["s"], "e": w["e"]} for w in l["words"]]} for l in wt["lines"]]}
+    gate = motion_gate()
+    if gate:
+        data["reveal"] = gate.cues()
     use = os.path.join(ROOT, "assets", "use")
     imgs = dict(still(os.path.join(use, f)) for f in sorted(os.listdir(use))
                 if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))) if os.path.isdir(use) else {}
@@ -256,8 +272,12 @@ def render():
     kill()
     with sync_playwright() as p:
         b, pg, _ = open_page(p)
-        end = timeline(pg)["end"]
+        tl = timeline(pg)
+        end = tl["end"]
         b.close()
+    gate = motion_gate()
+    if gate:
+        gate.preflight(tl, PAGE, fps, int(arg("--chunks", "8")))
     n = int(round(end * fps))
     nc = int(arg("--chunks", "8"))
     k = min(2, int(arg("--workers", "2")))  # HQ rule: never more than 2 browsers
@@ -284,8 +304,13 @@ def encode():
     open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))
     audio = arg("--audio", os.path.join(ROOT, "build", "mix.wav"))
     out = arg("--out", os.path.join(ROOT, "out", "video.mp4"))
+    gate = motion_gate()
+    if gate:
+        page = build()
+        delivery = out
+        out = os.path.join(ROOT, "build", "checked-video.mp4")
     end = plan["end"]
-    os.makedirs(os.path.dirname(out), exist_ok=True)
+    os.makedirs(os.path.dirname(delivery if gate else out), exist_ok=True)
     afilter = f"apad=whole_dur={end},atrim=0:{end},aformat=channel_layouts=stereo"
     proof = proof_plan(plan)
     if proof is None:
@@ -311,6 +336,10 @@ def encode():
                         "-c:a", "aac", "-b:a", "384k" if WIDE else "192k", "-ar", "48000", "-t", f"{end:.3f}",
                         "-movflags", "+faststart", out], check=True)
         print(f"proof shot laid in: {os.path.relpath(src, ROOT)} at {at:.2f}s for {d:.2f}s in {w}x{h}+{x}+{y}")
+    if gate:
+        gate.sync(out, page)
+        os.replace(out, delivery)
+        out = delivery
     print("wrote", out, f"{end:.2f}s")
 
 

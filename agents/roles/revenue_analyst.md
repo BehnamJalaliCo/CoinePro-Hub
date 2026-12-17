@@ -5,7 +5,7 @@ title_en: Revenue Analyst
 kind: employee
 scope: company
 department: FIN
-model: claude-haiku-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P3
 tools: [work.get, company.state, treasury.usage, knowledge.search, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, notify, revenue.read, funnel.read, inquiry.answer, finding.update, server.map, server.read, server.exec]

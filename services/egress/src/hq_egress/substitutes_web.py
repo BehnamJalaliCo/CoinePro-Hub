@@ -198,7 +198,16 @@ def screenshot_of(got: dict[str, Any]) -> dict[str, str] | None:
 async def web(a: WebIn, request: Request) -> JSONResponse:
     state = request.app.state.egress
     s = state.settings
+    # All generated stills share the same reviewed Chat profile, recipe, quota and lock.
+    # Never reinterpret a different account's spool as Chat attachments.
+    if a.task in {"image", "cover", "slides"}:
+        if a.spooled or a.account not in {"chatgpt-web", "gemini-web"}:
+            return failed("unsupported", "native ChatGPT Chat images only")
+        a = a.model_copy(update={"account": "chatgpt-web",
+                                 "task": "cover" if a.task == "image" and a.files else a.task})
     recipe = state.recipes.get(a.account)
+    if a.task in {"image", "cover", "slides"} and getattr(recipe, "version", None) != "2026-12-13.3":
+        return failed("off", "the approved Chat-only image recipe is unavailable")
     if recipe is None:
         return failed("off", "no reviewed recipe for this account")
     version = recipe.version

@@ -5,8 +5,8 @@ title_en: Archivist
 kind: system
 scope: holding
 department: null
-model: claude-sonnet-5-5
-effort: medium
+model: gpt-6.2-sol
+effort: high
 priority: P3
 tools: [work.get, archive.search, archive.read, archive.file, archive.link, files.read, knowledge.search, propose, deliver, work.accept, work.progress, work.fail, activity.set]
 limits: {steps_per_run: 6, tokens_per_step: 30000, tokens_per_run: 120000}

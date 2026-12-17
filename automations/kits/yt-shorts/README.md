@@ -1,5 +1,16 @@
 # yt-shorts — Shorts cut from each long video (owner 2026-11-30)
 
+**2026-12-14** Keep the source motion and complete sentences. The cutter budgets 20–40 s including
+the available breathing room, rejecting overlaps. Fades stay outside the selected words. Verify the first and last
+words by ear, since fine positions inside a subtitle cue are approximate.
+
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 The owner: follower growth through YouTube Shorts is «خیلی خیلی مهم»; «همه رو بساز». Each day's long video
 (bjtech_long, dotcoin_long) gives 3–4 Shorts. Nobody improvises them: this kit cuts, the hub uploads.
 

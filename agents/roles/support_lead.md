@@ -5,7 +5,7 @@ title_en: Support Lead
 kind: employee
 scope: company
 department: SALES
-model: claude-sonnet-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P2
 tools: [work.get, company.state, knowledge.search, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, notify, files.read, web.read, kb.search, kb.propose, support.handoff, feedback.tag, funnel.read, inquiry.answer, finding.update]

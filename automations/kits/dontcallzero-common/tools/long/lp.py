@@ -53,6 +53,9 @@ LOOK.update({
  "ZERO_SLEEP": _ZFACE + "at home before dawn, not dressed yet: a plain black crew-neck tee and dark-grey sleep trousers, barefoot; " + RING + ".",
  "ZERO_NOGLASS": ("ZERO (the bald man of the first attached image and of the ZERO sheet — same face exactly): 41, stocky, completely bald "
                   "head, full rounded dark-brown beard, heavy dark brows, NOT wearing his glasses yet; a plain black crew-neck tee; " + RING + "."),
+ # 12-09: the reel's ZERO_TEE never named his trousers, so ChatGPT drew olive cargo trousers (L197 t1): same black suit trousers
+ "ZERO_TEE": B.LOOK["ZERO_TEE"].replace("black crew-neck tee only;", "black crew-neck tee only, with his plain BLACK SUIT TROUSERS "
+                                          "and black shoes (never olive, khaki or cargo trousers);"),
  "GRAY_COAT": B.LOOK["GRAY"] + " Over the suit a long charcoal overcoat (open).",
  "GRAY_APRON": B.LOOK["GRAY"] + " Over the suit a plain cream baker's apron (no writing), his shirt sleeves NOT rolled.",
  "ELLIS_NOGUN": (B.LOOK["ELLIS"] + " Tan work trousers, a brown leather belt with a small gold shield badge on it (the badge = a "

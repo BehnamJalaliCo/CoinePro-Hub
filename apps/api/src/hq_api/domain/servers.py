@@ -48,7 +48,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-from hq_api import audit, events
+from hq_api import audit, engine, events
 from hq_api.db import Tx
 from hq_api.domain import decisions as D
 from hq_api.domain import oversight_checks as C
@@ -835,7 +835,7 @@ async def rotate(tx: Tx, runner: dict[str, Any]) -> dict[str, Any]:
 
 
 async def seen(tx: Tx, runner: dict[str, Any], via: str | None, rtt: float | None,
-               version: str | None = None, agy: bool | None = None) -> None:  # fmt: skip
+               version: str | None = None, agy: bool | None = None, codex: bool = False) -> None:  # fmt: skip
     """A poll: the server is online, its route and its round trip to the hub. `server.state`
     when it comes online, its route changes or ⟨1.24⟩ its round trip changes tier."""
     s = await load_server(tx, runner["server_id"], lock=True)
@@ -844,8 +844,9 @@ async def seen(tx: Tx, runner: dict[str, Any], via: str | None, rtt: float | Non
         """UPDATE infra.servers SET last_seen_at = now(), state = 'online',
                via = COALESCE(:via, via), hub_rtt_ms = COALESCE(:rtt, hub_rtt_ms),
                runner_version = COALESCE(:v, runner_version),
-               labels = CASE WHEN CAST(:agy AS boolean) IS NULL THEN labels
-                             ELSE labels || jsonb_build_object('agy', CAST(:agy AS boolean)) END,
+               labels = (CASE WHEN CAST(:agy AS boolean) IS NULL THEN labels
+                             ELSE labels || jsonb_build_object('agy', CAST(:agy AS boolean)) END)
+                        || jsonb_build_object('codex', CAST(:codex AS boolean)),
                state_since = CASE WHEN CAST(:back AS boolean) THEN now() ELSE state_since END
            WHERE id = :id""",
         id=s["id"],
@@ -854,6 +855,7 @@ async def seen(tx: Tx, runner: dict[str, Any], via: str | None, rtt: float | Non
         v=version,
         # ⟨2026-11-27⟩ runner >= 0.4.0 says whether it runs agy (Gemini) turns: X-HQ-Runner-Agy
         agy=agy,
+        codex=codex,
         back=was != "online",
     )
     await tx.exec("UPDATE infra.runners SET last_used_at = now() WHERE id = :id", id=runner["id"])
@@ -966,6 +968,23 @@ async def create_job(
         raise ApiError(422, "validation_failed", fields={"kind": "unknown job kind"})
     if state_of(server) == "revoked":
         raise ApiError(409, "validation_failed", fields={"server": "detached (revoked)"})
+    if (
+        engine.is_codex() and kind == "claude" and not is_agy_model(args.get("model"))
+        and args.get("model") != CODEX_MODEL
+    ):  # fmt: skip
+        # ⟨2026-12-17⟩ the owner's engine switch: only on Codex. "claude" is a wire job kind shared
+        # with Codex. Never send a generic model to the old CLI, including an empty pre-migration
+        # default.
+        if not retired_opus(args.get("model")):
+            raise ApiError(422, "retired_model", message_fa="مدل کارگاه پشتیبانی نمی‌شود.")
+        labels = server.get("labels") or {}
+        if isinstance(labels, str):
+            labels = json.loads(labels)
+        if not codex_workspace(args) or not labels.get("codex"):
+            raise ApiError(
+                409, "retired_model", message_fa="این کار باید در محیط کاری Codex اجرا شود."
+            )
+        args = {**args, "model": CODEX_MODEL}
     check_args(kind, args)
     hit: tuple[str, str] | None = None
     deploy = False
@@ -1241,6 +1260,7 @@ async def dispatch(
     hold_claude: bool = False,
     agy: bool = False,
     hydrogen: bool = False,
+    codex: bool = False,
 ) -> dict[str, Any] | None:
     """The oldest queued job of the runner's server, now running; None when
     there is none (or the company is locked: nothing new starts).
@@ -1265,9 +1285,15 @@ async def dispatch(
              LEFT JOIN work.work w ON w.ref = j.work_ref
             WHERE j.server_id = :s AND j.state = 'queued'
              AND (j.kind <> 'claude' OR CASE
+                    WHEN j.args ->> 'model' = :sol THEN CAST(:codex AS boolean)
+                    WHEN CAST(:claude_engine AS boolean)
+                         AND lower(btrim(coalesce(j.args ->> 'model', ''))) ~ :retired_opus
+                    THEN NOT CAST(:hold AS boolean) OR CAST(:hydro AS boolean)
+                    WHEN lower(btrim(coalesce(j.args ->> 'model', ''))) ~ :retired_opus
+                    THEN CAST(:codex AS boolean) AND coalesce(j.args ->> 'workspace', '') ~ :codex_workspace
                     WHEN coalesce(j.args ->> 'model', '') LIKE 'gemini-%' OR j.usage ? 'hydrogen'
                     THEN CAST(:agy AS boolean)
-                    ELSE NOT CAST(:hold AS boolean) OR CAST(:hydro AS boolean) END)
+                    ELSE false END)
              AND NOT EXISTS (SELECT 1 FROM work.workspaces ws WHERE ws.last_job_id = j.id
                                AND control.lock_state(ws.company_id) IN ('holding', 'company'))
            ORDER BY (w.run_meta -> 'flow' ->> 'publish_at') IS NOT NULL,
@@ -1275,9 +1301,15 @@ async def dispatch(
                     w.run_meta -> 'flow' ->> 'publish_at', j.created_at
            LIMIT 1 FOR UPDATE OF j SKIP LOCKED""",
         s=runner["server_id"],
-        hold=hold_claude,
         agy=agy,
+        # ⟨2026-12-17⟩ engine switch: on Claude a Claude Code job runs as before Codex
+        claude_engine=not engine.is_codex(),
+        hold=hold_claude,
         hydro=hydrogen and agy,
+        sol=CODEX_MODEL,
+        retired_opus=RETIRED_OPUS_PATTERN,
+        codex_workspace=CODEX_WORKSPACE_PATTERN,
+        codex=codex,
         stale=(datetime.now(UTC) - STALE_AFTER).strftime("%Y-%m-%dT%H:%M:%S+00:00"),
     )
     if row is None:
@@ -1317,6 +1349,7 @@ async def cancels_for(tx: Tx, runner: dict[str, Any]) -> list[str]:
 # resets. Both full: the job waits in the queue (as the hub's calls wait) instead of failing.
 # The same rule as llm-router's QuotaController.near_full, read from what the router persisted.
 RUNNER_ACCOUNTS: tuple[tuple[str, str], ...] = (
+    ("claude-max-3", "runner_claude_token_3"),  # ⟨2026-12-17⟩ the owner's account of 12-17
     ("claude-max", "runner_claude_token_main"),
     ("claude-max-2", "runner_claude_token"),
 )
@@ -1505,6 +1538,44 @@ HYDROGEN_MOVED_FA = (
 
 def is_agy_model(model: Any) -> bool:
     return isinstance(model, str) and model.startswith(AGY_PREFIX)
+
+
+CODEX_MODEL = engine.CODEX_MODEL
+RETIRED_OPUS_PATTERN = r"^(?:(?:claude|opus|sonnet|haiku)(?:$|[-_. :/])|$)"
+CODEX_WORKSPACE_PATTERN = r"^W-[0-9]{3,12}$"
+
+
+def retired_opus(model: Any) -> bool:
+    return model is None or (isinstance(model, str) and re.match(RETIRED_OPUS_PATTERN, model.strip().lower()) is not None)
+
+
+def codex_workspace(args: dict[str, Any]) -> bool:
+    workspace = args.get("workspace")
+    return isinstance(workspace, str) and re.fullmatch(CODEX_WORKSPACE_PATTERN, workspace) is not None
+
+
+def is_codex_job(j: dict[str, Any]) -> bool:
+    args = j.get("args")
+    if isinstance(args, str):
+        try:
+            args = json.loads(args)
+        except ValueError:
+            return False
+    if j.get("kind") != "claude" or not isinstance(args, dict):
+        return False
+    model = args.get("model")
+    return model == CODEX_MODEL or (
+        engine.is_codex() and retired_opus(model) and codex_workspace(args)
+    )
+
+
+async def codex_ready(tx: Tx) -> bool:
+    return bool(await tx.scalar(
+        """SELECT 1 FROM infra.servers s JOIN core.companies c ON c.id = s.company_id
+           WHERE c.kind = 'holding' AND s.origin = 'attached' AND s.state = 'online'
+             AND s.last_seen_at > now() - interval '90 seconds'
+             AND s.labels ->> 'codex' = 'true' LIMIT 1"""
+    ))
 
 
 def is_agy_job(j: dict[str, Any]) -> bool:
@@ -1921,7 +1992,9 @@ def runner_job(j: dict[str, Any], hub: Any, *, claude_token: str = "") -> dict[s
             if isinstance(f, dict) and f.get("file_id")
         ]
     hydro = _book(j).get("hydrogen") if j["kind"] == "claude" else None
-    if isinstance(hydro, dict):
+    if is_codex_job(j):
+        args["model"] = CODEX_MODEL
+    elif isinstance(hydro, dict):
         args = hydrogen_args(args, hydro)  # ⟨2026-11-27⟩ moved to Hydrogen by the hub
     out = {
         "id": str(j["id"]),
@@ -1934,13 +2007,18 @@ def runner_job(j: dict[str, Any], hub: Any, *, claude_token: str = "") -> dict[s
         "server": str(j["server_id"]),
         "company": j["company"],
     }
-    # ⟨2026-11-09⟩ the owner: the companies have no Claude subscription of their own. A Claude Code
-    # job runs on the hub's account of the moment (runner_claude_account): its token goes with the
-    # job at pickup (over the runner's HTTPS), only into that process's environment; never in the
-    # job's stored args, the events or a log. Without a token (or for any other kind) the server's
-    # own login is used.
-    if j["kind"] == "claude" and claude_token and not is_agy_job(j):
-        out["claude_oauth"] = claude_token
+    if not engine.is_codex():
+        # ⟨2026-12-17⟩ engine switch, Claude: as before Codex. ⟨2026-11-09⟩ the owner: the companies
+        # have no Claude subscription of their own. A Claude Code job runs on the hub's account of
+        # the moment (runner_claude_account): its token goes with the job at pickup (over the
+        # runner's HTTPS), only into that process's environment; never in the job's stored args,
+        # the events or a log. Without a token the server's own login is used.
+        if j["kind"] == "claude" and claude_token and not is_agy_job(j) and not is_codex_job(j):
+            out["claude_oauth"] = claude_token
+        return out
+    # A worker must never receive a legacy credential or an implicit CLI default.
+    if j["kind"] == "claude" and args.get("model") != CODEX_MODEL and not is_agy_model(args.get("model")):
+        raise ApiError(409, "retired_model", message_fa="مسیر قدیمی مدل غیرفعال است.")
     return out
 
 
@@ -2212,7 +2290,7 @@ async def usage_limited(tx: Tx, j: dict[str, Any], ok: bool, data: dict[str, Any
     """A claude job the account's usage limit stopped: its final text is the CLI's own limit
     notice (also with exit 0, where it would have been posted as the turn's answer), or it failed
     after the CLI reported the account `rejected`. Never limit wording alone."""
-    if j["kind"] != "claude" or is_agy_job(j):
+    if j["kind"] != "claude" or is_agy_job(j) or is_codex_job(j):
         return False  # ⟨2026-11-27⟩ a Hydrogen turn spends no Claude account
     final = str(data.get("result_fa") or "")
     if limit_notice(final) or account_refused(final):
@@ -2605,13 +2683,24 @@ async def record_usage(tx: Tx, j: dict[str, Any], usage: dict[str, Any]) -> None
         usd = Decimal(0)
     if usd < 0:
         usd = Decimal(0)
-    usd = await turn_cost(tx, j, usage, usd)
+    codex = is_codex_job(j)
+    if codex:
+        # Codex exec reports this turn's token counts. Book API-equivalent spend for flow caps.
+        cached = min(cr, inp)
+        input_factor, output_factor = (2, Decimal("1.5")) if inp > 272_000 else (1, Decimal(1))
+        usd = (
+            (Decimal(inp - cached) * 2 + Decimal(cached) / 5) * input_factor
+            + Decimal(out) * 10 * output_factor
+        ) / 1_000_000
+    else:
+        usd = await turn_cost(tx, j, usage, usd)
     if not (inp or out or cr or cw or think or usd):
         return
     # ⟨2026-11-27⟩ a turn on agy (Gemini 4 Hydrogen) spends the owner's Google quota: booked under
     # its own model and provider, never to a Claude account (connection, windows, quota)
     agy = usage.get("executor") == "agy" or is_agy_model(usage.get("model")) or is_agy_job(j)
-    account = None if agy else (str(_book(j).get("account") or "") or None)
+    account = None if agy or codex else (str(_book(j).get("account") or "") or None)
+    executor = "codex" if codex else "agy" if agy else "claude"
     await tx.exec(
         """INSERT INTO llm.calls (id, started_at, finished_at, company_id, actor_ref, work_ref,
                task_class, priority, caller, provider, model, input_tokens, output_tokens,
@@ -2622,8 +2711,8 @@ async def record_usage(tx: Tx, j: dict[str, Any], usage: dict[str, Any]) -> None
                    :th, 0, :usd, 'ok', CAST(:meta AS jsonb),
                    (SELECT id FROM llm.connections WHERE key = CAST(:acct AS text)))""",
         acct=account,
-        tc="server_agy" if agy else "server_claude",
-        prov="google" if agy else "anthropic",
+        tc=f"server_{executor}",
+        prov="openai" if codex else "google" if agy else "anthropic",
         start=j["started_at"],
         co=j["company_id"],
         actor=j["actor_code"],
@@ -2642,10 +2731,10 @@ async def record_usage(tx: Tx, j: dict[str, Any], usage: dict[str, Any]) -> None
                 "session": j.get("session_ref"),
                 # ⟨20.1⟩ prompt 20 finding 6: whose quota it spent and for what; ⟨2026-11-11⟩
                 # the hub's account the job was given, else the server's own Claude Code login
-                "quota": "agy_google" if agy else "hub_account" if account else "company_server",
-                **({"executor": "agy"} if agy else {}),
+                "quota": "codex_chatgpt" if codex else "agy_google" if agy else "hub_account" if account else "company_server",
+                "executor": executor,
                 **({"account": account} if account else {}),
-                "via": "catalogue" if j["actor_code"] == "catalogue" else "server_claude",
+                "via": "catalogue" if j["actor_code"] == "catalogue" else f"server_{executor}",
             }
         ),
     )

@@ -1,0 +1,2698 @@
+{
+  "version": "2026-12-15.1",
+  "root": "/home/Hub/dontcallzero",
+  "purpose": "Location planning for the original series. Source facts and draft staging are distinct. Scene, cast, direction locks and shot receipts take precedence. No new prop, person or location may be introduced by an angle suggestion.",
+  "status_guide": {
+    "on_board": "Referenced in episode two. A planned panel does not certify a generated image.",
+    "canon": "Pilot staging or explicit world facts.",
+    "proposed": "A location drawn from a proposed arc. Requires a scripted visit before use."
+  },
+  "source_guide": "Episode one uses physical beat g. Episode two uses exact panel IDs within the fingerprinted scene text. Only canon lists source facts. Axis, light, continuity and coverage are creative guidance. The season number is a planning horizon, never permission to add a scene.",
+  "locations": [
+    {
+      "id": "city",
+      "title": "Agua Limpia",
+      "title_fa": "آگوا لیمپیا",
+      "address": "City basin",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g10,g11",
+        "SERIES_BIBLE.md#§4.1",
+        "SERIES_BIBLE.md#§4.5"
+      ],
+      "canon": [
+        "The dry tower, freight line and Mesa Roja share the first dawn skyline. Mesa Roja is the formation behind the city."
+      ],
+      "axis": "Build depth in three planes. Hold the skyline on the same side of the tower until an overhead or neutral view resets the line.",
+      "light": "Set the season-one sun low enough to separate the steel legs from the ridge. Keep the distant rock cooler than the foreground.",
+      "continuity": "The tower still carries rust. Match the shape of the ridge across the cut to the street.",
+      "coverage": [
+        {
+          "angle": "High wide",
+          "frame": "Leave the skyline small beneath the desert sky.",
+          "focus": "The empty air above the city."
+        },
+        {
+          "angle": "Street level",
+          "frame": "Sight along the tracks as one train cuts across the gap between tower legs.",
+          "focus": "A moving line against still waterless steel."
+        },
+        {
+          "angle": "Long lens",
+          "frame": "Compress the ridge and tank until only a blade of light separates them.",
+          "focus": "One visible seam of sky before the cut home."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "tower",
+      "title": "Dry water tower",
+      "title_fa": "برج آب خشک",
+      "address": "Old Town",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g11,g40,g148,g153",
+        "SERIES_BIBLE.md#§4.1",
+        "SERIES_BIBLE.md#§4.2"
+      ],
+      "canon": [
+        "The rusted tank stands on legs over a bare dirt lot. A car can sit under it."
+      ],
+      "axis": "Use the triangle between the closest supports as a gate. Keep its narrow tip above the same patch of ground.",
+      "light": "Dawn silhouettes the legs. At sunset let heat die out on the dirt before the orange leaves the tank.",
+      "continuity": "No flowing water in the early years. Match the rust pattern and brace angles. Retain the silhouette when the light changes.",
+      "coverage": [
+        {
+          "angle": "Low wide",
+          "frame": "Let two legs crop the sky while the underside of the tank goes almost black.",
+          "focus": "The vessel looks too large for its purpose."
+        },
+        {
+          "angle": "Ground insert",
+          "frame": "Hold a diagonal shadow where a brace meets the dirt.",
+          "focus": "The line leads into the parked car’s shadow."
+        },
+        {
+          "angle": "Inside reverse",
+          "frame": "Catch a support in the side glass while staying at a seated eye height.",
+          "focus": "The tower is legible even without the tank."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "home-street",
+      "title": "Zero’s house",
+      "title_fa": "خانهٔ زیرو",
+      "address": "Paloma Street",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g9,g12,g39,g154,g211",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The tidy ranch house has a driveway, a side entrance to the garage and a kitchen window visible from outside."
+      ],
+      "axis": "Establish the line between driveway and kitchen window. Return from the same curb position whenever a departure changes the household.",
+      "light": "The lone kitchen rectangle glows against blue dawn. At dusk hold the fading edge of the roof after the yard goes dark.",
+      "continuity": "Keep the side entrance distinct from the interior kitchen door. Restore the driveway depth from the earlier wide.",
+      "coverage": [
+        {
+          "angle": "Locked curb wide",
+          "frame": "Frame the approach and the lit kitchen window together.",
+          "focus": "One light identifies who stayed awake."
+        },
+        {
+          "angle": "Driveway profile",
+          "frame": "Carry a figure or a parked car below the sill line only when scripted.",
+          "focus": "The side entrance remains clear beyond."
+        },
+        {
+          "angle": "From the entrance",
+          "frame": "Look back toward the kitchen before showing the ground outside.",
+          "focus": "Someone could see the crossing."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "home-bedroom",
+      "title": "Paloma bedroom",
+      "title_fa": "اتاق خواب زیرو",
+      "address": "Paloma Street",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g1,g2,g3,g5"
+      ],
+      "canon": [
+        "The bedside surface, glasses and dark bed open the story. A separate dresser holds the old bank identification."
+      ],
+      "axis": "Use the edge of the bed to set the long line toward the bedside surface. Enter from the hall side without crossing the seated silhouette.",
+      "light": "Window blue picks out the scalp and lens rim. Keep the rest quiet enough for a small practical glow.",
+      "continuity": "The glasses and phone have changing states. Include them only where the beat puts them.",
+      "coverage": [
+        {
+          "angle": "Overhead insert",
+          "frame": "Let the nightstand fill the composition, with the bed edge at one side.",
+          "focus": "The patch of space a lifted object leaves."
+        },
+        {
+          "angle": "Bed height",
+          "frame": "Look along the mattress toward its edge, keeping the far pillow soft.",
+          "focus": "The change from horizontal to seated."
+        },
+        {
+          "angle": "Threshold hold",
+          "frame": "Frame the room between the jamb and the dim window.",
+          "focus": "A pause before the body enters the hall."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "home-hall",
+      "title": "Paloma hallway",
+      "title_fa": "راهروی پالوما",
+      "address": "Paloma Street",
+      "season": 1,
+      "status": "on_board",
+      "sources": [
+        "episodes/ep01-long/beats.json#g6,g7,g8",
+        "episodes/ep02-long/production/director/S14.json",
+        "episodes/ep02-long/production/director/S15.json"
+      ],
+      "canon": [
+        "The narrow dark passage connects the bedroom end to the kitchen light. The late call is framed beside the bedroom."
+      ],
+      "axis": "Use the baseboard to connect both doorways. A look from the kitchen and the reverse from the bedroom follow the same path.",
+      "light": "Thin warm night-light for the call. Later the distant bedroom stays black against pale spill near the kitchen.",
+      "continuity": "The far bedroom doorway remains empty in the memory beat. Maintain the speaker’s own phone type.",
+      "coverage": [
+        {
+          "angle": "From bedroom",
+          "frame": "Sight the long dark passage toward the pool of kitchen light.",
+          "focus": "The far end defines the depth."
+        },
+        {
+          "angle": "Wall level",
+          "frame": "Skim the baseboard and stop where the floor meets the jamb.",
+          "focus": "A heel settling before the next answer."
+        },
+        {
+          "angle": "From kitchen",
+          "frame": "Return along exactly the opposite line to a dark doorway.",
+          "focus": "An empty rectangle can carry a remembered voice."
+        }
+      ],
+      "episode2": [
+        "L263",
+        "L264",
+        "L266",
+        "L272",
+        "L273",
+        "L275",
+        "L279",
+        "L288"
+      ]
+    },
+    {
+      "id": "home-kitchen",
+      "title": "Paloma kitchen",
+      "title_fa": "آشپزخانهٔ زیرو",
+      "address": "Paloma Street",
+      "season": 1,
+      "status": "on_board",
+      "sources": [
+        "episodes/ep01-long/beats.json#g13,g38,g155,g156,g186",
+        "SERIES_BIBLE.md#§4.1",
+        "episodes/ep02-long/production/director/S01.json",
+        "episodes/ep02-long/production/director/S02.json",
+        "episodes/ep02-long/production/director/S05.json",
+        "episodes/ep02-long/production/director/S09.json",
+        "episodes/ep02-long/production/director/S12.json",
+        "episodes/ep02-long/production/director/S13.json",
+        "episodes/ep02-long/production/director/S15.json"
+      ],
+      "canon": [
+        "The kitchen has olive cabinets and a pendant over a scratched dark table. In the episode-two opening master the blinds are left and the door is right."
+      ],
+      "axis": "Use the diagonal scratch as a compass. Change sides through a neutral overhead. A reverse naturally exchanges the apparent sides of the room.",
+      "light": "At dawn use silver blind stripes and an amber edge. At dinner the pendant owns the table. After lights-out blue appliance spill gives way to laptop light only when it wakes.",
+      "continuity": "Follow the current beat for the envelope, jacket, cups and lid. Keep the laptop display hidden through L297. At L298 use only the described icon layout.",
+      "coverage": [
+        {
+          "angle": "Doorway wide",
+          "frame": "Take in the nearest chair, diagonal tabletop and opposite window edge.",
+          "focus": "The amount of empty table between speakers."
+        },
+        {
+          "angle": "Cup-height reverse",
+          "frame": "Stay level with the table, eye line above the far rim, hall soft behind.",
+          "focus": "A tiny movement is readable against the known scratch."
+        },
+        {
+          "angle": "Neutral overhead",
+          "frame": "Let the scratch carry the direction when the cut changes sides.",
+          "focus": "The unchanged surface makes a missing object legible."
+        },
+        {
+          "angle": "Night return",
+          "frame": "Repeat the doorway height with only pale spill grazing the same table corner.",
+          "focus": "A room recognized before its occupant is visible."
+        }
+      ],
+      "episode2": [
+        "L001",
+        "L002",
+        "L003",
+        "L004",
+        "L005",
+        "L006",
+        "L007",
+        "L008",
+        "L009",
+        "L010",
+        "L011",
+        "L012",
+        "L013",
+        "L014",
+        "L015",
+        "L016",
+        "L017",
+        "L018",
+        "L019",
+        "L020",
+        "L023",
+        "L024",
+        "L025",
+        "L027",
+        "L032",
+        "L033",
+        "L036",
+        "L038",
+        "L040",
+        "L081",
+        "L082",
+        "L083",
+        "L084",
+        "L085",
+        "L086",
+        "L087",
+        "L088",
+        "L089",
+        "L090",
+        "L091",
+        "L092",
+        "L093",
+        "L094",
+        "L095",
+        "L096",
+        "L097",
+        "L098",
+        "L099",
+        "L100",
+        "L161",
+        "L162",
+        "L164",
+        "L166",
+        "L167",
+        "L168",
+        "L169",
+        "L173",
+        "L176",
+        "L177",
+        "L178",
+        "L180",
+        "L221",
+        "L222",
+        "L223",
+        "L224",
+        "L225",
+        "L226",
+        "L227",
+        "L228",
+        "L229",
+        "L230",
+        "L231",
+        "L232",
+        "L233",
+        "L234",
+        "L235",
+        "L236",
+        "L237",
+        "L238",
+        "L239",
+        "L240",
+        "L241",
+        "L242",
+        "L243",
+        "L244",
+        "L245",
+        "L246",
+        "L247",
+        "L248",
+        "L249",
+        "L250",
+        "L251",
+        "L252",
+        "L253",
+        "L254",
+        "L255",
+        "L256",
+        "L257",
+        "L258",
+        "L259",
+        "L260",
+        "L281",
+        "L282",
+        "L283",
+        "L284",
+        "L285",
+        "L286",
+        "L287",
+        "L289",
+        "L290",
+        "L291",
+        "L292",
+        "L293",
+        "L294",
+        "L295",
+        "L296",
+        "L297",
+        "L298",
+        "L299",
+        "L300"
+      ]
+    },
+    {
+      "id": "home-garage",
+      "title": "Garage and workbench",
+      "title_fa": "گاراژ و میز کار زیرو",
+      "address": "Paloma Street",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g154,g187,g188,g192,g211",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The bare bulb, workbench, family picture and old laptop identify the garage. It has a side entrance and an interior doorway to the kitchen."
+      ],
+      "axis": "Block from the side entry to the bench. Preserve a second line from the bench back to the kitchen threshold.",
+      "light": "Keep the bulb hard and local. The laptop reflects into the glasses only when lit. Let the warm doorway fall away before the far wall.",
+      "continuity": "The picture has a front and back. Follow the beat for its orientation and the drive’s state. The room must never acquire a second copy.",
+      "coverage": [
+        {
+          "angle": "Side-entry wide",
+          "frame": "Separate the kitchen jamb from the workbench with deep shadow.",
+          "focus": "The exposed crossing."
+        },
+        {
+          "angle": "Bulb-height insert",
+          "frame": "Look down the long bench with the edge of the frame grazing the field.",
+          "focus": "One corner of the family photograph."
+        },
+        {
+          "angle": "Bench reverse",
+          "frame": "Frame the open interior doorway past the unlit side of a shoulder.",
+          "focus": "A glimpse into the household beyond."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "cordero-square",
+      "title": "Cordero Square",
+      "title_fa": "میدان کوردرو",
+      "address": "Downtown",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g41,g139",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "Cordero and TRAIL face each other across the square. The bank is from the 1950s. The former post office is from the 1930s."
+      ],
+      "axis": "Draw a sightline from the bank entrance to the old post office. Use the middle of the square for a neutral move between the two.",
+      "light": "Let the same sun hit one entrance directly while the opposite portico holds shade.",
+      "continuity": "Distinguish the lamb from the winding trail. The two buildings must never share an entrance or an emblem.",
+      "coverage": [
+        {
+          "angle": "Oblique master",
+          "frame": "Give the open paving more width than either façade.",
+          "focus": "Distance between money and oversight."
+        },
+        {
+          "angle": "Bank threshold",
+          "frame": "Look past a sliver of sandstone toward the brass across the square.",
+          "focus": "The far doorway is small but visible."
+        },
+        {
+          "angle": "Matched reverse",
+          "frame": "Use the same height from the opposite edge of the paving.",
+          "focus": "Two opposing doors in the same frame position."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "bank-lobby",
+      "title": "Cordero entrance and lobby",
+      "title_fa": "ورودی و تالار بانک کوردرو",
+      "address": "Cordero Square",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g41,g65,g66,g67,g76",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The sandstone bank has a lamb emblem at its entrance, a lamb floor mosaic and a teller counter. Adela visits counter three."
+      ],
+      "axis": "Move from the square through the public doors across the mosaic to the counter. The staff side stays opposite the waiting side.",
+      "light": "Keep direct ochre outside and an even pale wash on the floor. Use a colder return from the counter than from the stone.",
+      "continuity": "The mosaic is underfoot. The small lamb in a ring belongs above the entrance. Keep the brochure wordless if the scene requires it.",
+      "coverage": [
+        {
+          "angle": "Exterior low wide",
+          "frame": "Let morning stone fill the field above a human-scale entrance.",
+          "focus": "One small mark over the doors."
+        },
+        {
+          "angle": "High interior",
+          "frame": "Follow the path cut across the mosaic toward the counter.",
+          "focus": "A crossing interrupts the lamb."
+        },
+        {
+          "angle": "Counter reverse",
+          "frame": "Frame at seated eye level on the public side, then answer from the same end of the counter.",
+          "focus": "The face gets the light that the brochure had."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "bank-desk",
+      "title": "Zero’s back office",
+      "title_fa": "میز زیرو در دفتر پشتی بانک",
+      "address": "Cordero Square",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g42,g44,g46,g54,g64,g94,g95",
+        "SERIES_BIBLE.md#§4.1",
+        "SERIES_BIBLE.md#§4.2"
+      ],
+      "canon": [
+        "The back office has a wall clock above workstations, a low partition and Zero’s desk with a family photograph. A dark monitor can return a reflection."
+      ],
+      "axis": "Place the aisle beyond the low partition. Keep monitor and frame in a fixed relation to the seated eye line across the desk coverage.",
+      "light": "Green-white fluorescents advance along the row in the morning. Let the screen reflection sit below the brow without whitening the eyes.",
+      "continuity": "The clock advances with story time. Use 6:10 only when called for. The photo leaves the desk on the firing day.",
+      "coverage": [
+        {
+          "angle": "Wide from aisle",
+          "frame": "Hold the empty workstations beneath the wall clock.",
+          "focus": "One occupied station breaks the rhythm."
+        },
+        {
+          "angle": "Desk insert",
+          "frame": "Glance from the edge of the frame to a point on the unlettered display.",
+          "focus": "The first break in a quiet pattern."
+        },
+        {
+          "angle": "Reverse over partition",
+          "frame": "Use the near partition to conceal the desk while keeping the seated eye line clear.",
+          "focus": "Who has the height advantage."
+        },
+        {
+          "angle": "Return wide",
+          "frame": "Match the morning camera after the work area has changed.",
+          "focus": "The silhouette missing from the row."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "bank-glass",
+      "title": "Boris’s glass office",
+      "title_fa": "دفتر شیشه‌ای بوریس",
+      "address": "Cordero Square",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g83,g85,g108,g127"
+      ],
+      "canon": [
+        "The glass office has a closable door, a desk phone and a framed photograph on the wall."
+      ],
+      "axis": "Keep the desk beyond the plane of the glass. Use the door edge to distinguish the corridor observer from the office occupant.",
+      "light": "Reflections of the lit floor cross the glass. Keep the desk face legible through one clear patch.",
+      "continuity": "Preserve the door state and the desk receiver position. Separate the bank end of the telephone cut from the moving black sedan.",
+      "coverage": [
+        {
+          "angle": "Corridor master",
+          "frame": "Let a door frame divide the occupied desk from the open work floor.",
+          "focus": "The visible private meeting."
+        },
+        {
+          "angle": "From desk",
+          "frame": "Look past the near phone toward people behind the glass if present.",
+          "focus": "Who can see without hearing."
+        },
+        {
+          "angle": "Tight diagonal",
+          "frame": "Bring the jamb and the edge of the desk almost together.",
+          "focus": "The narrowing gap at a closed door."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "bank-corridor",
+      "title": "Back-office aisle",
+      "title_fa": "راهروی دفتر پشتی بانک",
+      "address": "Cordero Square",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g86,g94,g95,g107,g113"
+      ],
+      "canon": [
+        "The aisle joins the back-office workstations and the glass office. The staff gathering uses a low stool beneath the clock."
+      ],
+      "axis": "Track along the partition tops to the office opening. Use the clock end for a neutral return.",
+      "light": "Strip lighting repeats along the aisle. Preserve the open patch between the gathering point and the nearest desk.",
+      "continuity": "The gathering and stool belong to the announcement. Clear them on later returns unless the scene keeps them in place.",
+      "coverage": [
+        {
+          "angle": "Long master",
+          "frame": "Stack partition edges beneath the clock along the length of the passage.",
+          "focus": "The one place where everyone looks."
+        },
+        {
+          "angle": "Low reverse",
+          "frame": "Keep the raised speaker above the heads on the same side of the line.",
+          "focus": "A small gain in height."
+        },
+        {
+          "angle": "Across the aisle",
+          "frame": "Hold the glass-office exit against a foreground partition.",
+          "focus": "A change in direction travels through the room."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "bank-parking",
+      "title": "Bank parking lot",
+      "title_fa": "پارکینگ بانک",
+      "address": "Cordero Square",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g114,g115,g125"
+      ],
+      "canon": [
+        "The parking lot scene happens in noon sun beside Zero’s old beige sedan. The roof briefly holds the cardboard box."
+      ],
+      "axis": "Trace the route from the building to the car. Carry the roof seam through the near angles.",
+      "light": "Short hard shadows and bright paint outside. Preserve enough detail in the shade of the box for its contents to read.",
+      "continuity": "Keep the box at the current stage of the move. Match the direction of the car before cutting inside it.",
+      "coverage": [
+        {
+          "angle": "High wide",
+          "frame": "Reduce the bank wall to a strip above the exposed lot.",
+          "focus": "The distance to the car."
+        },
+        {
+          "angle": "Roof level",
+          "frame": "Hold the shallow plane of the roof while looking across it.",
+          "focus": "The silhouette of the box interrupts the horizon."
+        },
+        {
+          "angle": "Inside reverse",
+          "frame": "Let the window edge contain the last view back at the building.",
+          "focus": "A door closes the relationship to the bank."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "trail-facade",
+      "title": "TRAIL headquarters",
+      "title_fa": "ساختمان یگان ردّپا",
+      "address": "Cordero Square",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g139",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The 1930s sandstone post office has an arched entrance, brass doors and a winding trail on a shield. The converted building faces Cordero."
+      ],
+      "axis": "Move from the square beneath the arch into the marble lobby. Keep the screen direction of the step ascent.",
+      "light": "Allow the brass to hold one bright line beneath the shaded arch. Avoid filling the porch as brightly as the street.",
+      "continuity": "Stay with the fictional shield and the arched stone entrance. Preserve the proportions in the established exterior.",
+      "coverage": [
+        {
+          "angle": "Street wide",
+          "frame": "Leave the stair in frame beneath the complete arch.",
+          "focus": "The entrance dwarfs a visitor."
+        },
+        {
+          "angle": "Under the arch",
+          "frame": "Look back past one brass leaf toward the square.",
+          "focus": "A strip of street ends at the doorway."
+        },
+        {
+          "angle": "Lobby reverse",
+          "frame": "Let a single bright edge travel across the marble as the door closes.",
+          "focus": "The boundary between public and official space."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "trail-office",
+      "title": "Ellis’s desk",
+      "title_fa": "میز الیس در یگان ردّپا",
+      "address": "Cordero Square",
+      "season": 1,
+      "status": "on_board",
+      "sources": [
+        "episodes/ep01-long/beats.json#g140,g142,g146,g147",
+        "SERIES_BIBLE.md#§4.1",
+        "episodes/ep02-long/production/director/S02.json"
+      ],
+      "canon": [
+        "In the established master, a corkboard sits behind Ellis, a filing cabinet and arched window to the left, a desk phone to the right. The visitor chair sits opposite him."
+      ],
+      "axis": "Keep desk and visitor chair on one axis. Follow the empty chair through the look down, boot contact and pull-out.",
+      "light": "Leave the room cool and recess the unoccupied desks. Isolate the letter in a cold pool of light during the dawn call.",
+      "continuity": "The right front foot of the visitor chair and the boot on its crossbar are separate contacts. Leave tile below both. Honor the desk-phone state for each beat.",
+      "coverage": [
+        {
+          "angle": "Corner wide",
+          "frame": "Look past the vacant row toward the isolated desk.",
+          "focus": "One desk lamp among empty stations."
+        },
+        {
+          "angle": "Receiver side",
+          "frame": "Compress the receiver and letter against the cold desk surface.",
+          "focus": "The letter edge catching light."
+        },
+        {
+          "angle": "Floor insert",
+          "frame": "Look across the tiles with clear foreground beyond the chair foot.",
+          "focus": "The moment a rocking chair settles."
+        },
+        {
+          "angle": "Visitor reverse",
+          "frame": "Return at seated eye level and let the desk edge define the line.",
+          "focus": "An invitation addressed to an empty seat."
+        }
+      ],
+      "episode2": [
+        "L021",
+        "L022",
+        "L026",
+        "L028",
+        "L029",
+        "L030",
+        "L031",
+        "L034",
+        "L035",
+        "L037",
+        "L039"
+      ]
+    },
+    {
+      "id": "trail-corridor",
+      "title": "Frosted door approach",
+      "title_fa": "راهروی اتاق مصاحبه",
+      "address": "Cordero Square",
+      "season": 1,
+      "status": "on_board",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1",
+        "episodes/ep02-long/production/director/S03.json"
+      ],
+      "canon": [
+        "The empty approach meets a frosted door. The threshold separates Zero’s waiting position from the interview table."
+      ],
+      "axis": "Approach on the corridor side. Reserve the view through the doorway for its opening. Keep the door swinging into the room.",
+      "light": "Cool strips soften across frosted glass. Preserve a clear distinction between the near face and the diffuse light behind the pane.",
+      "continuity": "The listener outside sees no clear identifying detail through the frosting. Match the grip and door position at the cut.",
+      "coverage": [
+        {
+          "angle": "Corridor master",
+          "frame": "Look along the vacant approach toward the closed door.",
+          "focus": "A person holds still at the pane."
+        },
+        {
+          "angle": "Profile detail",
+          "frame": "Let the vertical edge meet the fingertips above a quiet lower field.",
+          "focus": "The instant before pressure moves the door."
+        },
+        {
+          "angle": "Threshold reverse",
+          "frame": "Set the camera just inside the opened doorway on the same line.",
+          "focus": "The near chair becomes the entrance to the scene."
+        }
+      ],
+      "episode2": [
+        "L041",
+        "L043"
+      ]
+    },
+    {
+      "id": "trail-interview",
+      "title": "Interview room",
+      "title_fa": "اتاق مصاحبهٔ یگان ردّپا",
+      "address": "Cordero Square",
+      "season": 1,
+      "status": "on_board",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1",
+        "episodes/ep02-long/production/director/S03.json"
+      ],
+      "canon": [
+        "The frosted door opens inward. The visitor and Ellis face each other across the table. The dull board holds Gray’s photograph toward its upper left."
+      ],
+      "axis": "Stay on one side of the table line. Use its edge to join the clean cup to the occupied seats. Close on the doorway from inside.",
+      "light": "Flat cool fluorescent light strikes the cup rims and dies on the dull felt. Keep the glass diffuse.",
+      "continuity": "Track the cups as they move toward Ellis. Preserve sugar, pen cap and pocket state. The board remains sparsely pinned.",
+      "coverage": [
+        {
+          "angle": "Doorway wide",
+          "frame": "Allow the visitor chair to break the near edge of the table.",
+          "focus": "The invitation into a room controlled by someone else."
+        },
+        {
+          "angle": "Visitor eye line",
+          "frame": "Cut up to the board from standing height, then go down with the seat.",
+          "focus": "One picture isolated on felt."
+        },
+        {
+          "angle": "Rim-height insert",
+          "frame": "Align the cup rims without hiding the gap between them.",
+          "focus": "A silent transfer of possession."
+        },
+        {
+          "angle": "Inside return",
+          "frame": "Use the two cups in foreground as the door closes in depth.",
+          "focus": "The room keeps the evidence of a conversation."
+        }
+      ],
+      "episode2": [
+        "L042",
+        "L044",
+        "L045",
+        "L046",
+        "L047",
+        "L048",
+        "L049",
+        "L050",
+        "L051",
+        "L052",
+        "L053",
+        "L054",
+        "L055",
+        "L056",
+        "L057",
+        "L058",
+        "L059",
+        "L060"
+      ]
+    },
+    {
+      "id": "trail-steps",
+      "title": "Covered TRAIL steps",
+      "title_fa": "پلکان سرپوشیدهٔ یگان",
+      "address": "Cordero Square",
+      "season": 1,
+      "status": "on_board",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1",
+        "episodes/ep02-long/production/director/S07.json"
+      ],
+      "canon": [
+        "A brass railing divides the covered steps. The awning leaves a dry strip beside the rain-spattered glass."
+      ],
+      "axis": "Stay beside the rail on the line between the dry strip and the foot of the steps. Keep the building end higher throughout.",
+      "light": "Soft flat winter light falls on the wet side. Hold a glint of brass beneath the awning rather than a second sun.",
+      "continuity": "Let the clipboard and duplicate change hands only at the given beats. Rain belongs outside the dry strip.",
+      "coverage": [
+        {
+          "angle": "From the foot",
+          "frame": "Frame the landing under the awning against brighter wet paving.",
+          "focus": "The last strip of shelter."
+        },
+        {
+          "angle": "Rail-height insert",
+          "frame": "Let the edge of one sheet lift into the softer daylight.",
+          "focus": "The copy underneath."
+        },
+        {
+          "angle": "Side wide",
+          "frame": "Hold a diagonal of brass after one person descends.",
+          "focus": "A widening separation between the two figures."
+        }
+      ],
+      "episode2": [
+        "L121",
+        "L122",
+        "L123",
+        "L124",
+        "L125",
+        "L126",
+        "L127",
+        "L128",
+        "L129",
+        "L130",
+        "L131",
+        "L132",
+        "L133",
+        "L134",
+        "L135",
+        "L136",
+        "L137",
+        "L138",
+        "L139",
+        "L140"
+      ]
+    },
+    {
+      "id": "trail-landing",
+      "title": "TRAIL half landing",
+      "title_fa": "پاگرد داخلی یگان",
+      "address": "Cordero Square",
+      "season": 1,
+      "status": "on_board",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1",
+        "episodes/ep02-long/production/director/S09.json"
+      ],
+      "canon": [
+        "An interior half landing connects two flights. There is a brass rail on the open side and a wall opposite."
+      ],
+      "axis": "Lead up from the lower flight and return from the upper flight. Preserve the line from rail to wall and the downward look.",
+      "light": "Keep the green cast on the interior walls throughout the call. The other end of the line has its own cloud light.",
+      "continuity": "The rail and the wall carry different contact points. The earpiece stays on the scripted side as the elbow changes support.",
+      "coverage": [
+        {
+          "angle": "Lower flight",
+          "frame": "Frame the turn of the stair just above the rail.",
+          "focus": "Movement stops one flight short."
+        },
+        {
+          "angle": "Open side",
+          "frame": "Find a clean gap through the balusters opposite the wall.",
+          "focus": "A hand leaving the rail."
+        },
+        {
+          "angle": "Upper return",
+          "frame": "Hold an empty lower flight beyond the near shoulder.",
+          "focus": "The next step remains untaken."
+        }
+      ],
+      "episode2": [
+        "L163",
+        "L165",
+        "L170",
+        "L171",
+        "L172",
+        "L174",
+        "L175",
+        "L179"
+      ]
+    },
+    {
+      "id": "trail-stop",
+      "title": "Shelter opposite TRAIL",
+      "title_fa": "ایستگاه روبه‌روی یگان",
+      "address": "Across Cordero Square",
+      "season": 1,
+      "status": "on_board",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1",
+        "episodes/ep02-long/production/director/S11.json"
+      ],
+      "canon": [
+        "The shelter is across from TRAIL. The scuffed glass doubles a lit window over one end of the bench."
+      ],
+      "axis": "Establish from the curb. In the bench view Ellis enters from frame left. Keep the street on the open side of the panel.",
+      "light": "Sodium amber on the near glass and gray dusk behind it. Reflected headlights arrive only on the approach beat.",
+      "continuity": "The place is a separate stop across the street. Preserve the bag and appointment book states. Keep the building across the road in reflection.",
+      "coverage": [
+        {
+          "angle": "Curb master",
+          "frame": "Frame the empty bench end through a faint double reflection.",
+          "focus": "One distant lit window."
+        },
+        {
+          "angle": "Along the seat",
+          "frame": "Hold the free space beside the bag as an invitation.",
+          "focus": "The open palm above an available seat."
+        },
+        {
+          "angle": "Side reverse",
+          "frame": "Let headlights rake the fabric before returning to curb height.",
+          "focus": "Two separate looks turn in the same direction."
+        }
+      ],
+      "episode2": [
+        "L201",
+        "L202",
+        "L203",
+        "L204",
+        "L205",
+        "L206",
+        "L207",
+        "L208",
+        "L209",
+        "L210",
+        "L211",
+        "L212",
+        "L213",
+        "L214",
+        "L215",
+        "L216",
+        "L217",
+        "L218",
+        "L219",
+        "L220"
+      ]
+    },
+    {
+      "id": "sandline",
+      "title": "Sandline service lane",
+      "title_fa": "گذر باربری سندلاین",
+      "address": "South edge",
+      "season": 1,
+      "status": "on_board",
+      "sources": [
+        "SERIES_BIBLE.md#L129-L173",
+        "SERIES_BIBLE.md#§4.1",
+        "episodes/ep02-long/production/director/S04.json"
+      ],
+      "canon": [
+        "The lane is outside the depot fence. In the dusk scene the parked car is on the near side and forty idling trucks recede beyond the wire."
+      ],
+      "axis": "Anchor the shot line to the passenger door seam and the length of the car. Vincent comes from the rear and leaves past the front bumper.",
+      "light": "Amber yard lights against a blue sky. Reflections should fall on the closed side window and lenses when the camera warrants them.",
+      "continuity": "The handoff occurs beside the shut car. Track the card against the glass, the pocket hesitation and final pocket separately. Preserve the anatomical sides of the jacket.",
+      "coverage": [
+        {
+          "angle": "Lane mouth",
+          "frame": "Sight along the fence toward the line of trucks.",
+          "focus": "Scale expressed by the receding roofs."
+        },
+        {
+          "angle": "Front fender",
+          "frame": "Keep the mirror and rear pillar distinct at the ends of the sightline.",
+          "focus": "Which end of the car the visitor approaches from."
+        },
+        {
+          "angle": "Against the glass",
+          "frame": "Take the card edge on blue reflected sky.",
+          "focus": "A transfer on the outside of the car."
+        },
+        {
+          "angle": "Rear quarter",
+          "frame": "Hold the occupied door and let the exit cross the front bumper.",
+          "focus": "The remaining figure beside a closed window."
+        }
+      ],
+      "episode2": [
+        "L061",
+        "L062",
+        "L063",
+        "L064",
+        "L065",
+        "L066",
+        "L067",
+        "L068",
+        "L069",
+        "L070",
+        "L071",
+        "L072",
+        "L073",
+        "L074",
+        "L075",
+        "L076",
+        "L077",
+        "L078",
+        "L079",
+        "L080"
+      ]
+    },
+    {
+      "id": "pies",
+      "title": "Sunday Table Pies",
+      "title_fa": "پای میز یکشنبه",
+      "address": "Mission Road",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g55,g56,g58,g63",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The flagship has a warm front window, a glass pie case and pastel booths. Sandline trucks idle outside."
+      ],
+      "axis": "Link the street window to the case, then the booths. Keep truck reflections on the street glass while the pastry sits behind the near glass.",
+      "light": "Let the morning hit the window first and the pie crust second. Keep the trucks in cooler exterior haze.",
+      "continuity": "The missing slice is a wordless emblem. Follow the beat for actual food, reflected faces and truck movement.",
+      "coverage": [
+        {
+          "angle": "Exterior wide",
+          "frame": "See the warm interior across a band of cool truck bodies.",
+          "focus": "The small pie shape in the glass."
+        },
+        {
+          "angle": "Case height",
+          "frame": "Align two faces above the case only when both belong in the scene.",
+          "focus": "A clean separation between eyes and pastry."
+        },
+        {
+          "angle": "Window return",
+          "frame": "Bring the truck line into focus past the dimmer reflection.",
+          "focus": "An ordinary departure seen by the person inside."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "school",
+      "title": "Paloma school",
+      "title_fa": "مدرسهٔ پالوما",
+      "address": "Paloma school frontage",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g132,g133,g134,g137,g138"
+      ],
+      "canon": [
+        "There is a plain brick school across the street from Zero’s car. The event uses a folding table, cream boxes and a white pie van."
+      ],
+      "axis": "Use the curb as the boundary between the quiet observer and the public frontage. Retain the distance throughout.",
+      "light": "Early afternoon light catches the pale boxes. The interior of the parked car stays several tones darker.",
+      "continuity": "The school event stays ordinary. Keep any children apart from danger. Return the frontage to normal after the event.",
+      "coverage": [
+        {
+          "angle": "Across the street",
+          "frame": "Hold a clean line of brick behind the public table.",
+          "focus": "The distance from the observer."
+        },
+        {
+          "angle": "Windshield view",
+          "frame": "Let the edge of the windshield mask a small part of the frontage.",
+          "focus": "An act of generosity in daylight."
+        },
+        {
+          "angle": "Interior return",
+          "frame": "Stay inside the stationary sedan as the look drops.",
+          "focus": "A person sees without being seen."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "gray-sedan",
+      "title": "Gray’s black sedan",
+      "title_fa": "سدان مشکی گری",
+      "address": "Agua Limpia streets",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g126,g129,g130,g131"
+      ],
+      "canon": [
+        "Gray rides in the rear of a black sedan. A passing city is visible behind him. The driver is forward."
+      ],
+      "axis": "Keep the rear seat behind the same headrest. Carry the line of sight forward to the driver, separate from the phone-call reverse.",
+      "light": "Noon window bands travel across the cabin. The rear seat remains darker than the moving street.",
+      "continuity": "Preserve the slim phone and the rear seating position when visible. The glass-office answer belongs to a different place.",
+      "coverage": [
+        {
+          "angle": "Front-seat reverse",
+          "frame": "Use the near headrest as a soft border.",
+          "focus": "The calm passenger in the back."
+        },
+        {
+          "angle": "Rear profile",
+          "frame": "Compress the passing façades beyond the side glass.",
+          "focus": "A steady face against moving light."
+        },
+        {
+          "angle": "Down the cabin",
+          "frame": "Look forward through the break between the front seats.",
+          "focus": "A change in attention from caller to driver."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "zero-sedan",
+      "title": "Zero’s beige sedan",
+      "title_fa": "سدان بژ زیرو",
+      "address": "Mobile set",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g12,g39,g133,g148,g149,g153,g214,g244,g256"
+      ],
+      "canon": [
+        "An older beige sedan recurs at home, at the school, beneath the tower and outside the laundry. The passenger seat and dashboard occupy different planes."
+      ],
+      "axis": "Keep the wheel on the driver’s side. Establish where the seat meets the dashboard before moving to the mirror or windshield.",
+      "light": "Use the correct exterior for each stop. The laundry casts a white rectangle at midnight. The tower scene carries orange sunset.",
+      "continuity": "The box, phones and cards move between beats. A reflected object is still a single object. Keep the rear passenger layout of Gray’s car separate.",
+      "coverage": [
+        {
+          "angle": "Passenger view",
+          "frame": "Read the driver and the far side glass on the same axis.",
+          "focus": "The direction of the driver’s look."
+        },
+        {
+          "angle": "Dashboard insert",
+          "frame": "Give the dashboard edge a shallow diagonal beneath the in-use object.",
+          "focus": "An object shifts within reach."
+        },
+        {
+          "angle": "Mirror close",
+          "frame": "Use the mirror’s narrow horizontal crop to compress the eye line.",
+          "focus": "A small turn becomes legible twice."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "road",
+      "title": "Old Route 9",
+      "title_fa": "جادهٔ قدیمی ۹",
+      "address": "Old Route 9",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g212,g213,g214,g215",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The road passes shuttered storefronts and the illuminated laundry. The neighborhood is marked by sodium-orange night light."
+      ],
+      "axis": "Lock the direction of travel before cutting from roadway to cabin. Keep one recognizable storefront on the approach side.",
+      "light": "Separate the orange pools on the road from the cooler white rectangle of the laundry.",
+      "continuity": "The storefronts use silhouettes and wordless symbols. Preserve the time of day and whether a shop is open.",
+      "coverage": [
+        {
+          "angle": "Long roadside",
+          "frame": "Let the streetlights contract toward a single vanishing point.",
+          "focus": "A dark gap before the next pool of light."
+        },
+        {
+          "angle": "Side glass",
+          "frame": "Hold a soft storefront reflection level with the car window.",
+          "focus": "The speed of the passing blocks."
+        },
+        {
+          "angle": "Approach wide",
+          "frame": "Bring the bright laundry forward against the dark frontage.",
+          "focus": "The destination is clear without a sign."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "laundry",
+      "title": "La Burbuja interior",
+      "title_fa": "داخل لباس‌شویی لا بوربوخا",
+      "address": "Old Route 9",
+      "season": 1,
+      "status": "on_board",
+      "sources": [
+        "episodes/ep01-long/beats.json#g215,g216,g217,g236,g242",
+        "SERIES_BIBLE.md#§4.1",
+        "episodes/ep02-long/production/director/S06.json"
+      ],
+      "canon": [
+        "The day-and-night laundry has an entrance beneath a bubble emblem. A bench faces the row of machines. Chrome return trays sit beneath coin slots."
+      ],
+      "axis": "Use the long row from entry to bench. Keep each reflection paired to its own curved door and preserve the gap between reflection and real subject.",
+      "light": "At night the whole room reads as a lit box from the road. In the morning blue daylight mixes with intermittent fluorescent light.",
+      "continuity": "Track the remaining coin at the tray lip. The indoor bench faces the washers. The bench beside the wired glass is outside.",
+      "coverage": [
+        {
+          "angle": "Doorway wide",
+          "frame": "Let the machine row set a vanishing line to the far bench.",
+          "focus": "An arrival visible in depth."
+        },
+        {
+          "angle": "Tray insert",
+          "frame": "Look along the chrome lip with enough foreground beneath it.",
+          "focus": "One coin remains separate."
+        },
+        {
+          "angle": "Machine height",
+          "frame": "Use a single convex door to break the reflection into a curve.",
+          "focus": "The person before that washer."
+        },
+        {
+          "angle": "Low return",
+          "frame": "Match the tray height and allow the bench to resolve in depth.",
+          "focus": "The distance between the seated figures."
+        }
+      ],
+      "episode2": [
+        "L101",
+        "L102",
+        "L103",
+        "L104",
+        "L105",
+        "L106",
+        "L107",
+        "L108",
+        "L109",
+        "L110",
+        "L111",
+        "L112",
+        "L113",
+        "L114",
+        "L115",
+        "L116",
+        "L117",
+        "L118",
+        "L119",
+        "L120"
+      ]
+    },
+    {
+      "id": "laundry-bench",
+      "title": "Side-wall bench",
+      "title_fa": "نیمکت کنار لباس‌شویی",
+      "address": "Old Route 9",
+      "season": 1,
+      "status": "on_board",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1",
+        "episodes/ep02-long/production/director/S10.json"
+      ],
+      "canon": [
+        "The outdoor bench sits under wired glass at the laundry side wall. A hairline crack in the putty marks the right end."
+      ],
+      "axis": "From the street, hold Zero on the right and Max on the other end. Use the crack as a fixed point while the gap closes.",
+      "light": "Weak afternoon sun on the pavement. Overlapping bands of light travel across the wired pane behind the seat.",
+      "continuity": "The bag moves from below the gap to beneath Max. The men face the street throughout the settling beat.",
+      "coverage": [
+        {
+          "angle": "Window insert",
+          "frame": "Place the crack over the empty end of the seat.",
+          "focus": "The measurement of an empty space."
+        },
+        {
+          "angle": "Street two-shot",
+          "frame": "Keep the seat gap open beneath the wire grid.",
+          "focus": "The bag first occupies the space between them."
+        },
+        {
+          "angle": "At Max’s end",
+          "frame": "Keep the strap visible through its final bend above a broad foreground.",
+          "focus": "The release of tension in the strap."
+        },
+        {
+          "angle": "Curb return",
+          "frame": "Match the opening height and let the moving light cross both shoulders.",
+          "focus": "Only a handspan remains between the two bodies."
+        }
+      ],
+      "episode2": [
+        "L181",
+        "L182",
+        "L183",
+        "L184",
+        "L185",
+        "L186",
+        "L187",
+        "L188",
+        "L189",
+        "L190",
+        "L191",
+        "L192",
+        "L193",
+        "L194",
+        "L195",
+        "L196",
+        "L197",
+        "L198",
+        "L199",
+        "L200"
+      ]
+    },
+    {
+      "id": "bus-shelter",
+      "title": "Neighborhood bus shelter",
+      "title_fa": "ایستگاه محله",
+      "address": "Neighborhood curb",
+      "season": 1,
+      "status": "on_board",
+      "sources": [
+        "episodes/ep02-long/production/director/S08.json"
+      ],
+      "canon": [
+        "The late-morning shelter has scuffed acrylic, a bare curb, a route diagram and a bench. The bus is first indicated by a shadow."
+      ],
+      "axis": "Face the bench from across the curb. Zero approaches from frame left. Keep the gap on Max’s left available until it closes.",
+      "light": "Thin morning sun catches the scratches in the acrylic. Use the pavement seam to register the passing shadow.",
+      "continuity": "Track the position of the ticket, bag and empty seat. Keep the route diagram abstract. The dusk stop opposite TRAIL has a different reflection.",
+      "coverage": [
+        {
+          "angle": "Across the curb",
+          "frame": "Leave room beside the seated figure for an arrival.",
+          "focus": "An available place beside Max."
+        },
+        {
+          "angle": "Curb level",
+          "frame": "Hold the seam in the paving as a shadow stops.",
+          "focus": "A vehicle registered outside the frame."
+        },
+        {
+          "angle": "Bench reverse",
+          "frame": "Show the ticket against the slat direction.",
+          "focus": "The fold closing a choice."
+        },
+        {
+          "angle": "Matched wide",
+          "frame": "Return to the first height after the seat is taken.",
+          "focus": "The empty road beyond a full bench."
+        }
+      ],
+      "episode2": [
+        "L141",
+        "L142",
+        "L143",
+        "L144",
+        "L145",
+        "L146",
+        "L147",
+        "L148",
+        "L149",
+        "L150",
+        "L151",
+        "L152",
+        "L153",
+        "L154",
+        "L155",
+        "L156",
+        "L157",
+        "L158",
+        "L159",
+        "L160"
+      ]
+    },
+    {
+      "id": "apartment-steps",
+      "title": "Apartment steps",
+      "title_fa": "پله‌های جلوی آپارتمان",
+      "address": "Apartment frontage",
+      "season": 1,
+      "status": "on_board",
+      "sources": [
+        "episodes/ep02-long/production/director/S14.json"
+      ],
+      "canon": [
+        "Max occupies the bottom concrete tread with an overnight bag. The landing light picks out a worn chip where his shoe was."
+      ],
+      "axis": "Use the path from pavement to lit landing. Keep the camera below the landing on the opening and closing views.",
+      "light": "The bulb high above the steps switches on during the scene. The bottom tread catches a small cold edge of light.",
+      "continuity": "Match the bag’s weight, the envelope’s crease and the everyday phone. Keep the final tread empty after the climb.",
+      "coverage": [
+        {
+          "angle": "Pavement master",
+          "frame": "Hold a low figure and a dark landing in the same line.",
+          "focus": "How far the climb will be."
+        },
+        {
+          "angle": "Riser detail",
+          "frame": "Let the bag sag across the hard edge of the tread.",
+          "focus": "The difference between weight and support."
+        },
+        {
+          "angle": "High reverse",
+          "frame": "Look down two steps toward the pause at the latch.",
+          "focus": "A glance past the lens toward the entrance."
+        },
+        {
+          "angle": "Identical return",
+          "frame": "Repeat the approach after the bottom step is empty.",
+          "focus": "A chip in concrete carries the exit."
+        }
+      ],
+      "episode2": [
+        "L261",
+        "L262",
+        "L265",
+        "L267",
+        "L268",
+        "L269",
+        "L270",
+        "L271",
+        "L274",
+        "L276",
+        "L277",
+        "L278",
+        "L280"
+      ]
+    },
+    {
+      "id": "old-town",
+      "title": "Don Marco’s courtyard",
+      "title_fa": "حیاط دن مارکو",
+      "address": "Old Town",
+      "season": 1,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1",
+        "SERIES_BIBLE.md#1.10"
+      ],
+      "canon": [
+        "The old Spanish quarter contains a tiled courtyard and a dry fountain. The first approach is marked by a cane on tile."
+      ],
+      "axis": "Lead in along a tile joint, hold the dry basin as the center and leave a passage around its rim.",
+      "light": "Cut the shaded approach against one strip of sun on ceramic. Preserve the stillness of the empty basin.",
+      "continuity": "Keep the fountain dry. Return to the same tile junction whenever the pace of the approach matters.",
+      "coverage": [
+        {
+          "angle": "Floor insert",
+          "frame": "Stack the tile joints behind the cane tip.",
+          "focus": "One contact in the cool strip."
+        },
+        {
+          "angle": "From the entrance",
+          "frame": "Frame the dry basin beneath an open patch of sky.",
+          "focus": "The empty center."
+        },
+        {
+          "angle": "Rim-height reverse",
+          "frame": "Look across the stone lip along the approach.",
+          "focus": "A visitor must go around the obstacle."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "mesa-roja",
+      "title": "Mesa Roja overlook",
+      "title_fa": "چشم‌انداز مِسا روخا",
+      "address": "Mesa Roja",
+      "season": 1,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1",
+        "SERIES_BIBLE.md#1.08"
+      ],
+      "canon": [
+        "The red formation stands behind Agua Limpia. A lookout allows a view down onto the basin."
+      ],
+      "axis": "Keep city and drop on one side of the approach. Establish the direction toward town before any return to the road.",
+      "light": "Use long late shadows or fading city light only when the scene time permits it.",
+      "continuity": "A ridge seen from town and a view from atop the ridge are opposite perspectives. Save the glass tower for its later era.",
+      "coverage": [
+        {
+          "angle": "Ridge master",
+          "frame": "Keep the earth lip broad beneath the horizon.",
+          "focus": "The distance from town."
+        },
+        {
+          "angle": "Along the approach",
+          "frame": "Flatten the last bend against empty sky.",
+          "focus": "Absence where somebody should stand."
+        },
+        {
+          "angle": "Downward return",
+          "frame": "Pick the tower out of the street grid far below.",
+          "focus": "The old city landmark shrinks to a pin."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "sage-hills",
+      "title": "Ellis and Diana’s backyard",
+      "title_fa": "حیاط الیس و دایانا",
+      "address": "Sage Hills",
+      "season": 1,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1",
+        "SERIES_BIBLE.md#1.06"
+      ],
+      "canon": [
+        "Their home is larger than the ranch on Paloma. An offset smoker and Sunday dinners mark the backyard."
+      ],
+      "axis": "Hold the house opening behind the near end of the gathering. Give the smoker its own station at the edge.",
+      "light": "Backlight the thin air above the lid in daylight. At dinner give the open house a warm practical edge.",
+      "continuity": "Return to the same seating and serving geometry unless the script explicitly changes it.",
+      "coverage": [
+        {
+          "angle": "From the house",
+          "frame": "Let the yard extend past the table line.",
+          "focus": "An easy route to join the group."
+        },
+        {
+          "angle": "Smoker profile",
+          "frame": "Use the lid edge as a horizon below the speaker’s face.",
+          "focus": "A routine gesture buys a pause."
+        },
+        {
+          "angle": "Far seat",
+          "frame": "Look back toward the house through the gap between seats.",
+          "focus": "The family members who can see each other."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "night-day",
+      "title": "Night & Day Legal",
+      "title_fa": "وکالت شب و روز",
+      "address": "The Sundial",
+      "season": 1,
+      "status": "canon",
+      "sources": [
+        "episodes/ep01-long/beats.json#g260",
+        "SERIES_BIBLE.md#§4.1",
+        "SERIES_BIBLE.md#1.03"
+      ],
+      "canon": [
+        "Vincent’s desk sits beneath a half-sun and half-moon disc. The strip also contains a donut shop and a closed tax office."
+      ],
+      "axis": "Define a line from the public door to the desk, with the back-office threshold outside the client’s initial view.",
+      "light": "At night the storefront cuts a pale strip across the front floor. Keep the desk warmer than the sidewalk.",
+      "continuity": "Retain the orientation of the divided disc. Match the cream card and pinky ring to their scripted hand.",
+      "coverage": [
+        {
+          "angle": "Parking-strip wide",
+          "frame": "Isolate one lit office in a repetitive row.",
+          "focus": "The split disc alone identifies the door."
+        },
+        {
+          "angle": "Client’s chair",
+          "frame": "Let the desk cut across the bottom of the circular mark.",
+          "focus": "A card crossing into reach."
+        },
+        {
+          "angle": "Behind desk",
+          "frame": "Look past the empty client space to the public entrance.",
+          "focus": "One interruption is enough to change a meeting."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "donuts",
+      "title": "Round the Clock Donuts",
+      "title_fa": "دونات شبانه‌روزی",
+      "address": "The Sundial",
+      "season": 1,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1",
+        "SERIES_BIBLE.md#1.12"
+      ],
+      "canon": [
+        "The donut shop shares the Sundial strip with Night & Day Legal. Its window is a vantage point on the strip."
+      ],
+      "axis": "Keep a clear sightline along the storefronts. Return to the same pane for each look out.",
+      "light": "Warm interior, cooler reflected shop fronts. Keep one area of glass transparent enough to read the far entrance.",
+      "continuity": "A clock-shaped donut identifies the shop without lettering. Preserve the observer’s distance to the office.",
+      "coverage": [
+        {
+          "angle": "Window master",
+          "frame": "Align the bright counter edge with a line of distant doors.",
+          "focus": "The small entrance under observation."
+        },
+        {
+          "angle": "Inside profile",
+          "frame": "Use the coffee rim to measure a held look.",
+          "focus": "A drink going untouched."
+        },
+        {
+          "angle": "Street return",
+          "frame": "Compress the paired reflections into one pane.",
+          "focus": "The watcher can also be watched."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "title-town",
+      "title": "Title Town",
+      "title_fa": "تایتل تاون",
+      "address": "Old Route 9",
+      "season": 1,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1",
+        "SERIES_BIBLE.md#1.12",
+        "SERIES_BIBLE.md#1.13"
+      ],
+      "canon": [
+        "Title Town occupies a roadside lot. A gravel approach and a key-ring emblem distinguish it."
+      ],
+      "axis": "Enter from the road across gravel to the storefront. Keep the apron visible from the office side.",
+      "light": "Cold dawn catches the gravel tops before the front wall. The interior sees movement as shifting patches of light.",
+      "continuity": "The lot remains separate from the freight depot. Preserve one office entrance and a legible route from the road.",
+      "coverage": [
+        {
+          "angle": "Roadside wide",
+          "frame": "Frame the low storefront beyond an open apron.",
+          "focus": "The distance across gravel."
+        },
+        {
+          "angle": "Near ground",
+          "frame": "Hold the shadow of a moving wheel without introducing signage.",
+          "focus": "A surface disturbed before a face appears."
+        },
+        {
+          "angle": "Office reverse",
+          "frame": "Look across the sill to the bright approach.",
+          "focus": "The same entrance seen from within."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "dust-stop",
+      "title": "Dust-wall truck stop",
+      "title_fa": "توقفگاه توفان گرد و غبار",
+      "address": "South edge",
+      "season": 1,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#1.04",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The storm approaches a truck stop and progressively swallows its lights."
+      ],
+      "axis": "Fix a line of lights from nearest to farthest. Mark a stable near corner before visibility falls.",
+      "light": "Keep the source intensity stable. Reduce visibility progressively as dust crosses the line.",
+      "continuity": "The cloud travels in one direction across cuts. Once lost, a light returns only when the air clears.",
+      "coverage": [
+        {
+          "angle": "Locked wide",
+          "frame": "Mark the lamp spacing against open desert.",
+          "focus": "Depth before the storm."
+        },
+        {
+          "angle": "Long lens",
+          "frame": "Compress the final lit gaps along the row.",
+          "focus": "One light falling out of sight."
+        },
+        {
+          "angle": "Matched return",
+          "frame": "Repeat the original camera as the nearest ground vanishes.",
+          "focus": "The last patch of visible earth."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "buzzard-flats",
+      "title": "Buzzard Flats",
+      "title_fa": "محوطهٔ اوراقی",
+      "address": "South edge",
+      "season": 1,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1",
+        "SERIES_BIBLE.md#1.07"
+      ],
+      "canon": [
+        "The salvage yard and the freight depot are separate properties. A trailer in familiar colors is seen inside the yard."
+      ],
+      "axis": "Use the visible opening from the approach as a fixed viewing cone. Keep the yard beyond it.",
+      "light": "Let the bright side of weathered metal pick out the vehicle silhouette. Keep the far edge dusty.",
+      "continuity": "The truck colors carry the recognition. Do not copy the full depot into this yard.",
+      "coverage": [
+        {
+          "angle": "Approach wide",
+          "frame": "Frame an opening between irregular broken silhouettes.",
+          "focus": "A strip of orderly color inside the clutter."
+        },
+        {
+          "angle": "Observer profile",
+          "frame": "Place the far yard beyond a soft foreground edge.",
+          "focus": "A look held after recognition."
+        },
+        {
+          "angle": "Long return",
+          "frame": "Match the original narrow angle across the yard.",
+          "focus": "The same color reappears with a new meaning."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "trail-van",
+      "title": "TRAIL command van",
+      "title_fa": "ون فرماندهی یگان",
+      "address": "South edge",
+      "season": 1,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#1.19"
+      ],
+      "canon": [
+        "The command van faces the Sandline operation during a storm. A pair of dock doors reflect in Zero’s glasses."
+      ],
+      "axis": "Keep the two seated lines of sight trained toward one bank of screens. Return to the same relative door positions.",
+      "light": "Screen spill makes two pale rectangles. The exterior storm remains a diffuse pressure on the cabin.",
+      "continuity": "Use the approved dock silhouettes and preserve frame order. No legible interface, map or operating detail.",
+      "coverage": [
+        {
+          "angle": "Cabin master",
+          "frame": "Hold a narrow wedge of light between adjacent shoulders.",
+          "focus": "How little room separates the men."
+        },
+        {
+          "angle": "At screen height",
+          "frame": "Trace both eye lines from one camera side.",
+          "focus": "A pause before an answer."
+        },
+        {
+          "angle": "Lens insert",
+          "frame": "Reduce the dock views to two distinct reflected planes.",
+          "focus": "The weight of a choice."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "wash",
+      "title": "The Wash",
+      "title_fa": "مسیل خشک",
+      "address": "The Wash",
+      "season": 1,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The arroyo is dry. The bridge and trailer park belong to the same district."
+      ],
+      "axis": "Carry the curve of the channel under the crossing. Establish the low bed before shooting from the bank.",
+      "light": "Hard sun catches the higher bank. Keep the bed more muted so elevation reads at a glance.",
+      "continuity": "Maintain a dry bed. A shot of the channel need not contain the whole neighborhood.",
+      "coverage": [
+        {
+          "angle": "High wide",
+          "frame": "Let the channel describe a long curve beneath the street.",
+          "focus": "The missing river."
+        },
+        {
+          "angle": "From the bed",
+          "frame": "Use the higher bank to narrow the sky.",
+          "focus": "The depth of the cut."
+        },
+        {
+          "angle": "Bank reverse",
+          "frame": "Follow the bend toward the crossing.",
+          "focus": "An exit back to street level."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "arroyo-bridge",
+      "title": "Arroyo Bridge",
+      "title_fa": "پل مسیل",
+      "address": "The Wash",
+      "season": 2,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1",
+        "SERIES_BIBLE.md#L174-L211"
+      ],
+      "canon": [
+        "The crossing spans the dry arroyo."
+      ],
+      "axis": "Separate travel along the deck from the channel axis below. Match the bank used for the approach.",
+      "light": "Break hard light at the deck edge. Keep one sharp shadow in the riverbed.",
+      "continuity": "The crossing belongs to the later plan. Avoid adding water or a new skyline.",
+      "coverage": [
+        {
+          "angle": "Bank wide",
+          "frame": "Let both banks bracket the deck.",
+          "focus": "A single line spanning the gap."
+        },
+        {
+          "angle": "Low reverse",
+          "frame": "Hold the dark underside against a narrow strip of sky.",
+          "focus": "Elevation above the channel."
+        },
+        {
+          "angle": "Along the deck",
+          "frame": "Keep the destination bank just above the near horizon.",
+          "focus": "An arrival at the opposite edge."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "silver-wash",
+      "title": "Silver Wash",
+      "title_fa": "سیلور واش",
+      "address": "The Wash",
+      "season": 2,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#§4.1",
+        "SERIES_BIBLE.md#L174-L211"
+      ],
+      "canon": [
+        "The planned trailer park is associated with Max’s aunt. A silver wash line is the recurring mark."
+      ],
+      "axis": "Follow the common lane to one short entry. Use its threshold to separate public and private space.",
+      "light": "Place a small silver glint on the line above broad dull siding.",
+      "continuity": "Reserve the location for a scripted visit. Keep the apartment steps of the earlier phone scene separate.",
+      "coverage": [
+        {
+          "angle": "Lane master",
+          "frame": "Repeat the low profiles of the trailers along the lane.",
+          "focus": "A shared route toward one home."
+        },
+        {
+          "angle": "From the step",
+          "frame": "Lift the sightline to the silver thread.",
+          "focus": "A tiny point of recognition."
+        },
+        {
+          "angle": "Doorway return",
+          "frame": "Look past a near jamb toward the lane.",
+          "focus": "The open side of a private conversation."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "quick-cactus",
+      "title": "Quick Cactus",
+      "title_fa": "کوئیک کاکتوس",
+      "address": "Old Route 9",
+      "season": 2,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#L174-L211",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "Quick Cactus is a check-cashing shop on Old Route 9. A cactus shape is its mark."
+      ],
+      "axis": "Set the counter across the line from street to rear wall. Preserve the public side in reverses.",
+      "light": "Let the street be brighter than the counter so entering figures briefly lose detail.",
+      "continuity": "No readable paperwork or real branding. Keep public and staff zones distinct.",
+      "coverage": [
+        {
+          "angle": "Roadside angle",
+          "frame": "Compress the small cactus against the roofline.",
+          "focus": "Recognition on approach."
+        },
+        {
+          "angle": "Counter side",
+          "frame": "Look along the divide without showing document faces.",
+          "focus": "The space between hands."
+        },
+        {
+          "angle": "Public reverse",
+          "frame": "Hold the street rectangle beyond the exit.",
+          "focus": "The outside world in reach."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "golden-spur",
+      "title": "Golden Spur",
+      "title_fa": "مهمیز طلایی",
+      "address": "Old Route 9",
+      "season": 2,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#L174-L211",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The planned pool hall is on Route 9. A gold spur shape identifies it."
+      ],
+      "axis": "Use the long side of a pool table to connect the entry and the far waiting position.",
+      "light": "Confine overhead light to the playing surface. Give the emblem one glint on approach.",
+      "continuity": "Pool only. Keep the activity recreational and the table orientation consistent.",
+      "coverage": [
+        {
+          "angle": "Entry wide",
+          "frame": "Use one band of lit felt to divide the room.",
+          "focus": "An ordinary game in progress."
+        },
+        {
+          "angle": "Table level",
+          "frame": "Look along the cushion as a ball settles.",
+          "focus": "The end of a movement."
+        },
+        {
+          "angle": "Far reverse",
+          "frame": "Hold a quiet face beyond the far edge.",
+          "focus": "A reaction after the sound."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "drive-in",
+      "title": "The Double Feature",
+      "title_fa": "سینمای روباز دو سانس",
+      "address": "Highway edge",
+      "season": 4,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#L250-L285",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The screen faces Mesa Roja. The projection booth, ticket booth, snack bar and speaker posts define the drive-in."
+      ],
+      "axis": "Take the route from the ticket booth to the parking rows. Look from the projection end toward the screen and return toward Mesa Roja.",
+      "light": "Projected white crosses the rows in darkness. Keep the screen’s back unlit. Respect the scripted season and operating state.",
+      "continuity": "Keep the projector and ticket booths distinct. Track the screen’s condition by story date and preserve the original posts.",
+      "coverage": [
+        {
+          "angle": "From the gate",
+          "frame": "Layer the rows behind a close booth edge.",
+          "focus": "The distance to the screen."
+        },
+        {
+          "angle": "Row height",
+          "frame": "Sight along the speaker posts toward the screen.",
+          "focus": "The spacing of occupied and empty spaces."
+        },
+        {
+          "angle": "Projection booth",
+          "frame": "Frame the screen through a small opening.",
+          "focus": "Two rectangles in exact alignment."
+        },
+        {
+          "angle": "Screen reverse",
+          "frame": "Let the white spill reveal the line toward the ridge.",
+          "focus": "The whole town beyond the audience."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "bank-compliance",
+      "title": "Fourth-floor compliance office",
+      "title_fa": "دفتر تطبیق طبقهٔ چهارم",
+      "address": "Cordero Square",
+      "season": 2,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#L174-L211",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The fourth-floor glass office overlooks the lamb mosaic on the lobby floor."
+      ],
+      "axis": "Join the glass edge to the mosaic by a downward eye line. Reverse from floor level before crossing that line.",
+      "light": "Allow the office reflections to sit above a brighter patch on the ground floor.",
+      "continuity": "This room has a downward view. Keep it separate from Boris’s office and the later boardroom.",
+      "coverage": [
+        {
+          "angle": "From the door",
+          "frame": "Frame a slice of the floor far below the glass.",
+          "focus": "The height attached to a promotion."
+        },
+        {
+          "angle": "Downward close",
+          "frame": "Keep the lamb motif small beneath the near reflection.",
+          "focus": "A familiar object suddenly far away."
+        },
+        {
+          "angle": "Lobby reverse",
+          "frame": "Look up from the mosaic toward the same pane.",
+          "focus": "The person downstairs can also look up."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "adrian-office",
+      "title": "Adrian’s company",
+      "title_fa": "دفتر کار ایوا",
+      "address": "Agua Limpia",
+      "season": 1,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#1.08",
+        "SERIES_BIBLE.md#L250-L285"
+      ],
+      "canon": [
+        "Eva handles the books of Adrian’s struggling company."
+      ],
+      "axis": "Establish a line from Eva’s work surface toward the doorway. Use a clean insert before looking back from the entrance.",
+      "light": "Flat daylight falls across the working side of the desk. A single reflected edge picks out the paper.",
+      "continuity": "Keep office records separate from the household ledger. Show tension through handling rather than legible figures.",
+      "coverage": [
+        {
+          "angle": "Desk wide",
+          "frame": "Leave the open side of the desk facing the entrance.",
+          "focus": "The possibility of being interrupted."
+        },
+        {
+          "angle": "Hands insert",
+          "frame": "Match the placement of a paper edge to an earlier kitchen beat.",
+          "focus": "A familiar hesitation at work."
+        },
+        {
+          "angle": "Threshold return",
+          "frame": "Look back at the workspace with the sheet turned away.",
+          "focus": "The change in posture when someone arrives."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "gray-house",
+      "title": "Gray’s dining room",
+      "title_fa": "اتاق غذاخوری گری",
+      "address": "Pecan orchard",
+      "season": 3,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#L212-L249"
+      ],
+      "canon": [
+        "The austere white house has a pecan orchard and a dining table set for twelve."
+      ],
+      "axis": "Use the long table to establish a host end and a guest end. Keep the orchard beyond the same side of the room.",
+      "light": "Let the white walls bounce a soft orchard shadow across the table while metal carries small hard glints.",
+      "continuity": "Preserve all twelve settings even when seats are empty. Only scripted guests appear.",
+      "coverage": [
+        {
+          "angle": "Centered wide",
+          "frame": "Align the place settings along both sides of the table.",
+          "focus": "The number of unoccupied seats."
+        },
+        {
+          "angle": "Near plate",
+          "frame": "Compress reflections of the orchard into one piece of silverware.",
+          "focus": "A guest noticing the setting."
+        },
+        {
+          "angle": "Far reverse",
+          "frame": "Hold straight perspective back to the host end.",
+          "focus": "The reach of a quiet voice."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "bakery",
+      "title": "Central bakery",
+      "title_fa": "کارگاه مرکزی پای",
+      "address": "Sunday Table production",
+      "season": 3,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#L212-L249"
+      ],
+      "canon": [
+        "The production bakery has industrial ovens and flour visible in the light."
+      ],
+      "axis": "Keep the oven line parallel to the work aisle. Enter from the darker end into a single crosslight.",
+      "light": "Give airborne flour a narrow white shaft against the darker oven faces.",
+      "continuity": "The industrial bakery is a separate set from the café with pastel booths.",
+      "coverage": [
+        {
+          "angle": "Long aisle",
+          "frame": "Stack the oven fronts in depth.",
+          "focus": "A repeated shape that can be counted."
+        },
+        {
+          "angle": "Side close",
+          "frame": "Catch one drift of flour in a light shaft.",
+          "focus": "An ordinary shift continuing."
+        },
+        {
+          "angle": "Doorway return",
+          "frame": "Look down the row from human height.",
+          "focus": "How little room remains beyond the last oven."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "dispatch",
+      "title": "Sandline dispatch tower",
+      "title_fa": "اتاق کنترل سندلاین",
+      "address": "South edge",
+      "season": 3,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#L212-L249",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The later Sandline operation includes a dispatch tower over the yard."
+      ],
+      "axis": "Relate the elevated window to the established depot and spur. Keep the service lane outside the fence.",
+      "light": "Separate the muted cabin from the bright field of lights below.",
+      "continuity": "The elevated viewpoint appears only on a scripted visit. Preserve the existing layout seen at ground level.",
+      "coverage": [
+        {
+          "angle": "Window master",
+          "frame": "Fit the near sill above a broad section of yard.",
+          "focus": "Height changes the scale of the vehicles."
+        },
+        {
+          "angle": "Side view",
+          "frame": "Let the moving light below cross a stationary reflection.",
+          "focus": "The distance from actual work."
+        },
+        {
+          "angle": "Ground reverse",
+          "frame": "Use the high window as a small shape above the roofs.",
+          "focus": "A watcher becomes visible."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "rio-seco",
+      "title": "Rio Seco visiting room",
+      "title_fa": "سالن ملاقات ریو سکو",
+      "address": "Dry riverbed",
+      "season": 3,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#L212-L249",
+        "SERIES_BIBLE.md#L361-L394",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The correctional facility in the dry riverbed has a recurring visiting room."
+      ],
+      "axis": "Hold the line between the two seats. Return to the entrance side after the visitor leaves.",
+      "light": "Keep overhead room light even and the approach sun harsh. Reserve reflected highlights for eyes.",
+      "continuity": "Preserve distance, occupancy and age for each visit. The later canteen is a separate room.",
+      "coverage": [
+        {
+          "angle": "From the entrance",
+          "frame": "Frame one arrival along the aisle.",
+          "focus": "Which seat is waiting."
+        },
+        {
+          "angle": "Across the seats",
+          "frame": "Match the eye heights of both participants.",
+          "focus": "The pause between their answers."
+        },
+        {
+          "angle": "Empty room",
+          "frame": "Return to the first height with a seat unoccupied.",
+          "focus": "A conversation that has run out of time."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "spring",
+      "title": "The Spring",
+      "title_fa": "برج اسپرینگ",
+      "address": "Mesa Roja",
+      "season": 6,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#L324-L360",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The planned glass tower grows from an excavation to a penthouse on Mesa Roja."
+      ],
+      "axis": "Keep the same view across the basin through each stage of construction. Return to the ridge from street level.",
+      "light": "Allow the tower to hold the final sunlight after the old town goes cool.",
+      "continuity": "Preserve the stage of construction for the current year. Its single-drop motif is separate from the old water tank.",
+      "coverage": [
+        {
+          "angle": "Site wide",
+          "frame": "Place the future tower line above the empty ground.",
+          "focus": "The scale of a promise."
+        },
+        {
+          "angle": "At glass height",
+          "frame": "Carry the old town reflection across one pane.",
+          "focus": "The city under an apparently clean surface."
+        },
+        {
+          "angle": "Matched skyline",
+          "frame": "Repeat the old city master in its proper later era.",
+          "focus": "What the ridge now conceals."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "court",
+      "title": "Agua Limpia County Courthouse",
+      "title_fa": "دادگاه شهرستان آگوا لیمپیا",
+      "address": "Agua Limpia",
+      "season": 9,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#L430-L464",
+        "SERIES_BIBLE.md#L465-L496"
+      ],
+      "canon": [
+        "The county courthouse and grand-jury room are separate spaces in the later story."
+      ],
+      "axis": "Orient the witness toward the listeners. Use a neutral view of the entrance to reset the line between hearings.",
+      "light": "Soft institutional light settles on the upper surface of the table. Preserve readable faces against quieter walls.",
+      "continuity": "The known witness object belongs only to its scheduled hearing. Papers stay unreadable.",
+      "coverage": [
+        {
+          "angle": "Public threshold",
+          "frame": "Hold the empty space before the first seat.",
+          "focus": "The distance to cross."
+        },
+        {
+          "angle": "Table reverse",
+          "frame": "Show where the speaker’s eye line lands.",
+          "focus": "One response heard in silence."
+        },
+        {
+          "angle": "After the hearing",
+          "frame": "Match the first angle with the seat empty.",
+          "focus": "A personal object carries the scene if scripted."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "san-ceniza",
+      "title": "San Ceniza and the salt flats",
+      "title_fa": "سان سنیزا و نمکزار",
+      "address": "South of the crossing",
+      "season": 5,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#L286-L323",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The resort town faces white salt flats. The white stone hacienda overlooks the salt beyond an infinity pool."
+      ],
+      "axis": "Carry one uninterrupted horizon from ground level to the high viewpoint. Distinguish the pool edge from the salt boundary.",
+      "light": "Near-white salt holds the brightest value. Preserve a narrow cool shadow under the stone overhang.",
+      "continuity": "The salt is dry ground. Keep the crossing geographically separate and omit national signage.",
+      "coverage": [
+        {
+          "angle": "Ground wide",
+          "frame": "Float the pale town above a broad foreground of salt.",
+          "focus": "The ambiguity of the horizon."
+        },
+        {
+          "angle": "Stone threshold",
+          "frame": "Compress the pool edge toward the salt line.",
+          "focus": "Two surfaces nearly merge."
+        },
+        {
+          "angle": "Return wide",
+          "frame": "Let shadow separate built stone from the flats.",
+          "focus": "The human scale of a distant building."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "university",
+      "title": "Mesa Roja State University",
+      "title_fa": "دانشگاه ایالتی مِسا روخا",
+      "address": "Mesa Roja",
+      "season": 7,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#L361-L394",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "The university is a later location on Mesa Roja."
+      ],
+      "axis": "Use a campus approach that carries the skyline toward a common entrance. Return to the entrance line after each interior visit.",
+      "light": "Use open ridge light on the approach and a soft falloff beyond the door.",
+      "continuity": "The university is a later setting. Keep the school on Paloma separate from this adult campus.",
+      "coverage": [
+        {
+          "angle": "Approach wide",
+          "frame": "Frame the edge of town below campus height.",
+          "focus": "Independence measured in distance."
+        },
+        {
+          "angle": "Doorway profile",
+          "frame": "Place the skyline in a narrow gap by the entrance.",
+          "focus": "A last look toward home."
+        },
+        {
+          "angle": "From inside",
+          "frame": "Let the outdoor light outline the next arrival.",
+          "focus": "A change in company."
+        }
+      ],
+      "episode2": []
+    },
+    {
+      "id": "sun-haven",
+      "title": "Sun Haven",
+      "title_fa": "سان هیون",
+      "address": "Retirement community",
+      "season": 8,
+      "status": "proposed",
+      "sources": [
+        "SERIES_BIBLE.md#L395-L429",
+        "SERIES_BIBLE.md#§4.1"
+      ],
+      "canon": [
+        "Adela attends a seminar at Sun Haven. The community mark is a setting sun above a bench."
+      ],
+      "axis": "Keep the first row between the presentation area and the listening audience. Match the return along the front-row eye line.",
+      "light": "Low sun catches the outer seats. Interior light should preserve the difference between a smile and a moment of doubt.",
+      "continuity": "Keep attendees individual and the setting ordinary. The presentation remains wordless in the image.",
+      "coverage": [
+        {
+          "angle": "Room master",
+          "frame": "Frame the front row against the presentation area.",
+          "focus": "The closest listeners."
+        },
+        {
+          "angle": "Seat-level reverse",
+          "frame": "Look along the row toward the first face to hesitate.",
+          "focus": "A pause passes between neighbors."
+        },
+        {
+          "angle": "Outside return",
+          "frame": "Find a quiet bench at the same hour of day.",
+          "focus": "The passage from public optimism to private doubt."
+        }
+      ],
+      "episode2": []
+    }
+  ],
+  "panel_fingerprints": {
+    "L001": "8f4fb9764030a384f624d6dc017c068e39f774204f428eb50cc25ecf80e537fd",
+    "L002": "89be6eb96eec0af76096cdb427f3052c9c4068ac6756ec64c16f011f1e8db13c",
+    "L003": "86241edc93ed0ff8c5c0f942aa50adefddc51ccce0b853671c6130c3185be44f",
+    "L004": "22a95aca723bc60245adeaf42213a783331e68c01142d7c458a3224461ffc13d",
+    "L005": "d09b8d53d322064b84570adcce11812d8d4217e09e180640495a631b75fc68e7",
+    "L006": "7453f8e151f657b922ee08275d8a431a863b3ad6094a2c0bcfeec0b831360165",
+    "L007": "10d5d63e25c17771d38e27f2bdea74bf44db352f4759697d73b9919e6186c271",
+    "L008": "81eafae5b61515501c9b08405c0eefa49ce9bed1b602ed680c2abd56714e436f",
+    "L009": "374bb1ca9998bccf1bce883726241e27fc62cd4201ff2e2e03d31a64bd1c407e",
+    "L010": "9f92b1074db9fdd9df0bf4e58e08f8f31401ba728d7e8d0489d4c666eebc5583",
+    "L011": "6f8457193c91d022ba9693f852c3a3073a440eac1133ceaad75483e21b903076",
+    "L012": "dd3970b58a2b2f762d54fbd98dba3fbeed8682eeaf3cda716dc0e57376d27f1c",
+    "L013": "e628d7646a5adf4c8173c6bfab49f6fa742ddd335842c10323fedc834757dbe7",
+    "L014": "ad5326adf88a94aab4ecb11dac3c645875f60be714adedf15213ed1e0f219438",
+    "L015": "fbc6aa7580774b1355dbb300b4258b04591fedd52fd9c31cf304ac2132c256c0",
+    "L016": "7806335278013bce9cb583f50a59a4797f958f23b65eba2c04989a67056ed9d9",
+    "L017": "7c54937fb77bfffffc615b24f96a5d44845753977568ae9c7abfee2a9a1fa93f",
+    "L018": "6ee317a98678bfa76eb6f7d5dace2bf2ee29af02054ceabd9a208f93a9baccc2",
+    "L019": "32bfb4454a501ea58088c6f7774ac7a6891456a3185d6c82477b90521a4c40a7",
+    "L020": "a7b572109e40829bfe18a248616ef87355412bbbecb1df18ea93370f175f2421",
+    "L021": "5b1c3ad8df7b9dc4897eaf4805ebb1b6e7e29bee45b70e1ccdb75e18d40f0d73",
+    "L022": "c766dda223259ba9b88c558a97738481d3b4f37f747277fb121ef2b28dc6c034",
+    "L023": "fffb711ac7a79415cbc7232d2af82eecba3d83a97284b4fc0d9e2ae76b78e52d",
+    "L024": "6ae0c8979131f21e439ea9f1b75c233df92f0ae54a7c2617c4850517662003fa",
+    "L025": "f9ba0a989c873dd64db88c91d6a9356dfb22c744bcbec416acc03a453264583f",
+    "L026": "6e7df8ec822bd1ba707c31da580a5dac4155236dd13c87b2f39bbd05ca09ed48",
+    "L027": "164218e0cd60ee994928fce3a406974caf44b26dfe3e84bf479df5a9e77d0ac1",
+    "L028": "d6fc16a6644e86ceb758626773e0080910bf10f000e687db389f2e830fc5bff7",
+    "L029": "45b28be66cefb5d862a4b90b0d2f90ad4dcfc7fe6877646b8e80ede5dbbf7ed0",
+    "L030": "4cbfb1b4b1c39be03cebd3faae782fc00cf1ab9e36f014df96f8c6cceaba9e4a",
+    "L031": "9d9bc58083d4736282581716b75314cdbbef5d29565922ae89b6ee97fccfb998",
+    "L032": "a77921f8e67f7808a65f0a3000b1c4d84d1a7d9e67260a00b74fb714dd90b610",
+    "L033": "e199a326c5c859d5f87267a07d66a0287674453fa8bde67010dac86a16e8fc6a",
+    "L034": "922206932c7d2022afa5ddb89e4f4b3b2688562e25e6332360de3a3f7e144cf8",
+    "L035": "50e11156b3b4f11a3c324deed56be145997e568bf83a1d2db9e94d63177666ed",
+    "L036": "a45e7df980d5a5ab6f81ab3a0008e76782e09d8147cbf833a865d0fbbe00e374",
+    "L037": "2087dd9b18719628af2315a6645289ab7ffdbc298adc550b274d864416b15754",
+    "L038": "d18eddb0a65bfe152c59b41d05097078cd682859fede470052c5551273c2f41d",
+    "L039": "b15964fb194828903b99114952bfa74f9ec5d0e42881b6b8fb8494177c53b6cd",
+    "L040": "ce9a1cfcb5b7a0ec0ad508bee5df1b19d21a2047eecd16de1a724ea105749a44",
+    "L041": "77017973bf423df482683cb0f661e9fbc6fd953fc0078b787bc3c06b6e4938a0",
+    "L042": "5670574793577b34128fc7c52a8c692b515088bf40ece6be0214b33bf1cc50b2",
+    "L043": "a6dd1e3cb5f5b551d38805ab8a6dbb9a911d7b2c374bf9a3805f935d6578161c",
+    "L044": "f432eb6c4c61ac65dc516e7429c5ed2fd34926fdc703699f26f7046fee63945f",
+    "L045": "9945678dc4c930c6399f1d76b89016021b49c27546c382f6980675d55a5ff6b3",
+    "L046": "df537932d5a87a5d8b22911c4c008f95aa354b492a8253d8720d780de52d7ded",
+    "L047": "eec3d97c04f994806f34fe837233a3bd75ff48b98bf6349fe2bf71e9defda6bc",
+    "L048": "1bd70ab635477d1d69effafbf9020501e71a22e359e2b3c68569812250738cee",
+    "L049": "52910ee9bbd14c437703ee14759bf8465d2fee2d7b324c3bc333b490b61a8239",
+    "L050": "5d7bcf5c63c3d30f3b3a7f3fa1d6a8730337cd12c437eb0a3131505a60a64032",
+    "L051": "5bcb03418d8a39109a34daf9bdfdb29d58935743ae6f0b6c913c2e5aabd3bf35",
+    "L052": "a1783d9c71c551d160b33ffa501c2b92d493cf1c85827adaf94c0b1adc40615b",
+    "L053": "60f8f1553f0106184f8ed26008a4468735b4b90b102634950c046ad67fa68011",
+    "L054": "219a293f7230d2a5e92c4ffef98c289b4f6c773f63298e8f907c816172a226c2",
+    "L055": "098e83cbbe6783b13774d3d6fb6a9b96ed76845eea50f6303bb733caf4005116",
+    "L056": "daa2616a0278cec6014f5261e800407c8e34da6397466694c4a1cdea587372e8",
+    "L057": "956dac7791db606fbf472a651bf9e8d09d7e0fa183cc189fafc25e767477d4c2",
+    "L058": "e513b48a85133909e42fab534696fb5b012f1896aec614e02c6247d6c5885118",
+    "L059": "575c2c1d79be46806ebd509505123215f9e8f8a7c4dfa6aecd5354f5421d9f62",
+    "L060": "f5e03e05160a26170cd25c412bee7aedbac584bec1f374f2354b31a3d794b5e0",
+    "L061": "917819ba01233aeda6eaf74ed1ec678740e687da9a8be47a5d1cf92b8b014930",
+    "L062": "2f94528a720024a2399edc77c4a54c4d41f1fbec4d42fcd20b160b963730e025",
+    "L063": "5eb85efebcab35b8427162787eacfd3ca746a69a5f4d176a67b4ef1bcd937c24",
+    "L064": "5246da576b4d9fb2f43c25136f315c6b685ed8aceef77090ba4cddfdce23c3ba",
+    "L065": "9da19e050e14e20cf4e819b6d0a4661b39295b9d35911aaffd220b57dca21a11",
+    "L066": "27fa65f5601b0f96bb6ae9214bbbbc57e4983e8684f0f92bc8bb3f0d798a642d",
+    "L067": "05562cf4f0a07efaa24bc63334c106e47c4811399dabd011fe0a0fb20a848437",
+    "L068": "d01a5e43489876db99d41d11a20301b50e92f81181f5f588bf1af7bdaee2ba8b",
+    "L069": "05fb4d9e69c1682e1e16053d602e6a911872f37161f3032d6b7d691f2f7f3e8d",
+    "L070": "f6ed37b95926ae35050eda1534514cb49df69a2b6bdc7f0b28020cc53046630e",
+    "L071": "070dfdc593d4ab25fe130a4995fa93dc3b34d0c8ac540522855ba4cd28cce83e",
+    "L072": "ef1c27e9ed74b6abeff599e592cf6db6923f405c416a6b8d846e3e957e9b77f7",
+    "L073": "b70dee086b7b21831734731af9956eaa26b8c2dba9f670e2b79331fb2158c10b",
+    "L074": "bb8fd43854b1d93d4e5cb2f42c75c412fa00a5403d79a142e4f78c53f64c1545",
+    "L075": "044a7558118241c885b9253f5ccccd6851efcbe8e2407730ce47c9e43b069a3d",
+    "L076": "8569bdefad266b18eaf375cf9060cad7c5f9910e128ce87aaa003aa76062e9bd",
+    "L077": "525c5970f84cc7a1edab8a3eba4b3b1c03807c32f5be7dfcd1ee7a5e644c752a",
+    "L078": "922fd8bdd8ffdf8ee9a1f7a2ed61a84a6a6fb8bceef3009a17c4234183748305",
+    "L079": "e7be34cc111a5c7f325230bd5f185ea7d8584f8db39a6dc8114a5d73ed9962b5",
+    "L080": "7f89bf10434ba2a612c359e87c7d87fad45b5a4d895890984e44d6b2f70a4851",
+    "L081": "248669400f117ee89b777d3fd417d285edf7368e9a3268ed577e11206784764f",
+    "L082": "e480ca40b840890fa1c00f190232d796d7040c4ee1944ecd491c012a43d8a0b3",
+    "L083": "2af98b84d469f27df31ce3613f4518aafab0aaa6f8f625e33cc4993916b6a127",
+    "L084": "daf4fc667bb9cd4e5f75072e8b684c6eb2fdb17643839e7de0c261b5b972887d",
+    "L085": "d29c48b3ddfd3fcb5e0e2fc15f1be0ac956f3a0b31adc6e57b7ccb9ab43e5438",
+    "L086": "0460575770f556859d34b2e80a07135c75e7a8e5f7330e6dbe350afe375ae243",
+    "L087": "88d55c4672720b2685fb3acd2bbbbb90850bd268079675221aae8c729ea772e4",
+    "L088": "bc29e1e89868695d82c6c8d0529e7acc26598a6753917843e3c565b6c3e4d07b",
+    "L089": "aaeb2173406f5a3003a0b4bf60f728ec1e4f4a04589043a0542eace80587287a",
+    "L090": "41aa85cfe027b1d256cb378146a27903eafa57600ac8bd39c6c3cafc2b7a4ea6",
+    "L091": "31da814747d222da3953aa16a3e1e3de882e0eac39044e311754186dd6a954b1",
+    "L092": "aa70980c45e6db7a4e8522be1e103dcc93efbcdcd425c505dc67e2a36f216100",
+    "L093": "48d1b0152a055f5a79644f5e6867a919d26181cfd273d35c9f6b8abadf0089a2",
+    "L094": "bdb92e706232bd9747ab4c665ef74f0af9d90ea43762ebc0528fa1e779ae7117",
+    "L095": "a38ed395a54e48e73d5a3aae36e8bc34f1d2519213a4cecab94116804fff358a",
+    "L096": "d2bbf98c9c913a2db42b199cc75f8002962f4801a261070d3f1484f4ae85fe76",
+    "L097": "7d7afbcd158fe34ba7570817a43d394a9ad5fe3c7f759fc66544ffcb7367e37a",
+    "L098": "7a5577aadeb481a498e3f4bb9c0be0020b4b6353afc4c19a2a71a2f1d5b90226",
+    "L099": "1640ddb800f0d041d340b58659c9e97a88bce685b0a0405aaff019b8f19796ba",
+    "L100": "ddcde321f923529b23d28f95545c175333da67977fe04067cfad5e0efd66b5ef",
+    "L101": "a19ac0fca7ff89eb6ad893710abbc2c610bf53d84513d8121a26bdeed83fd065",
+    "L102": "574e5081ef03e4c1defccceb18a957cfab4b6ee95bd5a2cbaf6e57304fdd592e",
+    "L103": "e852b088fb86454dc3a6bc300e70d84976dce2ceefd0ad34d20612fe49a2b28f",
+    "L104": "b64b6c9a5c65cdba2cb6c7a81d3bd7f3f6984695678cee67f29fd334e2ee640b",
+    "L105": "6b6009e265ff1f358805ee33ebdf4b19a11653819df0797ba49123887aaf2829",
+    "L106": "0855395d7aa4d16dc1a577f973bc05ab675c19ae8f3f972f3ec1cd722fdb2163",
+    "L107": "de8e321ab3cc17998509ed666a324c095b28cbf12adc3e748d308f70f71950e9",
+    "L108": "bd6d38cc53acb7f1f5d5f7bea300d310bce796c98af3b9b2ef952d9ab08a75eb",
+    "L109": "922b04fc7996297b7e6a9a9d8691ade9e6a4c12f76a4bccc50ded93ccc821701",
+    "L110": "70ded56df90b8d44af02f4eeb1d58f2b810c59587f2d255eb752ba58177f54a0",
+    "L111": "3759d03cd3b16c1a9c33e7ce77ec26c17b7b11e5ce3e33584670be09c27df3df",
+    "L112": "69bc149bc7cf4bbba88085abc84548418660956c822120dddbda9b096682fa12",
+    "L113": "3a5160911f8876e3cd0821afe852bd85a9061342fea56ab1e12053cbb79848fb",
+    "L114": "4c9eb1ee289bd13d80786196ca189dbc40ec8165b8fc65957d4219ea1402b5b3",
+    "L115": "a752be0e7c466faf5ec522b7a9121474bfecf7d2d41c6f06b5581d64860855d8",
+    "L116": "a9e6d42baca3ca355c5ad325d095c25d99109d156d8dbfc953901687300b47e2",
+    "L117": "2617783cbdfa30fa5d7a38f8d50a4a040844086dc1c0b7899d80b1a5e9bd2c33",
+    "L118": "74c97c29fb0f613f38060baf9bb2a920dfd43ee76fb707d2671976e871292a58",
+    "L119": "897377cb9eb69cffc25de158baa945c8fe9ddaaf0d72b8741f9709ceddf21f57",
+    "L120": "bcd7b041393a5eb3b43d8209b8a444092dacbe93e0fe35dc30780beede572c73",
+    "L121": "bec7fb3eb2e1f35218f844fc594cb31af8cc71de434ff7f4aa2f19ba3dad60c9",
+    "L122": "a4212741e194586c5971eb347442782b0b962ebd8089d0982f866a44e5632fba",
+    "L123": "35557414fc727ddd46ac55653ccd6714e1965f80954247dbeb50a6acc7a05ccf",
+    "L124": "c4a7374daee8d9aa8e44f56b9df93eb2d4bfc86670123f8fd06f972f04b4aaad",
+    "L125": "0d7b923faea3198f4259c0baad43db5118cd603eb903b84e30d4bef59c85b2e3",
+    "L126": "28ab9ad2868fbb817e2cf53768de36f7ac90535e2f1409c3b09bc5b30910e075",
+    "L127": "cbcd16ba25434ffcfd8f9f1b7625754e5665cd3242fa74acab0637cef9a29e75",
+    "L128": "8cb9467d40afd089f7a0ddc8b1c8c06f8bd472e1614e3a355f18baec55996794",
+    "L129": "1c7b4d32e2b3817d047bbb8ecea74714dd434d777de81ea7e0ffe60a9d5cadb3",
+    "L130": "31b777c4f4f13f1bc3ca50227c0ff6b7a765519cb20fd420814c153cf826cd33",
+    "L131": "c20ef2ade91ada1e2496913b38619a15c9c8b0214e680bffb76ebf2dd4df55ce",
+    "L132": "ad79db1dda17c78a82b06daedab551c3c663ced7152f2852aff8cfc402062f63",
+    "L133": "ccc83561b860255e12041303fc5c2a463a4489166d13343acce8907a6a2b988d",
+    "L134": "879c38865069caa42e08b4bd638742b2a052bb6e3549bc17dfbaa2d22cc525e9",
+    "L135": "4343e80dfffe1858f6f9b9e8b2e7e2097285f97bef4e85e986933e471f799086",
+    "L136": "1a624f059ddfafb997584e2a52cf0962fcc5ddf24a219568e3b8e1583c5ca2f9",
+    "L137": "1177e73dbe76d7d04fd1d6131c8851308bdc8d04708b04dee6286d5d66afb002",
+    "L138": "0d78bec5507883e83334740346798d9f206f1e1a4d3861c82430027ee2620b39",
+    "L139": "ae982651a4cb535b65478754547686fb403b1508d62a4e166e5d735133aa7cc5",
+    "L140": "bb7cf8a7c9cccbe95a2d2aaaff5d9e4b27f966755b634ed708e795910dc61a80",
+    "L141": "f000e857635fd9f261d48cd4f9eba2ea9df2d917ba77130a239d257469402292",
+    "L142": "c541205252a18a731919be9cff704b5f2546e6c8e88b005d4b131e24e7e065f1",
+    "L143": "da358f0d8d2e0b86b74438b5a8e0a845ff7affeec7612fb6635ec10f6afc9c0f",
+    "L144": "547ecc1d949378e7986e71ea59f3c7b67f94dfbd621d3b6293872a8642066aae",
+    "L145": "889aab8d5780fc87a7b1e17fc7b5564f65fd2b0290cbc6dcd44a3d4938ac6f53",
+    "L146": "8e2e6aa2261a63a155bb38a1caabeb22e3b0f72d7e02500c4478850b7a425ca3",
+    "L147": "0abd1e2c70781c3776211eec1c81d07cfeeb79b75914f74868a23a11b0095ffc",
+    "L148": "301506c2ae9b6ccbd351f43788a7e7d688bf7dd6177dea384a07cc5b735abe13",
+    "L149": "88fad0752596b968a46cc11ae74a796616d191fa45e16b2a344559266c405391",
+    "L150": "28fee9e8611397226bfe9013f68dec7327138f4961b09cd1da00a202092f9881",
+    "L151": "06505578859316a3d3cb4bdbf0c10cb3ecdc7ef1038d48dd0404b76ea7459d64",
+    "L152": "56ecc2e84f75ea53b40eff02f38936a32868baadafb7b2dca2279575ab3399ef",
+    "L153": "7e91e90d1ddffcd7bc79143029b2dcb85c87d1a9b1da1cb406f5add7e955ace3",
+    "L154": "ccec49c974a318153d9ecc99db7462abe27b220db6d29d419c2c0551a3d4b999",
+    "L155": "1ff52458eeeaa83d2cb70c516657d43d72b83b182d71afcc82b9c17169c49c77",
+    "L156": "94fcf077e71ce3c82d1ab04ad6a97f417a1a1dea13043323347e295821c9a514",
+    "L157": "3dd8d8bd58ac37d25c77e763af062713c67011f476b1e67f566952d2a91a4403",
+    "L158": "825a0f18c09fdb28be981805e85e4bec7ca437fb65ae281ab37bfccdfd5deda7",
+    "L159": "0f95491a44abef9c4c80b58a5f1dada82d70d35df86e285ad5ffaf04a36e2fcf",
+    "L160": "4e3668af2c5dd1e02d2dde8b339710c3cfb8fec97cbee341d04f4481aa2f9ed8",
+    "L161": "037817a3781ec64f3131ab78031c22329418b20899327e89fe8c7a69ebfa1b0f",
+    "L162": "fbf3b882ae08016ebd9cf19ca39bac3270f5c7f1acdba2c3be9247e06cfedac9",
+    "L163": "677c6607ab76684637aaaeff7f8fd4f1cfcfa6b8b4019c0de4dbf0a6b3bbdc08",
+    "L164": "964b95e9b5577cebe06a2c2d7ccff8747f3eaf78ee2386cb713f38be981fecbc",
+    "L165": "b9f1a5fd0820d944cbabceff74924071ab20c12a17a079db8623828ad1de6818",
+    "L166": "18c28caebfa135784de7a398edd774f921b054b2949171df33eecec8483a2904",
+    "L167": "d2c31a8e05279033930ca96d8fb711bef76578ac377866bfd7ba4756be0211eb",
+    "L168": "732a89170819a4ccf11471e6e58bf1779789959e5ebf359ffd48aa3d7ff30988",
+    "L169": "92434460d36a8381e06dbc9c14b5679352840007d8a3fca6f154f1b169d13fc7",
+    "L170": "e187256c4ad8f07a70876f390c39a792cc20963905d0b31a340695e07426d4e5",
+    "L171": "841596c7904ff92c92ca2181bb595c405d852bf0b48cf69a20955313c0592dd5",
+    "L172": "884206b90c5658179c24ce992bb68f4dfa81be7f2df7b091cede4759b71be626",
+    "L173": "974ad2a66f9b95c59eb2b361bf76cac38287d3b784938fe3b7574a876fc390c4",
+    "L174": "4a5027037ec86cd671c288cd2bd3f33c1e8e6c2364489d0f252ad1871dab2970",
+    "L175": "ef6c0055243f0f5779bd3927149cc1a5bed616f076c31e8dcb3ca9aa2a246c29",
+    "L176": "76f6c527e8b2372eb972ce1edc4110d0039c7894b91c38ed954b1e7cfad0990a",
+    "L177": "0f528fc6babbb6e263104568eb64b545ac8c3d811d784b000c5669ed1f0889f2",
+    "L178": "f4e6b4174b7ea12093cc3c201bea010925c145117656824af5268f12161aa1c3",
+    "L179": "62ced8d5d71dfed6f5b0d60c1c8114b64da88efd20dbf1969237cbbd72be3585",
+    "L180": "3188e070bc99cd8b2d6e28fbed32473cf312da35f5987b05d635027fbf2d3f88",
+    "L181": "48c5f83be712e8ab56e9aae2103583918e03690558921e0c80c5d0c5d592ac6d",
+    "L182": "0f2d2e5d514aef795a0b3b2cf659d4ab6cbc7146f59d665e6d2ab022e6d9b9a5",
+    "L183": "b26c3ec8fe8bba1c9c897893cb40896e384b9cab35c7763b6cdab1cd6de6b9c3",
+    "L184": "f40d1a0ff025cc876b844c4a9adc260e5e1ab70d1fd7e746831b7f98170c95dd",
+    "L185": "1fcd4aca06ff4641ac9f8a60318753c557e272d8050e2ea82a9101df073d0abf",
+    "L186": "318eda20f5cf17e4ce12ce2284fb3c1e9194b32cd72b976511d398ada6238160",
+    "L187": "09fd993c9bd9e459a03c9eb02cccd1b0e6c47b93df29d2719f667c7062afbe35",
+    "L188": "b0ae217670a7d068513c7194cbd41dd6adbeb409995465b39a073a14b322a6dd",
+    "L189": "377ec5910908a684e998cfcd62c4c4f0e94974ddf47726fbee8a00e00d9cf82b",
+    "L190": "2bf6f8c28d1dc9bbe3129abc435cff8b5fc38f702813f4d7c8f7617d6faa7a14",
+    "L191": "85b0897ef7ab6baee83d78630d188b26d54e0f0dd3e1ca9fb0d0036dd99f2a0b",
+    "L192": "1d95474f34aeddeab62db890b0229b6dbb46e9267241937ea9e16d9b6cc80e64",
+    "L193": "d219ce9fb995955d29a5e20a53c9edcab9d7b7b704d1ac495b39082b90a4888d",
+    "L194": "a565490491667cb33a44aaa61644549c31657b507fe605ea67d8d9219f87ed8c",
+    "L195": "8f53898474a8e5d23486d65df355da8cdabd276dd98af35ada6ea1302ce640f1",
+    "L196": "8d3c3d88bc615f2ae7948fcba43e76ee8eec4a44f277fac79e7ed0498e6abf45",
+    "L197": "5a39325af9db51d0b7bcda8425407e7a2ff2437131f24cd105f393abb2ee699f",
+    "L198": "84e3fafa0280329e0f1053b0d059bfab54395010164085c21369a3849ba695cf",
+    "L199": "ba0b7cd2c4c5feb5e078ccb1b3884e32009397f8054e4c4164c8682172648e43",
+    "L200": "48e5d5a02d1a99c62c0d3989ec125c050358263c36b582bd73ad729603741994",
+    "L201": "216e3712e51b0f724249b5547a38f748421d7ad4caaab097135100d61fef7752",
+    "L202": "26c0dcbda7f7df7423b0be3d6e8d2d4a979ae1796c0dcf4ea10ba0152bc0b469",
+    "L203": "24dafbbca9398d0778d52fe69af612c76bf338360b6e13a9ab3c34f89ee7559b",
+    "L204": "1b8e01fc2811eeaccc61552163df65a0b0d0252f4528cede5749fd345f41266b",
+    "L205": "aa59e512813645a3cf4515f7cb2abb432edba8bf679b5b668229bf2c04a46b4e",
+    "L206": "87a6a55c4fb1f82794525cc1a8d237a67b8b49393fca1170cfab0ceb6787dfe8",
+    "L207": "2b7b6d1396b1e36756d38767bdbe83f22c3b3f374d9601e91d602fe3ed3e450d",
+    "L208": "29a469d35dc0138510f66ef9f53f3cbdac59cb90300fd2958a0326ab059a420e",
+    "L209": "fd78efa4501ab5c20450d503c7bc2f5eab338206ff3349583a6ac426206ca230",
+    "L210": "0bf3a8cf372b29ab79772927a91605e14c1e9a3c432df6f17df1ef648d4b30dd",
+    "L211": "f58460f5031bb09c89771ec18c87791b0435b0475a7ad7b8775da037d0c6ae1c",
+    "L212": "5d8089308cf4c3301db5b37b32d5eed631143d2c5541273b323e4916d4e7222d",
+    "L213": "3613820fed91a74a1e49f93654067f7f1e16ac833ef7dc90d1be18d4f996fecb",
+    "L214": "d06bbd3952dbb0510d528ee87595f83e7e6347a9ffb090a485e7a5b79458ed40",
+    "L215": "827766755130681f36ded534dd3ab1568bd4d5aa0dc2b9b623d5d42fa21978f5",
+    "L216": "4caddd326c594232decd6104110062ea10262d8f0aac78a49dc058c1fd59fa70",
+    "L217": "28be6d52b9931f7978a467ce754f4f40f1a0765124537aad2a60f3b060f72627",
+    "L218": "5b34f93676e1c1e3b1456450d1fcebc3df743dcb0337f85fec59a73b14ebf270",
+    "L219": "21c047a06919ace8c942deccf17b31f5bc212bb0869ffb71948d77fe882a461d",
+    "L220": "a55c3bd6af00aa0b6aa134b8a0b52e3235fb1cd7e111b903625f2b25d2e37e91",
+    "L221": "a568b81a098510308a1374efabb51c2ca1f4ad0ff323b27b6e631a0f5c7c020c",
+    "L222": "f51b2295fb47d703bbaf047e2114537e47d6250918e2b98dff7dbf683dd7fac1",
+    "L223": "bbc2dddaf40ca3e9875b75184c3473dfe7189f5e92687c0a4a027b9b8cb43046",
+    "L224": "04e0d027b934d434a44bd59866c19b968eb53b6fc0f6fc0cd42560db52901f5b",
+    "L225": "83b9ae5807be1ed2e2a602349f5f3388cdbd06c2e99560f2c4a8fe9ee747198c",
+    "L226": "49dbdadf9d2e5eb683287a5013ecb0a973d7fde0ab03b198f37d154aa066c230",
+    "L227": "b7a5193277614a5c4184561b9f302c4e3421ab354b3564de93b3fa39c27edc49",
+    "L228": "4513c48f366a26f3b52452644cb9e7c20d9aa18ccc9d0739c4150ec0e7dcb478",
+    "L229": "fda60f98815cbde765ea9721e7d34a9ee33a3b992ed089ed57493dfaeb5968c6",
+    "L230": "1de0d1da4bb9f5ab684cc2d25a0f80460966d859cb38c1f35e086e0080a86459",
+    "L231": "28ca68336605cf9209f378a127e0719e93ea2ad02d1054e38d9265880fdd86f9",
+    "L232": "4967b2034dcd2bc6204a41d4a9e9da62d08e150a26ede32d55c634be2101def6",
+    "L233": "c43c8b1a6e8e650dedf81f29a431c6eedb6261545831639d6580a5c72eaf3566",
+    "L234": "85a5efd74e67bf40fe35135d294ba002b2292fb646f322a8dfaa018621ba09e7",
+    "L235": "7fdb70233c2f1f1b3f06ae8b22d55581653221d9cc5ef3be37a561eda7fd1e9f",
+    "L236": "478aad4091a3c20fa7d2b11b24b3253dd22db3677a668df705eea02898d1b114",
+    "L237": "add3452f9af1f82e6708a6aa8f39b951a7fb63e72947768f36e08474a10af361",
+    "L238": "74674228d656e872e45071c9bee7b6cb766f2cdbd4e148917c3b4a73d150a4d6",
+    "L239": "9535a923662928bb7979122cecc61207f8aa877ed0b471fee9317bf3034fe92d",
+    "L240": "f1f42be2b4843c5cd62f97e9a3762edbbb5b0c562d9c4e2bdf923c3e5c22dfe5",
+    "L241": "d1a9029b31c79d6d68858634a72fc1e01eb2aecf0a27334573763a4cc4de97d5",
+    "L242": "90b01e9e4b763e691ecaf7b629cddaf3aa873ec6b0d538e794671506446fe011",
+    "L243": "3596f231f263892ee0f9fb3c6d9b52926e7b918597c0e22fd6f74598bbf2e0e5",
+    "L244": "15a6c3cb513b74e5d5957622cca92b35f3380691746b563b75793073b2e9fb9f",
+    "L245": "a010ddd097cc8e2c91f632371b3fd2c22cc660721dedc39aa47c8d7ca101d3ff",
+    "L246": "619c367d79ac856a8416c38ee0c64a297c88f6d9cdf9b2067a21f8be0d948063",
+    "L247": "810369039a6b3d15227b6cdf1b3c7e32a2e8052c7a1d23bc4ef31790b043e2fc",
+    "L248": "746a1bb34c79d0f1ec193449b5d7728a8c8652b8a70e85d79863d8e93ddc7d12",
+    "L249": "91ff813d71dec5ab075f7cccbf5f2c725e1b0f3d31c1eef9f7eb93e09bf57ed7",
+    "L250": "e70d91a21484bf471e511f3439cc68a5758b8084617f76945ccac4b6726dce1a",
+    "L251": "223103cb5dbdf4b36c0b52d49a73e314af12aedd2965b1c1ae4277d843018e1b",
+    "L252": "6b264ed95fba92d9e1d276afe7e51fbf040b57dc84f6f6da9fe6553f3afd3ac0",
+    "L253": "da8184e83de624fc2ded05ffc86635753d04b04875ccf70393e888a8d28f5c0c",
+    "L254": "54d70e38e6f41c15a80f27a4ad402a0cdcf80005f7681e280a58bc423520f164",
+    "L255": "0214ff896b63f92b5ecf9a09b7af27d2f35b036d44e4d248ee8e4dfca75edcd0",
+    "L256": "eca2154261ed2be1cf4b0d295943b3ce991f8ec4ac91abb76405fd5f7e574a71",
+    "L257": "dae141383f79c38c4d3f946261e67a75bf659a11a05405e9f552923de8ee1b48",
+    "L258": "00bbc0cef645c379ada63ac113d6ad4d297e304f0a20276c6dbbcc1ad50279b1",
+    "L259": "f02f02716115a6afc3beead82338c7e48192879d4973e34e8775b9d5d84854ea",
+    "L260": "8a5a97a5282cc19d627cf9012a450e835cc5af33eb7ac730b4c88ad534c1f94a",
+    "L261": "b4cc068e59dc78d7132bfac6f8e9a0763a4ef6e29809eb8dfedcb4f32f1e892c",
+    "L262": "74ecbf5e5dab38a44db354f589059720c5454b45891755fd308c62d04882988d",
+    "L263": "32020208cce28bfb55448d7b21f10afb7d694cd55424816906d83256e175212a",
+    "L264": "de4b26d3db556ed4e89d02c464423ee3e0048ce4ec479b6f31ace00fdd6016d6",
+    "L265": "39ac1b9126da3ba35c0b6f50da49163b641421fa3f9852a63f683db82e56ad75",
+    "L266": "da4969560fb4affd47f1a91deb46c1aa3c936122fcf8a5c62d4b4a227e6835f9",
+    "L267": "1d3f91031f521571f3c168e857997bda9d07920e9af1d78d3ede591218986c78",
+    "L268": "afb381b053ef76f7ccfb1b14e2de3d7de5235d1348018c558dc9c8ee5c7f4648",
+    "L269": "bee0c4b0ae7569e8cebc2b7e8945d78664b273ed7b8a116d8f45ca4f0c47d775",
+    "L270": "0a2d1af3e7da1e5a8681496bad1a43bf7eaa1e49a0df0bc550e692b5cdcaffd8",
+    "L271": "2e6d441765316e35ad3ceb9169a475fc3a939726369253c1eb6194d9123e3d0c",
+    "L272": "4baa41c7461355e1ba656bbef2944fa22bc795de711e4b5e41e23eae3a23533e",
+    "L273": "beba7e555d03815b1f265f9042d3ba8e0d6e22292f443a68d026dc1ed224cce8",
+    "L274": "457714bf975ba54da00d248bac96265b804e07033434818ab305d1f0fab46c3e",
+    "L275": "7a42fc6b2f7ca8140c1c8fd8b76e414b4670c7cd860b42fc18d6a11883d3956f",
+    "L276": "e4bc4f4e662454cadcb102df914c4bc4af24f7db13f831ca5ecacff3177f31e6",
+    "L277": "c884a6f40525c6b08dfa533c6b9038221f28a2ed9ef15edb6ee2210ceb0a2d20",
+    "L278": "d29891ce20e19d54b3ca5b47fb93555877b795529b54391113dd83eb8f8b96e3",
+    "L279": "3876cb362c64b091a47efcb2f256b46a5133f74671bc2f9b600db31d9fb8a94e",
+    "L280": "872eb16623dd81dcfc08ef4ee8ee18d4653ce1aa08dbfd96350254369e777f11",
+    "L281": "495147399f9d8da704da3c2bcaf8f25ef701da09b8a5237e1ac5dabf7730d9e5",
+    "L282": "d3db587e4bf1e42dfa27e3095fe0e35471c9fa0cca15a9a7329dc2461bf67ffa",
+    "L283": "86653e04e6a75e8e1d98e9dc737deef389e611e676848165ce9f5c0dc1c622f4",
+    "L284": "f969ebe05697cfb92842c0cfac553d949ac489e28e1a52ab0986e32b2f139432",
+    "L285": "9817c40093908eca16a554aabadb6dac44cc33c567d60d852d9889dc04198c16",
+    "L286": "91327afca2e378783b3440949546927a27415634b869c937985d61af776d2754",
+    "L287": "27a9849fd1ab4ac0567486af29bb04329acfa7cd2c5d77c2e455e404127804ea",
+    "L288": "39bc60defdef83b003e2159a0ac1a29c626a29499680c19378e2b4fad629bf97",
+    "L289": "63dfd6ae7c3a77a9053206651569862b203b853afd1302d3b786f7107e13c56f",
+    "L290": "2fa062c0b5b113eaad66e0a485ecce54fcaf54e38d84503c39bf6f2565690805",
+    "L291": "db559517e2c97acb368c842229c7479f9098cbaaf3722f344684a31fff8ffdf3",
+    "L292": "53b3de4590bf5bb1991842eddb3938518b4bbfb1942d0b61a84250a00cdfcb0a",
+    "L293": "3d308a48faec3ddfd0f881f7b7b184d17abd1b8aa2287cd5632fe9b5af00648a",
+    "L294": "1e29e97918d47fc0b65ba27e8c293dd8c0217db2dc8d65236d71c9bf69c99514",
+    "L295": "61ec2d9020fdde6774b7a9a3ebaffa81380b0baae11b493b2261b528641bae20",
+    "L296": "4922157b47b2438757e8ae113e2bb0d0e0fa08ed6552903cfd4f71bbf03c1598",
+    "L297": "d7066f030942c83c940fe5f1c16a8556218424f7c01a450a2e4c55195599b1d1",
+    "L298": "edfdd5ef7891d3cf5f32894cf8a78f932e9ccf86109797254928672962b9bef3",
+    "L299": "0ff4c9d860b6292d5bab3b75e57a24157ef900ab44cae38b2e63362cf2001099",
+    "L300": "ec2f05946cac1a65e9558e3a6666271a313f06bf859b174b166723c6b4452f64"
+  }
+}

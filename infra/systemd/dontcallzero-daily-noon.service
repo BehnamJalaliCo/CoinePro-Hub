@@ -1,0 +1,10 @@
+[Unit]
+Description=Preflight and publish the verified DontCallZero long cut at noon Tehran
+
+[Service]
+Type=oneshot
+User=Hub
+Group=Hub
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /home/Hub/CoinePro-Hub/automations/kits/dontcallzero-common/tools/daily/daily.py noon
+TimeoutStartSec=40min

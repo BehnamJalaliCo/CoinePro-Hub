@@ -139,6 +139,9 @@ class Hub:
 
         if agy_job.installed():
             h["X-HQ-Runner-Agy"] = "1"  # it can run a Gemini (Hydrogen) turn
+        from hq_runner import codex_job
+
+        h["X-HQ-Runner-Codex"] = "1" if codex_job.available() else "0"
         tok = self.token() if auth else None
         if tok:
             h["Authorization"] = f"Bearer {tok}"

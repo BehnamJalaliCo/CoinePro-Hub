@@ -17,6 +17,12 @@ def _env(name: str, default: str = "") -> str:
     return os.environ.get(name, default)
 
 
+def _engine_model() -> str:
+    from hq_api import engine
+
+    return engine.build_model()
+
+
 @dataclass(frozen=True)
 class Settings:
     db_host: str = field(default_factory=lambda: _env("DB_HOST", "postgres"))
@@ -55,7 +61,7 @@ class Settings:
     stt_url: str = field(default_factory=lambda: _env("STT_URL"))
     stt_punctuation: bool = field(default_factory=lambda: _env("STT_PUNCTUATION", "on") == "on")
     stt_punctuation_model: str = field(
-        default_factory=lambda: _env("STT_PUNCTUATION_MODEL", "claude-haiku-5-5")
+        default_factory=lambda: _env("STT_PUNCTUATION_MODEL", "gpt-6.2-sol")
     )
     # ⟨1.9⟩ stt runs on demand (prompt 18): the worker touches `want` in this
     # directory (a host bind mount, /run/hq/stt) and the host's
@@ -78,10 +84,10 @@ class Settings:
     # QC's for a case marked sensitive) and the monthly cap, a share of the
     # holding's budget (every company's monthly envelope), else a fixed default.
     academy_judge_model: str = field(
-        default_factory=lambda: _env("ACADEMY_JUDGE_MODEL", "claude-haiku-5-5")
+        default_factory=lambda: _env("ACADEMY_JUDGE_MODEL", "gpt-6.2-sol")
     )
     academy_qc_model: str = field(
-        default_factory=lambda: _env("ACADEMY_QC_MODEL", "claude-sonnet-5-5")
+        default_factory=lambda: _env("ACADEMY_QC_MODEL", "gpt-6.2-sol")
     )
     academy_budget_share: float = field(
         default_factory=lambda: float(_env("ACADEMY_BUDGET_SHARE", "0.05"))
@@ -268,7 +274,8 @@ class Settings:
     provision_quiet_s: float = field(
         default_factory=lambda: float(_env("HQ_PROVISION_QUIET_S", "4500"))
     )
-    workshop_model: str = field(default_factory=lambda: _env("WORKSHOP_MODEL", "claude-opus-5-5"))
+    # ⟨2026-12-17⟩ the owner's engine switch (hq_api.engine)
+    workshop_model: str = field(default_factory=lambda: _env("WORKSHOP_MODEL", _engine_model()))
     workshop_effort: str = field(default_factory=lambda: _env("WORKSHOP_EFFORT", "high"))
     # Prompt 10 (contract §19): revenue, support, lifecycle, intake. Per-company
     # values that differ live in support.settings; these are the defaults.

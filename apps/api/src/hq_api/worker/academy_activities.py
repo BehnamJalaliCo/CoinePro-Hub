@@ -268,8 +268,8 @@ class AcademyActivities:
         return (
             str(candidate["role"]),
             system + "\n\n" + EXAM,
-            str(candidate.get("model") or "claude-sonnet-5-5"),
-            str(candidate.get("effort") or "medium"),
+            str(candidate.get("model") or "gpt-6.2-sol"),
+            str(candidate.get("effort") or "high"),
         )
 
     @activity.defn(name="academy_eval_run")

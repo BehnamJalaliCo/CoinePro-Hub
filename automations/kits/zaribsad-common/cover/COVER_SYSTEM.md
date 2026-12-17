@@ -1,6 +1,13 @@
 # Zarib100x — the cover package: THE MINT ARCH (owner, 2026-11-26)
 
-The owner: «کاورش رو باید چت جی پی تی بزنه یا جمنای، خیلی باید حرفه‌ای باشه و مثل دات‌کوین براش یه پکیج درست کن».
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
+Use the owner’s cover package and the native image generator inside ChatGPT Chat.
 So, as on DotCoin, **ChatGPT draws the WHOLE cover** — the owner himself, the arch, the words, the Persian title, the
 chip and the pill — from this package: his photos, the style board and two sample covers (all registered as
 TradeYar files, below), and a precise brief. Every @Zarib100x reel cover (12:00 and 19:00) is ONE family.
@@ -45,8 +52,8 @@ the heavy ivory Persian title under him, its key word in a **rounded mint chip w
    pose and an element that differ from the last 4 covers (`ls -t /home/studio/hq-workspace/*/qc/z100x_cover.jpg | head -4`, Read them).
 2. **ONE `substitute.call`:** seat **creative**, kind **image**, placement **other**, player **gpt**,
    `file_ids` = ALL EIGHT ids below in that order (his five photos, the board, the two samples) — the hub runs it as
-   ChatGPT's cover task with the files attached — `input_md` = the brief below, every «…» filled. ChatGPT down or
-   refusing: the same call with player **gemini** WITHOUT file_ids (Gemini takes text only) as the second source.
+   ChatGPT's cover task with the files attached. Fill every «…» in the brief for `input_md`.
+   Keep all eight references if a retry is needed. Wait for the original call when it is pending.
 3. **Look at it** (Read) as the strictest art director, beside the two samples:
    - the Persian title and the pill letter by letter EXACTLY as asked (no missing, extra or swapped letter, the right
      dots, right to left), the chip around the right word, «Zarib100x» and the tag spelled right;
@@ -76,7 +83,7 @@ the heavy ivory Persian title under him, its key word in a **rounded mint chip w
 | 6 | `41d8da66-8ca9-47b1-8815-6d3ae6272b73` | the style board (cover/board.png) |
 | 7 | `ed2402ab-ac52-4e7a-9fb2-4419920114c0` | sample cover 1 «سولانا نصف شد» (cover/samples/sample_1_coin.jpg) |
 | 8 | `ef442a3e-3902-46bb-a0ac-4498ba20863d` | sample cover 2 «حد ضرر» (cover/samples/sample_2_lesson.jpg) |
-(files.files is in the hub wipe: after a wipe the hub's Claude registers these again — company TY — and puts the new
+(files.files is in the hub wipe: after a wipe the hub's Codex session registers these again — company TY — and puts the new
 ids here. The samples were composed in code from his photos to show the family; his face and suit are real, the new
 covers must be new designs.)
 

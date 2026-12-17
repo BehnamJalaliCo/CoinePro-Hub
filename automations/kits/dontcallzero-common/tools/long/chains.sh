@@ -21,6 +21,8 @@ declare -A C=(
  [EVA]="highpass=f=80,$LIM"
  [RYAN]="$(P 1.122462),highpass=f=110,$LIM"
  [GRAY]="$GRAY,$LIM"
+ [SAM]="$S1,atempo=0.98,lowpass=f=7000,$LIM"
+ [KNOX]="$(P 0.917004),asoftclip=type=atan:threshold=0.5:param=1.5,equalizer=f=900:t=q:w=1:g=2,$LIM"
  [ELLIS]="$S1,equalizer=f=140:t=q:w=1:g=3,$LIM"
  [MAX]="highpass=f=90,$LIM"
  [BORIS]="$S1,equalizer=f=140:t=q:w=1:g=2,$LIM"

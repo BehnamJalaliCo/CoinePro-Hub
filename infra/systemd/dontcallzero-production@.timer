@@ -1,0 +1,11 @@
+[Unit]
+Description=Resume DontCallZero season production (%i)
+
+[Timer]
+OnBootSec=4min
+OnUnitInactiveSec=4min
+AccuracySec=15s
+Unit=dontcallzero-production@%i.service
+
+[Install]
+WantedBy=timers.target

@@ -5,8 +5,8 @@ title_en: Voice Producer
 kind: employee
 scope: company
 department: MEDIA
-model: claude-haiku-5-5
-effort: medium
+model: gpt-6.2-sol
+effort: high
 priority: P3
 tools: [work.get, knowledge.search, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, inquiry.answer, finding.update, files.read, media.voice, speech.make]
 limits: {steps_per_run: 4, tokens_per_step: 20000, tokens_per_run: 60000}

@@ -9,7 +9,7 @@ import json
 import re
 import sys
 
-END = 61.0          # video length: voice ends 58.66 s, end card holds to 61.0 s (owner: 1:00 to 1:30)
+TAIL = 2.35         # leave space for the CTA after the last spoken word
 LEAD = 0.10         # picture changes a hair before the word (anticipation)
 MAX_STILL = 3.0     # owner's rule: no frame stays still longer than this
 
@@ -123,6 +123,9 @@ def main() -> None:
     wt = json.load(open(sys.argv[1], encoding="utf-8"))
     lines = {l["n"]: l for l in wt["lines"]}
     voice_end = lines[max(lines)]["end"]
+    END = round(max(60.2, voice_end + TAIL), 2)
+    if END - voice_end > 4 or END > 90:
+        raise SystemExit("Rework narration for the 60–90 s delivery window. Avoid a padded outro or a clipped take")
 
     def t_of(anchor):
         if anchor == 0:

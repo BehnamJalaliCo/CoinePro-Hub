@@ -1,5 +1,15 @@
 # bjtech-telegram — the Telegram channel of @behnamjalali.tech (t.me/behnamjalali_tech, «Ai & TECH»)
 
+**DEEP video recuts only · 2026-12-14.** Keep complete sentences and the original shot rhythm.
+Cut at a measured narration pause and place any fade outside speech. Check the first and last phrase after transcode.
+
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 The owner (2026-11-19): «فعالیت به شدت قوی … با محتوای مخصوص خود تلگرام». A Persian tech & AI channel that
 people keep unmuted because every post is worth opening: made FOR Telegram (long text, code you can copy,
 tables, polls, voice), never an Instagram reel pasted in. You make the day's package; the hub checks it, keeps

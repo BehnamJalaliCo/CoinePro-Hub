@@ -1,13 +1,7 @@
 # -*- coding: utf-8 -*-
-"""bitmart — the cover FALLBACK only (cover/COVER_SYSTEM.md step 4): when ChatGPT wrote the Persian title wrong
-three times, its fourth picture comes WITHOUT any Persian, and this sets the title on it in the family's exact
-style: Anjoman Max SuperHeavy in ink navy, the key word in a rounded navy box with orange letters (DotCoin's chip
-in bitmart's colours). Never his cut-out photo as a cover (the owner rejected the code-made covers, 2026-11-26).
-
-usage (PY = /home/studio/kits/prochart-reels/venv-render/bin/python; in the day's folder):
-  PY -I COMMON/tools/cover_make.py build/cover.json
-build/cover.json = {"background": "in/cover_gpt.jpg", "title": ["ده هزار بیت‌کوین", "برای [دو تا پیتزا]"],
-                    "y": 1380, "out": "out/cover.jpg"}   # [..] = the word in the box; y = the first line's baseline
+"""Preview type layers on an existing sample only.
+Production covers must be finished by ChatGPT Chat, including their Persian title.
+Usage: PY -I COMMON/tools/cover_make.py build/cover.json (out must be a non-delivery path).
 """
 import json
 import os
@@ -45,7 +39,9 @@ S.reel({shots: SHOTS, caps: [], hud: null, hudIn: 99, END: 1});
 
 def main() -> None:
     spec = json.load(open(sys.argv[1], encoding="utf-8"))
-    out = os.path.abspath(spec.get("out", "out/cover.jpg"))
+    out = os.path.abspath(spec.get("out", "build/sample-cover.jpg"))
+    if "out" in os.path.realpath(out).split(os.sep):
+        sys.exit("ChatGPT Chat must supply the complete cover. This tool is for samples only.")
     root = tempfile.mkdtemp(prefix="bm_cover_", dir=os.path.abspath("build") if os.path.isdir("build") else None)
     try:
         os.makedirs(os.path.join(root, "motion"))

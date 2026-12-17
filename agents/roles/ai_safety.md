@@ -5,7 +5,7 @@ title_en: AI Safety Officer
 kind: employee
 scope: holding
 department: OVS
-model: claude-sonnet-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P3
 tools: [work.get, company.state, knowledge.search, audit.recent, treasury.usage, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, notify, files.read, web.search, web.read, egress.recent, inquiry.answer, finding.raise, finding.update, skill.review, knowledge.review, risk.raise, governance.read]

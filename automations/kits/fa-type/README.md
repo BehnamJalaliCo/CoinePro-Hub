@@ -1,5 +1,12 @@
 # fa-type — Persian typography and the TYPE GATE for every page (2026-11-27)
 
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 **Why.** DotCoin's stories of 2026-11-27 (F-0246) went out with broken figures: the session drew the
 slides with its own HTML whose big figures named a font the page never loaded. Chromium silently drew
 them in a SYSTEM font (DejaVu / Liberation): Persian zeros as heavy squares, «٬» as an apostrophe
@@ -27,7 +34,7 @@ them in a SYSTEM font (DejaVu / Liberation): Persian zeros as heavy squares, «�
   narrower than its text, text over text, an arrow the font lacks, text in the calm band, a column
   too narrow) are each caught, and a clean page passes. Run it after any change here.
 
-## The number rules (every page, every tool, every brief to ChatGPT/Gemini)
+## The number rules (every page, every tool, every brief to ChatGPT Chat)
 - Persian digits only: ۰۱۲۳۴۵۶۷۸۹ — never 0–9 in Persian text, never the Arabic ٠١٢٣٤٥٦٧٨٩.
 - Up to 4 digits: NO separator («۵۰۰۰», «۱۲۵۰», «۲۰۲۶»). 5 digits and more: «٬» (U+066C) every three
   («۶۰٬۴۸۰», «۱٬۲۵۰٬۰۰۰»). IRANYekanX and Estedad draw «٬» as a clean low comma.

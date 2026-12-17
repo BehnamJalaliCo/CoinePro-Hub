@@ -236,6 +236,28 @@ QUOTA_JS = """(els) => els
   .filter((e) => !e.closest('[data-message-author-role="user"]'))
   .slice(-2)
   .map((e) => { const t = (e.innerText || ''); return t.length > 3000 ? t.slice(-700) : t; })"""
+CHAT_TEXT_NOTICE = "[role=alert], [role=status], [aria-live=assertive]"
+CHAT_TEXT_NOTICE_JS = """(els) => els
+  .filter((e) => !e.closest('[data-message-author-role], [aria-hidden=true]') && e.getClientRects().length)
+  .slice(-3)
+  .map((e) => e.innerText || '')"""
+
+
+async def chat_text_quota_seen(page: Page) -> str | None:
+    # Text replies can discuss usage limits as part of ordinary work. Only
+    # inspect visible notices and the latest assistant turn, never thread text.
+    for selector, script in (
+        (CHAT_TEXT_NOTICE, CHAT_TEXT_NOTICE_JS),
+        ("[data-message-author-role=assistant]:visible", "(els) => els.slice(-1).map(e => e.innerText || '')"),
+    ):
+        try:
+            texts = await page.locator(selector).evaluate_all(script)
+        except (PwTimeout, Error):
+            continue
+        for content in reversed(texts or []):
+            if Q.chat_text_limit_notice(content):
+                return " ".join(content.split())
+    return None
 
 
 async def quota_seen(page: Page, rule: dict[str, Any] | None) -> str | None:
@@ -248,7 +270,7 @@ async def quota_seen(page: Page, rule: dict[str, Any] | None) -> str | None:
         except (PwTimeout, Error):
             continue
         for t in reversed([str(x) for x in texts or []]):
-            if Q.hit(t):
+            if Q.hit(t) or Q.pro_message_limit(t):
                 return " ".join(t.split())[: Q.MAX_CHARS]
     return None
 
@@ -460,7 +482,7 @@ class Webd:
             traffic = Traffic()
             traffic.watch(ctx)
             page = ctx.pages[0] if ctx.pages else await ctx.new_page()
-            return await run_recipe(page, ctx, j, hosts, traffic)
+            return await run_job_recipe(page, ctx, j, hosts, traffic)
         finally:
             await self.close(ctx, j.account)
             if relay is not None:
@@ -745,6 +767,252 @@ def _selector(st: dict[str, Any], j: JobIn) -> str:
     return sel
 
 
+
+_IMAGE_MODEL_URL = "https://chatgpt.com/?model={image_model}"
+_IMAGE_MODEL_PICKER = "{image_model_picker}"
+_IMAGE_PRO = "gpt-6-pro"
+_IMAGE_INSTANT = "gpt-6-2-instant"
+_IMAGE_MODEL_SELECTORS = {
+    _IMAGE_PRO: ":has-text('6 Pro')",
+    _IMAGE_INSTANT: ":is(:has-text('Instant'),:has-text('فوری'))",
+}
+_CHAT_IMAGE_EDITORS = (
+    "[contenteditable=true][role=textbox]"
+    ":is([aria-label='از ChatGPT بپرس'],[aria-label='Ask ChatGPT']):visible"
+)
+_CHAT_IMAGE_PICKER = (
+    "button:is([aria-label='انتخاب مدل ChatGPT'],[aria-label='Select ChatGPT model']):visible"
+)
+_CHAT_IMAGE_OUTPUT = "img[alt^='تصویر تولیدشده'], img[alt^='Generated image']"
+_CHAT_IMAGE_WORK = "button:is(:text-is('کار'),:text-is('Work'))[aria-pressed=true]:visible"
+
+
+def _image_model_job(j: JobIn, model: str, timeout_s: float, *, reload: bool) -> JobIn:
+    steps = []
+    for original in j.recipe["steps"]:
+        step = dict(original)
+        if step.get("do") == "goto" and step.get("url") == _IMAGE_MODEL_URL:
+            step["url"] = _IMAGE_MODEL_URL.replace("{image_model}", model)
+        for field in ("selector", "composer"):
+            if field in step:
+                step[field] = step[field].replace(_IMAGE_MODEL_PICKER, _IMAGE_MODEL_SELECTORS[model])
+        steps.append(step)
+    return j.model_copy(update={"recipe": {**j.recipe, "steps": steps}, "timeout_s": timeout_s, "reload": reload})
+
+
+_DCZ_SEND = ("button[data-testid='send-button']:visible,"
+             "button[aria-label='Send prompt']:visible,button[aria-label='Send message']:visible,"
+             "button[aria-label='ارسال پیام']:visible,button[aria-label='ارسال درخواست']:visible")
+_DCZ_USER = "[data-message-author-role='user']:visible"
+_DCZ_BUSY = ("[data-testid='stop-button']:visible,button[aria-label*='Stop generating']:visible,"
+             "button[aria-label*='توقف']:visible")
+
+
+async def _dcz_submit(page: Page, selector: str, ms: float) -> str:
+    """One Chat send. An upload in progress can swallow a bare Enter."""
+    deadline = time.monotonic() + ms / 1000
+    editor = page.locator(selector).first
+    user = page.locator(_DCZ_USER)
+    busy = page.locator(_DCZ_BUSY)
+    send = page.locator(_DCZ_SEND)
+    if await user.count() or await busy.count() or await page.locator(_CHAT_IMAGE_OUTPUT).count():
+        raise StepFailed("press", "Chat is not a blank conversation")
+    # Wait for the upload to release the button. Never click a stop, retry or voice control.
+    ready_at = min(deadline, time.monotonic() + 38)
+    missing_since = time.monotonic()
+    settled = 0
+    by = ""
+    while time.monotonic() < ready_at:
+        if await page.locator(_CHAT_IMAGE_WORK).count() or not await editor.is_visible():
+            raise StepFailed("press", "Chat is not the selected mode")
+        n = await send.count()
+        if n:
+            missing_since = time.monotonic()
+            if n==1 and await send.first.is_enabled(timeout=1200):
+                settled += 1
+                if settled >= 3:
+                    by = "button"
+                    break
+            else:
+                settled = 0
+        elif time.monotonic() - missing_since > 7:
+            # Keyboard-only layout. This is the single send, never a retry after a click.
+            by = "keyboard"
+            break
+        else:
+            settled = 0
+        await page.wait_for_timeout(300)
+    if not by:
+        raise StepFailed("press", "Chat submission not ready before timeout")
+    if (await user.count() or await busy.count() or await page.locator(_CHAT_IMAGE_WORK).count()
+            or not await editor.is_visible()
+            or not (await editor.inner_text(timeout=1200)).strip()):
+        raise StepFailed("press", "Chat composition changed before submission")
+    if by == "button":
+        await send.click(timeout=3500)
+    else:
+        await editor.press("Enter", timeout=3500)
+    # The header and the message list vary by language and by composer experiment.
+    # A missing selector alone does not mean the send failed. Never send twice.
+    until = min(deadline, time.monotonic() + 50)
+    while time.monotonic() < until:
+        if await user.count():
+            return by + "_turn"
+        if await busy.count():
+            return by + "_busy"
+        if await page.locator(_CHAT_IMAGE_OUTPUT).count():
+            return by + "_image"
+        if re.search(r"/c/[^/]+", urlsplit(page.url).path):
+            return by + "_conversation"
+        if await editor.is_visible() and not (await editor.inner_text(timeout=1200)).strip():
+            return by + "_cleared"
+        await page.wait_for_timeout(500)
+    # Only a prompt still present in the unchanged Chat composer, with no
+    # outgoing signals, indicates an unsent job. In ambiguous layouts keep
+    # listening for the actual generated image, which remains mandatory.
+    if await editor.is_visible() and (await editor.inner_text(timeout=1500)).strip():
+        raise StepFailed("press", "Chat submission not acknowledged")
+    return by + "_pending"
+
+
+async def _stable_model(page: Page, selector: str, ms: float) -> None:
+    """The picker can briefly echo the URL before the account restores its actual plan."""
+    end = time.monotonic() + ms / 1000
+    candidate = page.locator(selector).first
+    settled = 0
+    other = 0
+    while time.monotonic() < end:
+        if await page.locator(_CHAT_IMAGE_WORK).count():
+            raise StepFailed("wait", "Chat is not the selected mode")
+        if await candidate.is_visible():
+            settled, other = settled + 1, 0
+            if settled >= 5:
+                return
+        elif (await page.locator(_CHAT_IMAGE_EDITORS).count()
+              and await page.locator(_CHAT_IMAGE_PICKER).count()):
+            settled, other = 0, other + 1
+            if other >= 9:
+                raise StepFailed("wait", "Chat selected a different model")
+        else:
+            settled = other = 0
+        await page.wait_for_timeout(500)
+    raise StepFailed("wait", "model selection did not settle")
+
+
+def _safe_selection_failure(steps: list[dict[str, Any]], start: int, step: str) -> bool:
+    # No retry of an ambiguous send, attachment, or image wait. Before the
+    # first side-effect, a late account refresh may invalidate the guarded
+    # editor, the model read, or (plain image only) the guarded fill.
+    for index in range(start, len(steps)):
+        op = steps[index].get("do")
+        if op not in ("wait", "read", "pause", "fill"):
+            break
+        if step == f"{index}:{op}" and op in ("wait", "read", "fill"):
+            return True
+        if op == "fill":
+            break
+    return False
+
+
+async def _image_pro_unavailable(
+    page: Page, result: dict[str, Any], selection_step: int, steps: list[dict[str, Any]],
+) -> str | None:
+    error = result.get("error")
+    if error not in {"quota", "recipe_failed"}:
+        return None
+    try:
+        if page.is_closed() or await page.locator(_CHAT_IMAGE_WORK).count():
+            return None
+        if error == "quota":
+            return "pro_message_limit" if Q.pro_message_limit(result.get("detail", "")) else None
+        # A model timeout is eligible only when Chat actually loaded its editor and picker.
+        step = str(result.get("step") or "")
+        if (_safe_selection_failure(steps, selection_step, step)
+                and await page.locator(_CHAT_IMAGE_EDITORS).count()
+                and await page.locator(_CHAT_IMAGE_PICKER).count()):
+            if step != f"{selection_step}:wait":
+                # A failed read/fill alone says nothing about Pro availability.
+                await page.wait_for_timeout(700)
+                if (await page.locator(_CHAT_IMAGE_WORK).count()
+                        or await page.locator(steps[selection_step]["selector"]).count()
+                        or not await page.locator(_CHAT_IMAGE_PICKER).count()
+                        or not await page.locator(_CHAT_IMAGE_EDITORS).count()):
+                    return None
+            return "pro_model_unavailable"
+    except Error:
+        return None
+    return None
+
+
+async def run_job_recipe(
+    page: Page, ctx: BrowserContext, j: JobIn, hosts: frozenset[str], traffic: Traffic,
+) -> dict[str, Any]:
+    steps = j.recipe.get("steps") or []
+    if not (j.account == "chatgpt-web" and j.recipe.get("task") in {"image", "cover", "slides"}
+            and any(step.get("url") == _IMAGE_MODEL_URL for step in steps)):
+        return await run_recipe(page, ctx, j, hosts, traffic)
+
+    selection_step = next(
+        (i for i, step in enumerate(steps)
+         if step.get("do") == "wait" and _IMAGE_MODEL_PICKER in str(step.get("selector", ""))),
+        None,
+    )
+    if selection_step is None:
+        return fail("recipe_failed", "the image recipe must verify the model picker before sending")
+    deadline = time.monotonic() + j.timeout_s
+    # Explicit, opt-in DCZ stills only. The existing style field is unused for
+    # slides. Do not mix the policy marker with the prompt or a fallback.
+    if j.recipe["task"] == "slides" and j.style == "dcz-chat-instant-v1":
+        if j.limit not in (1, 2):
+            return fail("recipe_failed", "unexpected DCZ still count")
+        direct = _image_model_job(j, _IMAGE_INSTANT, j.timeout_s, reload=j.reload)
+        for step in direct.recipe["steps"]:
+            if step.get("do") == "press" and step.get("key") == "Enter":
+                step.update(dcz_submit=True, note="image_submit", timeout_s=100)
+            if step.get("do") == "more_images":
+                # Never send the generic slide follow-up for an original DCZ still.
+                step["dcz_skip_slide_text"] = True
+        if direct.files:
+            attachments = [st for st in direct.recipe["steps"] if st.get("do") == "attach"]
+            if len(attachments) != 1 or attachments[0].get("file") is not None:
+                return fail("recipe_failed", "DCZ reference attachment missing")
+            attachments[0]["optional"] = False
+        answer = await run_recipe(page, ctx, direct, hosts, traffic)
+        if answer.get("ok"):
+            proof = answer.setdefault("notes", {})
+            if (str(proof.get("image_model", "")).strip().lower() not in ("instant", "فوری")
+                    or str(proof.get("image_mode", "")).strip() not in ("چت", "Chat", "ChatGPT")
+                    or proof.get("image_model_fallback")):
+                return fail("recipe_failed", "unverified DCZ model or mode")
+            proof["image_model_slug"] = _IMAGE_INSTANT
+            proof["image_model_policy"] = "dcz-chat-instant-v1"
+        return answer
+    primary = _image_model_job(j, _IMAGE_PRO, j.timeout_s, reload=j.reload)
+    result = await run_recipe(page, ctx, primary, hosts, traffic)
+    if result.get("ok"):
+        result.setdefault("notes", {})["image_model_slug"] = _IMAGE_PRO
+        return result
+
+    reason = await _image_pro_unavailable(page, result, selection_step, primary.recipe["steps"])
+    if reason is None:
+        return result
+    try:
+        if page.is_closed() or await page.locator(_CHAT_IMAGE_OUTPUT).count():
+            return result
+    except Error:
+        return result
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        return result
+    # A fresh Chat resets the failed selection; retain the profile lock, files and total deadline.
+    instant = _image_model_job(j, _IMAGE_INSTANT, remaining, reload=False)
+    answer = await run_recipe(page, ctx, instant, hosts, traffic)
+    answer.setdefault("notes", {})["image_model_fallback"] = reason
+    if answer.get("ok"):
+        answer["notes"]["image_model_slug"] = _IMAGE_INSTANT
+    return answer
+
+
 async def run_recipe(
     page: Page,
     ctx: BrowserContext,
@@ -800,7 +1068,10 @@ async def run_recipe(
                 continue
             # ⟨2026-12-05⟩ the page answered with the site's own usage limit (ChatGPT's daily image
             # limit, 12-04): not a broken recipe; the hub holds the player until it ends
-            limit = await quota_seen(page, j.recipe.get("quota"))
+            if j.account == "chatgpt-web" and j.recipe.get("task") == "text":
+                limit = await chat_text_quota_seen(page)
+            else:
+                limit = await quota_seen(page, j.recipe.get("quota"))
             if limit is not None:
                 return said(quota_failed(limit, tag))
             why = exc.detail if isinstance(exc, StepFailed) else _why(exc)
@@ -894,7 +1165,10 @@ async def _recipe_step(
         await page.goto(url, wait_until="domcontentloaded", timeout=ms)
     elif do == "wait":
         state = st.get("state") or "visible"
-        if st.get("quota") and j.recipe.get("quota"):
+        if (j.account == "chatgpt-web" and j.recipe.get("task") in {"image", "cover", "slides"}
+                and "aria-disabled" in sel and "Select ChatGPT model" in sel and "contenteditable" not in sel):
+            await _stable_model(page, sel, ms)
+        elif st.get("quota") and j.recipe.get("quota"):
             await _wait_watching(page, sel, state, ms, j.recipe["quota"])
         else:
             await page.locator(sel).first.wait_for(state=state, timeout=ms)
@@ -935,6 +1209,8 @@ async def _recipe_step(
     elif do == "collect":
         return await _collect(page, sel, j.limit, ms)
     elif do == "press":
+        if st.get("dcz_submit") and j.style == "dcz-chat-instant-v1" and j.account == "chatgpt-web":
+            return await _dcz_submit(page, sel, ms)
         await page.locator(sel).first.press(str(st.get("key")), timeout=ms)
     elif do == "pause":
         await page.wait_for_timeout(min(int(st.get("ms") or 1000), 5000))
@@ -960,6 +1236,8 @@ async def _recipe_step(
     elif do == "download_images":
         return await _images(page, ctx, sel, str(st.get("attr") or "src"), ms, j, hosts)
     elif do == "more_images":
+        if st.get("dcz_skip_slide_text") and j.style == "dcz-chat-instant-v1" and j.account == "chatgpt-web":
+            return None
         await _more_images(page, sel, str(st.get("composer")), str(st.get("busy")), ms, j)
     elif do == "capture":
         return await _capture(page, ctx, sel, str(st.get("url") or ""), ms, j, hosts)

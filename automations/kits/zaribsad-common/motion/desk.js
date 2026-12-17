@@ -579,7 +579,7 @@ function rig(p, o = {}) {
 let REEL = null;
 function reel(cfg) {
   REEL = cfg; CAPS = cfg.caps || []; HUD = Object.assign({end: cfg.END}, cfg.hud || {}); TAPE = cfg.tape || DATA.tape || null;
-  window.END = cfg.END;
+  window.END = cfg.END; window.STUDIO_SHOTS = (cfg.shots || []).map(({a,b}) => ({a,b}));
 }
 function drawShot(s, t) { X.save(); s.draw(t, clamp((t - s.a) / Math.max(0.01, s.b - s.a)), s); X.restore(); }
 function frame(t) {

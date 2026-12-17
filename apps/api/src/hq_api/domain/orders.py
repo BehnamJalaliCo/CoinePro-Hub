@@ -35,7 +35,7 @@ from hq_api.db import Tx
 RULES_FILE = Path(__file__).resolve().parents[3] / "seed" / "order_rules.yaml"
 KINDS = ("work", "code", "meeting", "question")
 MAX_ROUTES = 5
-MODEL = "claude-haiku-5-5"
+MODEL = "gpt-6.2-sol"
 TASK_CLASS = "order_routing"
 ROUTES_SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -275,7 +275,7 @@ def model_request(masked_text: str, d: dict[str, Any]) -> dict[str, Any]:
         "task_class": TASK_CLASS,
         "priority": 1,
         "model": MODEL,
-        "effort": "low",
+        "effort": "high",
         "system": SYSTEM,
         "prompt": json.dumps(
             {

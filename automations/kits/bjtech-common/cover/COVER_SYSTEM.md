@@ -1,5 +1,12 @@
 # The covers (reel) and thumbnails (YouTube) — EXACTLY the page's own established covers
 
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 ⟨2026-11-18⟩ The owner: «کاورش هم نگاه کن ببین چطوری ساخته شده … دقیقا عین کاور های قبلی ریلز هاش ساخته بشه». The
 page's 24 posts before the automation all share ONE cover family; every new cover is that family, never a new
 look (the LUMEN look is the VIDEO's, not the cover's). Read with the eyes: `refs/old_reel_covers.jpg` (its reel
@@ -18,14 +25,14 @@ covers) and `refs/old_post_covers.jpg` (its posts), and the new ones beside them
   the height, with depth, reflections and a light bloom on its base — the star compass, the code window wired to
   the ChatGPT and GitHub tiles, the Claude ✳ and Docker 3D tiles on a glowing platform. For a product: its real
   logo as a glossy 3D glass tile on a glowing circular platform. Made by the hub's creative image call
-  (substitute.call seat creative, kind image, player **gpt**, and the same brief to player **gemini**; keep the
-  better): "A premium glossy 3D tech illustration for a social media cover: <the object: e.g. a floating rounded
+  (`substitute.call` seat creative, kind image, player **gpt** via ChatGPT Chat). Use this brief.
+  "A premium glossy 3D tech illustration for a social media cover: <the object: e.g. a floating rounded
   glass app tile showing the <vendor> logo>, glowing electric neon blue, a bright star burst of light behind it,
   standing on a glowing circular light platform with reflections, deep blue neon rim light, cinematic depth,
   centered, on a PURE BLACK background (#000000, nothing else). No text, no letters, no numbers, no watermark.
   Square image." card.py crushes its near-black and feathers its edges, so it melts into the navy.
   **A published cover NEVER uses a glyph:** card.py refuses a cover without `element`. A failed or wrong picture:
-  ask again, or the other player; the cover waits for its hero. No person, no face.
+  wait for a pending request, or correct and retry a failed request in Chat. No person, no face.
 - **Each hero fits its own topic** (the coordinator, 2026-11-18): never the same picture twice, never a generic
   tile for every day: the repo's own idea, the model's vendor, the trick's app, the story's object. Every number
   on a cover (e.g. «۲۰٪ ارزون‌تر») comes from the vendor's own page, checked today.

@@ -89,6 +89,19 @@ def b64(path):
     return base64.b64encode(open(path, "rb").read()).decode()
 
 
+
+def motion_gate():
+    # A legacy workspace has no speech plan. Leave existing orders on their original path.
+    folder = os.path.join(ROOT, "direction")
+    if not os.path.isfile(os.path.join(folder, "motion-plan.json")):
+        path = os.path.join(folder, "word_times.json")
+        if os.path.isfile(path) and json.load(open(path, encoding="utf-8")).get("speech_plan"):
+            raise SystemExit("Run motion_timing.py plan before building the scenes")
+        return None
+    import runpy
+    return runpy.run_path("/home/studio/kits/prochart-reels/tools/motion_timing.py")["RenderGate"](ROOT, SEG)
+
+
 def build_html() -> str:
     wt = jload("direction/word_times.json", {})
     data = {
@@ -100,6 +113,9 @@ def build_html() -> str:
         "vol": envelope(os.path.join(ROOT, "qc/voice_final.wav")),
     }
     fonts = {k: b64(v) for k, v in FONTS.items() if os.path.exists(v)}
+    gate = motion_gate()
+    if gate:
+        data["reveal"] = gate.cues()
     imgs = {}
     adir = os.path.join(ROOT, "assets")
     for dp, _, fs in os.walk(adir):
@@ -201,7 +217,11 @@ def page_end(page):
     with sync_playwright() as p:
         b, pg, _ = open_page(p, page)
         end = float(pg.evaluate("window.END"))
+        gate = motion_gate()
+        cuts = pg.evaluate("window.STUDIO_SHOTS") if gate else None
         b.close()
+    if gate:
+        gate.preflight({"shots": cuts, "end": end}, page, int(arg("--fps", "60")), int(arg("--chunks", "8")))
     return end
 
 
@@ -271,10 +291,18 @@ def main() -> None:
         open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))
         audio = arg("--audio", os.path.join(ROOT, "build", "mix.wav"))
         out = arg("--out", os.path.join(ROOT, "out", "video.mp4"))
+        gate = motion_gate()
+        if gate:
+            delivery = out
+            out = os.path.join(ROOT, "build", "checked-video.mp4")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", audio,
                         "-filter_complex", f"[1:a]apad=whole_dur={end},atrim=0:{end},aformat=channel_layouts=stereo[a]",
                         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                         "-t", f"{end}", "-movflags", "+faststart", out], check=True)
+        if gate:
+            gate.sync(out, page)
+            os.replace(out, delivery)
+            out = delivery
         print("wrote", out)
 
 

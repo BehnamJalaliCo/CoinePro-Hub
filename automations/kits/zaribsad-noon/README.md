@@ -1,5 +1,24 @@
 # Zarib100x (@Zarib100x) — the 12:00 rotating reel — the kit (TradeYar; owner 2026-11-14, THE DESK 2026-11-26)
 
+## Speech-led motion for new edits · 2026-12-14
+
+Read `/home/studio/kits/prochart-reels/MOTION.md` before the storyboard. Its timing rules take precedence over older pacing examples.
+Keep the desk, HUD and tape. Build comparisons one leg at a time. Show the win count on its words, then the amount earned, amount lost and net result in spoken order. No early result. Aim for 4–6 s per composition with word-led changes inside it.
+
+For the timeline, use the MOTION.md ASR step on the exact assembled `qc/voice_final.wav`, then `word_times.py` with
+`qc/asr_final.json` and `--require-final`. Use the local snapshot `M` defined there. Keep raw ASR separate.
+After final voice alignment, run `python3 -I /home/studio/kits/prochart-reels/tools/motion_timing.py plan zarib`.
+Use the suggested phrasing, author `direction/reveals.json` and check the rendered shot list and soundtrack before delivery.
+Confirm `qc/motion-timing.json` and `qc/motion-sync.json` both pass. For a custom build run the checks explicitly.
+For a manual sync check run `/home/studio/kits/prochart-reels/asr/venv/bin/python -I /home/studio/kits/prochart-reels/tools/motion_sync.py qc/voice_final.wav out/video.mp4 qc/motion-sync.json`.
+
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 You are the day's session, started by n8n at 07:00 Tehran on the owner's standing order, for the company
 تریدیار (TY) and its Instagram page **@Zarib100x** (was @zaribsad; on screen, in the caption and the DM the
 page is ALWAYS «Zarib100x» / «@Zarib100x»). Work alone: never `order.ask`, never wait for an approval, never
@@ -308,8 +327,8 @@ output short. `order.ack` the plan at the start (the steps below); mark each don
    (never splice clips or trim pauses by hand; owner, 2026-11-17); word times → `direction/word_times.json` (the same
    commands as the Pro-Chart kit's step 3–4); probe every brand word (DIRECTION §0.2).
 4. **Inspiration, then plates:** DIRECTION §5 (the day's look; 3–6 top references → direction/inspo/), then ≥ 6
-   plates (DIRECTION §2): the SAME brief to player gpt AND player gemini (`substitute.call` seat creative, kind
-   image, placement other), the better kept; send them all at once, with the cover call (COMMON/cover/
+   plates (DIRECTION §2): one call per plate to player gpt in ChatGPT Chat (`substitute.call` seat creative, kind
+   image, placement other); send them all at once, with the cover call (COMMON/cover/
    COVER_SYSTEM.md: the whole cover by ChatGPT with the owner on it). Look at each (Read); cut-outs where a subject moves on its own plane; save the chosen ones
    under `assets/` (upscaled cleanly to their size with Lanczos, never softened).
 5. **Direction:** `direction/CONTRACT.md` — DIRECTION §6.1: the day's look and its references, the chapters, the
@@ -325,9 +344,8 @@ output short. `order.ack` the plan at the start (the steps below); mark each don
 9. **Render once:** `PY -I COMMON/motion/desk_engine.py --render --fps 60 --workers 2`, then
    `PY -I COMMON/motion/desk_engine.py --encode --audio build/mix.wav --out out/video.mp4`; the tail check, 12 random
    frames and every transition of the final file (DIRECTION §6.6); remove build/segd.
-10. **Story cut:** `ffmpeg -v error -y -i out/video.mp4 -t 59.8 -af afade=t=out:st=59.3:d=0.5 -c:v libx264 -preset medium -crf 14
-   -profile:v high -pix_fmt yuv420p -maxrate 12M -bufsize 12M -x264-params aq-mode=3 -color_primaries bt709
-   -color_trc bt709 -colorspace bt709 -color_range tv -c:a aac -b:a 192k -ar 48000 -movflags +faststart out/story.mp4`
+10. **Story cut:** `python3 -I /home/studio/kits/prochart-reels/tools/story_excerpt.py direction/word_times.json out/video.mp4 out/story.mp4`
+   Use a measured pause after a complete idea. Check the last phrase and fade by ear.
    (the highest quality under Instagram's 100 MB for a story)
 11. **Cover — the cover package, COMMON/cover/COVER_SYSTEM.md (the owner, 2026-11-26):** ChatGPT draws the WHOLE
     cover — the owner in a new suit and 2026 accessories in front of the mint arch, the tag (`LESSON · …`,

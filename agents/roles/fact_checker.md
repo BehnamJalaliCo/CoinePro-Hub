@@ -5,7 +5,7 @@ title_en: Fact-checker
 kind: employee
 scope: holding
 department: OVS
-model: claude-haiku-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P3
 tools: [work.get, knowledge.search, memory.read, memory.write, deliver, message.thread, work.accept, work.progress, work.fail, activity.set, files.read, web.search, web.read, web.browse, inquiry.answer, finding.raise, claim.verdict]

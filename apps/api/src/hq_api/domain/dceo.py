@@ -14,7 +14,7 @@ decision:
   - baseline (no model, always): the owner's past verdicts on cards of the
     same kind, risk and proposer kind, Laplace-smoothed over the three
     verdicts; made with the card itself (code, no model, no outside call);
-  - model (optional): Haiku 5.5 `medium`, task class dceo_predict, for medium-
+  - model (optional): Sol high, task class dceo_predict, for medium-
     and high-risk cards, at most owner_settings.digital_ceo.max_model_per_day
     (20) a day, <= 8 000 tokens each, from the masked card, the active
     principles and the 10 most similar past decisions with the owner's verdict
@@ -30,7 +30,7 @@ show it at once and those predictions are `seen_before` (outside the clean
 accuracy). Scoring: the owner's verdict writes `actual` and `correct`;
 `dceo.scored` (topic dceo) only then.
 Principles (dceo.principles, DP-001, versioned, append-only rows): each
-Saturday 11:00 a model run (dceo_principles, Sonnet 5.5, <= 120 000 tokens)
+Saturday 11:00 a model run (dceo_principles, Sol, <= 120 000 tokens)
 over the week's owner interactions (masked) and the missed predictions
 proposes at most 5; the owner adds, edits, accepts or retires them.
 Paused (owner_settings.digital_ceo.paused, default true since 2026-11-06:
@@ -66,8 +66,8 @@ log = logging.getLogger("hq_api.dceo")
 SERVICE = Principal(kind="service", code="dceo", role="service")
 VERDICT_OF = {"approved": "approve", "rejected": "reject", "returned": "return"}
 VERDICTS = ("approve", "return", "reject")  # the tie order of the baseline
-PREDICT_MODEL = "claude-haiku-5-5"
-PRINCIPLES_MODEL = "claude-sonnet-5-5"
+PREDICT_MODEL = "gpt-6.2-sol"
+PRINCIPLES_MODEL = "gpt-6.2-sol"
 PREDICT_TOKENS = 8_000
 PRINCIPLES_TOKENS = 120_000
 PREDICT_PROMPT_CHARS = 14_000
@@ -516,7 +516,7 @@ async def sweep(hub: Any, router: Any, tx_factory: Any) -> dict[str, Any]:
                 "task_class": "dceo_predict",
                 "priority": 4,
                 "model": PREDICT_MODEL,
-                "effort": "medium",
+                "effort": "high",
                 "system": PREDICT_SYSTEM,
                 "prompt": prompt,
                 "max_output_tokens": 600,
@@ -792,7 +792,7 @@ async def propose_principles(
             "task_class": "dceo_principles",
             "priority": 4,
             "model": PRINCIPLES_MODEL,
-            "effort": "medium",
+            "effort": "high",
             "system": PRINCIPLES_SYSTEM,
             "prompt": canonical(body)[:PRINCIPLES_PROMPT_CHARS],
             "max_output_tokens": 4000,
@@ -823,7 +823,7 @@ PROPOSAL_SYSTEM = (
     'the companies involved, the expected impact and the first step", "fix_md": "Persian: the '
     'one move you would start this month"}. Advice only: you never act on it.'
 )
-PROPOSAL_MODEL = "claude-sonnet-5-5"
+PROPOSAL_MODEL = "gpt-6.2-sol"
 
 
 async def proposal_input(tx: Tx) -> dict[str, Any]:
@@ -883,7 +883,7 @@ async def holding_proposal(hub: Any, router: Any, tx_factory: Any, month: str) -
             "task_class": "dceo_principles",
             "priority": 4,
             "model": PROPOSAL_MODEL,
-            "effort": "medium",
+            "effort": "high",
             "system": PROPOSAL_SYSTEM,
             "prompt": canonical(body)[:PRINCIPLES_PROMPT_CHARS],
             "max_output_tokens": 4000,

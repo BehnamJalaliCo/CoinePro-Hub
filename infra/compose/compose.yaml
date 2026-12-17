@@ -464,7 +464,8 @@ services:
           memory: ${MEM_LLM_ROUTER:?}
 
   claude-runtime:
-    # Claude subscription via the Agent SDK. Reachable only from llm-router.
+    # Historical runtime, excluded from production startup.
+    profiles: [retired-claude]
     <<: *service
     image: coinepro-hq/claude-runtime:0.1.0
     build:
@@ -614,6 +615,9 @@ services:
       # The Android app's passkey origin(s), comma separated: the PUBLIC hash of
       # its signing certificate (prompt 6 §1.2), not a secret.
       HQ_ANDROID_ORIGINS: ${HQ_ANDROID_ORIGINS:-}
+      # ⟨2026-12-17⟩ the owner's engine switch, codex | claude (hq_api.engine; set by
+      # /home/Hub/bin/hub-engine in infra/compose/.env)
+      HQ_ENGINE: ${HQ_ENGINE:-codex}
       HQ_WEBAUTHN_RP_ID: ${HQ_WEBAUTHN_RP_ID:-}
       HQ_FILES_ROOT: /data/files
       # Audit chain anchors (prompt 04.1 §1.11): the worker appends, the api reads.
@@ -1579,7 +1583,14 @@ services:
     # same sandbox as the browser: seccomp, SYS_CHROOT only, non-root.
     <<: *service
     profiles: [substitutes-web]
-    image: coinepro-hq/browser:0.1.0
+    # Reap Chromium children between jobs. Keep the profile runner independently deployable.
+    # Keep interactive Chat model selection responsive under concurrent media encodes.
+    cpu_shares: 2048
+    init: true
+    image: coinepro-hq/browser-web:0.1.0
+    build:
+      context: ../../services
+      dockerfile: egress/Dockerfile.browser
     command: ["python3", "-m", "hq_egress.browser_web"]
     networks: [hq-browser-web]
     environment:

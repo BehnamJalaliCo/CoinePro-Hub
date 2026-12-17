@@ -99,7 +99,7 @@ class RunMessage(BaseModel):
 
 
 # ⟨2026-11-09⟩ the owner's other subscription accounts, by slot (kv/claude-runtime/oauth-<slot>)
-EXTRA_ACCOUNTS = ("2",)
+EXTRA_ACCOUNTS = ("2", "3")  # ⟨2026-12-17⟩ "3": the owner's account of 12-17 (the engine switch)
 
 
 class RunBody(BaseModel):

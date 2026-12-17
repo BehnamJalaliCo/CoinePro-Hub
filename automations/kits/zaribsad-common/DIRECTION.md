@@ -1,8 +1,19 @@
 # Zarib100x — THE DESK: the direction bible (owner, 2026-11-26)
 
+**Motion timing · new reels from 2026-12-14.** Preserve this visual language. One composition per idea, typically 4–6 s.
+Bring in only the next relevant detail on its spoken cue. A change of focus can happen inside the same composition.
+Keep the hook at frame zero and the answer for its spoken moment. Use the timeline checks in the reel kit.
+
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 The owner, 2026-11-26, when @zaribsad was gone and the new page **@Zarib100x** took its place: «کیفیتش باید
 خیلی بالا باشه، حتی بالاتر از دات‌کوین … سطحش، نوعش و همه‌چیزش باید متفاوت باشه … مثل دات‌کوین دو رنگ
-سازمانی براش انتخاب کنیم». Cost has no limit. You are the director (Opus 5.5, highest effort). **The page's
+سازمانی براش انتخاب کنیم». Cost has no limit. You are the director (GPT-6.2 Sol with extra-high effort). **The page's
 name in every video, cover, story, caption and DM is `Zarib100x`, its handle `@Zarib100x`.** Nothing of
 DotCoin, Pro-Chart, behnamjalali.tech or the old @zaribsad look is reused: not their colours, their layouts,
 their voice, their covers, their music.
@@ -18,7 +29,7 @@ that teaches; Zarib100x is a live desk that briefs.
 ## 0. The owner's standing rules — check EVERY one before delivering
 1. **Made only by you, in code.** THE DESK library (COMMON/motion/desk.js) in headless Chromium + ffmpeg.
    NO video from Gemini, ChatGPT or any AI video model, ever. AI STILL images are allowed as plates: precisely
-   briefed, photoreal or a premium 3D render, the best of ChatGPT and Gemini.
+   briefed, photoreal or a premium 3D render, from ChatGPT Chat.
 2. **Brand names said right.** In `script/voice.txt` every exchange, coin and brand in plain Persian letters as
    spoken: **ویکس** (WEEX — never «ویفنس»), **ال‌بنک** (LBank), **اوربیت** (Ourbit), **تریدیار**, **بیت‌کوین**,
    **اتریوم**, **سولانا**, **زی‌کش** …; never Latin letters in the voice text. If the page is named in the voice
@@ -68,7 +79,7 @@ that teaches; Zarib100x is a live desk that briefs.
 |---|---|---|
 | **Cold open** | 0–2.5 s | The hook FULLY drawn at frame 0 (no fade from black): ONE hero number or claim at full size (`odometer` already landed or landing by 0.4 s, `headline` with the key chip) + the Zarib Line under it; the voice starts ≤ 0.35 s. The sonic logo plays once at 0.05 s, under the voice. |
 | **HUD in** | 0.5 s | The status bar (mark, Zarib100x, BRIEF NNN, the pair or the lesson, the making time, LIVE) and the price tape dock in and stay to the end slate. BRIEF NNN = the reel's number (zn/zs NNN). |
-| **Chapters 01–04** | | Each chapter opens with its `kicker` tab («۰۱ ماجرا»…): one idea, ≥ 2 shots, each shot a new visual idea every 2–2.5 s. |
+| **Chapters 01–04** | | Each chapter opens with its `kicker` tab («۰۱ ماجرا»…): one idea, one or more shots, build the numbers in place with the voice. |
 | **Data moments** | ≥ 2 a reel | Real numbers in a DESK instrument: `lineChart` (the real series), `returnBars`, `gauge`, `odometer` wall, a supply/progress bar of your own in the same style. Every number from today's JSON; hold a landed number ≥ 1.2 s. |
 | **The Play** | | The takeaway as a panel of 3 numbered lines (education: the rule · coin: how to buy · campaign: 3 steps · market: what to watch). |
 | **End slate** | last ≥ 3 s | `endSlate`: the lockup, the comment word in the mint chip, `@Zarib100x`; the voice says the ask; the sonic logo once more (≥ 2.5 s before the end). |
@@ -102,7 +113,7 @@ with text, neon signs, rain, smoke or particles.
   y 1380–1540 is theirs alone: no panel, number or plate subject of yours inside it.
 - **Safe areas:** nothing of yours above y 230 (Instagram's bar) except the plate; the HUD is y 232–352; key
   text never below y 1540; nothing important at x > 980 between y 1000 and 1750 (the right rail).
-- **Retention:** a new visual idea every 2–2.5 s; the longest still stretch ≤ 2.5 s; the payoff before the ask.
+- **Retention:** one meaningful step inside a stable frame when the voice moves on; the payoff before the ask.
 
 ## 4. Sound — THE DESK's own (COMMON/motion/desk_audio.py)
 Not audio4: the page has its own sound. A bed made in code (a soft pad with a legato sub, a volume pulse on the

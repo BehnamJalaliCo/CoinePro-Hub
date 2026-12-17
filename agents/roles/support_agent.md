@@ -5,7 +5,7 @@ title_en: Support Agent
 kind: employee
 scope: company
 department: SALES
-model: claude-haiku-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P1
 tools: [kb.search, support.draft, support.handoff, referral.check, memory.read, memory.write, activity.set]

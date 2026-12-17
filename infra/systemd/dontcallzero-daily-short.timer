@@ -1,0 +1,9 @@
+[Unit]
+Description=Start the evening DontCallZero handoff at 21:00 Tehran and reconcile Studio during the evening
+
+[Timer]
+OnCalendar=*-*-* 21..23:00/10:00 Asia/Tehran
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

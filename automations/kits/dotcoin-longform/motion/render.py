@@ -9,6 +9,8 @@ usage (as studio, PLAYWRIGHT_BROWSERS_PATH set):
   render.py --concat --audio build/mix.wav --out out/video.mp4
 """
 import base64
+import hashlib
+from pathlib import Path
 import io
 import json
 import os
@@ -70,8 +72,24 @@ def open_page(p):
     return b, pg, errs
 
 
+def verified_timeline():
+    root = Path(ROOT)
+    data = json.loads((root / "build/timeline.json").read_text(encoding="utf-8"))
+    script = root / "script/chapters.json"
+    if data.get("timing") != "speech-v1":
+        if script.exists() and json.loads(script.read_text(encoding="utf-8")).get("timing") == "speech-v1":
+            sys.exit("Run the speech-v1 builder on the final chapter masters first")
+        return data["chapters"], None
+    if data.get("estimated") or not data.get("source_hashes"):
+        sys.exit("Preview timing cannot be rendered")
+    for filename, digest in data["source_hashes"].items():
+        if hashlib.sha256((root / filename).read_bytes()).hexdigest() != digest:
+            sys.exit(f"{filename} changed. Build the timeline again before rendering")
+    return data["chapters"], hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+
+
 def timeline():
-    return json.load(open(os.path.join(ROOT, "build/timeline.json"), encoding="utf-8"))["chapters"]
+    return verified_timeline()[0]
 
 
 def shot(pg, ch, t):
@@ -163,14 +181,33 @@ def worker(jobs, fps):
 
 
 def render(chs, fps, nw, parts):
-    tl = {c["id"]: c for c in timeline()}
+    chapters, stamp = verified_timeline()
+    tl = {c["id"]: c for c in chapters}
+    if stamp and fps != 30:
+        sys.exit("Keep speech-v1 chapter timing on the 30 fps grid")
     os.makedirs(CHD, exist_ok=True)
     jobs = []
     for ch in chs:
         n = int(round(tl[ch]["end"] * fps))
         edges = [round(n * k / parts) for k in range(parts + 1)]
         jobs += [(ch, k, edges[k], edges[k + 1]) for k in range(parts)]
-        json.dump({"fps": fps, "frames": n, "parts": parts, "end": tl[ch]["end"]}, open(os.path.join(CHD, f"ch{ch:02d}.json"), "w"))
+        path = Path(CHD) / f"ch{ch:02d}.json"
+        meta = {"fps": fps, "frames": n, "parts": parts, "end": tl[ch]["end"]}
+        if stamp:
+            meta["speech_sha256"] = stamp
+            if path.exists() and json.loads(path.read_text()) != meta:
+                sys.exit("Timeline changed. Archive build/ch outside out/ and render the approved edit")
+            jobs_for_ch = [Path(CHD) / f"ch{ch:02d}_p{k}.mp4" for k in range(parts)]
+            if any(Path(str(f)+".done").exists() and not f.exists() for f in jobs_for_ch):
+                if (Path(CHD) / f"ch{ch:02d}.mp4").exists() and path.exists():
+                    jobs = [job for job in jobs if job[0] != ch]
+                    continue
+                sys.exit("Incomplete chapter cache. Archive the affected chapter and rerender")
+        path.write_text(json.dumps(meta))
+    if stamp:
+        chs = [ch for ch in chs if any(job[0] == ch for job in jobs)]
+        if not chs:
+            return
     kill()
     ps = [Process(target=worker, args=(jobs[w::nw], fps)) for w in range(nw)]
     [x.start() for x in ps]
@@ -193,7 +230,12 @@ def render(chs, fps, nw, parts):
 
 def concat(audio, out):
     """Each chapter lifted to 1440p (resumable, ~7 minutes a call: "AGAIN" = run it again), then one file."""
-    tl = timeline()
+    tl, stamp = verified_timeline()
+    if stamp:
+        for c in tl:
+            meta = Path(CHD) / ("ch%02d.json" % c["id"])
+            if not meta.exists() or json.loads(meta.read_text()).get("speech_sha256") != stamp:
+                sys.exit("A chapter is missing or belongs to an earlier edit. Render the approved timeline")
     total = sum(c["end"] for c in tl)
     kbps = up_kbps(total)
     miss = [c["id"] for c in tl if not os.path.exists(os.path.join(CHD, "ch%02d.mp4" % c["id"]))]
@@ -219,11 +261,20 @@ def concat(audio, out):
     cmd = ["nice", "-n", "12", "ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", audio,
            "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", f"{AUDIO_K}k", "-ar", "48000", "-ac", "2",
            "-t", f"{total:.3f}", "-movflags", "+faststart", out]
+    if stamp:
+        delivery = out
+        out = cmd[-1] = os.path.join(ROOT, "build", "checked-long.mp4")
     subprocess.run(cmd, check=True)
     size = os.path.getsize(out)
     print("wrote", out, f"2560x1440, {size / 1e6:.0f} MB, video cap {kbps} kbit/s")
     if size > 1024 ** 3:
         sys.exit("the file is over YouTube upload_long's 1 GiB: tell the hub (never cut it by hand)")
+
+    if stamp:
+        pc = "/home/studio/kits/prochart-reels"
+        subprocess.run([pc + "/asr/venv/bin/python", "-I", pc + "/tools/motion_sync.py",
+                        "build/voice_track.wav", out, "qc/motion-sync.json"], cwd=ROOT, check=True)
+        os.replace(out, delivery)
 
 
 if __name__ == "__main__":

@@ -5,8 +5,8 @@ title_en: Holding Secretary
 kind: system
 scope: holding
 department: null
-model: claude-sonnet-5-5
-effort: medium
+model: gpt-6.2-sol
+effort: high
 priority: P2
 tools: [work.get, company.state, health.sites, treasury.usage, knowledge.search, revenue.read, funnel.read, governance.read, calendar.read, connection.read, memory.read]
 limits: {steps_per_run: 4, tokens_per_step: 30000, tokens_per_run: 60000}

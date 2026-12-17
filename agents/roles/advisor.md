@@ -5,7 +5,7 @@ title_en: Chief Advisor to the owner
 kind: advisor
 scope: holding
 department: null
-model: claude-opus-5-5
+model: gpt-6.2-sol
 effort: xhigh
 priority: P2
 tools: [work.get, company.state, health.sites, health.hub, treasury.usage, knowledge.search, audit.recent, files.read, github.read, workshop.read, backups.status, web.search, web.read, web.browse, http.request, mcp.call, memory.read, memory.write, message.thread, inquiry.ask, revenue.read, funnel.read, meeting.whisper, meeting.item, calendar.read, authority.read, governance.read, memo.write, substitute.call, company.catalogue, connection.read]

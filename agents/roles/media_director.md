@@ -5,7 +5,7 @@ title_en: Head of Media and Design
 kind: manager
 scope: company
 department: MEDIA
-model: claude-sonnet-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P3
 tools: [work.get, company.state, treasury.usage, knowledge.search, memory.read, memory.write, deliver, propose, message.owner, message.thread, work.accept, work.progress, work.fail, work.delegate, work.split, work.request, activity.set, files.read, web.search, web.read, web.browse, inquiry.answer, finding.update, meeting.statement, meeting.item, knowledge.propose, kpi.record, okr.checkin, outcome.note, risk.raise, risk.update, calendar.read, authority.read, governance.read, media.review, series.propose, role.draft, server.map, server.read, server.exec, group.plan, experiment.write, connection.read, connection.set, speech.make]

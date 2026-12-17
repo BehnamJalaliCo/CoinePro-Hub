@@ -5,7 +5,7 @@ title_en: UI Designer
 kind: employee
 scope: company
 department: MEDIA
-model: claude-sonnet-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P3
 tools: [work.get, knowledge.search, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, inquiry.answer, finding.update, files.read, web.search, web.read, web.browse, media.item, media.render, substitute.call, server.map, server.read, server.exec]

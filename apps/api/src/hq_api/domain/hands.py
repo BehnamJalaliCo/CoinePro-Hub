@@ -20,6 +20,7 @@ show the owner and ask «تأیید یا اصلاح؟». A failed turn wakes the
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Callable
 from datetime import UTC, datetime
@@ -27,7 +28,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from hq_api import audit, events
+from hq_api import audit, engine, events
 from hq_api.db import Tx
 from hq_api.domain import servers as SV
 from hq_api.domain import work as W
@@ -39,7 +40,8 @@ from hq_api.workshop import server_sessions as SS
 
 RUNNER_MIN = "0.3.2"  # the runner that sends `out/` back
 INPUTS_RUNNER_MIN = "0.3.3"  # the runner that takes the hub's files into `in/`
-MODEL = "claude-opus-5-5"
+# ⟨2026-12-17⟩ the owner's engine switch (hq_api.engine): Codex Sol or Claude Opus 5.5
+MODEL = engine.build_model()
 # ⟨2026-11-15⟩ the models a workshop turn may run on (an automation names its own). ⟨2026-11-20⟩ the
 # owner: «نباید مدلی از فیبل استفاده بکنه»: Fable is out (it was here for the 11-15 test); a flow
 # that still names it runs on MODEL (model_of), and a save that names it is refused (422).
@@ -48,7 +50,7 @@ MODEL = "claude-opus-5-5"
 # (company-runner agy_job.py, >= AGY_RUNNER_MIN), never on Claude Code.
 HYDROGEN = "gemini-4-hydrogen-medium"
 HYDROGEN_MODELS = ("gemini-4-hydrogen-medium", "gemini-4-hydrogen-high", "gemini-4-hydrogen-xhigh")
-MODELS = ("claude-opus-5-5", *HYDROGEN_MODELS)
+MODELS = (MODEL, *HYDROGEN_MODELS)
 AGY_RUNNER_MIN = "0.4.0"  # the runner with the agy executor
 
 
@@ -60,7 +62,7 @@ def is_agy(model: object) -> bool:
 # ⟨1.31⟩ §53 the owner's order: «حتماً Opus 5.5 با بیشترین effort». Every turn of the workshop
 # thinks as hard as the model can unless the caller asks for less; the runner (>= 0.3.5) passes it
 # to Claude Code, an older one runs the turn as before
-EFFORT = "max"
+EFFORT = engine.build_effort()  # Codex: high; Claude: max (as before Codex)
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 PERMISSION_MODE = "acceptEdits"  # non-interactive: the tools below run without asking
 ALLOWED_TOOLS = (
@@ -148,6 +150,22 @@ def flow_key_of(w: dict[str, Any] | None) -> str | None:
     return str(key) if key else None
 
 
+# First-turn media preference. The host balancer handles untouched queued overflow.
+DEDICATED_REELS = frozenset({
+    "prochart_reels", "prochart_reels_2", "dotcoin_reels", "dotcoin_reels_2", "bitmart_reels_2",
+})
+
+
+def _first_reel_server(online, w):
+    if flow_key_of(w) not in DEDICATED_REELS:
+        return None
+    idle = [s for s in online if s.get("dedicated") and not s["open_jobs"]]
+    if not idle:
+        return None
+    work_id = str((w or {}).get("id") or "")
+    return min(idle, key=lambda s: hashlib.sha256(f"{work_id}/{s['id']}".encode()).digest())
+
+
 async def workshop_server(
     tx: Tx, w: dict[str, Any] | None = None, *, spread: bool = False
 ) -> dict[str, Any] | None:
@@ -155,9 +173,11 @@ async def workshop_server(
 
     A work whose folder already lives on one of them: that one (a folder never moves). `spread`
     (a NEW turn of a flow's day not bound to the hub host): the online one with the fewest open
-    jobs, the first one on a tie. Otherwise the first paired one (an online one first)."""
+    jobs, preferring an idle dedicated studio for portable Codex reels. Otherwise the first paired one (an online one first)."""
     rows = await tx.all(
         """SELECT s.id, s.runner_version, s.state, s.labels,
+                  (s.hostname IN ('workshop-3','workshop-4') AND s.work_user='studio'
+                   AND s.via='private' AND s.last_seen_at>now() - interval '75 seconds') AS dedicated,
                   (SELECT count(*) FROM infra.server_jobs j
                     WHERE j.server_id = s.id AND j.state = ANY(:open)) AS open_jobs
            FROM infra.servers s
@@ -167,6 +187,9 @@ async def workshop_server(
         open=list(SV.OPEN),
     )
     rows = [r for r in rows if WS.version_ok(r["runner_version"], RUNNER_MIN)]
+    needs_codex = w is None or await model_of(tx, w) == SV.CODEX_MODEL
+    if needs_codex:
+        rows = [r for r in rows if r["state"] == "online" and _labels(r).get("codex")]
     if not rows:
         return None
     if w is not None and w.get("id") is not None:
@@ -175,17 +198,19 @@ async def workshop_server(
             for r in rows:
                 if r["id"] == ws["server_id"]:
                     return await SV.load_server(tx, r["id"])
+            if needs_codex:
+                return None
     if spread and not host_bound(w):
         online = [r for r in rows if r["state"] == "online"]
         if len(online) > 1:
             # ⟨2026-11-27⟩ no Claude room: the day goes where its turns can run on Hydrogen
             from hq_api.domain import flows as FL
 
-            if not await FL.claude_room(tx) and await SV.hydrogen_ready(tx):
+            if not needs_codex and not await FL.claude_room(tx) and await SV.hydrogen_ready(tx):
                 online = [r for r in online if _labels(r).get("agy")] or online
         if online:
-            # min keeps the first on a tie
-            best = min(online, key=lambda r: int(r["open_jobs"] or 0))
+            preferred = _first_reel_server(online, w) if needs_codex else None
+            best = preferred or min(online, key=lambda r: int(r["open_jobs"] or 0))
             return await SV.load_server(tx, best["id"])
     return await SV.load_server(tx, rows[0]["id"])
 
@@ -391,7 +416,7 @@ def compose(
 
 async def model_of(tx: Tx, w: dict[str, Any]) -> str:
     """⟨2026-11-15⟩ The model of a work's turns: its automation's own when it names one of MODELS,
-    else the workshop's (Opus 5.5)."""
+    else the workshop's GPT-6.2 Sol."""
     m = await tx.scalar(
         "SELECT run_meta -> 'flow' ->> 'model' FROM work.work WHERE id = :w", w=w["id"]
     )

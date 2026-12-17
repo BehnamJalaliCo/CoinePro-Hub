@@ -122,6 +122,8 @@ def frame(i):
             x0 = min(max(x0 + 0.9 * math.sin(i * 2.7), 0), iw - bw); y0 = min(max(y0 + 0.9 * math.cos(i * 3.1), 0), ih - bh)
     fr = np.asarray(img.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + bw, y0 + bh))).astype(np.float32)
     fr += grain(i)
+    if T.get("story_end") is not None and t >= T["story_end"]:
+        fr.fill(0)  # The audience vote has its own screen after the reveal.
     for o in OVS:
         if o["t0"] <= t < o["t1"]:
             a = o.get("alpha", 1.0)

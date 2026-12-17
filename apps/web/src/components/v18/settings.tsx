@@ -72,7 +72,7 @@ export function ManagementSettingsCard() {
         {d.digital_ceo.reveal === 'before' && hidden < 30 ? <p className="flex items-start gap-2 rounded-[10px] bg-warn-soft p-2.5 text-[12px] leading-5 text-ink"><Icon name="urgent" size={14} className="mt-0.5 text-warn" />دقت هنوز سنجیده نشده: فقط {hidden} پیش‌بینی پنهان داریم (دست‌کم ۳۰ لازم است). پیش‌بینی‌هایی که پیش از تصمیم ببینی در دقت «تمیز» شمرده نمیشوند.</p> : null}
         <Row label="بازیکن‌های ذخیره" note="اگر روز ۱۵ ماه ارزش مصرف زیر این نسبت باشد، پیشنهاد باز کردن جایگاه میاید؛ خودبه‌خود باز نمیشود">
           <input aria-label="نسبت عقب ماندن" value={ratio ?? String(d.substitutes.behind_ratio)} onChange={(e) => { const t = numText(e.target.value); setRatio(t); const v = parseNum(t); if (v != null) set('substitutes', { behind_ratio: Math.min(1, v) }); }} inputMode="decimal" className={num} />
-          <div className="w-44"><Segmented label="بازیکن پیش‌فرض عکس" value={d.substitutes.creative_default_image} onChange={(v) => set('substitutes', { creative_default_image: v })} options={[{ value: 'gpt', label: 'ChatGPT' }, { value: 'gemini', label: 'Gemini' }]} /></div>
+          <span className="text-[12px] text-sec">تصاویر فقط در ChatGPT Chat ساخته می‌شوند.</span>
         </Row>
       </div>
       <div className={cx('flex flex-wrap gap-2 pt-1', !dirty && 'opacity-80')}>

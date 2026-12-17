@@ -5,7 +5,7 @@ title_en: Security Analyst
 kind: employee
 scope: holding
 department: OVS
-model: claude-sonnet-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P3
 tools: [work.get, company.state, health.sites, health.hub, audit.recent, knowledge.search, github.read, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, notify, files.read, egress.recent, web.search, web.read, http.request, inquiry.answer, finding.raise, finding.update, hold, risk.raise]

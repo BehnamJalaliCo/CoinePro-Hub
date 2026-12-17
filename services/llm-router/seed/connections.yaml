@@ -31,11 +31,22 @@ x-anthropic-pricing: &anthropic_pricing
     as_of: "2026-10-17"
 
 connections:
+  # Directory entry only. The actual Codex CLI runs on an attached workshop.
+  # No HTTP backend or paid fallback is enabled by this assignment.
+  - key: chatgpt-plus
+    kind: subscription
+    provider: openai
+    display_name: ChatGPT subscription
+    status: disabled
+    models: [gpt-6.2-sol]
+    default_model: gpt-6.2-sol
+    pricing: {}
+    limits: {}
   - key: claude-max
     kind: claude_subscription
     provider: anthropic
     display_name: Claude subscription (main account)
-    status: enabled
+    status: disabled
     secret_ref: kv/claude-runtime/oauth
     models: *anthropic_models
     default_model: claude-sonnet-5-5

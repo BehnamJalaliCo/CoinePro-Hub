@@ -1,5 +1,69 @@
 # bitmart (@bitmart) — the daily money-story reel «قصه‌ی پول» — the kit (company IG; owner 2026-11-26)
 
+Read COMMON/DIRECTION.md for the new archive-2 treatment. New scenes use `STORY.reel({edition:'archive-2', ...})`.
+
+## Director's final check for new orders · 2026-12-15
+
+The Sol director owns the finished result, including delegated motion. Before requesting artwork, list the same
+page's recent and scheduled subjects from the order, including its other reel slots. Log the subject, actual
+event or calculation, viewer question, proof and intended answer for the chosen idea in qc/editorial.md.
+Check alternate spellings, Persian and Latin digits, translated names and event dates. Reject the same incident
+or worked example with the same outcome, even with a different hook, date of reporting, gift word or cover.
+Check the promised keyword against the known history if this lane uses one. Choose a different eligible subject
+before production on a collision. Keep the existing topic.claim, file names and metadata syntax. Do not reserve
+the rejected alternatives. Recheck the latest available history before handoff and flag a late collision to HQ.
+Never modify another order or send a post. Follow earlier explicit owner overrides. Do not invent missing history.
+
+
+Before topic.claim, copy the available same-page reel titles from the last 72 hours and upcoming schedule
+to qc/recent-reels.txt, one title per line. Include other reel slots. Use the complete proposed claim title.
+Run this from the order folder after creating qc/. Do not include account credentials or customer data.
+
+```bash
+python3 -I /home/studio/kits/prochart-reels/tools/reel_topic.py bitmart "PROPOSED_TITLE" qc/recent-reels.txt
+```
+
+A hit identifies a line to review. Skip an actual repeat. For a distinct follow-up, document the new
+evidence and different conclusion before the normal claim. A clear list never replaces the HQ check.
+If history is unavailable, state that in qc/editorial.md, check the available bank and use HQ's ledger.
+
+On the exact final encode, after both timing checks, run from the order root
+
+```bash
+python3 -I /home/studio/kits/prochart-reels/tools/reel_review.py bitmart
+```
+
+Include all decisive facts in direction/reveals.json with at least two distinct spoken anchors for the evidence
+and its consequence. Accents cannot stand in for them. Open the sheets listed in the latest qc/phone-review
+index. Each triplet is sampled about 220 ms before the cue, on its word and 500 ms after. Check every cue and
+its hold in the moving video at 1×. The sheets assist review. A passing sound check cannot detect a visual spoiler.
+Compare two possible opening treatments before committing the art. Review once muted for hierarchy and again
+with audio for meaning. In qc/editorial.md record the winning opening and why, exact time of the proof and payoff,
+the source or calculation that supports each, a specific defect sought and its resolution, plus the reviewed
+video SHA from the index. Check phone readability, visual continuity, timing, accurate spoken Persian, brand
+fidelity and the actual audience action against the kit's existing quality bar. Fix failed checks, rebuild affected
+segments and regenerate the sheets after any edit. Keep all proof files in qc/. Report pending review honestly.
+Never send a changed render using the review of a prior file.
+
+## Speech-led motion for new edits · 2026-12-14
+
+Read `/home/studio/kits/prochart-reels/MOTION.md` before the storyboard. Its timing rules take precedence over older pacing examples.
+Keep the case file and its evidence in view. Move from person to document to amount by highlighting in place. Keep an entire number, its currency and its explanation together. Aim for 4–6 s per composition with word-led changes inside it.
+
+For the timeline, use the MOTION.md ASR step on the exact assembled `qc/voice_final.wav`, then `word_times.py` with
+`qc/asr_final.json` and `--require-final`. Use the local snapshot `M` defined there. Keep raw ASR separate.
+After final voice alignment, run `python3 -I /home/studio/kits/prochart-reels/tools/motion_timing.py plan bitmart`.
+Use the suggested phrasing, author `direction/reveals.json` and check the rendered shot list and soundtrack before delivery.
+Confirm `qc/motion-timing.json` and `qc/motion-sync.json` both pass. For a custom build run the checks explicitly.
+For a manual sync check run `/home/studio/kits/prochart-reels/asr/venv/bin/python -I /home/studio/kits/prochart-reels/tools/motion_sync.py qc/voice_final.wav out/video.mp4 qc/motion-sync.json`.
+
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 You are the day's session, started by the hub's clock on the owner's standing order, for the owner's page
 **@bitmart** (on screen: the wordmark **bitmart**; the host is بهنام جلالی). Work alone: never `order.ask`, never
 wait for an approval, never send a preview. You ARE on the workshop: do every step yourself, in your own turns, in
@@ -133,8 +197,8 @@ short. `order.ack` the plan at the start (the steps below); mark each done with 
    write what the viewer sees at each (DIRECTION §2 «The pictures — driven by the SCRIPT»); 5–8 top references for
    THIS story's moments (DIRECTION §5 → direction/inspo/); then gather 8–12 pictures, the REAL artifact for frame 0 first: the REAL ones of the story
    (Wikimedia Commons, the original posts and pages, press kits, archives — each source in SOURCES.md), AI stills
-   for what no real picture shows — **at most 3** (DIRECTION §2c) — (the SAME brief to player gpt AND player gemini, `substitute.call` seat creative,
-   kind image, placement other, the better kept; send them all at once, with the cover call,
+   for what no real picture shows — **at most 3** (DIRECTION §2c) — (one request per image to player gpt in ChatGPT Chat, `substitute.call` seat creative,
+   kind image, placement other, submit each once, with the cover call,
    COMMON/cover/COVER_SYSTEM.md), and every element story.js must draw.
    Look at each (Read); cut-outs (`/home/studio/kits/dotcoin-common/tools/cutout.py`) where a subject gets its own
    plane (`parallax`); save the chosen ones under `assets/` (upscaled cleanly with Lanczos, never softened).

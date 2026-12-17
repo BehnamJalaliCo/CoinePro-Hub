@@ -5,7 +5,7 @@ title_en: Chief Overseer
 kind: overseer
 scope: holding
 department: OVS
-model: claude-opus-5-5
+model: gpt-6.2-sol
 effort: xhigh
 priority: P2
 tools: [work.get, company.state, health.sites, health.hub, treasury.usage, knowledge.search, audit.recent, files.read, github.read, workshop.read, egress.recent, backups.status, web.search, web.read, web.browse, http.request, memory.read, memory.write, inquiry.ask, inquiry.answer, finding.raise, finding.update, protocol.result, challenge.issue, challenge.score, hold, kill_switch.engage, deploy.freeze, skill.review, lesson.write, star.audit, deliver, propose, message.owner, message.thread, work.accept, work.progress, work.fail, activity.set, notify, revenue.read, funnel.read, support.mystery, meeting.statement, meeting.challenge, knowledge.review, risk.raise, calendar.read, authority.read, governance.read, claim.verdict, substitute.call, server.map, server.read, server.exec, server.write, server.claude, company.catalogue, client.errors, connection.read]

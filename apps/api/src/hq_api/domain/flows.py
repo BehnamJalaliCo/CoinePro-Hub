@@ -29,7 +29,7 @@ from typing import TYPE_CHECKING, Any
 from uuid import UUID
 from zoneinfo import ZoneInfo
 
-from hq_api import audit
+from hq_api import audit, engine
 from hq_api.db import Tx
 from hq_api.domain import families as FM
 from hq_api.domain import order_report as OR
@@ -42,6 +42,9 @@ if TYPE_CHECKING:
 log = logging.getLogger("hq_api.flows")
 
 FLOW = Principal(kind="service", code="flow", role="service")
+# ⟨2026-12-17⟩ the owner's engine switch (hq_api.engine): this engine's model, and the other one's
+DEFAULT_BUILD_MODEL = engine.build_model()
+RETIRED_BUILD_MODEL = engine.other_build_model()
 TEHRAN = "Asia/Tehran"
 MONTHS_FA = ("فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر",
              "دی", "بهمن", "اسفند")  # fmt: skip
@@ -155,7 +158,7 @@ FLOWS = {
         start=date(2026, 11, 14),
         hours=("09:30", "14:00", "19:30", None),
         n8n="hqFlowProchartReels1",
-        model="claude-opus-5-5",
+        model=DEFAULT_BUILD_MODEL,
         effort=XHIGH,
     ),
     # ⟨2026-11-15⟩ the owner: «اگر بخواییم پرو چارت رو روزی دو تا بکنیم … اگر آره اونم هر روز دو تا
@@ -172,7 +175,7 @@ FLOWS = {
         n8n="hqFlowProchartReels2",
         trigger_at="16:30",
         pair="prochart_reels",
-        model="claude-opus-5-5",
+        model=DEFAULT_BUILD_MODEL,
         effort=XHIGH,
     ),
     # ⟨2026-11-14⟩ the owner: TradeYar's page (@zarib100x since 11-26), a coin-profile reel at 19:00 every day
@@ -197,7 +200,7 @@ FLOWS = {
         cycle=("آموزش", "کمپین صرافی", "خبر و بازار"),
         # ⟨2026-11-15⟩ the owner, after the two ZEC reels side by side: «با مدل فیبل ۵.۲ برای ضریب صد؛
         # ریلز امروز رو که هیچ، ولی از فردا»
-        model="claude-opus-5-5",
+        model=DEFAULT_BUILD_MODEL,
         effort=XHIGH,
         same_day=True,
     ),
@@ -213,7 +216,7 @@ FLOWS = {
         n8n="hqFlowZaribsadCoin1",
         trigger_at="14:00",
         usd_cap=Decimal("100"),
-        model="claude-opus-5-5",
+        model=DEFAULT_BUILD_MODEL,
         effort=XHIGH,  # (as the 12:00 one: from tomorrow)
         same_day=True,
     ),
@@ -233,7 +236,7 @@ FLOWS = {
         n8n="hqFlowZaribsadStories1",
         trigger_at="06:00",
         usd_cap=Decimal("60"),
-        model="claude-opus-5-5",
+        model=DEFAULT_BUILD_MODEL,
         effort=XHIGH,
         stories=("08:30", "10:30", "13:30", "15:30", "17:30", "20:30", "22:30"),
         same_day=True,
@@ -259,7 +262,7 @@ FLOWS = {
         same_day=True,
         usd_cap=Decimal("100"),
         cycle=("آموزشی",),
-        model="claude-opus-5-5",
+        model=DEFAULT_BUILD_MODEL,
         effort=XHIGH,
         recipe="dotcoin",
         note_fa=(
@@ -282,7 +285,7 @@ FLOWS = {
         same_day=True,
         usd_cap=Decimal("100"),
         cycle=("اطلاع‌رسانی",),
-        model="claude-opus-5-5",
+        model=DEFAULT_BUILD_MODEL,
         effort=XHIGH,
         pair="dotcoin_reels",
         recipe="dotcoin",
@@ -309,7 +312,7 @@ FLOWS = {
         n8n="hqFlowDotcoinStories1",
         trigger_at="04:00",
         usd_cap=Decimal("60"),
-        model="claude-opus-5-5",
+        model=DEFAULT_BUILD_MODEL,
         effort=XHIGH,
         stories=DOTCOIN_STORY_HOURS,
         same_day=True,
@@ -320,7 +323,9 @@ FLOWS = {
 
 def model_on(flow: Flow, day: date) -> str:
     """⟨2026-11-15⟩ The model a flow's day is made on ("" = the workshop's own)."""
-    return flow.model if flow.model_from is None or day >= flow.model_from else ""
+    selected = flow.model if flow.model_from is None or day >= flow.model_from else ""
+    other = engine.is_claude_name(selected) if engine.is_codex() else engine.is_codex_name(selected)
+    return DEFAULT_BUILD_MODEL if other else selected
 
 
 # --------------------------------------------------------- ⟨1.39⟩ the rows --
@@ -653,7 +658,7 @@ NEVER_SILENT_FA = (
 # ⟨2026-11-18⟩ a page's long video without a site (@behnamjalali.tech): YouTube only, 8-15 minutes
 LONG_NO_SITE_FA = (
     "تحویل: فقط این‌ها در out/: video.mp4 (۱۹۲۰×۱۰۸۰، ۸ تا ۱۵ دقیقه)، thumbnail.jpg، meta.json، "
-    "subtitles.fa.srt، chapters.txt، caption.txt (همان توضیحات یوتیوب) و topic.txt؛ video.mp4 آخر از همه. "
+    "subtitles.fa.srt، chapters.txt، caption.txt (همان توضیحات یوتیوب)، shorts.json و topic.txt؛ video.mp4 آخر از همه. "
     "وقتی همه در out/ بود، ستاد ویدیو را در ساعتش روی کانال یوتیوب همین پیج منتشر میکند (اگر صدا از "
     "بررسی‌اش رد شود)، به مدیر کل خبر میدهد و این جلسه را میبندد.\n"
 )
@@ -684,7 +689,7 @@ def video_brief(flow: Flow, day: date, at: datetime) -> str:
         "قدم‌به‌قدم انجام بده؛ ساخت چند نوبت طول میکشد و NOTES.md در هر نوبت جای کار را نگه میدارد. "
         "هیچ فایلی از کیت را عوض نکن.\n"
         "تحویل: فقط این‌ها در out/: video.mp4 (۱۹۲۰×۱۰۸۰، ۸ تا ۱۰ دقیقه)، thumbnail.jpg، meta.json، "
-        "subtitles.fa.srt، chapters.txt، caption.txt (همان توضیحات یوتیوب)، article.md و topic.txt؛ "
+        "subtitles.fa.srt، chapters.txt، caption.txt (همان توضیحات یوتیوب)، article.md، shorts.json و topic.txt؛ "
         "video.mp4 آخر از همه. وقتی همه در out/ بود، ستاد ویدیو را در ساعتش روی یوتیوب دات‌کوین "
         "منتشر میکند (اگر صدا و مقاله از بررسی‌اش رد شوند)، مقاله را روی dotcoin.me میگذارد، به مدیر "
         "کل خبر میدهد و این جلسه را میبندد.\n"
@@ -1111,14 +1116,20 @@ KEEP_IDLE = timedelta(minutes=20)
 KEEP_MAX = 24
 KEEP_BATCH = 8
 KEPT = "flow_kept"
-KEEP_SQL = """SELECT w.id, w.ref, w.company_id, w.run_meta -> 'flow' ->> 'order' AS "order"
+KEEP_SQL = """SELECT w.id, w.ref, w.company_id, w.run_meta -> 'flow' ->> 'order' AS "order",
+                  CASE WHEN coalesce(w.run_meta -> 'flow' ->> 'model', '') IN ('', :retired_model)
+                       THEN :build_model ELSE w.run_meta -> 'flow' ->> 'model' END AS model
   FROM work.work w
  WHERE w.parent_id IS NULL AND w.run_meta ? 'flow' AND w.status = ANY(:open)
    AND w.assignee_id IS NOT NULL
    AND w.run_meta -> 'flow' ->> 'day' >= :today
    AND coalesce(w.run_meta -> 'flow' ->> 'order', '') <> ''
+   AND NOT EXISTS (SELECT 1 FROM automations.flows f WHERE f.key = w.run_meta -> 'flow' ->> 'key'
+        AND (f.state = 'off' OR (f.state = 'paused' AND
+             (f.paused_until IS NULL OR f.paused_until > :local_day))))
    AND EXISTS (SELECT 1 FROM owner.order_reports r
-                WHERE r.ref = w.run_meta -> 'flow' ->> 'order' AND r.closed_at IS NULL)
+                WHERE r.ref = w.run_meta -> 'flow' ->> 'order' AND r.closed_at IS NULL
+                  AND r.ended_at IS NULL AND r.talk_stopped_at IS NULL)
    AND NOT EXISTS (SELECT 1 FROM infra.server_jobs j WHERE j.kind = 'claude' AND j.work_ref = w.ref
                      AND j.state IN ('queued', 'dispatched', 'running'))
    AND NOT EXISTS (SELECT 1 FROM agents.runs r WHERE r.work_id = w.id
@@ -1171,6 +1182,8 @@ async def keep(hub: Any, now: datetime, *, force: bool = False) -> list[str]:
         rows = await tx.all(
             KEEP_SQL, open=list(W.OPEN), today=_day_before(today), quiet_before=now - KEEP_IDLE,
             kept=KEPT, since=now - timedelta(hours=24), keep_max=KEEP_MAX, batch=KEEP_BATCH,
+            retired_model=RETIRED_BUILD_MODEL, build_model=DEFAULT_BUILD_MODEL,
+            local_day=date.fromisoformat(today),
         )  # fmt: skip
         # ⟨2026-11-26⟩ the owner: «هیچ ریلزی هیچ اتوماسیونی جا بمونه، هیچ وقت قابل بخشش نیست».
         # bjtech_reels_2 of 11-25 (W-001216) was delivered but never sent (a wipe took its first
@@ -1192,9 +1205,13 @@ async def keep(hub: Any, now: datetime, *, force: bool = False) -> list[str]:
         return []
     async with hub.db.tx(await hub.companies.ids()) as tx:
         # ⟨2026-11-27⟩ no Claude room but the Hydrogen fallback can take the turns: woken too
-        if not await claude_room(tx) and not await SV.hydrogen_ready(tx):
+        codex = await SV.codex_ready(tx)
+        legacy = await claude_room(tx) or await SV.hydrogen_ready(tx)
+        if not codex and not legacy:
             return []
         for r in left:
+            if not (codex if r["model"] == SV.CODEX_MODEL else legacy):
+                continue
             if await over_cap(tx, r["id"]):
                 continue
             run = await tx.scalar(
@@ -1646,16 +1663,27 @@ async def _family_wake(
 # ChatGPT's art is not sent unless this work's ChatGPT calls really drew them (done image calls of the
 # work, at least one picture a story): a substitute set is held, its session woken to ask ChatGPT again,
 # ART_WAKES times at most; past that the day waits on its report (the cause is fixed first, then it goes).
-ART_FROM: dict[str, str] = {"dotcoin_stories": "gpt"}
+ART_FROM: dict[str, str] = {
+    key: "gpt" for key in (
+        "dotcoin_stories", "zaribsad_stories", "fxbyfx_stories", "bjtech_stories", "bjtech_flash",
+        "coinetrade_stories", "coinetrade_stories_2", "bjtech_long", "dotcoin_long",
+        "fxbyfx_r2", "fxbyfx_r4", "prochart_reels", "prochart_reels_2", "bitmart_reels",
+        "bitmart_reels_2", "zaribsad_coin", "zaribsad_noon", "dotcoin_reels", "dotcoin_reels_2",
+        "bjtech_reels", "bjtech_reels_2", "bjtech_breaking",
+    )
+}
 ART_WAKES = 6
-ART_SQL = """SELECT coalesce(sum(greatest(coalesce(c.images, 1), 1)), 0)
+ART_SQL = """SELECT coalesce(sum(cardinality(cr.file_ids)), 0)
   FROM substitutes.creatives cr JOIN substitutes.calls c ON c.id = cr.call_id
- WHERE cr.work_id = :w AND cr.player = :p AND c.state = 'done' AND cr.kind = 'image'"""
+ WHERE cr.work_id = :w AND cr.player = :p AND c.state = 'done' AND cr.kind = 'image'
+   AND c.player = 'gpt' AND c.via = 'web' AND c.task = 'image' AND cr.state <> 'rejected'
+   AND (cr.source->>'engine' = 'chatgpt-web/chat'
+        OR (cr.source->>'engine' IS NULL AND c.created_at >= '2026-12-13 06:00:00+00'
+            AND c.created_at < '2026-12-13 21:22:00+00'))"""
 ART_MISSING_FA = (
-    "این روز منتشر نشد: تصویرهای استوری باید کارِ {player} باشد، ولی فراخوانی موفقِ {player} برای "
+    "این روز منتشر نشد: تصویرهای این سفارش باید کارِ {player} باشد، ولی فراخوانی موفقِ {player} برای "
     "این کار فقط {got} تصویر داده (لازم: {need}). دستور مالک: «اگر خطا داد ساخته نشه، خطا برطرف بشه بعد "
-    "ساخته بشه» — هیچ مجموعه‌ی جایگزین یا ساخت خودمان منتشر نمیشود. دوباره از {player} بخواه (کیت، "
-    "قدم ۴)؛ اگر باز خطا داد، خطا را دقیق در گزارش بگو و منتظر رفعش بمان. دیر رفتن اشکالی ندارد."
+    "ساخته بشه» — هیچ مجموعه‌ی جایگزین یا ساخت خودمان منتشر نمیشود. فقط در Chat از {player} بخواه؛ اگر باز خطا داد، خطا را دقیق در گزارش بگو و منتظر رفعش بمان. دیر رفتن اشکالی ندارد."
 )
 ART_HELD_FA = (
     "این روز هنوز منتشر نشده: تصویرهای {player} نرسیده‌اند ({got} از {need}). تا خطای مسیر {player} "
@@ -1823,6 +1851,15 @@ async def _publish(tx: Tx, hub: Any, work_id: UUID) -> str | None:
     meta = w["flow"]
     if meta.get("sent"):
         return "sent"
+    flow = await flow_by_key(tx, str(meta.get("key") or ""))
+    if flow is not None and (
+        await is_off(tx, flow)
+        or (
+            flow.state == "paused"
+            and (flow.paused_until is None or flow.paused_until > datetime.now(ZoneInfo(TEHRAN)).date())
+        )
+    ):
+        return "paused"
     await tx.exec("SELECT pg_advisory_xact_lock(hashtextextended(:k, 0))", k=f"flow:{w['ref']}")
     pkg = await package(tx, w)
     if pkg is None:
@@ -1838,6 +1875,9 @@ async def _publish(tx: Tx, hub: Any, work_id: UUID) -> str | None:
         from hq_api.domain import tg_posts as TG
 
         return await TG.queue(tx, hub, w, meta, pkg)
+    if meta.get("kind") in ("video", "reel") or pkg.get("reel"):
+        if (held := await _art_missing(tx, w, meta, 1)) is not None:
+            return held
     if meta.get("kind") == "video":
         return await _queue_video(tx, hub, w, meta, pkg)
     if meta.get("kind") == "article" or "zip" in pkg:
@@ -1912,7 +1952,6 @@ async def _publish(tx: Tx, hub: Any, work_id: UUID) -> str | None:
         w=w["id"],
         m=_json(meta),
     )
-    flow = await flow_by_key(tx, str(meta.get("key")))
     title = flow.title_fa if flow else "انتشار روزانه"
     from hq_api.domain import notify
 

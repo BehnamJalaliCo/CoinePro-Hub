@@ -1,0 +1,95 @@
+#!/usr/bin/python3 -I
+"""The Claude twin of /opt/hq-codex/bin/codex-text (owner 2026-12-17, the engine switch).
+
+Same contract, so every caller (auto_watch, growth_scout, pic_qc, yt_comments, DontCallZero's
+daily/production/advance) works unchanged: the prompt on stdin, `--dir`, `--timeout`, `--image`
+(repeatable), `--effort high|xhigh`; the final answer on stdout, exit 1 on any failure.
+
+`hub-engine to-claude` installs it in place of codex-text (the original is kept as
+codex-text.codex and comes back with `hub-engine to-codex`).
+
+Read-only: Claude Code in print mode with only the Read tool, inside --dir (+ the images' folders).
+Model: xhigh -> Opus 5.5, high -> Sonnet 5.5 (never a Fable model, owner 2026-11-20).
+Account: CLAUDE_CODE_OAUTH_TOKEN when the caller has one (a workshop job), else the hub's stored
+account token (OpenBao kv/claude-runtime/oauth-3, the account of 12-17), else the
+user's own Claude Code login.
+"""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import urllib.request
+
+CLAUDE_BINS = (Path.home() / ".local/bin/claude", Path("/home/Hub/.local/bin/claude"), Path("/usr/bin/claude"))
+BAO = "http://127.0.0.1:8200/v1/kv/data/claude-runtime/"
+BAO_TOKEN = Path("/home/Hub/.secrets/openbao-admin.token")
+ACCOUNTS = ("oauth-3",)  # the owner's account of 12-17 (the two older ones are disabled orgs)
+MODELS = {"xhigh": "claude-opus-5-5", "high": "claude-sonnet-5-5"}
+
+
+def tokens() -> list[str]:
+    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        return [os.environ["CLAUDE_CODE_OAUTH_TOKEN"]]
+    out: list[str] = []
+    try:
+        head = {"X-Vault-Token": BAO_TOKEN.read_text().strip()}
+    except OSError:
+        return [""]
+    for name in ACCOUNTS:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(BAO + name, headers=head), timeout=10) as r:
+                tok = json.load(r)["data"]["data"].get("token")
+            if tok:
+                out.append(tok)
+        except Exception:  # noqa: BLE001
+            continue
+    return out + [""]  # "" = the user's own login, last
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dir", default=".")
+    parser.add_argument("--timeout", type=int, default=240)
+    parser.add_argument("--image", action="append", default=[])
+    parser.add_argument("--effort", choices=("high", "xhigh"), default="high")
+    args = parser.parse_args()
+    claude = next((str(p) for p in CLAUDE_BINS if p.is_file()), None)
+    if claude is None:
+        return 1
+    prompt = sys.stdin.buffer.read().decode("utf-8", "replace")
+    work = Path(args.dir).resolve()
+    images = [Path(p).resolve() for p in args.image]
+    if images:
+        prompt += "\n\nLook at these image files with the Read tool before you answer:\n" + "\n".join(
+            str(p) for p in images
+        )
+    cmd = [claude, "-p", "--model", MODELS[args.effort], "--effort", args.effort,
+           "--output-format", "json", "--allowedTools", "Read", "--permission-mode", "default",
+           "--no-session-persistence"]
+    for d in sorted({str(p.parent) for p in images} - {str(work)}):
+        cmd += ["--add-dir", d]
+    for tok in tokens():
+        env = {k: v for k, v in os.environ.items() if k != "CLAUDE_CODE_OAUTH_TOKEN"}
+        if tok:
+            env["CLAUDE_CODE_OAUTH_TOKEN"] = tok
+        try:
+            run = subprocess.run(cmd, input=prompt.encode(), cwd=work, env=env,
+                                 capture_output=True, timeout=args.timeout)
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        try:
+            row = json.loads(run.stdout.decode("utf-8", "replace"))
+        except ValueError:
+            continue
+        answer = str(row.get("result") or "").strip()
+        if run.returncode == 0 and not row.get("is_error") and answer:
+            print(answer)
+            return 0
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

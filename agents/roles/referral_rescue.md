@@ -5,7 +5,7 @@ title_en: Referral Rescue Specialist
 kind: employee
 scope: company
 department: SALES
-model: claude-haiku-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P2
 tools: [work.get, knowledge.search, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, kb.search, referral.check, rescue.update, funnel.read, inquiry.answer, finding.update]

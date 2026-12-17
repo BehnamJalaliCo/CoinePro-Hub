@@ -1,6 +1,6 @@
 """⟨1.37⟩ `topic`: the day's topic, never one said before (contract §59.2, §47).
 
-A small model (task class `flow_topic`, Sonnet-class, through the LLM router like every model call)
+Sol (task class `flow_topic`, through the LLM router like every model call)
 proposes three candidates from what the company has said (the ledger: never again) and what its
 last runs did (their topics and figures); code claims the first the ledger accepts (§47.2: the
 same words, or four of five shared, is the same topic). If the ledger refuses all three, the model
@@ -9,7 +9,7 @@ is asked once more with them named. A dry run checks the ledger without writing 
 The ledger is the flow's working group's (its playbook's group), else the company's own list; the
 run is the line run, so `POST /line-runs/{ref}/cancel {skip: true}` frees its topic.
 
-Settings: `model` (default claude-sonnet-5-5), `effort` (default low), `brief_fa` (what the flow is
+Settings: `model` (default gpt-6.2-sol), `effort` (default high), `brief_fa` (what the flow is
 about; else the step's prompt, else the playbook's title).
 """
 
@@ -26,8 +26,8 @@ from hq_api.lines.adapters import _flow as FW
 from hq_api.lines.adapters.opus_build import router_for
 from hq_api.lines.base import StepContext, StepFailed, StepOutput, register
 
-MODEL = "claude-sonnet-5-5"
-EFFORT = "low"
+MODEL = "gpt-6.2-sol"
+EFFORT = "high"
 TASK_CLASS = "flow_topic"
 CANDIDATES = 3
 ROUNDS = 2

@@ -1,5 +1,12 @@
 # @behnamjalali.tech — the day's 12 stories (owner 2026-11-18: «۱۰ تا ۱۵ استوری در روز: آموزش، معرفی، تکنولوژی، خبرهای داغ»)
 
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 > **⟨2026-11-29⟩ VOLUME CUT (owner, after 5 pages were suspended): make EXACTLY as many stories as your order's
 > hours (5 on the new pages for now; the numbers below are the old full day).** Choose the strongest story of
 > each series so the day still flows; never pad, never a story the order has no hour for. No trial reels, no location.
@@ -7,9 +14,9 @@
 
 Flow `bjtech_stories`: built at 05:00 Tehran the same day, twelve picture stories, each at its hour (your order
 lists them). Every story is a **LUMEN card set in code** (COMMON/tools/card.py, type `story`), so every Persian
-letter is exact; the pictures inside the cards come from the vendors' official pages, ChatGPT and Gemini.
+letter is exact; the pictures inside the cards come from the vendors' official pages and ChatGPT Chat.
 
-You are the day's session on the holding's workshop, Opus 5.5 at extra-high effort. Work alone (never
+You are the day's session on the holding's workshop, GPT-6.2 Sol with extra-high effort. Work alone (never
 `order.ask`, never wait, NEVER `workshop.run`); keep `NOTES.md` current; the hub schedules every story at its hour
 when out/ is complete and closes the session.
 
@@ -65,10 +72,9 @@ an improvised renderer named a font it never loaded. From now on COMMON/tools/ca
 2. **Pictures, all at once, then end the turn** (`order.progress` «تصویرها در راه است»):
    - the official ones yourself: a news item's / model's launch image (the announcement page's `og:image`), a
      repo's social preview, a tool's hero → `assets/`;
-   - the rest (at least 5): ONE `substitute.call` seat creative, kind image, player **gpt**, `images: <n>` (one
-     chat, n separate pictures, one brief each: DIRECTION §5, 9:16, ink-dark with one light in the card's pillar
-     colour, "no text, no letters, no numbers, no logos, no watermark"), and the same briefs once to player
-     **gemini**; keep the better of each pair.
+   - for each remaining picture use a separate `substitute.call` seat creative, kind image, player **gpt**
+     in ChatGPT Chat. Follow DIRECTION §5, 9:16, ink-dark with one light in the card's pillar colour.
+     Ask for "no text, no letters, no numbers, no logos, no watermark". Check each original before layout.
 3. **The cards:** `direction/cards.json` = a list of 12 specs (COMMON/tools/card.py's header; `name`:
    `story_1` … `story_12`; `badge` «۱ از ۱۲»; `pillar` per card; `kicker` its label from the table; a hero or a
    stat on at least 9 of 12; `source` on every news, model, repo and number card; the day's reply word on cards

@@ -1,5 +1,12 @@
 # CARTOON DRAMA CRAFT — how to make an animated story series that people watch to the end
 
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 Distilled 2026-12-07 from the hub's first English cartoon series (a second-person «you decide» thriller,
 motion comic, 2026-12-01 → 12-07: 3 long episodes and ~7 Shorts on YouTube, ~1,500 ChatGPT pictures, ~1,000 TTS
 lines). The series was stopped and its channel removed; everything it LEARNED is here, with the reason behind each
@@ -48,7 +55,7 @@ video «not made for kids».
 ## 1. The film crew — every role signs off (owner)
 
 The owner: «when I name the roles — director, writer, editor, production designer… — it is to get high-quality
-output». One Claude session plays EVERY role, IN TURN, each with its own checks, and writes each sign-off in the
+output». The Codex production session performs each role's checks in turn and writes the sign-offs in the
 work's NOTES.md: `SIGN-OFF <ROLE>: OK — <one line>` or `SIGN-OFF <ROLE>: FIX n — <what>` (fixed, then signed again).
 A step does not start until the sign-offs before it are written. «OK» without the checks done is a lie, and the next
 role sends the work back.
@@ -378,9 +385,9 @@ a defect found after the render costs the whole build. So every picture is looke
    file `build/QC_OVERRIDE`). Off switch: `pic_qc` in `owner.settings.flows_off`.
 4. **Never a substitute, never a missing shot** (owner): a wrong picture is asked again; a shot that cannot be made is
    REWRITTEN as a simpler picture — never faked, skipped, or replaced by another shot's still.
-5. **One picture engine per video** (owner: «either Gemini or ChatGPT»): never mix ChatGPT and Gemini inside one
-   episode. The half rule: if ChatGPT ITSELF is limited before half the shots are done, the WHOLE episode moves to
-   Gemini (`pics.py player gemini`, all shots again); after half, wait for ChatGPT.
+5. **Every new picture comes from ChatGPT Chat.** Keep completed stills and the current ledger across
+   delays. If a call is queued, held or running, resume that call without resubmitting. When a call really
+   fails, correct the cause and retry only its shot via the hub's web player `gpt`.
 6. Finally the contact sheet, read in order as the viewer will.
 
 ---------------------------------------------------------------------------------------------------------------------
@@ -391,10 +398,9 @@ a defect found after the render costs the whole build. So every picture is looke
   `creative`, kind `image`; placement `banner` = 16:9 1672×941, `instagram_story` = 9:16 941×1672. ~1.5–2 min a
   picture, ONE lane shared by every page. A long's ~520 calls = 13+ h of the lane over 1–2 days: plan the clock around
   it and ask early. Save the creative's OWN file (full resolution), never a preview.
-- **Chat mode vs Work mode:** the ChatGPT page has a «Chat» and a «Work» mode with SEPARATE usage pools. Pictures ran
-  in Work mode until its quota ran out (12-06); the recipe now switches back to «Chat» after every page load
-  (chatgpt-web recipe 2026-12-06.2). After any UI change, check which mode a new conversation opens in.
-- **Detect ChatGPT's OWN limit, don't wait it out:** when the account hits its image limit ChatGPT draws nothing and
+- **Use only Chat.** If the hub cannot verify Chat mode, leave production pending until it can.
+  Never ask for an image in Work mode.
+- **Detect the image limit and retain queued calls.** When the account reaches a limit, ChatGPT
   SAYS so in free text («The image generator reached its usage limit … resets on December 5 at 14:07 UTC», «… resets in
   about 46 minutes», Persian «سهمیه … تمام شده», «تا در 16:37»). Before the fix the recipe waited for a picture,
   failed at its wait step, the hub held ChatGPT a generic 6 h and the queued calls failed one by one. Now (egress
@@ -407,9 +413,7 @@ a defect found after the render costs the whole build. So every picture is looke
   its end (the newest answer).
 - **The hub's day cap is not ChatGPT's limit:** a `429 per_day` refusal is the hub's own seat cap → `pics.py skipped NNN
   per_day`, «WAITING: 00:00 Tehran for the picture cap», end the turn. A `limited` answer is ChatGPT's own.
-- **Measured capacity of one Plus account:** ~250–300 images a day (daily cap), and a weekly cap (~630 images in a
-  week window). Set the hub's seat cap from measured numbers, keep a reserve for the other pages, raise in steps after
-  clean days.
+- Check current capacity from the hub at runtime. Previous estimates were for another plan.
 - **Several images in one chat does NOT work:** asking ChatGPT for a 6-shot scene «as separate slides» in one chat
   returned 2 images after 1 h 40 min in the queue — and both were the attached reference sheets downloaded back (same
   bytes), not new shots. Single calls only.
@@ -426,9 +430,7 @@ a defect found after the render costs the whole build. So every picture is looke
      would (`pics.py next` → `pics.py prompt NNN` with no warning/STOP → one call as the session's own, recorded
      `pics.py sent NNN CR-…` in ITS ledger). It never asks a redo, never marks done, never runs during the session's
      turn; the session still LOOKS at every picture. Off switch was `pic_feeder`; removed with the series.
-- **Gemini web pictures:** an «I encountered an error» answer ends the wait at once; a picture-less answer is that
-  call's refusal, never a 6 h hold of the whole player (two refused covers once blocked all Gemini pictures 12 h). An
-  evening Gemini picture may take 3–7 min.
+- A slow browser or delayed result changes no picture source. Leave existing shots and references intact.
 - **Caps in the ledger** (`pics.py`): this episode's calls per Tehran day, calls waiting at once (~20), all episodes
   of the series together per day, the nearer publish day first (`pics.py plan --day`), sheets count in the budget.
 
@@ -457,7 +459,7 @@ a defect found after the render costs the whole build. So every picture is looke
   for a vertical redraw → the redraw became impossible. Keep an episode's folder while any of its cuts is held (≤ 96
   quiet hours); clean render frames / segments of old builds automatically, never volumes, backups or kits.
 - **Hydrogen / Claude builder:** an outside builder (Hydrogen via agy-build) is used only when the ENGINE must change;
-  when it cannot (QUOTA, a Google login refusal, exit 127, or the same work failed twice) the session's Claude makes the
+  when it cannot (QUOTA, a Google login refusal, exit 127, or the same work failed twice) the Codex session makes the
   same change itself at once — same brief, gates and bar, never waiting, never a lesser effect.
 
 ## 8. Vertical cuts for Shorts / reels, and covers (owner)
@@ -539,7 +541,7 @@ scores, pictures by day, the cuts.
 | TTS model fallback per model, per-minute 429 = 61 s rest | quota is per project per model; a per-minute 429 once stopped all speech for the day |
 | chapter-by-chapter voices, pictures as each chapter clears | ~400 lines per long vs ~200 lines/day of keys |
 | picture QC by Claude on landing + build gate | odd hands reached a published long; a late defect costs the whole render |
-| one picture engine per video; the half rule | mixed engines change the look mid-film |
+| keep the same ChatGPT Chat route through delays | mixed engines change the look mid-film |
 | never a substitute / missing shot; rewrite a shot that cannot be drawn | owner: fix, then build |
 | ChatGPT quota notice → hold until reset, call re-queued | calls failed one by one and the player was held 6 h for nothing |
 | «Chat» mode after every page load | the Work mode pool ran out separately |

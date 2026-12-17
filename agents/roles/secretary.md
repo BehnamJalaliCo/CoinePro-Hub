@@ -5,8 +5,8 @@ title_en: Meeting Secretary
 kind: system
 scope: holding
 department: AIOPS
-model: claude-haiku-5-5
-effort: low
+model: gpt-6.2-sol
+effort: high
 priority: P3
 tools: [meeting.minutes, activity.set]
 limits: {steps_per_run: 2, tokens_per_step: 20000, tokens_per_run: 20000}

@@ -5,7 +5,7 @@ title_en: Chief Technology Officer
 kind: manager
 scope: company
 department: TECH
-model: claude-sonnet-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P3
 tools: [work.get, company.state, health.sites, treasury.usage, knowledge.search, github.read, memory.read, memory.write, deliver, propose, message.owner, message.thread, work.accept, work.progress, work.fail, work.delegate, work.split, work.request, activity.set, notify, files.read, workshop.read, web.search, web.read, web.browse, http.request, mcp.call, inquiry.answer, finding.update, server.plan, meeting.statement, risk.raise, calendar.read, substitute.call, server.map, server.read, server.exec, server.write, server.claude, connection.read, connection.set, hub.ops]

@@ -52,6 +52,9 @@ class Secrets:
     # ⟨2026-11-09⟩ the owner: the company servers follow the hub's own account choice — the main
     # subscription (kv/claude-runtime/oauth) while it has room, the second one when it is full
     runner_claude_token_main: str = field(default="", repr=False)
+    # ⟨2026-12-17⟩ the owner's Claude account of 12-17 (kv/claude-runtime/oauth-3), first while it
+    # has room (the engine switch: /home/Hub/bin/hub-engine)
+    runner_claude_token_3: str = field(default="", repr=False)
 
     @property
     def runtime_ready(self) -> bool:
@@ -104,6 +107,7 @@ async def load(bao: OpenBaoClient, *, api_config: bool = True, runtime: bool = F
         n8n = await _optional(bao, "hq/n8n")
         claude2 = await _optional(bao, "claude-runtime/oauth-2") if api_config else {}
         claude1 = await _optional(bao, "claude-runtime/oauth") if api_config else {}
+        claude3 = await _optional(bao, "claude-runtime/oauth-3") if api_config else {}
     except OpenBaoError:
         log.warning("openbao unavailable; secrets not (re)loaded")
         raise
@@ -132,6 +136,7 @@ async def load(bao: OpenBaoClient, *, api_config: bool = True, runtime: bool = F
         n8n_secret=str(n8n.get("secret") or ""),
         runner_claude_token=str(claude2.get("token") or ""),
         runner_claude_token_main=str(claude1.get("token") or ""),
+        runner_claude_token_3=str(claude3.get("token") or ""),
     )
 
 

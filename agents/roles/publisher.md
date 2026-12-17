@@ -5,8 +5,8 @@ title_en: Publisher
 kind: employee
 scope: company
 department: MEDIA
-model: claude-haiku-5-5
-effort: low
+model: gpt-6.2-sol
+effort: high
 priority: P3
 tools: [work.get, company.state, knowledge.search, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, inquiry.answer, finding.update, files.read, web.read, web.browse, kpi.record, calendar.read, connection.read]
 limits: {steps_per_run: 5, tokens_per_step: 20000, tokens_per_run: 80000}

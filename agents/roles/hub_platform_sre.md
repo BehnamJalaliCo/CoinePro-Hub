@@ -5,7 +5,7 @@ title_en: Hub Platform SRE
 kind: employee
 scope: holding
 department: AIOPS
-model: claude-haiku-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P3
 tools: [work.get, health.hub, treasury.usage, knowledge.search, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, notify, backups.status, web.search, web.read, http.request, inquiry.answer, finding.update, server.plan, server.map, server.read, server.exec, server.write, server.claude, client.errors, hub.ops]

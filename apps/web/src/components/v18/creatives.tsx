@@ -9,7 +9,7 @@ import { Card, Empty, FilterChip, Pill, SectionTitle, Segmented, Skeleton, Switc
 import { useToast } from '@/components/ui/toast';
 import { ActorAvatar, CoMark, RefChip, ScopeChips } from '@/components/v17/bits';
 import { fileUrl } from '@/lib/api/v13';
-import { faError, useCreative, useCreativeAction, useCreatives, useSettings18, type Creative, type CreativeIn, type CreativeState, type Placement } from '@/lib/api/v18';
+import { faError, useCreative, useCreativeAction, useCreatives, type Creative, type CreativeIn, type CreativeState, type Placement } from '@/lib/api/v18';
 import { useCompanies } from '@/lib/api/hooks';
 import { ago, cx, latinNum } from '@/lib/format';
 import { ACTOR_FA } from '@/lib/labels';
@@ -84,7 +84,7 @@ function CreativeSheet({ refId, onClose }: { refId: string; onClose: () => void 
               <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-[13px]"><dt className="text-muted">عنوان</dt><dd className="text-ink">{c.overlay.title_fa}</dd>{c.overlay.body_fa ? <><dt className="text-muted">متن</dt><dd className="text-ink">{c.overlay.body_fa}</dd></> : null}{c.overlay.cta_fa ? <><dt className="text-muted">دعوت</dt><dd className="text-ink">{c.overlay.cta_fa}</dd></> : null}<dt className="text-muted">نشان</dt><dd className="text-ink">{c.overlay.mark ? 'با نشان شرکت' : 'بی‌نشان'}</dd></dl>
             </section>
           ) : null}
-          <section className="flex flex-col gap-1"><h3 className="text-[12px] font-semibold text-gold-ink">prompt (نوشته‌ی ایجنت Claude مسئول)</h3><p dir="ltr" className="fig rounded-[10px] bg-tile p-3 text-left text-[12px] leading-5 text-sec">{c.prompt_md}</p></section>
+          <section className="flex flex-col gap-1"><h3 className="text-[12px] font-semibold text-gold-ink">prompt (نوشته‌ی دستیار مسئول)</h3><p dir="ltr" className="fig rounded-[10px] bg-tile p-3 text-left text-[12px] leading-5 text-sec">{c.prompt_md}</p></section>
           {c.review_md ? <section className="flex flex-col gap-1"><h3 className="text-[12px] font-semibold text-gold-ink">بازبینی</h3><Md text={c.review_md} className="flex flex-col gap-1 text-[13px] leading-6 text-ink" /></section> : null}
           <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted">
             <span className="flex items-center gap-1.5"><ActorAvatar a={c.requested_by} size={18} />{ACTOR_FA(c.requested_by)}</span><span>{ago(c.created_at)}</span>
@@ -101,7 +101,6 @@ function CreativeSheet({ refId, onClose }: { refId: string; onClose: () => void 
 function NewCreative({ onClose, onMade }: { onClose: () => void; onMade: (ref: string) => void }) {
   const act = useCreativeAction();
   const toast = useToast();
-  const settings = useSettings18();
   const { data: companies } = useCompanies();
   const [key] = useState(() => crypto.randomUUID());
   const [company, setCompany] = useState<string | null>(null);
@@ -113,18 +112,16 @@ function NewCreative({ onClose, onMade }: { onClose: () => void; onMade: (ref: s
   const [cta, setCta] = useState('');
   const [mark, setMark] = useState(true);
   const [dur, setDur] = useState(8);
-  const [player, setPlayer] = useState<'gpt' | 'gemini' | null>(null);
-  const def = settings.data?.substitutes?.creative_default_image ?? 'gpt';
-  const who = kind === 'video' ? 'gemini' : player ?? def;
+  const who = kind === 'video' ? 'gemini' : 'gpt';
   const ok = !!company && brief.trim().length >= 8 && (kind === 'image' || (dur >= 1 && dur <= 10));
   const submit = async () => {
     if (!company) return;
-    const b: CreativeIn = { company, kind, brief_md: brief.trim(), placement, ...(title.trim() ? { overlay: { title_fa: title.trim(), body_fa: body.trim() || null, cta_fa: cta.trim() || null, mark } } : {}), ...(kind === 'video' ? { duration_s: dur } : player ? { player } : {}) };
+    const b: CreativeIn = { company, kind, brief_md: brief.trim(), placement, ...(title.trim() ? { overlay: { title_fa: title.trim(), body_fa: body.trim() || null, cta_fa: cta.trim() || null, mark } } : {}), ...(kind === 'video' ? { duration_s: dur } : { player: 'gpt' as const }) };
     try { const c = await act.create.mutateAsync({ body: b, key }); toast({ tone: 'ok', text: <>درخواست <span className="fig">{c.ref}</span> رفت؛ ایجنت مسئول prompt را مینویسد.</> }); onMade(c.ref); } catch (e) { toast({ tone: 'error', text: faError(e) }); }
   };
   const operating = (companies ?? []).filter((c) => c.kind !== 'holding');
   return (
-    <Sheet open onOpenChange={(v) => !v && onClose()} width={560} title="عکس یا ویدیوی تبلیغ" description="ایجنت Claude مسئول همان شرکت prompt را از روی brief، جای انتشار و برند مینویسد و «بی‌متن» میخواهد؛ بازیکن ذخیره فقط میسازد."
+    <Sheet open onOpenChange={(v) => !v && onClose()} width={560} title="عکس یا ویدیوی تبلیغ" description="دستیار مسئول همان شرکت prompt را از روی brief، جای انتشار و برند مینویسد و «بی‌متن» میخواهد؛ بازیکن ذخیره فقط میسازد."
       footer={<div className="flex gap-2"><Button variant="primary" icon="send" disabled={!ok} loading={act.create.isPending} onClick={submit}>بفرست</Button><Button variant="ghost" onClick={onClose}>انصراف</Button></div>}>
       <div className="flex flex-col gap-4 text-[13px]">
         <div className="flex flex-wrap gap-1.5">{operating.map((c) => <FilterChip key={c.code} selected={company === c.code} onClick={() => setCompany(c.code)}><span className="flex items-center gap-1.5"><CoMark code={c.code} height={11} />{c.name_fa}</span></FilterChip>)}</div>
@@ -145,14 +142,9 @@ function NewCreative({ onClose, onMade }: { onClose: () => void; onMade: (ref: s
         {kind === 'video' ? (
           <label className="flex items-center gap-2 font-semibold text-sec">مدت<input value={dur} onChange={(e) => setDur(Math.min(10, Number(latinNum(e.target.value).replace(/\D/g, '') || 0)))} inputMode="numeric" aria-label="مدت به ثانیه" className="fig h-9 w-16 rounded-[8px] border border-strong bg-card px-2 text-center text-ink" />ثانیه</label>
         ) : (
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[12px] text-sec">بازیکن:</span>
-            <FilterChip selected={!player} onClick={() => setPlayer(null)}>پیش‌فرض ({def === 'gpt' ? 'ChatGPT' : 'Gemini'})</FilterChip>
-            <FilterChip selected={player === 'gpt'} onClick={() => setPlayer('gpt')}><PlayerName player="gpt" size={12} /></FilterChip>
-            <FilterChip selected={player === 'gemini'} onClick={() => setPlayer('gemini')}><PlayerName player="gemini" size={12} /></FilterChip>
-          </div>
+          <span className="text-[12px] text-sec">ساخت تصویر فقط در ChatGPT Chat</span>
         )}
-        <p className="flex items-center gap-1.5 text-[11px] text-muted"><Icon name="globe" size={13} />از مرورگر لاگین‌شده‌ی هاب، با اشتراک نامحدود تو: <PlayerName player={who} size={11} /></p>
+        <p className="flex items-center gap-1.5 text-[11px] text-muted"><Icon name="globe" size={13} />در مرورگر هاب با  <PlayerName player={who} size={11} /></p>
       </div>
     </Sheet>
   );

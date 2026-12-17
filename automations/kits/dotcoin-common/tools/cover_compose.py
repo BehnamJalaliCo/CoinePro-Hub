@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""The DotCoin.me cover, composed exactly (the owner's cover system, COVER_SYSTEM.md, and his two
+"""Reference boards only. ChatGPT Chat supplies the entire production cover.
+The DotCoin.me sample, composed exactly (the owner's cover system, COVER_SYSTEM.md, and his two
 sample covers of 2026-11-16 in cover/samples/): the flat brand ground, the GIANT condensed English
 words, the cut-out owner, the Persian title set with the real font, an optional pill with the call
 to action and a hand-drawn arrow. Rendered by headless Chromium at 2160x3840 (the master).
@@ -239,6 +240,8 @@ document.fonts.ready.then(() => {{
 
 def main() -> None:
     spec_path, outdir = sys.argv[1], sys.argv[2]
+    if "out" in os.path.realpath(outdir).split(os.sep):
+        sys.exit("ChatGPT Chat must supply the complete cover. This tool is for samples only.")
     spec = json.load(open(spec_path, encoding="utf-8"))
     root = os.path.dirname(os.path.abspath(spec_path))
     os.makedirs(outdir, exist_ok=True)

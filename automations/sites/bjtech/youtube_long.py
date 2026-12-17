@@ -114,7 +114,12 @@ async def main():
                 "SELECT j.id, j.state FROM infra.server_jobs j WHERE j.kind = 'publish' AND j.args ->> 'kind' = 'story'"
                 " AND j.args -> 'session' ->> 'output' = :o AND j.args ->> 'account' = :a ORDER BY j.created_at LIMIT 1",
                 o=ref, a=account)
-            if had is not None:
+            stories_on = await tx.scalar(
+                "SELECT state = 'on' FROM automations.flows WHERE key = 'bjtech_stories' FOR SHARE"
+            )
+            if not stories_on or not job.get("story_b64"):
+                out["story"] = {"skipped": "flow_paused"}
+            elif had is not None:
                 out["story"] = {"was": str(had["id"]), "state": had["state"]}
             else:
                 route = await SPB._route(tx, co["id"])
@@ -392,7 +397,11 @@ def upload(ref: str, work: Path, state: dict, dry: bool) -> str:
     sha = sha256(work / "video.mp4")
     key = f"youtube:@behnamjalali-tech|long:{meta.get('slug') or sha[:12]}"
     if key in state["uploads"] or any(u.get("sha") == sha for u in state["uploads"].values()):
-        return "already uploaded (state)"
+        previous = state["uploads"].get(key) or {}
+        if (previous.get("sha") == sha and previous.get("run") == ref
+                and previous.get("status") == "done" and previous.get("url")):
+            return ""
+        return "check existing upload before any retry"
     listed = call({"account": PROFILE, "task": "videos", "prompt": "read", "timeout_s": 110})
     if not listed.get("ok"):
         return f"the channel's list could not be read ({listed.get('error')}: {listed.get('detail')})"
@@ -567,7 +576,10 @@ def promote(state: dict, up: dict, public: set[str] | None) -> None:
     keep = HOME / "bjtech-longform" / ref
     try:
         meta = json.loads((keep / "meta.json").read_text("utf-8"))
-        story = render_story(ref, meta, keep / "thumbnail.jpg")
+        stories_on = sql("SELECT state FROM automations.flows WHERE key = 'bjtech_stories'")
+        story = b""
+        if stories_on and stories_on[0]["state"] == "on":
+            story = render_story(ref, meta, keep / "thumbnail.jpg")
         caption, buttons = tg_caption(meta, f"https://youtu.be/{vid}")
         photo = (keep / "thumbnail.jpg").read_bytes()
         pv = probe(keep / "thumbnail.jpg")
@@ -600,9 +612,9 @@ def promote(state: dict, up: dict, public: set[str] | None) -> None:
     st, tg = ans.get("story") or {}, ans.get("tg") or {}
     pr.update(story=st, tg=tg, at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     made = lambda x: bool(x.get("job") or x.get("publication") or x.get("was"))  # noqa: E731
-    if ans.get("ok") and made(st) and made(tg):
+    if ans.get("ok") and (made(st) or st.get("skipped") == "flow_paused") and made(tg):
         pr.update(status="done", why="")
-        log(f"{ref}: public on YouTube -> story {st.get('publication') or st.get('was')} and Telegram post "
+        log(f"{ref}: public on YouTube -> story {st.get('publication') or st.get('was') or st.get('skipped')} and Telegram post "
             f"{tg.get('publication') or tg.get('was')}")
     else:
         pr.update(status="waiting", why=str(ans.get("why") or json.dumps(ans, ensure_ascii=False))[:300],

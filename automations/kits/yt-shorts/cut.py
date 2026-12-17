@@ -318,13 +318,26 @@ def snap(m: dict, words: list[dict], sents: list[dict]) -> dict | None:
         if abs(a["s"] - s0) > 3.0:
             break
         for b in ends[:4]:
-            d = b["e"] - a["s"]
-            if b["e"] > a["s"] and MIN_S - 2 <= d <= MAX_S + 3 and abs(b["e"] - e0) <= 4.0:
-                prev_end = words[a["a"] - 1]["e"] if a["a"] > 0 else 0.0
-                next_start = words[b["b"] + 1]["s"] if b["b"] + 1 < len(words) else b["e"] + 0.6
-                start = max(prev_end + 0.02, a["s"] - 0.12)
-                end = min(next_start - 0.03, b["e"] + 0.35)
-                return {**m, "start": round(start, 3), "end": round(end, 3), "wa": a["a"], "wb": b["b"]}
+            if b["b"] < a["a"] or abs(b["e"] - e0) > 4.0:
+                continue
+            # SRT and the FFmpeg seek both use milliseconds. Spend only the available
+            # pause on handles. Adjacent words can touch, including at the first cue.
+            first, last = round(1000 * a["s"]), round(1000 * b["e"])
+            prev = round(1000 * words[a["a"] - 1]["e"]) if a["a"] else None
+            nxt = round(1000 * words[b["b"] + 1]["s"]) if b["b"] + 1 < len(words) else None
+            if (prev is not None and prev > first) or (nxt is not None and nxt < last):
+                continue  # overlapping cues give no clean cut here
+            lead = min(120, first if prev is None else max(0, first - prev - 20))
+            tail = min(350, 350 if nxt is None else max(0, nxt - last - 30))
+            speech = last - first
+            room = round(MAX_S * 1000) - speech
+            if room < 0 or speech + lead + tail < round(MIN_S * 1000):
+                continue
+            if lead + tail > room:
+                lead = round(room * lead / (lead + tail))
+                tail = room - lead
+            return {**m, "start": (first - lead) / 1000, "end": (last + tail) / 1000,
+                    "wa": a["a"], "wb": b["b"]}
     return None
 
 
@@ -521,15 +534,31 @@ def probe(path: Path) -> dict:
     return json.loads(r.stdout.decode() or "{}")
 
 
+def voice_fades(dur: float, first: float, last: float) -> str:
+    """Keep both fades outside the selected words, with a little room for cue rounding."""
+    lead = min(40, round(first * 1000) - 20)
+    tail = min(250, round((dur - last) * 1000) - 40)
+    filters = ""
+    if lead >= 5:
+        filters += f",afade=t=in:d={lead / 1000:.3f}"
+    if tail >= 5:
+        filters += f",afade=t=out:st={dur - tail / 1000:.3f}:d={tail / 1000:.3f}"
+    return filters
+
+
 def make_short(n: int, m: dict, words: list[dict], src: Path, theme: dict, painter: Painter, out_dir: Path,
                work: Path) -> dict:
     start, end = m["start"], m["end"]
+    info0 = probe(src)
+    # A final sentence may have less than 350 ms of media after it.
+    end = min(end, round(float((info0.get("format") or {}).get("duration") or end), 3))
     dur = round(end - start, 3)
+    if not MIN_S <= dur <= MAX_S or start > words[m["wa"]]["s"] or end < words[m["wb"]]["e"]:
+        raise ValueError("the available media cannot contain the full sentence in 20-40 s")
     ws = [dict(words[k], s=max(0.0, words[k]["s"] - start), e=max(0.0, words[k]["e"] - start))
           for k in range(m["wa"], m["wb"] + 1)]
     d = work / f"s{n}"
     d.mkdir(parents=True, exist_ok=True)
-    info0 = probe(src)
     vs = next((x for x in info0.get("streams", []) if x.get("codec_type") == "video"), {})
     sw, sh = int(vs.get("width") or 1920), int(vs.get("height") or 1080)
     fh, left, seen = zoom_for(src, start, dur, sw, sh)
@@ -590,8 +619,7 @@ def make_short(n: int, m: dict, words: list[dict], src: Path, theme: dict, paint
     ln = loudness(src, start, dur)
     af = (f"loudnorm=I={LUFS}:TP={TP}:LRA=11:measured_I={ln['input_i']}:measured_TP={ln['input_tp']}:"
           f"measured_LRA={ln['input_lra']}:measured_thresh={ln['input_thresh']}:offset={ln['target_offset']}:"
-          f"linear=true:print_format=summary,afade=t=in:d=0.04,afade=t=out:st={max(0, dur - 0.25):.3f}:d=0.25,"
-          f"aresample=48000")
+          f"linear=true:print_format=summary{voice_fades(dur, ws[0]['s'], ws[-1]['e'])},aresample=48000")
     # 5. the picture
     mask = d / "mask.png"
     painter.shot(f'<div style="position:absolute;left:0;top:0;width:{FRAME_W}px;height:{FRAME_H}px;border-radius:26px;background:#fff"></div>',
@@ -644,7 +672,7 @@ def make_short(n: int, m: dict, words: list[dict], src: Path, theme: dict, paint
         problems.append(f"picture {v.get('codec_name')} {v.get('width')}x{v.get('height')}")
     if a is None:
         problems.append("no sound")
-    if not MIN_S - 2.5 <= got_dur <= MAX_S + 4:
+    if not MIN_S - 1 / FPS <= got_dur <= MAX_S + 1 / FPS:
         problems.append(f"{got_dur:.1f} s")
     if meas["lufs"] is None or abs(meas["lufs"] - LUFS) > 1.0:
         problems.append(f"loudness {meas['lufs']} LUFS")

@@ -1,5 +1,12 @@
 # Craft tools: a cartoon / motion-comic series, from script to film
 
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 Neutral production tools for a story series told in still pictures with voices: a 16:9 long episode
 (8–30 minutes, a picture every 4–6 s), its 9:16 cuts (one reel + three promo Shorts), and an older 9:16 Short
 engine. No series name, channel or handle lives in the code: the on-screen brand comes from `direction.json`
@@ -11,14 +18,14 @@ engine. No series name, channel or handle lives in the code: the on-screen brand
 | `engine/` | the 16:9 LONG engine: `build_episode.py` (timeline, captions, cards, HUD, FX → `episode_long.json`), `build_audio.py` (voices, score, SFX, −14 LUFS mix + the crackle gates), `prep_assets.py` (stills, cut-out checks), `voice_clean.py` (clean line edges), `engine.py` (Playwright → ffmpeg BT.709 render, chapters, thumbnail, QC sheet), `template.html`, `cuts.py` (the 9:16 reel + 3 promos with covers), `tools/run_asr.py` (word times of every line), `tools/check_mix_asr.py` (every line heard in the final mix). Read `engine/ENGINE_README.md`; the model direction is `engine/direction.example.json`. |
 | `engine_vertical/` | the 9:16 SHORT engine (one ~75 s vertical episode with a vote card); `episode.example.json`, `ENGINE_README.md`. |
 | `studio/fmt.py` | every number of a long from ONE parameter (`format.json` `target_minutes`): shots, words, chapters, decisions, voice lines, picture calls, the vertical cuts' redraws. |
-| `studio/pics.py` | the picture ledger of one long: `plan / next / prompt / sent / done / redo / skipped / player / status / lint / cast / vplan / qc`. Day caps, batch room, publish-day priority between sibling longs, the sheet gate (a sheet holding a prop), the characters gate, props / place / narrator-share lint, the half rule (gpt → gemini once), the QC gate. |
+| `studio/pics.py` | the picture ledger of one long: `plan / next / prompt / sent / done / redo / skipped / player / status / lint / cast / vplan / qc`. Day caps, batch room, publish-day priority between sibling longs, the sheet gate (a sheet holding a prop), the characters gate, props / place / narrator-share lint, ChatGPT Chat only with resumable shots, the QC gate. |
 | `studio/build.py` | the one-command build, detached: asr → prep → episode → audio → mixcheck → render → cuts, behind the picture QC gate. |
 | `studio/voice_check.py` | every voice line heard as written (voice/items.json vs build/asr_raw.json). |
 | `studio/test_tools.py` | tests of fmt.py and pics.py (`python3 -I studio/test_tools.py`). |
 | `studio/format.example.json` | the length parameter and the caps (copy to `KIT/format.json`). |
 | `studio/PROMPT_STYLE.example.txt` | the picture prompt's style block (copy to `KIT/PROMPT_STYLE.txt`; describe the main character; keep the frame sentences and the PROPS sentence word for word: pics.py swaps the frame sentences for the vertical cuts). |
 | `voice_make.py` | voices through the hub's own Gemini TTS, with the director form for acted emotion (AUDIO PROFILE / THE SCENE / DIRECTOR'S NOTES / TRANSCRIPT; the hub's `style` is always ""). Runs inside the hub's api container (see its header). |
-| `pic_qc.py` | the second eyes: every new picture of an open long shown to Claude (claude-opus-5-5, Read only) with a defects checklist (hands, limbs, bodies, faces, text, unnamed props, glitches); the verdict bound to the file's sha256 in `build/pics_qc.json`; a failure is marked `pics.py redo NNN "QC: …"`. Run it on a timer (every 3 min). |
+| `pic_qc.py` | the second eyes: every new picture of an open long reviewed by GPT-6.2 Sol (Extra High, read-only) with a defects checklist (hands, limbs, bodies, faces, text, unnamed props, glitches); the verdict bound to the file's sha256 in `build/pics_qc.json`; a failure is marked `pics.py redo NNN "QC: …"`. Run it on a timer (every 3 min). |
 
 ## The kit a new series needs
 ```
@@ -83,11 +90,9 @@ KIT/                          (a copy of studio/ as KIT/tools/, or set CRAFT_KIT
 | `CRAFT_STUDIO_USER` | pic_qc.py | `studio` (owner of the work folders; reached with `sudo -n -u`) |
 | `PICQC_HOME` / `PICQC_OFF_KEY` / `PICQC_PG` | pic_qc.py | `/home/Hub/sites` (lock `pic-qc.lock`) / `pic_qc` (in `owner.settings.flows_off`) / `coinepro-hq-postgres-1` |
 | `PICQC_STYLE_FILE` | pic_qc.py | none — a file describing the series' look for the checklist |
-| `CLAUDE_BIN` / `OPENBAO_ADDR` / `OPENBAO_TOKEN_FILE` | pic_qc.py | `/home/Hub/.local/bin/claude` / `http://127.0.0.1:8200` / `/home/Hub/.secrets/openbao-admin.token` |
 | `VOICE_BY` / `VOICE_SERIES_KIND` | voice_make.py | `series` / `an animated thriller series` |
 | `direction.json` `brand` | engine/build_episode.py, cuts.py | `{"label": "", "handle": "", "end_line": "ON YOUTUBE", "vote_tag": ""}` |
 | `engine_vertical/brand.json` | engine_vertical/build_episode.py | `{"label": "", "vote_headline": "WHAT WOULD YOU DO?"}` |
 
 The venvs, Chromium, fonts, ISNet and faster-whisper model are shared host infrastructure (the render venv holds
-numpy, Pillow, soundfile, onnxruntime, playwright; the ASR venv holds faster-whisper). pic_qc.py uses the Claude
-model `claude-opus-5-5` only and never prints a token.
+numpy, Pillow, soundfile, onnxruntime, playwright; the ASR venv holds faster-whisper). Picture review runs through the Hub's read-only Codex helper at `/opt/hq-codex/bin/codex-text`.

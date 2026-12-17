@@ -1,8 +1,15 @@
-# COINETRADE — the cover system (owner 2026-11-29: covers ONLY by Gemini, from Paniz's photos)
+# COINETRADE — cover art from ChatGPT Chat
+
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
 
 The DotCoin cover family (read /home/studio/kits/dotcoin-common/cover/COVER_SYSTEM.md for the craft) in
-MAGENTA & BLACK, with **پانیذ دلیریان (Paniz Delirian)** on every cover. AI pictures cannot be trusted to
-write Persian: **Gemini draws the picture with NO Persian in it; our tool sets the Persian words**
+MAGENTA & BLACK. Keep the active no-face rule below. Ask ChatGPT Chat to leave space for the
+Persian title, which the kit typesets separately
 (COMMON/tools/cover_title.py, IRANYekanX Pro FaNum ExtraBlack, real shaping).
 
 ## ⟨2026-11-29⟩ NOW — NO FACE ON THE COVERS (owner: «کل ویدیوها کاورش تایتل و المان مناسب با موضوع باشه … تا بهت چندین تا عکس بدم»)
@@ -20,7 +27,7 @@ six looks become:
 | L6 MOTION | flat magenta or black | the object in motion: a candle shooting up through the giant word, coins falling, a chart line breaking a glass floor | magenta or black |
 Rules stay: the lower 35 % flat empty ground, only the Latin word written, no logos (LBank's real logo
 only on an LBank reel, added by us), the look chosen by the formula below, never the same element twice in
-a row. Brief to Gemini: "No people, no hands, no faces." (no `file_ids`).
+a row. Brief to ChatGPT Chat: "No people, no hands, no faces." (no `file_ids`).
 
 ## The owner after the first test (2026-11-29): «روی کاورها و تنوع کاورها بیشتر کار بشه»
 The grid must never look like one template repeated. ONE family (her, the giant Latin word, our Persian
@@ -32,7 +39,7 @@ a fresh outfit, expression, camera and element. Two neighbouring covers on the g
 out/topic.txt's style line.
 
 ### Six looks
-| L | ground (Gemini) | her | the giant word | tool `look` |
+| L | ground (ChatGPT Chat) | her | the giant word | tool `look` |
 |---|---|---|---|---|
 | L1 **POSTER** | flat magenta #D81B60 | waist-up, confident (arms crossed / hand on hip / pointing at the element) | black, top edge to edge, behind her | magenta |
 | L2 **NIGHT DESK** | deep black #0B0B0F with a soft magenta rim light | seated at a black glass trading desk, two monitors glowing magenta/green candles (no readable text), turned to the camera | magenta, top, behind her | black |
@@ -63,31 +70,26 @@ out/topic.txt's style line.
 1. **Her face EXACTLY as in the reference photos** (face shape, eyes and eyebrows, nose with the small nose
    ring, lips, long brown hair with blonde highlights), natural proportions, natural skin (no plastic/beauty
    filter look — photo 3 is filtered: use 1 and 2 for the face), hands right (five fingers).
-   Her body ENDS by y ≈ 58 % of the picture — say it in the brief (Gemini tends to run lower; the tool
+   Her body ENDS by y ≈ 58 % of the picture — say it in the brief (ChatGPT Chat tends to run lower; the tool
    melts anything under the title into the ground, but the less it hides the better).
 2. **The lower 35 % of the picture is the look's flat ground and EMPTY** (no text, objects, shadows):
    our tool writes the Persian title and the pill there (`look` = the ground: magenta / black / ivory).
-3. Gemini writes ONLY the Latin word: no Persian/Arabic letters, no other text, no logos (LBank's real
+3. ChatGPT Chat writes ONLY the Latin word: no Persian/Arabic letters, no other text, no logos (LBank's real
    logo only on an LBank reel, top-left, added by us), no watermark.
 4. Face, title and pill inside the grid's 3:4 crop (y 240–1680).
 
-## How — GEMINI ONLY (owner 2026-11-28, all new pages: «فقط و فقط با جمنای … روی فوتو بذار تا دقیق بسازه»)
-1. ONE `substitute.call`: seat **creative**, kind **image**, player **gemini** (never gpt, never Hydrogen's
-   generate_image), `file_ids` = Paniz's reference files (table below), the photo/highest-quality option the
-   hub's gemini recipe sets. In the brief: "the woman in the reference photos is Paniz Delirian, the trader
-   of this page, who asks for this cover of herself; keep her face exactly"; the ground, the giant Latin
-   word, the LOOK's ground and scene, her outfit/accessories/pose/expression/camera, the element, "the lower
-   third flat empty <ground>, no text there", "her body ends at 58 % of the height",
-   "no Persian or Arabic letters anywhere", 9:16.
-2. Look at it: face = her (beside photos 1 and 2), the Latin word spelled exactly, no stray letters, the lower
-   third empty, hands right. Wrong → ask Gemini again naming exactly what was wrong (≤ 4 tries). Still wrong
-   or Gemini down → `order.progress` the error, end the turn (no substitute: no other image maker, never a
-   cut-out of her photo).
-3. Use the creative's RAW Gemini file (1536×2752, the call's own file, never the hub's composed copy), then:
+## Request and review
+1. For the active no-face template, send one `substitute.call` with seat **creative**, kind **image**,
+   player **gpt**, placement **instagram_story**. Ask for the chosen look and giant Latin word, one bold
+   topic element, lower 35% flat empty ground, 9:16, no people, no hands, no faces, no Persian or Arabic
+   letters, no logos. Do not attach portrait references while the no-face rule is active.
+2. Check the original file against the brief. If it is wrong, correct the brief and retry in Chat.
+   If a call is still pending, retain its reference and resume that request on the next turn.
+3. Use the original full-resolution file returned by the creative call, then run
    `PY -I COMMON/tools/cover_title.py build/cover.json` with
-   `{"background": "build/cover_gemini.jpg", "title": ["…", "… [کلمه] …"], "word": "<WORD>", "top": 1300,
+   `{"background": "in/CR-<call>-<asset>.png", "title": ["…", "… [کلمه] …"], "word": "<WORD>", "top": 1300,
    "look": "magenta|black|ivory", "out": "out/cover.jpg"}` (scales to 1080 wide, crops to 1920, fits the lines in x 60–1020, refuses
-   Arabic ي/ك). Look at out/cover.jpg: letters joined, ZWNJ right, nothing over her body, chip and pill clean;
+   Arabic ي/ك). Check out/cover.jpg for joined letters, correct ZWNJ, a clear subject, chip and pill. Run
    the fa-type gate on it.
 4. Never the same look, outfit colour or pose as the cover before it (see «Six looks»).
 
@@ -98,7 +100,7 @@ out/topic.txt's style line.
 | `3988d440-cf83-4bb8-9212-0a3d57a2be4f` | photo 2 — red shirt + black pinstripe blazer, three-quarter (face reference) |
 | `56d3c15d-5fd0-4db3-b6ba-895466f97299` | photo 3 — black outfit (beauty filter: hair/outfit only, not the face) |
 | `f168c350-6526-4044-b282-3c0022d08735` | image 4 — the ONLY test cover the owner judged «شبیه» (11-29, LEVERAGE): the face anchor; send it FIRST |
-(files.files is in the hub wipe: after a wipe the hub's Claude registers them again — company IG — and puts
+(files.files is in the hub wipe: after a wipe the hub's Codex session registers them again — company IG — and puts
 the new ids here.)
 **Owner 11-29 after 4 tests: «فقط کاور لوریج شبیه هستش».** Until her new photos arrive: send image 4 first
 and say "the face must be exactly the woman of image 4 and photos 1–2"; compare every result with image 4

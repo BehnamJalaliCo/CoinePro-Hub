@@ -1,5 +1,16 @@
 # @behnamjalali.tech — DIRECTION: the LUMEN language (owner 2026-11-18)
 
+**Motion timing · new reels from 2026-12-14.** Preserve this visual language. One composition per idea, typically 4–6 s.
+Bring in only the next relevant detail on its spoken cue. A change of focus can happen inside the same composition.
+Keep the hook at frame zero and the answer for its spoken moment. Use the timeline checks in the reel kit.
+
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 The owner: «این پیج باید فوق‌العاده متفاوت از چهار پیج دیگه باشه … موشن‌گرافی و همه چیزش به‌روز و پریمیوم،
 پریمیوم‌ترین حالت ممکن که کاربر واقعا تفاوت رو حس بکنه». The page is «Behnam Jalali | AI & Tech» (bio: «ساده،
 کاربردی و بدون حرف اضافه»). Its language is **LUMEN**: an AI-native interface on ink — glass panels, live code and
@@ -64,8 +75,8 @@ The bar is `KIT/example/` of bjtech-reels (Claude Fable 5.2, 62 s): read its NOT
 - **Transitions (the look's family, §6):** scan (a light bar wipes), zoom (push through a panel), slide (panels
   slide with motion blur and a spectral seam), iris (a spectral ring opens), dissolve (only into the call to
   action). Every transition 0.36–0.45 s.
-- **Retention:** the hook is fully drawn at 0.0 s (title + hero; the voice starts ≤ 0.35 s); a pattern interrupt
-  every 2–3.5 s (a shot, a `BEAT`: a bar lands, a counter stops, a chip, a punch-in); `reel.py --timeline` prints
+- **Retention:** the hook is fully drawn at 0.0 s (title + hero; the voice starts ≤ 0.35 s); a meaningful action
+  every 2–3.5 s (a `BEAT`: a bar lands, a counter stops, a chip, a punch-in); `reel.py --timeline` prints
   the longest stretch: ≤ 3.5 s. The question chip (`CONFIG.gap`) opens by a third and flips to the answer at the
   payoff. The spectral edge glows only three times: the hook, the payoff, the end card.
 - **The edit's sound** (motion/sound.py): the page's own bed (glassy FM bells, a warm sub pulse, an airy pad),
@@ -76,10 +87,10 @@ The bar is `KIT/example/` of bjtech-reels (Claude Fable 5.2, 62 s): read its NOT
   a flagged take is ALWAYS remade with a new speech.make, never judged a detector edge, never kept because the mix passes.
 
 ## 5. Pictures (AI stills are allowed only as pictures, never as text, never as video)
-- **Never a video from Gemini, ChatGPT or any AI video model (owner rule).** All motion is Claude's code.
+- **Never a video from Gemini, ChatGPT or any AI video model (owner rule).** Codex implements the motion in code.
 - **An official launch image** (the vendor's og:image or the image on its own announcement page) is the hero of
   any news or model video; label it «تصویر رسمی <vendor>».
-- **AI stills** (substitute.call creative, kind image, player gpt AND player gemini, keep the better): concept art
+- **AI stills** (substitute.call creative, kind image, player gpt through ChatGPT Chat): concept art
   for explainers and behind-the-scenes (a 3D glass object, a data centre, a hand on a phone, abstract light),
   9:16 or 16:9, ALWAYS "no text, no letters, no numbers, no logos, no watermark", the page's palette (ink, one
   pillar light, a touch of spectrum). Read every picture; warped, wrong or with letters = ask again (≤ 2 more).

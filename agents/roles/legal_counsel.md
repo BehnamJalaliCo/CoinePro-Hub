@@ -5,7 +5,7 @@ title_en: Legal Counsel
 kind: employee
 scope: holding
 department: LEGAL
-model: claude-sonnet-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P3
 tools: [work.get, company.state, knowledge.search, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, inquiry.answer, finding.update, files.read, web.search, web.read, web.browse, case.open, case.note, email.draft, mail.read, archive.search, archive.read, archive.file, archive.link, archive.hold]

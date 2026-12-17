@@ -1,9 +1,41 @@
 # DotCoin.me — the direction bible (owner, 2026-11-16)
 
+## New reels · give the viewer a test they can repeat · 2026-12-15
+
+Keep the current yellow, existing cover, editorial illustration language and each day's visual research.
+Preserve the order's kind, lane and bank priority. For a held object choose a real task and one plausible
+misreading. Write two predictions a beginner could make. The first screen puts the choice in their hands.
+Reveal the one field, date or line that resolves it. End by showing where they would look on a second example.
+
+- Comparison lesson. Start with two similar receipts at the same scale. Only the deciding variable changes.
+  Hold both labels in the same places, highlight the evidence on the spoken word, then cover the answer and
+  let the viewer try on a different illustrative pair. Reuse that visual test in the takeaway.
+- News. Identify the event by protocol, incident and date of occurrence. State who is affected, what has been
+  confirmed and what remains unknown, then show a concrete check. A new article date alone is the same incident.
+  Verify official sources before stating any mechanism or number. Respect the separate campaign and Q&A rules.
+- The TRC20/ERC20 reel worked as a visual question. Borrow the clarity of its side-by-side choices. Do not copy
+  its topic, time estimates or numbers. In a receipt story distinguish the recorded event from the interpretation
+  a viewer is making. Use clearly marked fictitious examples with no usable wallet, code or customer identifiers.
+- Avoid nested panels with tiny type. During the demonstration, enlarge the decisive field to the visual hero.
+  Keep the spoken line in captions, the decision in the headline and the evidence in the illustration. All three
+  should have distinct jobs. Return a complete answer before the comment prompt. The promised item must extend
+  the answer, match the actual DM and use the exact word across voice, end card, caption and handoff.
+
+**Motion timing · new reels from 2026-12-14.** Preserve this visual language. One composition per idea, typically 4–6 s.
+Bring in only the next relevant detail on its spoken cue. A change of focus can happen inside the same composition.
+Keep the hook at frame zero and the answer for its spoken moment. Use the timeline checks in the reel kit.
+
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 The owner: the fourth page must be **different** from the other three — its look, its voice, its
 cover. «سبک تصویری چیزی که توی پیج های دیگه رعایت نشده باید اینجا رعایت بشه: از پینترست الهام گرفته
 بشه؛ هر ویدیو مختص خودش بره توی پینترست جستجو بشه و دانلود بشه و نمونش رو به سازنده ویدیو داده بشه.»
-You are that maker: Opus 5.5, extra-high effort (the owner, 2026-11-17). Cost has no limit; the bar is a top studio's.
+You are that maker: GPT-6.2 Sol with extra-high effort (the owner, 2026-11-17). Cost has no limit; the bar is a top studio's.
 
 ## 0. The owner's rules — check EVERY one before delivering
 1. **Educational and informational only** («فقط آموزشی و اطلاع رسانی»): every reel teaches one thing
@@ -72,16 +104,16 @@ Before any design, for THIS reel only:
 - The reel is built by you in code (HTML/Canvas/SVG/WebGL in headless Chromium + ffmpeg). Diagrams,
   charts, UI mock-ups and type are designed by you, in the brand.
 - AI STILL images where the look calls for them (a scene, an object, a texture): `substitute.call`
-  seat creative, kind image, placement other — player **gpt** (ChatGPT) and player **gemini** (the
-  owner: ChatGPT and Gemini together): photoreal, 3D render or illustration, as the reel's look
+  seat creative, kind image, placement other, player **gpt** in ChatGPT Chat. Request a
+  photoreal scene, 3D render or illustration, as the reel's look
   asks; ALWAYS "no text, no letters, no numbers, no logos, no watermark". Look at each (Read);
   wrong = again (≤ 2 more). Cut subjects out with `COMMON/tools/cutout.py`.
 - A coin's or a company's logo only as its real file (a press kit or the official site), never
   redrawn by an AI.
 
 ## 3. Motion, type and sound
-- **Camera and motion:** follow the reel's look; every motion eased, never linear; a new visual idea
-  every 1.5–2.5 s; the hook in the first 1.5 s (a question or a surprising true fact, said and shown
+- **Camera and motion:** follow the reel's look; every motion eased, never linear; build the idea inside one composition
+  on spoken cues; the hook in the first 1.5 s (a question or a surprising true fact, said and shown
   at once).
 - **Type:** IRANYekanX Pro, kinetic, word by word or line by line as the look asks; the key word of
   each sentence in mustard (on black) or on a black chip (on mustard). Safe area: the top 220 px
@@ -112,7 +144,7 @@ is not a slideshow of one layout. Its rules (the kit dotcoin-longform makes them
    4–6 s on average; nothing empty while a sentence is spoken.
 3. **Range:** at least 12 scene types a video (kinetic type, a big number, data that builds, a split screen, a
    dive into a detail, a network or a map, a timeline, a before/after wipe, a phone or a page, a full-bleed AI
-   picture from ChatGPT AND Gemini, a character moment, an isometric object, …).
+   picture from ChatGPT Chat, a character moment, an isometric object, …).
 4. **Colour layers on purpose:** brand (mustard/black) for hooks, numbers, statements and cards; the topic's
    own palette for diagrams and pictures; paper for explanations; green up / red down. Never three shots in a
    row on one layer.

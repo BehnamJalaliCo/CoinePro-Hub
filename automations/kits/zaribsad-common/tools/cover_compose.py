@@ -1,12 +1,5 @@
-"""Zarib100x — the cover's type layer, set exactly (cover/COVER_SYSTEM.md). Two uses:
-
-1. FALLBACK (the only use in a reel): ChatGPT drew the cover twice with a wrong Persian letter → it draws it
-   once more with the title area EMPTY, and this tool sets the Persian title, its mint chip and the comment
-   pill on that picture, in IRANYekanX Pro ExtraBlack:
-     {"background": "in/CR-0123.png", "title": [...], "word": "الماس", "out": "out/cover.jpg"}
-2. SAMPLES (make_board.py; never a reel's cover): the whole family drawn in code around a cut-out of the owner
-   — the wine-black ground, the mint arch, the top line — to show ChatGPT the target:
-     {"cutout": "build/him.png", "tag": "COIN · SOL/USDT", "title": [...], "word": "...", "out": "..."}
+"""Zarib100x reference board typography tests only. ChatGPT Chat supplies each finished cover.
+Use existing board materials in a non-delivery folder. Do not repair or replace failed production covers here.
 
 spec fields: title (1–2 lines, 2–6 words in all; [..] = the key word in the mint chip; no full stop) ·
 word (the comment word for the pill «کلمه‌ی «…» رو کامنت کن», "" = no pill) · number + number_dir (optional,
@@ -144,8 +137,10 @@ def render(html_text: str, out: Path) -> None:
 def main(spec_path: str) -> None:
     s = json.loads(Path(spec_path).read_text(encoding="utf-8"))
     if not s.get("background") and not s.get("cutout"):
-        raise SystemExit("background (the fallback) or cutout (samples) is required")
-    out = Path(s.get("out") or "out/cover.jpg")
+        raise SystemExit("sample background or cutout is required")
+    out = Path(s.get("out") or "build/sample-cover.jpg")
+    if "out" in out.resolve().parts:
+        raise SystemExit("ChatGPT Chat must supply the complete cover. This tool is for samples only.")
     render(page(s), out)
     print(out)
 

@@ -1,0 +1,10 @@
+[Unit]
+Description=Check whether the DontCallZero long episode is ready to build
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=20min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

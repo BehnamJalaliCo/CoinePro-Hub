@@ -226,21 +226,7 @@ def plan(state: dict) -> None:
             c.update(status="skip", kind="other")
 
 
-# ------------------------------------------------------------------ 2b. a real question: Claude, through the hub's LLM router
-ROUTER = "coinepro-hq-llm-router-1"
-ROUTER_TOKEN = Path("/home/Hub/.secrets/llm-router-caller-hq-ops.token")
-ROUTER_CLIENT = r"""
-import json, sys, httpx
-from llm_router.config import Settings
-tok = sys.stdin.readline().strip(); req = json.loads(sys.stdin.read())
-s = Settings()
-try:
-    r = httpx.post(f"http://127.0.0.1:{s.listen_port}/v1/run", json=req, headers={"Authorization": "Bearer " + tok},
-                   timeout=req["timeout_s"] + 30)
-    print(json.dumps({"http": r.status_code, **r.json()}, ensure_ascii=False))
-except Exception as e:
-    print(json.dumps({"http": 0, "error": type(e).__name__}))
-"""
+CODEX = "/opt/hq-codex/bin/codex-text"
 ANSWER_RULES = {
     "dotcoin": "کانال آموزشی ارز دیجیتال «دات کوین». هیچ‌وقت توصیه‌ی خرید و فروش، پیش‌بینی قیمت یا وعده‌ی سود نده.",
     "bjtech": "کانال هوش مصنوعی و تکنولوژیِ «بهنام جلالی».",
@@ -250,27 +236,18 @@ ANSWER_RULES = {
 def answer(c: dict, title: str) -> str | None:
     """A short, helpful Persian answer to a viewer's real question (the hub's router, Claude); None when
     the router does not answer now (the question waits; never a canned reply)."""
-    try:
-        tok = ROUTER_TOKEN.read_text().strip()
-    except OSError:
-        return None
     prompt = (f"تو به‌جای {ANSWER_RULES[c['channel']]} به کامنت یک بیننده زیر ویدیوی «{title}» جواب می‌دهی.\n"
               f"کامنت: «{c['text'][:600]}»\n\n"
               "یک جواب فارسیِ محاوره‌ای، گرم و دقیق بنویس؛ حداکثر ۳ جمله و ۳۰۰ نویسه؛ بدون لینک، بدون هشتگ، بدون "
               "ایموجیِ زیاد (حداکثر یکی)؛ اگر جواب دقیق را نمی‌دانی یا به اطلاعات شخصی/حساب او نیاز است، صادقانه بگو و "
               "راه درست را نشان بده. فقط متن جواب را بنویس.")
-    req = {"company_code": "HQ", "actor_ref": "yt-comments", "work_ref": f"yt-comment:{c['id']}"[:128],
-           "task_class": "general", "priority": 2, "model": "claude-opus-5-5", "effort": "high",
-           "prompt": prompt, "timeout_s": 120, "max_output_tokens": 600}
     try:
-        r = subprocess.run(["docker", "exec", "-i", ROUTER, "python", "-c", ROUTER_CLIENT],
-                           input=(tok + "\n" + json.dumps(req)).encode(), capture_output=True, timeout=200)
-        got = json.loads((r.stdout or b"{}").decode("utf-8", "replace").strip().splitlines()[-1])
-    except (ValueError, IndexError, OSError, subprocess.TimeoutExpired):
+        run = subprocess.run([CODEX, "--timeout", "150"], input=prompt, text=True,
+                             capture_output=True, timeout=165)
+    except (OSError, subprocess.TimeoutExpired):
         return None
-    text = " ".join(str(got.get("text") or "").split())
-    if got.get("http") != 200 or not text or len(text) > 600:
-        c["router_why"] = str(got.get("error") or got.get("message") or got.get("status") or got.get("http"))[:120]
+    text = " ".join(run.stdout.split())
+    if run.returncode or not text or len(text) > 300:
         return None
     return text
 

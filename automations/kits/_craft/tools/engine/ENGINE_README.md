@@ -1,5 +1,12 @@
 # The LONG engine (16:9 motion comic, 1920×1080 30 fps, delivered 2560×1440)
 
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 Built for a first long (approved look: the daily episode's engine in 16:9) and made data-driven: every story-specific
 value lives in `direction.json` (the model: `direction.example.json`, an example long's direction; its end screen is
 10 s, 20 s lost the viewers). The code holds no story and no brand: the on-screen brand comes from `brand` (below).
@@ -10,7 +17,7 @@ value lives in `direction.json` (the model: `direction.example.json`, an example
 | `script.md` | the director: `### CHAPTER n — TITLE` headings, shots `NNN \| X: line \| PICTURE` (X = the speaker's letter) |
 | `direction.json` | the director: title card, HUD ranges, case files, decisions, vote, FX/shot lists, audio cues |
 | `voice/sNNN_X.ogg` + `voice/items.json` | one voice line per shot, `[{"name": "s001_N", "voice": "Orus", "text": "…"}]` (exact words) |
-| `pics/NNN.png` | one 1672×941 ChatGPT (or, for a whole long, Gemini) still per shot — never a substitute, never missing |
+| `pics/NNN.png` | one 1672×941 ChatGPT Chat still per shot — never a substitute, never missing |
 
 ## One-command build (in the build folder; ONE render at a time, nice, frames streamed, the render lock)
 ```bash

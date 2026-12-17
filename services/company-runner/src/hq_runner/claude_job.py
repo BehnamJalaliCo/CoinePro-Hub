@@ -398,6 +398,10 @@ async def _wall(
 
 async def run_claude(ctx: JobContext) -> JobResult:
     args = ctx.args
+    from hq_runner import codex_job
+
+    if args.get("model") == codex_job.MODEL:
+        return await codex_job.run_codex(ctx)
     if agy_job.is_agy(args.get("model")):
         # ⟨0.4.0⟩ a Gemini model (the owner's Hydrogen pages, the hub's fallback when its Claude
         # accounts are out): the same turn on Antigravity

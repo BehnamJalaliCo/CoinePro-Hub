@@ -1,0 +1,10 @@
+[Unit]
+Description=Preflight Studio at 11:58:30, attach only at noon Tehran
+
+[Timer]
+OnCalendar=*-*-* 11:58:30 Asia/Tehran
+OnCalendar=*-*-* 12:00:00 Asia/Tehran
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

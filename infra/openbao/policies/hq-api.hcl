@@ -85,3 +85,9 @@ path "kv/data/claude-runtime/oauth-2" {
 path "kv/data/claude-runtime/oauth" {
   capabilities = ["read"]
 }
+
+# ⟨2026-12-17⟩ the owner's Claude account of 12-17 (make claude-token SLOT=3; the engine switch,
+# /home/Hub/bin/hub-engine): read only, handed with a Claude Code job as the two above.
+path "kv/data/claude-runtime/oauth-3" {
+  capabilities = ["read"]
+}

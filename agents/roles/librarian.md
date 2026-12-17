@@ -5,8 +5,8 @@ title_en: Hub Librarian
 kind: system
 scope: holding
 department: null
-model: claude-sonnet-5-5
-effort: medium
+model: gpt-6.2-sol
+effort: high
 priority: P2
 tools: [knowledge.search, files.read, ask.answer]
 limits: {steps_per_run: 3, tokens_per_step: 30000, tokens_per_run: 60000}

@@ -65,6 +65,19 @@ def envelope():
     return [round(min(1.0, max(0.0, (v / pk - 0.08) / 0.92)), 3) for v in out]
 
 
+
+def motion_gate():
+    # A legacy workspace has no speech plan. Leave existing orders on their original path.
+    folder = os.path.join(ROOT, "direction")
+    if not os.path.isfile(os.path.join(folder, "motion-plan.json")):
+        path = os.path.join(folder, "word_times.json")
+        if os.path.isfile(path) and json.load(open(path, encoding="utf-8")).get("speech_plan"):
+            raise SystemExit("Run motion_timing.py plan before building the scenes")
+        return None
+    import runpy
+    return runpy.run_path("/home/studio/kits/prochart-reels/tools/motion_timing.py")["RenderGate"](ROOT, SEG)
+
+
 def build_html() -> str:
     wt = json.load(open(os.path.join(ROOT, "direction/word_times.json"), encoding="utf-8"))
     ed = json.load(open(os.path.join(ROOT, "direction/edit.json"), encoding="utf-8"))
@@ -76,6 +89,9 @@ def build_html() -> str:
                  for c in ed["subtitles"]],
         "vol": envelope(),
     }
+    gate = motion_gate()
+    if gate:
+        data["reveal"] = gate.cues()
     fonts = {k: base64.b64encode(open(FD + f"IRANYekanXFaNum-{v}.ttf", "rb").read()).decode() for k, v in FONTS.items()}
     logo = base64.b64encode(open(os.path.join(KIT, "coverkit2/logo/prochart-mark-mustard.png"), "rb").read()).decode()
     html = open(os.path.join(HERE, "engine5_template.html"), encoding="utf-8").read()
@@ -186,6 +202,17 @@ def main() -> None:
     if "--render" in sys.argv:
         fps = int(arg("--fps", "60"))
         os.makedirs(SEG, exist_ok=True)
+        gate = motion_gate()
+        if gate:
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as p:
+                b, pg, _ = open_page(p, page)
+                cuts = pg.evaluate("""() => window.MOTION_CUTS ||
+                    (typeof SHOTS !== 'undefined' && Array.isArray(SHOTS) && Array.isArray(SHOTS[0])
+                    ? SHOTS.map(row => row[0]) : null)""")
+                b.close()
+            tl = {"shots": cuts, "end": end} if cuts else json.load(open(os.path.join(ROOT, "direction/edit.json")))
+            gate.preflight(tl, page, fps, int(arg("--chunks", "8")))
         n = int(round(end * fps))
         nc = int(arg("--chunks", "8"))
         k = min(2, int(arg("--workers", "2")))  # HQ rule: never more than 2 browsers
@@ -211,10 +238,18 @@ def main() -> None:
         open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))
         audio = arg("--audio", os.path.join(ROOT, "build", "mix.wav"))
         out = arg("--out", os.path.join(ROOT, "out", "video.mp4"))
+        gate = motion_gate()
+        if gate:
+            delivery = out
+            out = os.path.join(ROOT, "build", "checked-video.mp4")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", audio,
                         "-filter_complex", f"[1:a]apad=whole_dur={end},atrim=0:{end},aformat=channel_layouts=stereo[a]",
                         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                         "-t", f"{end}", "-movflags", "+faststart", out], check=True)
+        if gate:
+            gate.sync(out, page)
+            os.replace(out, delivery)
+            out = delivery
         print("wrote", out)
 
 

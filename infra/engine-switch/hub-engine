@@ -1,0 +1,440 @@
+#!/usr/bin/python3 -I
+"""hub-engine — the owner's one switch between Codex and Claude (owner 2026-12-17).
+
+The owner: «هر وقت خواستیم بین کدکس و کلود مثل یک دکمه سوییچ بکنیم … بتونم اینجا بهت بگم که کدکس کنار
+رفت و همه چیز دست خودته، تاییدیه بدی و انجام بدی».
+
+    hub-engine status                 what runs on which engine, layer by layer
+    hub-engine to-claude [--dry]      Claude takes the hub's work back
+    hub-engine to-codex  [--dry]      Codex takes it again
+
+Layers (docs/ops/ENGINE_SWITCH.md has the full map and why):
+  1 code      api + worker read HQ_ENGINE (apps/api/src/hq_api/engine.py) from infra/compose/.env:
+              the workshop's build model, which saved names map onto which engine, whether a
+              Claude Code job leaves the hub with the hub's Claude token.
+  2 database  llm.assignments (the Claude-era table: infra/engine-switch/claude-assignments.csv;
+              the Codex one: the snapshot taken at the last to-claude), the holding connection, the
+              Claude account connection claude-max-3 (enabled only on Claude).
+  3 runtime   claude-runtime (profile retired-claude) + llm-router (Claude subscription calls).
+  4 text      /opt/hq-codex/bin/codex-text (watchman, growth scout, pic_qc, yt_comments,
+              DontCallZero): the Codex tool, or its Claude twin claude-text (same contract).
+  5 reports   host hq-codex-watch-review.timer + dontcallzero-codex-delivery.timer (to the Codex
+              threads) or hub claude-relay.timer (into tmux CoinePro-HQ, as before Codex).
+  6 sessions  codex-company-remote.service in hub/tradeyar/prochart/ighub (Codex Remote) and the
+              Claude Remote-Control tmux sessions TradeYar / Pro-Chart / IG-Hub (kept running on
+              both engines: the owner may talk to either).
+Every apply writes a snapshot to ~/engine-switch/state/ and a line to ~/engine-switch/LOG.md.
+Nothing is deleted: the switch only turns things on and off and maps names.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+from datetime import UTC, datetime
+
+REPO = Path("/home/Hub/CoinePro-Hub")
+HERE = REPO / "infra/engine-switch"
+COMPOSE = REPO / "infra/compose"
+HQ = [str(COMPOSE / "hq.sh")]
+ENV = COMPOSE / ".env"
+HOME = Path("/home/Hub")
+STATE = HOME / "engine-switch/state"
+LOG = HOME / "engine-switch/LOG.md"
+ENGINE_FILE = HOME / "engine-switch/ENGINE"
+SSH = ["ssh", "-o", "ConnectTimeout=15", "-o", "BatchMode=yes", "-p", "1367", "-i",
+       str(HOME / ".ssh/hubcenter_ed25519"), "hub@65.109.212.82"]
+CODEX_TEXT = Path("/opt/hq-codex/bin/codex-text")
+CODEX_TEXT_KEEP = Path("/opt/hq-codex/bin/codex-text.codex")
+HOST_CODEX_TIMERS = ("hq-codex-watch-review.timer", "dontcallzero-codex-delivery.timer")
+BOXES = {"hub": "Hub", "tradeyar": "crypto", "prochart": "app", "ighub": "ighub"}
+CLAUDE_RC = {  # box: (user, cwd, Remote-Control name)
+    "tradeyar": ("crypto", "/home/crypto/tradeyarbot", "TradeYar"),
+    "prochart": ("app", "/opt/prochart", "Pro-Chart"),
+    "ighub": ("ighub", "/srv/ig-hub", "IG-Hub"),
+}
+WORKSHOP_BOXES = ("hub", "tradeyar", "workshop-3", "workshop-4")  # each runs a studio runner
+NEW_ACCOUNT = "claude-max-3"
+BAO = "http://127.0.0.1:8200/v1/"
+BAO_TOKEN = HOME / ".secrets/openbao-admin.token"
+DRY = "--dry" in sys.argv
+
+
+# ------------------------------------------------------------------ helpers --
+def say(msg: str) -> None:
+    print(msg, flush=True)
+
+
+def run(cmd: list[str], *, check: bool = True, timeout: int = 900, input: str | None = None,
+        cwd: Path | None = None) -> subprocess.CompletedProcess:
+    if DRY:
+        say("  [dry] " + " ".join(cmd)[:220])
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+    return subprocess.run(cmd, check=check, timeout=timeout, text=True, capture_output=True,
+                          input=input, cwd=cwd)
+
+
+def read(cmd: list[str], timeout: int = 120) -> str:
+    r = subprocess.run(cmd, text=True, capture_output=True, timeout=timeout)
+    return r.stdout.strip()
+
+
+def host(script: str, *, check: bool = True, read_only: bool = False) -> str:
+    if read_only:
+        return read([*SSH, script], timeout=180)
+    return run([*SSH, script], check=check).stdout.strip()
+
+
+def sql(query: str, **params: str) -> list[list[str]]:
+    args = ["docker", "exec", "-i", "coinepro-hq-postgres-1", "psql", "-U", "hq", "-d", "hq",
+            "-At", "-F", "\t", "-v", "ON_ERROR_STOP=1"]
+    for k, v in params.items():
+        args += ["-v", f"{k}={v}"]
+    out = subprocess.run(args, input=query, text=True, capture_output=True, timeout=120)
+    if out.returncode:
+        raise SystemExit(f"database error: {out.stderr.strip()[:500]}")
+    return [line.split("\t") for line in out.stdout.splitlines() if line]
+
+
+def sql_write(query: str) -> None:
+    if DRY:
+        say("  [dry] SQL: " + " ".join(query.split())[:300])
+        return
+    sql(query)
+
+
+def env_engine() -> str:
+    try:
+        for line in ENV.read_text().splitlines():
+            if line.startswith("HQ_ENGINE="):
+                return line.split("=", 1)[1].strip()
+    except OSError:
+        pass
+    return "codex"
+
+
+def set_env_engine(value: str) -> None:
+    text = ENV.read_text()
+    if re.search(r"^HQ_ENGINE=.*$", text, flags=re.M):
+        text = re.sub(r"^HQ_ENGINE=.*$", f"HQ_ENGINE={value}", text, flags=re.M)
+    else:
+        text = text.rstrip("\n") + f"\n# ⟨2026-12-17⟩ the engine switch (hub-engine)\nHQ_ENGINE={value}\n"
+    if DRY:
+        say(f"  [dry] infra/compose/.env: HQ_ENGINE={value}")
+        return
+    ENV.write_text(text)
+
+
+def container_engine(name: str) -> str:
+    return read(["docker", "exec", name, "printenv", "HQ_ENGINE"]) or "(unset = codex)"
+
+
+def image_has_switch() -> bool:
+    r = subprocess.run(["docker", "run", "--rm", "--network", "none", "--entrypoint", "test",
+                        "coinepro-hq/api:0.1.0", "-f", "/app/api/src/hq_api/engine.py"],
+                       capture_output=True, timeout=120)
+    return r.returncode == 0
+
+
+def bao_token_ok(slot: str) -> bool:
+    """A Claude call with the stored account token answers (never printed)."""
+    try:
+        import urllib.request
+
+        req = urllib.request.Request(BAO + f"kv/data/claude-runtime/{slot}",
+                                     headers={"X-Vault-Token": BAO_TOKEN.read_text().strip()})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            tok = json.load(r)["data"]["data"].get("token")
+    except Exception:  # noqa: BLE001
+        return False
+    if not tok:
+        return False
+    env = {**os.environ, "CLAUDE_CODE_OAUTH_TOKEN": tok}
+    r = subprocess.run([str(HOME / ".local/bin/claude"), "-p", "Reply with exactly: PONG", "--model",
+                        "claude-sonnet-5-5", "--output-format", "text", "--no-session-persistence"],
+                       env=env, capture_output=True, text=True, timeout=180, cwd="/tmp")
+    return r.returncode == 0 and "PONG" in r.stdout
+
+
+def host_root_free_gib() -> float:
+    out = host("df -B1 --output=avail / | tail -1", read_only=True)
+    try:
+        return int(out) / 2**30
+    except ValueError:
+        return -1
+
+
+def snapshot(tag: str) -> Path:
+    STATE.mkdir(parents=True, exist_ok=True)
+    rows = sql("""SELECT a.scope_type, a.scope_ref, coalesce(a.model,''), coalesce(a.effort,''),
+                         coalesce(c.key,'') FROM llm.assignments a
+                    LEFT JOIN llm.connections c ON c.id = a.connection_id ORDER BY 1, 2""")
+    conns = sql("SELECT key, status, coalesce(status_reason,'') FROM llm.connections ORDER BY 1")
+    flows = sql("SELECT key, state, coalesce(model,''), coalesce(effort,'') FROM automations.flows ORDER BY 1")
+    data = {"at": datetime.now(UTC).isoformat(), "tag": tag, "engine_env": env_engine(),
+            "assignments": rows, "connections": conns, "flows": flows}
+    path = STATE / f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{'dry' if DRY else tag}.json"
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    return path
+
+
+def log(line: str) -> None:
+    if DRY:
+        return
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    with LOG.open("a") as f:
+        f.write(f"- {datetime.now(UTC):%Y-%m-%d %H:%M}Z {line}\n")
+
+
+# --------------------------------------------------------------- the layers --
+def ensure_account_row() -> None:
+    """claude-max-3: the owner's account of 12-17, a copy of claude-max's settings (disabled)."""
+    if sql(f"SELECT 1 FROM llm.connections WHERE key = '{NEW_ACCOUNT}'"):
+        return
+    sql_write(f"""INSERT INTO llm.connections (key, kind, provider, display_name, status, status_reason,
+                       secret_ref, api_base, models, default_model, pricing, limits, fallback_priority)
+                  SELECT '{NEW_ACCOUNT}', kind, provider, 'Claude subscription (account of 2026-12-17)',
+                         'disabled', 'the engine switch: on only while HQ_ENGINE=claude',
+                         'kv/claude-runtime/oauth-3', api_base, models, default_model, pricing, limits, 0
+                    FROM llm.connections WHERE key = 'claude-max'""")
+
+
+def db_to_claude() -> None:
+    ensure_account_row()
+    stmts = ["BEGIN;"]
+    with (HERE / "claude-assignments.csv").open() as f:
+        for r in csv.DictReader(f):
+            conn = "NULL"
+            if r["connection_name"]:
+                conn = f"(SELECT id FROM llm.connections WHERE key = '{NEW_ACCOUNT}')"
+            stmts.append(
+                "UPDATE llm.assignments SET model = {m}, effort = {e}, connection_id = {c}, updated_at = now() "
+                "WHERE scope_type = '{t}' AND scope_ref = '{s}';".format(
+                    m=f"'{r['model']}'" if r["model"] else "NULL",
+                    e=f"'{r['effort']}'" if r["effort"] else "NULL",
+                    c=conn, t=r["scope_type"], s=r["scope_ref"].replace("'", "''")))
+    stmts.append(f"""UPDATE llm.connections SET status = 'enabled', status_reason = 'the engine switch: Claude',
+                       status_changed_at = now(), updated_at = now() WHERE key = '{NEW_ACCOUNT}';""")
+    stmts.append("COMMIT;")
+    sql_write("\n".join(stmts))
+
+
+def db_to_codex(snap: dict | None) -> None:
+    stmts = ["BEGIN;"]
+    if snap:
+        for t, s, m, e, c in snap["assignments"]:
+            conn = f"(SELECT id FROM llm.connections WHERE key = '{c}')" if c else "NULL"
+            stmts.append(
+                "UPDATE llm.assignments SET model = {m}, effort = {e}, connection_id = {c}, updated_at = now() "
+                "WHERE scope_type = '{t}' AND scope_ref = '{s}';".format(
+                    m=f"'{m}'" if m else "NULL", e=f"'{e}'" if e else "NULL", c=conn,
+                    t=t, s=s.replace("'", "''")))
+    else:  # no Codex snapshot: Codex's own state of 2026-12-14
+        stmts.append("UPDATE llm.assignments SET model = 'gpt-6.2-sol', effort = CASE WHEN model = "
+                     "'claude-opus-5-5' AND effort = 'xhigh' THEN 'xhigh' ELSE 'high' END, updated_at = now() "
+                     "WHERE model LIKE 'claude-%';")
+        stmts.append("UPDATE llm.assignments SET connection_id = (SELECT id FROM llm.connections WHERE "
+                     "key = 'chatgpt-plus') WHERE scope_type = 'holding';")
+    stmts.append(f"""UPDATE llm.connections SET status = 'disabled', status_reason = 'the engine switch: Codex',
+                       status_changed_at = now(), updated_at = now() WHERE key = '{NEW_ACCOUNT}';""")
+    stmts.append("COMMIT;")
+    sql_write("\n".join(stmts))
+
+
+def bao_policy() -> None:
+    """hq-api may read kv/claude-runtime/oauth-3 (infra/openbao/policies/hq-api.hcl)."""
+    if DRY:
+        say("  [dry] OpenBao: PUT sys/policies/acl/hq-api (adds oauth-3 read)")
+        return
+    import urllib.request
+
+    body = json.dumps({"policy": (REPO / "infra/openbao/policies/hq-api.hcl").read_text()}).encode()
+    req = urllib.request.Request(BAO + "sys/policies/acl/hq-api", data=body, method="PUT",
+                                 headers={"X-Vault-Token": BAO_TOKEN.read_text().strip()})
+    with urllib.request.urlopen(req, timeout=15):
+        pass
+
+
+def compose_to(engine: str) -> None:
+    set_env_engine(engine)
+    if engine == "claude":
+        if not image_has_switch():
+            say("  building api image (engine switch code not in it yet)…")
+            run([*HQ, "build", "api"], timeout=3600)
+        say("  building claude-runtime image (account slot 3)…")
+        run([*HQ, "--profile", "retired-claude", "build", "claude-runtime"], timeout=3600)
+        run([*HQ, "--profile", "retired-claude", "up", "-d", "--no-deps", "claude-runtime"])
+    else:
+        run([*HQ, "--profile", "retired-claude", "stop", "claude-runtime"], check=False)
+    run([*HQ, "up", "-d", "--no-deps", "api", "worker", "llm-router"], timeout=1200)
+
+
+def text_tool_to(engine: str) -> None:
+    if engine == "claude":
+        if not CODEX_TEXT_KEEP.exists():
+            run(["sudo", "-n", "cp", "-p", str(CODEX_TEXT), str(CODEX_TEXT_KEEP)])
+        run(["sudo", "-n", "install", "-m", "0755", "-o", "root", "-g", "root",
+             str(HERE / "claude-text"), str(CODEX_TEXT)])
+    elif CODEX_TEXT_KEEP.exists():
+        run(["sudo", "-n", "install", "-m", "0755", "-o", "root", "-g", "root",
+             str(CODEX_TEXT_KEEP), str(CODEX_TEXT)])
+
+
+RELAY_UNIT = """[Unit]
+Description=Claude-mode relay: watchman / scout / DontCallZero items into tmux CoinePro-HQ (hub-engine)
+[Service]
+Type=oneshot
+User=Hub
+Environment=HOME=/home/Hub
+ExecStart=/usr/bin/python3 -I /home/Hub/CoinePro-Hub/infra/engine-switch/claude_relay.py
+"""
+RELAY_TIMER = """[Unit]
+Description=Claude-mode relay every 2 minutes (hub-engine)
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=2min
+[Install]
+WantedBy=timers.target
+"""
+
+
+def reports_to(engine: str) -> None:
+    if engine == "claude":
+        host("sudo -n systemctl disable --now " + " ".join(HOST_CODEX_TIMERS))
+        if not DRY:
+            for name, body in (("claude-relay.service", RELAY_UNIT), ("claude-relay.timer", RELAY_TIMER)):
+                subprocess.run(["sudo", "-n", "tee", f"/etc/systemd/system/{name}"], input=body,
+                               text=True, capture_output=True, check=True)
+            run(["sudo", "-n", "systemctl", "daemon-reload"])
+            run(["python3", "-I", str(HERE / "claude_relay.py"), "--init"])
+        run(["sudo", "-n", "systemctl", "enable", "--now", "claude-relay.timer"])
+    else:
+        run(["sudo", "-n", "systemctl", "disable", "--now", "claude-relay.timer"], check=False)
+        host("sudo -n systemctl enable --now " + " ".join(HOST_CODEX_TIMERS))
+
+
+def sessions_to(engine: str) -> None:
+    verb = "disable --now" if engine == "claude" else "enable --now"
+    for box in BOXES:
+        host(f"sudo -n incus exec {box} -- systemctl {verb} codex-company-remote.service", check=False)
+    for box, (user, cwd, name) in CLAUDE_RC.items():
+        up = host(f"sudo -n incus exec {box} -- su - {user} -c 'tmux has-session -t claude 2>/dev/null && echo up'",
+                  read_only=True)
+        if up != "up":
+            host(f"sudo -n incus exec {box} -- su - {user} -c "
+                 f"\"tmux new -d -s claude 'cd {cwd} && claude --remote-control {name}'\"", check=False)
+
+
+def workshops_claude_ready() -> list[str]:
+    missing = []
+    for box in WORKSHOP_BOXES:
+        ok = host(f"sudo -n incus exec {box} -- test -x /home/studio/.local/bin/claude && echo ok",
+                  read_only=True)
+        if ok != "ok":
+            missing.append(box)
+    return missing
+
+
+# ------------------------------------------------------------------ commands --
+def status() -> int:
+    say(f"engine file             : {ENGINE_FILE.read_text().strip() if ENGINE_FILE.exists() else '(none yet = codex)'}")
+    say(f".env HQ_ENGINE          : {env_engine()}")
+    for c in ("coinepro-hq-api-1", "coinepro-hq-worker-1"):
+        say(f"{c:24}: {container_engine(c)}")
+    say(f"api image has the switch: {image_has_switch()}")
+    rt = read(["docker", "inspect", "-f", "{{.State.Status}}", "coinepro-hq-claude-runtime-1"])
+    say(f"claude-runtime          : {rt or 'absent'}")
+    for k, s, _ in sql("SELECT key, status, '' FROM llm.connections WHERE key LIKE 'claude-max%' OR key = 'chatgpt-plus' ORDER BY 1"):
+        say(f"connection {k:13}: {s}")
+    for m, n in sql("SELECT coalesce(model,'-'), count(*) FROM llm.assignments GROUP BY 1 ORDER BY 1"):
+        say(f"assignments            : {n} x {m}")
+    for st, m, n in sql("SELECT state, coalesce(model,'-'), count(*) FROM automations.flows GROUP BY 1,2 ORDER BY 1,2"):
+        say(f"flows {st:6} (DB model)  : {n} x {m}  (runs on the engine's model: hq_api.engine)")
+    tt = "claude-text" if CODEX_TEXT.exists() and "Claude twin" in CODEX_TEXT.read_text(errors="replace") else "codex"
+    say(f"text tool codex-text    : {tt}")
+    say("host timers             : " + host("systemctl is-enabled " + " ".join(HOST_CODEX_TIMERS) + " | paste -sd' '", read_only=True))
+    rel = read(["systemctl", "is-enabled", "claude-relay.timer"]) or "absent"
+    say(f"claude-relay.timer      : {rel}")
+    for box in BOXES:
+        st = host(f"sudo -n incus exec {box} -- systemctl is-enabled codex-company-remote.service", read_only=True)
+        say(f"codex remote {box:10}: {st}")
+    for box, (user, _, name) in CLAUDE_RC.items():
+        up = host(f"sudo -n incus exec {box} -- su - {user} -c 'tmux has-session -t claude 2>/dev/null && echo up || echo down'",
+                  read_only=True)
+        say(f"claude RC {name:13}: {up}")
+    say(f"workshops without claude: {', '.join(workshops_claude_ready()) or 'none'}")
+    say(f"host / free             : {host_root_free_gib():.1f} GiB")
+    return 0
+
+
+def to_claude() -> int:
+    say("preflight…")
+    problems = []
+    free = host_root_free_gib()
+    if free < 12:
+        problems.append(f"host disk: only {free:.1f} GiB free on / (an image build needs ~12)")
+    if not bao_token_ok("oauth-3"):
+        problems.append("no working Claude account token at kv/claude-runtime/oauth-3: the owner signs in "
+                        "once (claude setup-token, link + code), then: make claude-token SLOT=3")
+    missing = workshops_claude_ready()
+    if missing:
+        problems.append("Claude Code missing for studio on: " + ", ".join(missing))
+    if problems and not DRY:
+        for p in problems:
+            say(f"  STOP: {p}")
+        return 2
+    for p in problems:
+        say(f"  (dry) would stop: {p}")
+    snap = snapshot("before-to-claude")
+    say(f"snapshot: {snap}")
+    say("1/6 OpenBao policy (oauth-3 readable by the api)…"); bao_policy()
+    say("2/6 database (assignments, the 12-17 account)…"); db_to_claude()
+    say("3/6 api, worker, llm-router, claude-runtime on HQ_ENGINE=claude…"); compose_to("claude")
+    say("4/6 text tool → Claude…"); text_tool_to("claude")
+    say("5/6 reports → this session (claude-relay), Codex timers off…"); reports_to("claude")
+    say("6/6 Codex Remote sessions off, Claude Remote-Control sessions up…"); sessions_to("claude")
+    if not DRY:
+        ENGINE_FILE.write_text("claude\n")
+    log(f"to-claude done (snapshot {snap.name})")
+    say("done: the hub runs on Claude. `hub-engine status` to check.")
+    return 0
+
+
+def to_codex() -> int:
+    snaps = sorted(STATE.glob("*-before-to-claude.json")) if STATE.is_dir() else []
+    last = json.loads(snaps[-1].read_text()) if snaps else None
+    snap = snapshot("before-to-codex")
+    say(f"snapshot: {snap}  (Codex state restored from: {snaps[-1].name if snaps else 'defaults'})")
+    say("1/5 database…"); db_to_codex(last)
+    say("2/5 api, worker, llm-router on HQ_ENGINE=codex, claude-runtime stopped…"); compose_to("codex")
+    say("3/5 text tool → Codex…"); text_tool_to("codex")
+    say("4/5 reports → Codex threads, claude-relay off…"); reports_to("codex")
+    say("5/5 Codex Remote sessions on (Claude Remote-Control sessions stay)…"); sessions_to("codex")
+    if not DRY:
+        ENGINE_FILE.write_text("codex\n")
+    log(f"to-codex done (snapshot {snap.name})")
+    say("done: the hub runs on Codex. `hub-engine status` to check.")
+    return 0
+
+
+def main() -> int:
+    cmd = next((a for a in sys.argv[1:] if not a.startswith("--")), "status")
+    if cmd == "status":
+        return status()
+    if cmd == "to-claude":
+        return to_claude()
+    if cmd == "to-codex":
+        return to_codex()
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

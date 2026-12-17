@@ -30,8 +30,7 @@ from hq_api.lines import store
 
 REF = re.compile(r"^N8:([a-z][a-z0-9_]{0,40})$")
 ORDER_REF = re.compile(r"^F-[0-9]{4,}$")
-OPUS = "claude-opus-5-5"
-NOT_HERE_FA = "این اتوماسیون را Claude سرور هاب تنظیم میکند؛ همین را در گفتگو بگو."
+NOT_HERE_FA = "این اتوماسیون را کارگاه هاب تنظیم میکند؛ همین را در گفتگو بگو."
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
 
@@ -83,7 +82,7 @@ def _step(key: str, title: str, kind: str, helper: str, out: str = "", inp: str 
 
 def _model(flow: FL.Flow) -> str:
     """The model its workshop turns run on today (⟨2026-11-15⟩ a flow may name its own)."""
-    return FL.model_on(flow, datetime.now(_tz()).date()) or OPUS
+    return FL.model_on(flow, datetime.now(_tz()).date()) or FL.DEFAULT_BUILD_MODEL
 
 
 def recipe(flow: FL.Flow) -> str:

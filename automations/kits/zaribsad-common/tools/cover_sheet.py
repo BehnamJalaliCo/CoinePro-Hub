@@ -3,7 +3,7 @@
 4 covers in one sheet, plus the family's three machine checks. Read the sheet before delivering.
 
 usage: PY -I COMMON/tools/cover_sheet.py NEW_COVER qc/cover_sheet.jpg [--family DIR] [--n 4]
-  the row = the newest N of: DIR if given; else the covers earlier Zarib100x sessions kept as qc/z100x_cover.jpg
+  the row = the newest N of: DIR if given; else the cross-workshop cache merged with covers earlier Zarib100x sessions kept as qc/z100x_cover.jpg
   (/home/studio/hq-workspace/*/qc/, newest by time, this folder excluded); fewer than N found → the family's
   samples (COMMON/cover/samples/) fill the row. Every session copies its delivered cover to qc/z100x_cover.jpg.
 prints, and exits 1 on any WRONG (cover/COVER_SYSTEM.md «ONE FAMILY»):
@@ -11,7 +11,12 @@ prints, and exits 1 on any WRONG (cover/COVER_SYSTEM.md «ONE FAMILY»):
   arch ok|WRONG      the mint arch (#83CAAD) stands behind him in the upper middle of the frame
   chip ok|WRONG      the mint key-word chip is in the title zone (y ≈ 1280–1700 at 1080×1920)
 """
-import glob
+import base64
+import re
+import hashlib
+import io
+import json
+import stat
 import os
 import sys
 from pathlib import Path
@@ -29,20 +34,75 @@ def arg(k, d):
     return sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 
 
+STUDIO = Path("/home/studio")
+FAMILY = "zaribsad"
+
+
+def read_ref(parts, limit):
+    """Read one immutable snapshot, following no links in the workspace or cache."""
+    directory = os.open(STUDIO, os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        for part in parts[:-1]:
+            child = os.open(part, os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=directory)
+            os.close(directory)
+            directory = child
+        fd = os.open(parts[-1], os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW, dir_fd=directory)
+    finally:
+        os.close(directory)
+    with os.fdopen(fd, "rb") as stream:
+        meta = os.fstat(fd)
+        if (not stat.S_ISREG(meta.st_mode) or meta.st_uid != os.getuid()
+                or meta.st_nlink != 1 or not 0 < meta.st_size <= limit):
+            raise ValueError("invalid cover reference")
+        data = stream.read(meta.st_size + 1)
+        if len(data) != meta.st_size or os.fstat(fd).st_ctime_ns != meta.st_ctime_ns:
+            raise ValueError("cover changed during read")
+        return meta.st_mtime_ns, data
+
+
+def recent(new: Path, n: int):
+    rows = {}
+    try:
+        _, raw = read_ref((".cache", "studio-covers", FAMILY, "recent-v1.json"), 12 * 1024 * 1024)
+    except FileNotFoundError:
+        pass
+    else:
+        doc = json.loads(raw)
+        if doc["family"] != FAMILY or len(doc["covers"]) > 4:
+            raise ValueError("wrong cover history")
+        for item in doc["covers"]:
+            data = base64.b64decode(item["jpeg"], validate=True)
+            if hashlib.sha256(data).hexdigest() != item["sha256"]:
+                raise ValueError("cover history checksum mismatch")
+            rows[item["ref"]] = item["mtime_ns"], data
+    current = set(Path.cwd().parts) | set(new.resolve().parts)
+    for work in (STUDIO / "hq-workspace").glob("W-*"):
+        if work.name in current or not re.fullmatch(r"W-[0-9]{6,12}", work.name):
+            continue
+        try:
+            stamp, data = read_ref(("hq-workspace", work.name, "qc", "z100x_cover.jpg"), 2 * 1024 * 1024)
+        except (OSError, ValueError):
+            continue
+        if data.startswith(b"\xff\xd8") and stamp > rows.get(work.name, (0,))[0]:
+            rows[work.name] = stamp, data
+    seen = {hashlib.sha256(new.read_bytes()).hexdigest()}
+    images = []
+    for ref, (_, data) in sorted(rows.items(), key=lambda pair: (pair[1][0], pair[0]), reverse=True):
+        digest = hashlib.sha256(data).hexdigest()
+        if ref not in current and digest not in seen:
+            seen.add(digest)
+            images.append(io.BytesIO(data))
+            if len(images) == n:
+                break
+    return images[::-1]
+
+
 def row(new: Path, n: int) -> list:
     fam = arg("--family", "")
     if fam:
         got = sorted(p for p in Path(fam).glob("*") if p.suffix.lower() in (".jpg", ".jpeg", ".png"))[-n:]
     else:
-        me = os.path.realpath(os.getcwd())
-        cands = []
-        for p in glob.glob("/home/studio/hq-workspace/*/qc/z100x_cover.jpg"):
-            if not os.path.realpath(p).startswith(me + os.sep):
-                try:
-                    cands.append((os.path.getmtime(p), Path(p)))
-                except OSError:
-                    pass
-        got = [p for _, p in sorted(cands)[-n:]]
+        got = recent(new, n)
     if len(got) < n:
         got = sorted(SAMPLES.glob("*.jpg"))[: n - len(got)] + got
     return got

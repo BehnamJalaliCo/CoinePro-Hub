@@ -1,5 +1,9 @@
 # THE FILE — the motion library (story.js), its engine and its sound
 
+New original edits select `edition: 'archive-2'` in STORY.reel. Use the updated ground, file bar,
+captions and headline highlight as shipped. The sample and older scenes retain their original rendering.
+Keep the approved fonts, colours, voice and brand. Use COMMON/DIRECTION.md for the composition rules.
+
 **Never restyle these per reel.** The file bar, the colours, the fonts, the marker, the captions, the lockup, the
 end slate and the four transitions ARE the brand; a reel adds its own shots on top.
 

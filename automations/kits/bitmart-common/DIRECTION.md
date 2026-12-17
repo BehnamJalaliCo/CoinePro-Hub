@@ -1,11 +1,47 @@
 # bitmart — THE FILE («پرونده»): the direction bible (owner, 2026-11-26)
 
+## New reels · the evidence leads the edit · 2026-12-15
+
+Keep the FILE format, original mark, host, brand type, warm paper, timed dilemma, owner counter rules and closing line.
+Use `STORY.reel({edition:'archive-2', ...})` for newly authored scenes. Leave in-progress scenes on their original edition.
+Use the engine's ground and HUD. Navy gives the evidence space. The orange stroke picks out one decisive word.
+The new marker keeps cream text legible ahead of the wipe and changes it to ink inside the stroke.
+Keep the cover and the end lockup. Never draw an imitation verification badge or suggest an exchange endorsement.
+
+- Frame zero should let someone name the object and the stakes without sound. Crop to a genuine detail of the
+  object or a legible original document. Use the existing then/now rule only for a sourced comparable value.
+  Legible opening amount, unit and object count together. No early answer hidden in the title or cover.
+- Follow one piece of evidence through the whole case. Three beats to storyboard are what we first believe,
+  the detail that breaks that explanation, and who bears the consequence. Bring the object back with the new
+  meaning at the decision. Put one sourced contradiction in the middle that changes the viewer's interpretation.
+- Alternate a full-bleed artifact, a tight crop of the deciding line and a proportion or mechanism in motion.
+  Keep the place of the clue stable across these changes. Move the gauge, stamp or count at its actual spoken cue.
+  Never reduce a document to tiny type and read the narrator's own headline back as proof. Enlarge the exact row,
+  retain provenance and date, mark reconstructions «بازسازی» and verify every amount and unit against both sources.
+- Read a 270 px frame on its own. Can you name the clue and say why it matters? If the viewer needs the caption
+  to identify the object, change the framing. If the screen is mostly a headline on an empty ground, redesign the
+  shot around the evidence. Keep separate pictures of the evidence and the consequence, with time to examine both.
+  Review the evidence, subtitles and marker at mid-wipe. One orange emphasis per hierarchy, no decorative cycling.
+- Tone benchmark from FILE 015 is the transition from an object to the customers affected. Use that clarity with
+  a fresh case. An object reused in a new order needs a different, documented event and a different dilemma.
+
+**Motion timing · new reels from 2026-12-14.** Preserve this visual language. One composition per idea, typically 4–6 s.
+Bring in only the next relevant detail on its spoken cue. A change of focus can happen inside the same composition.
+Keep the hook at frame zero and the answer for its spoken moment. Use the timeline checks in the reel kit.
+
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 The owner, 2026-11-26, opening his fifth page **@bitmart** (IG-Hub account 25; it replaces the closed ipoxxo,
 and nothing of ipoxxo is ever advertised or reused): a page that gains many followers a day, «و سبک محتوایی صد
 برابر از اون بهتر باشه», «قسمت ساخت ویدیو و موشنگرافی نهایت قدرت باید پیاده سازی بشه». The content he approved:
 **«قصه‌ی پول» — the real money stories nobody told you**, for EVERYONE (not traders): collapses, great frauds,
 the secrets of fortunes and brands, the strange facts of money and crypto. Cost has no limit. You are the director
-(Opus 5.5, highest effort). The page's name on screen is the wordmark **bitmart** (lower case, Latin), its handle
+(GPT-6.2 Sol with extra-high effort). The page's name on screen is the wordmark **bitmart** (lower case, Latin), its handle
 **@bitmart**, its host **بهنام جلالی** (his face is the page's face: profile, covers, the end slate).
 
 **The format — THE FILE («پرونده»).** Every reel opens a numbered **FILE**: one true money story told like the best
@@ -18,8 +54,7 @@ reports tech; **bitmart tells stories.** Nothing of their colours, layouts, voic
 
 ## 0. The owner's standing rules — check EVERY one before delivering
 1. **Made only by you, in code.** THE FILE library (COMMON/motion/story.js) in headless Chromium + ffmpeg. NO
-   video from Gemini, ChatGPT or any AI video model, ever. Pictures: REAL ones of the story, AI stills of ChatGPT
-   and Gemini, and everything story.js draws (§2 «The pictures — driven by the SCRIPT»); never a real person's
+   video from Gemini, ChatGPT or any AI video model, ever. Pictures: REAL ones of the story, AI stills from ChatGPT Chat, and everything story.js draws (§2 «The pictures — driven by the SCRIPT»); never a real person's
    fake photo.
 2. **Independent of the BitMart exchange (owner, 2026-11-26).** Never its logo, colours, token, app, website,
    referral, sign-up or «trade on …»; never a word that reads as its account or its ad. This page sells nothing
@@ -81,15 +116,13 @@ reports tech; **bitmart tells stories.** Nothing of their colours, layouts, voic
 |---|---|---|
 | **Cold open** | 0–3 s | The hook FULLY drawn at frame 0 (no fade from black): ONE shocking true number or claim at full size (`counter` landed, `headline` with THE ORANGE MARKER on the key word, or a `slam`), over the story's REAL artifact (§2c.1: its photo, document or headline — never an AI still); the voice starts ≤ 0.35 s; its first sentence is a question or a contradiction («ده هزار بیت‌کوین… برای دو تا پیتزا»). The sonic logo once at 0.05 s, under the voice. |
 | **File bar in** | 0.5 s | `hud`: the mark, **bitmart**, `FILE NNN` (the reel's number), the file's short Persian title; stays to the end slate. |
-| **The case, chapters 01–03** | | Each chapter opens with its `kicker` («۰۱ ماجرا», «۰۲ نقشه», «۰۳ سقوط» …): ONE idea, ≥ 2 shots, a new visual idea every 2–2.5 s. A `dateline` («۱۹۹۴ · نیویورک») when the story moves in time or place; a `lowerThird` the first time a person or company appears. |
+| **The case, chapters 01–03** | | Each chapter opens with its `kicker` («۰۱ ماجرا», «۰۲ نقشه», «۰۳ سقوط» …): ONE idea, one or more evidence shots, details arriving with the narration. A `dateline` («۱۹۹۴ · نیویورک») when the story moves in time or place; a `lowerThird` the first time a person or company appears. |
 | **Evidence moments** | ≥ 3 a reel | Built from the evidence types: a `clipping` or `doc` that lands, a `stamp`, a `counter` with its unit, `bars`, `dotGrid` (scale made visible), `lineChart` with event pins (a real series), `timeline`, `mapMarks` on a map plate, `quote`, `versus`. Every number from `qc/facts.json` (sourced, §0.3); hold a landed number ≥ 1.2 s. |
 | **The turn** | ~70 % in | The twist or the real cause — the moment the viewer says «عجب». A change of light/world (a `zoom` or `page` transition, a `slam`). |
 | **The lesson** | | ONE line the viewer will repeat, set big with the marker (`headline`), said by the voice. Never financial advice. |
 | **End slate** | last ≥ 3 s | `endSlate` with the reel's own closing line (end: {line, sub}): ⟨2026-12-09⟩ the page's SIDE, arguable (§2b: «ما می‌گیم اون پیتزا ارزششو داشت؛ تو چی؟» · sub «موافقی یا مخالف؟ دلیلت رو کامنت کن»; no longer the binary «آره · نه») or the follow line for the next file; `@bitmart`; the voice says it; the sonic logo once more (≥ 2.5 s before the end). **No comment word and no DM** (owner, 2026-11-26: «چیزی برای کاربر بفرستی هر کلیپ نیاز نیست بجز موارد تبلیغاتی»): only a reel the owner orders as an ad gets a word (end: {word}) and a DM. |
 
-**The pictures — driven by the SCRIPT** (owner, 2026-11-26: «برای ساخت ویدیو باید از متن ویدیو الهام گرفته بشه و
-هر المانی که لازمش هست گذاشته بشه؛ از تصاویر واقعی میشه استفاده کرد، از تصاویری که ChatGPT و Gemini میسازن،
-و از خیلی موارد دیگه برای الهام گرفتن برای موشن‌گرافی حرفه‌ای»). Read `script/voice.txt` sentence by sentence
+**The pictures — driven by the SCRIPT** (owner, 2026-11-26). Read `script/voice.txt` sentence by sentence
 and write, for EACH sentence, what the viewer must SEE at that moment (CONTRACT.md, the «picture of every line»
 table: the sentence → its element → its source). Every noun, place, year, number and object the voice says gets
 its picture. Then gather them from every source that fits, the best one for each line:
@@ -98,7 +131,7 @@ its picture. Then gather them from every source that fits, the best one for each
    Wikimedia Commons, the subject's own site or press kit, archive.org, government and court pages, museum
    collections, the original posts (fetched by curl; only real, unedited, the source noted in SOURCES.md; never a
    watermarked stock photo). Real is the most powerful: a documentary shows the real thing first.
-2. **AI stills** (the same brief to player gpt AND player gemini, the better kept) for what no real picture
+2. **AI stills** (one request per picture via the hub web player gpt in ChatGPT Chat) for what no real picture
    shows: a scene at its time (a 1990s trading floor, a 2010 desk with a pizza box), a precious object in a studio,
    a symbolic image (a vault, a melting coin), a map plate, a texture or a world behind a document. 9:16 or larger,
    photoreal or archival-looking, NO text or logos in the picture (story.js writes every word); never a fake photo
@@ -239,7 +272,7 @@ on a still, one bed, no emoji.
   is theirs alone (no document, number or subject's face inside it).
 - **Safe areas:** nothing of yours above y 226 (Instagram's bar) except the plate; the file bar is y 226–306; key
   text never below y 1540; nothing important at x > 980 between y 1000 and 1750 (the right rail).
-- **Retention:** a new visual idea every 2–2.5 s; the longest still stretch ≤ 2.5 s; an open loop in the first 5
+- **Retention:** one meaningful step inside a stable frame when the voice moves on; an open loop in the first 5
   s («ولی اصل ماجرا اینجا نیست…») closed at the turn; the payoff before the ask.
 
 ## 4. Sound — THE FILE's own (COMMON/motion/story_audio.py)

@@ -5,7 +5,7 @@ title_en: Lead Developer
 kind: employee
 scope: company
 department: TECH
-model: claude-sonnet-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P3
 tools: [work.get, company.state, knowledge.search, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, notify, files.read, github.read, workshop.read, web.search, web.read, inquiry.answer, finding.update, meeting.statement, risk.raise, calendar.read, substitute.call, server.map, server.read, server.exec, server.write, server.claude]

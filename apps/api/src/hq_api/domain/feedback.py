@@ -429,8 +429,8 @@ async def batch_company(
                 "actor_ref": f"{company}-SYS",
                 "task_class": "classify",
                 "priority": 4,
-                "model": "claude-haiku-5-5",
-                "effort": "low",
+                "model": "gpt-6.2-sol",
+                "effort": "high",
                 "system": FEEDBACK_SYSTEM,
                 "prompt": json.dumps(
                     [{"i": i, "quote": p["quote"]} for i, p in enumerate(pending)],

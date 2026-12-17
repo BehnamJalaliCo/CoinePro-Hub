@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """A series' long: the picture ledger of ONE long (stdlib only; run in your work folder).
 
-⟨2026-12-04⟩ The ChatGPT seat makes at most 400 pictures a Tehran day for ALL pages together (KIT/format.json); a
-daily long needs ~the shots + 30 % (redos, sheets): tools/fmt.py says how many. A long never takes more than DAY_CAP
+The limits in KIT/format.json are local scheduling budgets. A daily long typically needs one call
+per shot plus redos and sheets. A long never takes more than DAY_CAP
 calls in one Tehran day, never has more than BATCH waiting at once (the other pages' pictures go between), and ALL of
 the series' longs together (two overlap: one's day 2, the next one's day 1) never take more than CHANNEL_CAP in a
 Tehran day (every sibling work folder's build/pics.json in the workspace is counted: $CRAFT_WORK_GLOB, default W-*). This ledger (build/pics.json) is the only
@@ -20,9 +20,9 @@ More CAST.md files to read (a sibling kit of the same story world): $CRAFT_EXTRA
     pics.py done NNN              the picture is in pics/NNN.png and you looked at it: good
     pics.py redo NNN "why"        the picture is wrong (face, hands, text, crop...): ask again (at most 2 more)
     pics.py skipped NNN per_day   the hub's day cap refused it (wait for 00:00 Tehran = 20:30 UTC)
-    pics.py skipped NNN limited   ChatGPT itself is limited (see KIT/README.md «The half rule»)
-    pics.py player gemini         the WHOLE long moves to Gemini (only by the half rule): every shot again
-    pics.py status                the day's count, waiting, done, missing, the half point, the QC failures
+    pics.py skipped NNN limited   only for a terminal refusal before enqueue, never for a held call
+    pics.py player gpt            resume with ChatGPT Chat through the hub web player, preserving the ledger
+    pics.py status                the day's count, waiting, done, missing and QC failures
     pics.py qc [--gate film|all]  ⟨2026-12-06⟩ THE PICTURE QC (owner: hands in odd places reached a published long):
                                   the hub's second eyes (pic_qc.py on a timer, every 3 min) look at every picture the
                                   moment it lands and write build/pics_qc.json; a failed picture is marked redo
@@ -80,7 +80,10 @@ def day() -> str:
 def load() -> dict:
     if not LEDGER.exists():
         sys.exit("no build/pics.json: run `pics.py plan` first")
-    return json.loads(LEDGER.read_text())
+    ledger = json.loads(LEDGER.read_text())
+    # Old ledgers may still designate a retired source. Preserve existing receipts, attempts and shots.
+    ledger["player"] = "gpt"
+    return ledger
 
 
 def save(d: dict) -> None:
@@ -208,6 +211,9 @@ def qc_cmd(a: list[str]) -> int:
     if by.get("unchecked"):
         print(f"unchecked: {' '.join(by['unchecked'])}")
     if scope:
+        if by.get("missing"):
+            print("WAIT: missing ChatGPT images", " ".join(by["missing"][:40]))
+            return 1
         bad = by.get("failed", []) + by.get("unchecked", [])
         if Path("build/QC_OVERRIDE").exists():
             print("QC gate: OVERRIDDEN by build/QC_OVERRIDE (the owner's word only)")
@@ -224,7 +230,9 @@ def qc_cmd(a: list[str]) -> int:
 def mark(n: str, state: str, extra: str = "") -> None:
     d = load()
     if n.startswith("sheet:"):
-        d["calls"].append({"day": day(), "shot": n, "ref": extra, "at": datetime.now(timezone.utc).isoformat()})
+        if not any(c.get("ref") == extra and c["shot"] == n for c in d["calls"]):
+            d["calls"].append({"day": day(), "shot": n, "ref": extra, "player": "gpt",
+                               "at": datetime.now(timezone.utc).isoformat()})
         save(d)
         print(f"{n}: call {extra} ({today_calls(d)}/{day_cap(d)} today)")
         return
@@ -233,10 +241,14 @@ def mark(n: str, state: str, extra: str = "") -> None:
     s = d["shots"][n]
     if state == "done":
         st, probs = qc_of(n)
+        if st == "missing":
+            sys.exit(f"WAIT: no returned ChatGPT image for {n} yet")
         if st == "failed":
             sys.exit(f"STOP: the hub's picture QC failed pics/{n}.png: {'; '.join(probs)[:400]} — "
                      f"`pics.py redo {n} \"<the fix>\"` and ask again")
     if state == "asked":
+        if s["state"] in ("asked", "done"):
+            sys.exit(f"KEEP: {n} is already {s['state']}. Reconcile its receipt before retrying.")
         if today_calls(d) >= day_cap(d):
             sys.exit(f"STOP: {today_calls(d)} calls today already (cap {day_cap(d)}); wait for 00:00 Tehran")
         if channel_today(d) >= CHANNEL_CAP:
@@ -246,29 +258,23 @@ def mark(n: str, state: str, extra: str = "") -> None:
         s["tries"] += 1
         d["calls"].append({"day": day(), "shot": n, "ref": extra, "player": d["player"],
                            "at": datetime.now(timezone.utc).isoformat()})
-    if state == "skipped":  # (a refused call never reached ChatGPT: it is not counted, nor tried)
-        mine = [i for i, c in enumerate(d["calls"]) if c["shot"] == n]
-        if mine:
-            d["calls"].pop(mine[-1])
-        s["tries"] = max(0, s["tries"] - 1)
+    if state == "skipped":
+        # A refusal before admission is different from a queued/held request. Never erase a receipt.
+        if s["state"] == "done":
+            sys.exit(f"KEEP: {n} is already done")
+        if s["state"] == "asked" and extra in ("limited", "per_day", "queued", "running", "held"):
+            sys.exit(f"WAIT: keep the existing request for {n} until the hub returns its final state")
     s["state"], s["why"] = state, (extra if state in ("redo", "skipped") else "")
     save(d)
     print(f"{n}: {state} ({today_calls(d)}/{day_cap(d)} calls today)")
 
 
 def player(name: str) -> None:
+    if name != "gpt":
+        sys.exit("Only ChatGPT Chat through hub web player gpt is allowed. Keep the existing ledger.")
     d = load()
-    if name != "gemini" or d["player"] == "gemini":
-        sys.exit("only gpt -> gemini, once (the half rule)")
-    film = [s for n, s in d["shots"].items() if SHOT_ID.match(n)]
-    done = sum(1 for s in film if s["state"] == "done")
-    if done * 2 >= len(film):
-        sys.exit(f"NO: {done} of {len(film)} shots are done (half or more): wait for ChatGPT, never a mix")
-    d["player"] = "gemini"
-    for s in d["shots"].values():
-        s.update(state="todo", tries=0, why="")
     save(d)
-    print("the whole long moves to Gemini: every shot again (move pics/ to pics_gpt/ first; never mix)")
+    print("ChatGPT Chat selected. Existing pictures, requests and shot states retained.")
 
 
 def status() -> None:
@@ -282,7 +288,7 @@ def status() -> None:
     days: dict[str, int] = {}
     for c in d["calls"]:
         days[c["day"]] = days.get(c["day"], 0) + 1
-    print(f"player {d['player']} · shots {total} · done {done} · half {'PASSED' if done * 2 >= total else 'not yet'}")
+    print(f"player {d['player']} · shots {total} · done {done}")
     print(f"today ({day()}): {today_calls(d)}/{day_cap(d)} calls · waiting {len(waiting(d))}/{BATCH} · "
           f"all the series' longs {channel_today(d)}/{CHANNEL_CAP} (kept for nearer days: {held_for_nearer(d)})"
           f" · publish day {d.get('day') or 'NOT SET (pics.py plan --day)'}")

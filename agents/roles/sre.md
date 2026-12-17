@@ -5,7 +5,7 @@ title_en: Site Reliability Engineer
 kind: employee
 scope: company
 department: TECH
-model: claude-haiku-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P3
 tools: [work.get, company.state, health.sites, knowledge.search, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, notify, web.search, web.read, http.request, inquiry.answer, finding.update, meeting.statement, risk.raise, calendar.read, server.map, server.read, server.exec, server.write, server.claude]

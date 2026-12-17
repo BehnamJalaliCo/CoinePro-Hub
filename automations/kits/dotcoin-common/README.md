@@ -1,5 +1,12 @@
 # DotCoin.me (Instagram @dot.coin.me since 2026-11-29 — username dot.coin.me; was @DotCoinMe (dotcoinme, disabled 11-28) and before that @dotcoin.me; site dotcoin.me; «Dot Coin | بهنام جلالی») — what every DotCoin kit shares
 
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 The owner's fourth page (2026-11-16), under IG-Hub (company IG), designed anew: nothing of its look,
 voice or cover is taken from Pro-Chart or Zarib×100.
 

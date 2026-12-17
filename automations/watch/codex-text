@@ -1,0 +1,59 @@
+#!/usr/bin/python3 -I
+"""Read-only, non-interactive Codex calls for scheduled Hub text and image checks."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dir", default=".")
+    parser.add_argument("--timeout", type=int, default=240)
+    parser.add_argument("--image", action="append", default=[])
+    parser.add_argument("--effort", choices=("high", "xhigh"), default="high")
+    args = parser.parse_args()
+    root = Path("/var/lib/hq-codex")
+    auth = root / Path.home().name
+    dirs = {str(root): "deny", str(Path.home() / ".secrets"): "deny",
+            str(Path.home() / ".claude"): "deny", str(Path.home() / ".ssh"): "deny",
+            "/home/studio/hq-workspace": "deny"}
+    perms = "{" + ",".join(f"{json.dumps(k)}={json.dumps(v)}" for k, v in dirs.items()) + "}"
+    cmd = [
+        "/opt/hq-codex/bin/codex", "exec", "--ephemeral", "--ignore-user-config",
+        "--skip-git-repo-check", "--json", "-C", str(Path(args.dir).resolve()),
+        "-m", "gpt-6.2-sol", "-c", f"model_reasoning_effort={json.dumps(args.effort)}",
+        "-c", 'approval_policy="never"',
+        "-c", 'default_permissions="hq-read"', "-c", 'permissions.hq-read.extends=":read-only"',
+        "-c", f"permissions.hq-read.filesystem={perms}", "-c", "permissions.hq-read.network.enabled=false",
+    ]
+    for path in args.image:
+        cmd += ["--image", str(Path(path).resolve())]
+    env = {"HOME": str(Path.home()), "CODEX_HOME": str(auth), "PATH": "/usr/bin:/bin", "LANG": "C.UTF-8"}
+    try:
+        run = subprocess.run(cmd + ["-"], input=sys.stdin.buffer.read(), env=env,
+                             capture_output=True, timeout=args.timeout)
+    except (OSError, subprocess.TimeoutExpired):
+        return 1
+    answer = ""
+    complete = False
+    for line in run.stdout.splitlines():
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if row.get("type") == "turn.completed":
+            complete = True
+        if row.get("type") == "item.completed" and row.get("item", {}).get("type") == "agent_message":
+            answer = str(row["item"].get("text", "")).strip()
+    if run.returncode or not complete or not answer:
+        return 1
+    print(answer)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

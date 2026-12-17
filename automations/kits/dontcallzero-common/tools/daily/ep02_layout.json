@@ -1,0 +1,1636 @@
+{
+  "version": "ep02-20261215-n",
+  "boards": {
+    "1": "af5b84814090349395ac96b542d51373046b0a20ba8743f54d4574f98f8fb98b",
+    "2": "3f83063fe9a0752074895df8df40a40fe6799efb4bc776e45b9cede3af4e27eb",
+    "3": "236e78984ba1663c0dc0e4311fc44107a0b2cc0a2e47aadf29aa990c78df97eb",
+    "4": "b5a68e29dba248d286e55a6582bceb24dd74f1d4565deefb86965ca89b19a539",
+    "5": "0328eb2028e716d32f10f2c5714e06c8892de261332db4a435f214a9d37a50f5",
+    "6": "5f8ce60d0636a0bf2481c869745f5289d30ed6eed6c34af4280b5bde1c02b389",
+    "7": "03c8cb9573d650b1eb9dfba1a796274ed16f17075d5669be2fae76f57e395d04",
+    "8": "43d7377ceedb23a9ca103a57a6729f4b2459edfb08037e925dafbdb14b2de2f6",
+    "9": "ba60f93d4ad79ee3dd157d611d95270ff10a014e44e22190fcf032d8d6e10db9",
+    "10": "385ace5259e3640d1c2c9b749a0c400d0aa9608dc7ea334ebea516fb48786800",
+    "11": "a1a61dd99f069b3cb118314b1ed94f7310cfb17c4a745307e3c62dea708d4e1c",
+    "12": "122f441bffd54cc0aeb51e339e6e26eaa07258702214ecadd6da0155d13d4ebb",
+    "13": "004dc41f9e11f06b7436c8c467f07513ec9e667368380a7427b8b5bd9288becc",
+    "14": "cdb0d017ebcb6cac0fd2c7066bcce2a8660093427169089183dfde9578d9fb63",
+    "15": "7ebecc6cf1590730fd85832b4c5c9eced51f86bd03cfebacc89a2dbf38c754e0"
+  },
+  "notes": {
+    "L001": "Look straight down. Nest the shut diagonal phone and its open yellow curl around mid-frame under silver stripes, cream envelope high left. Let the scratched wood run clear across the foreground.",
+    "L002": "From the corner, seat Zero beyond the far edge, glasses low and elbows close. Balance the open hall at right with a quiet upper wall. Stretch the tabletop across the lower third.",
+    "L003": "Skim along the scratch to the closed case halfway up the frame. Catch one amber glint and the yellow cord just lifting, with an uninterrupted run of out-of-focus grain below.",
+    "L004": "Look over a soft olive shoulder. At the right threshold hold Eva mid-cinch, both hands beside the knot halfway up the image, eyes on the table. Continue robe and shirt folds across the foreground.",
+    "L005": "Across the corner, hold his forearms side by side high against his shirt. Her eyes fix on an irregular dried brown stain beside the near cuff button. Keep the master diagonal scratch at right. Silver gray blind stripes.",
+    "L006": "At cup height catch the back of Eva's left index finger against the cold cup. Gather the thin ring on her ring finger, robe cuff and cup base together in the middle, across a broad foreground of wood.",
+    "L007": "Meet Eva at eye height as her gaze finds Zero beyond camera, one chestnut wave on her cheek. Her hand has cleared the crop. Carry soft cream folds from the collar through the lower third.",
+    "L008": "Reverse at Eva's eye height. Center the silver glint on Zero's upper rim as his eyes rise toward the window, chin still tucked. Leave the beard clear against olive cloth extending to the foot of frame.",
+    "L009": "Low from the table end. Bring his forearm back tight against his ribs. A cool silver stripe crosses the fastened button beside the tea spot. Her gaze lands precisely on that spot, his fingers resting at the far corner.",
+    "L010": "Peer along the tabletop at the closed hinge. Place Zero's still knuckles on the right, a narrow gap and their shadow leading to the lid at mid-height. Leave the near grain in soft focus.",
+    "L011": "Across the table, let her left fingers hang loose just right of the robe knot. Set the soft black handset immediately below and to their left on the far edge. Keep its shut seam clear. Her eyes hold offscreen Zero.",
+    "L012": "From her side, begin the slide at the far edge directly below his lowered chin. Two bare right fingertips press the paper. Keep an irregular dark tea stain beside the fastened cuff button, both near the chest.",
+    "L013": "Straight down. One robe cuff enters from the side to pin the near cream edge with one finger. Two fingertips from the opposite side push the far edge into a shallow bow. Silver gray blind stripes across dark wood.",
+    "L014": "Tilt sharply down from standing eye height. His gaze rises toward her above the lens. Daylight separates fingertips from paper, tea mark beside near cuff button. Show the diagonal scratch in the matching grain at right.",
+    "L015": "Hold Eva in a tight side view on the first parted syllable. Silver window light traces her profile as her brow softens, eyes locked on Zero beyond frame. Let the cream shoulder fill the bottom.",
+    "L016": "True leftward profile. Nose breaks the cheek outline, far eye fully concealed behind the bridge. Her weight leans forward over the table. Fridge behind and hall deeper. Silver blinds soften over the tabletop.",
+    "L017": "Low past the olive cuff entering upper right, LEFT fingertips curling toward screen left above the lid, with clear air below. Pinky closest, band at the root of the second finger from the pinky side. Thumb farthest.",
+    "L018": "Exactly overhead. Zero's LEFT palm lands flat, fingertips just beyond the hinge with a clear line of wood separating them from the closed handset. Thin band on the finger beside the pinky. Wrist enters from the side.",
+    "L019": "From the corner, Zero at left reaches from his far shoulder, LEFT palm flat, thumb nearest us, wedding band beside pinky. At right Eva steps away, eyes down at that hand, a slit of air under her lifted finger.",
+    "L020": "Look vertically down onto the opening diagonal, near end beyond the left crop. Keep one ring threaded through the flush eyelet just inside the far hinge cap. Whole yellow curl open above the matching scratch.",
+    "L021": "Straight down on the cold desk. Thumb enters sideways, visibly depressing one blank key. Beside it the folded letter protrudes halfway through a fresh slit. Leave bare desk around all four envelope corners.",
+    "L022": "Desk side. His right hand alone pins the receiver to his chest. Left hand alone lifts the small letter by one corner into the cold lamp light at chin level. Its blank back faces camera. He studies the hidden side.",
+    "L023": "Set the lens on the wood. Rest the shut black case on the same diagonal, yellow curl just going slack beside the hinge at mid-frame. Keep the amber-edged scratch running toward the lens through soft grain.",
+    "L024": "From beside the blinds catch Zero turned toward the empty hall. Frame his wrist and amber-lit cream envelope together on the far side beneath the striped shirt, tabletop spreading uninterrupted below.",
+    "L025": "Tight side insert. Left wrist enters from left, thumb nearest us hooked under the free edge. Fingers brace the base as the lid lifts, screen facing away. Band beside pinky. Yellow cord hangs below the hinge.",
+    "L026": "Level lens at his pupils, some air above the hair. Phone grip at cheek height as one mouth corner lifts. Cool desk light catches the short moustache, open pale blue collar and loose gray knot. Empty lips.",
+    "L027": "From the corner, turn his face back from the hall into a blind stripe across his glasses. Keep his grip and open black flip phone tight beside his ear. End the view at upper chest. Resting hand below crop.",
+    "L028": "At desk level hold the heavy mug just settled on the pad, its base beside the exposed damp crescent on the letter at mid-frame. Bring soft bare desk forward and keep hands outside the insert.",
+    "L029": "From the visitor's side plant Ellis's elbow deep in the cold pool of light, free hand back in line with it. Let the receiver shadow cross his lowered cheek and keep the near desk bare.",
+    "L030": "Oblique across a short paper ridge directly beneath a broad fingertip. A tight shadow proves the pad is pressing down. Let the sheet leave through the right edge just above the middle, hiding the name line.",
+    "L031": "At desk height, hold a true profile with the receiver tight to his ear. Angle his gaze past the letter to the empty visitor chair. Push the full sheet almost to the opposite edge of the desk. Cool lamp.",
+    "L032": "Low oblique medium. A wedge of daylight separates belly and table as the chair recedes. Open flip phone at ear. Sharp sealed envelope beside a diagonal scratch on the wood. Brown tea stain beside the near cuff button.",
+    "L033": "Head on from the far end. Bring the table line just under his chin. He looks down to the whole cream envelope close to the far edge below his beard. Phone remains at ear. Keep both hands clear of foreground.",
+    "L034": "From tile level catch the chair settling flat. Align the boot on the crossbar over the loose front leg, showing its full foot and contact shadow at mid-height above a long stretch of clear tile.",
+    "L035": "Far corner office wide. Bare floor tiles fill the lower HALF. Beyond them Ellis sits bolt upright holding the receiver. One boot tucked under, one on the opposite chair bar. Blue sleeves in cold desk light. Desks behind.",
+    "L036": "Frame over Zero's shoulder beside the chair. Catch the amber edge on his turning profile, grip tight under the earpiece, empty hall beyond. Let the creased olive shoulder occupy the lower third.",
+    "L037": "Straight across from seated eye height. Frame his steady jaw over a loose gray knot, caught in a cool glint. Receiver tight beside his cheek. Show a long run of tie below the knot over pale blue shirt.",
+    "L038": "Side close-up. Lean him over one knee, eyes dropping toward the table, handset still at his ear. His free palm opens flat on the raised near thigh. Compress the face and both hands along one short diagonal.",
+    "L039": "Low three quarter. Receiver to ear, free hand pulling the chair back. Beside the far lamp one letter corner lifts. Background is a continuous plain blue wall behind the empty chair. The draft source is out of sight.",
+    "L040": "From the vacant hall catch Zero halfway up, phone snapped shut. Hold hand and hanging cord high against his shirt, sealed envelope beside the cold cup well back on the table. Leave the near surface quiet.",
+    "L041": "Wide rear view. Bare RIGHT palm on frosted glass at screen right. LEFT hand hanging just clear of thigh at screen left, back toward us, fingers spread. Slim band beside pinky. Boots grounded.",
+    "L042": "Inside the room he raises his chin toward the glass. Hold one torn packet just over his raised blue cuff beneath the loose knot. A short trail of white grains runs from torn seam directly onto the fabric and ends there.",
+    "L043": "Stay tight in corridor profile at first push. Match the hand already touching glass, fingertips beside his cheek on the pane edge. Cold glint crossing his glasses. A dark shoulder fills the foreground.",
+    "L044": "At desk height from the doorway catch the cup just set down, sugar still on the blue cuff. Align the cup and Zero's grip on the visitor chair at mid-height above a clear sweep of table and floor.",
+    "L045": "At standing eye height, fill the view with cool slate felt under fluorescent light. A single pinned portrait of Gray occupies the upper left. Matte silver pin and a few old pinholes. No room visible.",
+    "L046": "Use Zero's near shoulder as a soft edge. Opposite, hold Ellis just seated with chin tipped to the board, open palm beside the cup at mid-frame. Continue the shoulder and bare table through the foreground.",
+    "L047": "Reverse from seated height as Zero takes the chair, chin just rising toward the photograph beyond frame. Hold his eyes clear in the cool light and let dark jacket folds fill the base of the crop.",
+    "L048": "Tight on his face, gaze just off camera. Lift one mouth corner and both brows subtly under cool fluorescent light. Crop through shirt and tie above desk height. The whole base shows only blue cloth and loose gray tie.",
+    "L049": "At mug height angle the lit phone beside the uncapped pen well back on the desk. A fluorescent stripe veils the caller, a sliver of screen glow on either side. Keep the whole device above bare foreground.",
+    "L050": "Look low along the edge as Zero leans forward. Ellis's thumb lands on the phone as the two rims come level. Gather both cups, phone and hands near Ellis halfway up the frame above a clear run of tabletop.",
+    "L051": "Eye level directly opposite him, shoulders meeting the chair back. Hold head and tie knot together in the upper half, knot low against his open collar. End the frame midway down the tie blade. Desk below crop.",
+    "L052": "Look down into Zero's own right jacket pocket. Catch his right thumb indented by the blunt drive edge inside the stretched mouth. Center wrist, thumb and edge together over an expanse of taut dark cloth.",
+    "L053": "Just above table height line up Zero's downward gaze with the soft cup directly below his glasses. Set it far back, base near mid-height. Keep his arm at his side and the foreground table empty.",
+    "L054": "Three quarter close on his right side. His right elbow presses the jacket tight against his ribs directly over the right pocket. Radiating creases show the pressure beneath his calm upward gaze. Contents hidden.",
+    "L055": "Face Ellis head-on at the instant the smile is gone, chin a fraction down, eyes steady on Zero offscreen. Shape the still mouth with cool overhead light and finish the tight frame on blue shirt cloth.",
+    "L056": "Peer past the rise of Zero's near shoulder. Keep both cups deep on the table beside Ellis and focus beyond the rims on his eyes. Let the soft shoulder and empty near table meet below.",
+    "L057": "Macro. Thumb presses cap flush to pen barrel so the join is a thin line. One clear pale sugar crystal catches cold light on the turned blue cuff. Two cup edges beyond the pen, soft and cropped at the top.",
+    "L058": "From the far corner catch Ellis stepping aside at the inward-open frosted door. Keep Zero seated looking at the vacant cup spot, door hand and chair feet well inside the frame above a broad floor.",
+    "L059": "At chair-back height hold Zero clearing the chair alongside Ellis at the open door. Read his concealed fist through taut cloth at his own right pocket. Carry jacket folds and floor under the knuckle ridge.",
+    "L060": "From inside, look over adjacent cup rims to Ellis drawing the door shut. Only one diffuse passing silhouette of Zero behind the frosted pane. Leave a slim vertical gap beside the door. Hands high, near desk empty.",
+    "L061": "Oblique wide through the fence. Stage four stepped lanes of ten trucks with clear gaps separating all forty cab fronts, even at the far end. Blue dusk. Small Zero by his car on our side, boots and tires on distant lane.",
+    "L062": "At passenger-window height hold Zero in profile precisely as amber picks out the glasses hinge and jacket shoulder. Keep the lamp behind him and fill the lower crop with dark cloth.",
+    "L063": "Frame from the front passenger fender as the pale coat first clears the rear of the car. Leave Zero planted at the front door, Vincent's black shirt visible. Use the soft fender as a broad foreground.",
+    "L064": "Sight along the passenger side. Freeze Zero's dropping hand just past the handle, elbow above the shut seam, his body shielding the door. Keep fingertips and handle midway up over uninterrupted door paint.",
+    "L065": "Sight over the unseen shoulder from outside. Vincent stands lane side beyond the closed glass. A fine reflection crosses his coat behind the near trim at left. Chin forward and slightly down, smile gone. Gray temple.",
+    "L066": "Beside the mirror catch the glare clearing Zero's eyes as he turns toward the dark roof, speaking over his shoulder. Hold his face above a broad foreground of dark jacket, hands outside the crop.",
+    "L067": "At eye height past the rear pillar hold Vincent's head still tipped forward. Catch the first trace of a smile at the mouth, with the pale lapels and soft black shirt extending below.",
+    "L068": "From across the passenger mirror hold Zero square to camera, eyes fixed on Vincent outside the crop. Place amber pinpoints in the lenses as one cheek tightens. Leave dark jacket across the base.",
+    "L069": "Low through the gap, catch a bent free wire tip against blue sky at mid-height, its other end fixed to the fence. Let the nearest running lights swim in haze beyond and soft fence surfaces continue below.",
+    "L070": "Through the gap at shoulder height catch Zero's chin rising toward Vincent offscreen. Both wrists disappear into the jacket pockets. Keep both openings near mid-height with a broad fall of fabric below.",
+    "L071": "Sight along the shut blue pane at Vincent's right hand alone. Freeze the blank card rising edge first, gold ring at the base of his right little finger in amber. Center hand and card over clear glass.",
+    "L072": "Eye-level medium close-up to mid-torso. Broad grin over a level card touching his collar. His right forearm crosses horizontally from screen left. Gold signet on the short little finger. Lapels frame the shirt below.",
+    "L073": "Reverse near the front fender as Zero glances down to the cream edge beside the glass. Show pressure inside both pockets through cloth alone. Center both ridges above the fall of the jacket.",
+    "L074": "Medium profile to mid-torso through rear passenger glass. At collarbone level tilt the card toward the pale pocket. Right forearm horizontal from the side. Square black stone on his shortest outer finger, facing us.",
+    "L075": "Angle tightly across the closed door as Zero pinches the short edge and Vincent's fingers just open. Keep their eyes locked above two distinct hands meeting at chest height, with door and clothing below.",
+    "L076": "From just above the mirror catch Zero's first downward look. Tilt the blank cream face into amber light beneath his chin, his grip alone in the frame. Let the jacket fill the area beneath his fingertips.",
+    "L077": "From the rear quarter show Vincent just past the bumper looking down the lane. Hold Zero's hanging card clear against his jacket by the shut door. Keep both figures in middle distance with open lane below.",
+    "L078": "Look straight into his own right pocket. A single bright card corner touches just one point on the blunt dark drive edge above the lining. Keep the rest of the pale edge outside the opening, other fingers clear.",
+    "L079": "Three quarter waist view from slightly in front. Lip of his LEFT jacket pocket hides half the card. Show his bare RIGHT hand open across his torso, fingertips just clear of the card. Other pocket remains plain.",
+    "L080": "Tight oblique exterior. Keep the lower rear corner of the shut blue pane high against the left pillar. Yard lamps blend into a single soft cream rectangle midway along the bottom of the glass. No actual card.",
+    "L081": "From the doorway, both hands steady the receipt box under the pendant. The long scratch runs diagonally just in front of the box, both tips high on the table. Blank receipt tabs angle away. Dark room beyond.",
+    "L082": "True overhead, lens square to the wood with no room beyond. Keep the box and all four cream corners in the upper half. One soft glint runs down the crease on the closed flap. Show only blank edges of receipts.",
+    "L083": "See him from inside the room. Frame his forearm, carried jacket and the far box in the same middle plane under his lowered gaze. Wood falls away below. Keep the doorway empty behind him.",
+    "L084": "Reverse on Eva alone. Hold the sealed flap close beneath her chin on the far edge of the table. Two fingertips rest flat on it, box to one side. Her gaze lifts off camera. No foreground shoulder.",
+    "L085": "Side detail at waist height. Catch the deepest dent with the thumb resting there, jacket folded over the other arm. The pocket and both cuffs sit high over a broad field of dark cloth.",
+    "L086": "The coat is just landing on the back of the chair, pocket facing its owner. Keep its opening and his releasing hand at chest height, chair back below. His glance exits frame.",
+    "L087": "Frame a sliver of shirt shoulder at the side. Under Eva's face, her banded left hand presents the flap with one corner just lifted. Let the near wood run uninterrupted below the whole envelope.",
+    "L088": "True side view with one eye visible. Paper held high against his shirt, just under his beard. Freeze the diagonal rip halfway, both grips entering laterally. Plain shirt extends below.",
+    "L089": "Sight along the tabletop. Hold the opening bill upright between them, Eva just touching its lower edge. The torn envelope stays close behind that touch. Deep stretch of wood in front.",
+    "L090": "Macro. Only the buckled bottom edge is in focus. Above it show two pale horizontal smudges on the right, like blurred shadows in the paper with no distinct strokes or shapes. Plain wood below.",
+    "L091": "Face square to camera, lips just parting. A soft horizontal paper edge is close under his beard at mid-height. Let plain unfocused paper continue down and out of frame.",
+    "L092": "Eye height. Eva meets his eye line, chin near mid-height. The entire high loop handle ends at the far right edge beside her cheek. Her knitted cuff bunches over the heel of the hand to the knuckles. Crop above the table.",
+    "L093": "At the table end, frame the bill resting across the torn envelope near Zero. His eyes follow Eva carrying the kettle sideways toward the sink. Leave bare tabletop nearest the lens.",
+    "L094": "Above sink, tight on kettle at the far side. First stream hits dry metal directly inside the right lip. Tiny beads jump back over the rim. Keep every droplet high, base still empty. Bare basin spans the near half.",
+    "L095": "From empty-chair height, show the unworn coat on its back. Card half out of the wearer's LEFT pocket, blank side forward. Keep grip and opening together high above the hanging cloth.",
+    "L096": "Sight diagonally past his wrist. The thumb has stopped near the middle of the short edge. Separate the hovering card from the crooked tear with a sliver of light. Clear wood below.",
+    "L097": "Skim past the back corner. The box hides the card tip as two fingers slide it behind. A knuckle touches that corner, lifting one end of the base a sliver of air above its shadow. Opposite end still touches wood.",
+    "L098": "Square on to the box, keep bill and box upright and high on the far wood. His fingers pinch the upper edge in sharp focus, the face of the bill softly indistinct. Clear wood below.",
+    "L099": "Stage the box between them in the pendant pool. Her damp fingertips meet its tilted edge just as he holds the bill upright. Both sets of hands above a wide strip of unoccupied near wood.",
+    "L100": "Lens skimming the wood. Box base now flush at mid-height, her left band rising at the top of the crop, his fingertip still on the bill. Carry empty wood forward to camera. Hands only.",
+    "L101": "At door height, freeze a single wet fabric cuff at the top of its turn behind bowed glass. Keep the reflected aisle empty. A broad curve of blue chrome softens across the lower field.",
+    "L102": "Side medium. His bent knee brushes the washer high under the jacket hem, fabric creasing on chrome. Bend his elbow to the chest slot, lip hiding half the coin. Show its exposed half upright between finger and thumb.",
+    "L103": "Tray level. One coin stands edgewise striking the right inner lip, lower arc hidden by the raised chrome. Keep a clear gap between its far edge and the flat coins. Smooth blank embossed rims, clean chrome.",
+    "L104": "One eye in profile shifts back along the aisle. Keep the slot under his pressed thumb high beside his cheek. The blue machine face continues below. No figure behind him.",
+    "L105": "Low lens, Max in a deep bend. Smile tipped toward the off-camera sound, open hand beside his bent knee across the middle. Let the empty machine base and floor take the near third.",
+    "L106": "Make the aisle long. Separate the two men by two paces in the middle distance, his empty hands fully clear and chin indicating the bench. Leave a long foreground of empty aisle.",
+    "L107": "See Max alone halfway up. Bent elbow brings curled palm and coins high against the machine, face turned toward its glass. Blue-lit machine front carries down to the edge.",
+    "L108": "Past his near shoulder. Sharp coin edges hover a narrow strip of air above the slot. Separate the hand from the man beside the bench across the aisle, whose two relaxed hands hang fully visible at his sides.",
+    "L109": "Single-eye profile, palm poised beside his jaw at the slot. The front door down the aisle stays clear behind his glance. Fill the lower field with quiet machine enamel.",
+    "L110": "Low medium view along the empty floor. At the center seam a bright metal tongue slots visibly INSIDE a dark U-shaped catch, its tip occluded. Last blue wedge at the sill. Separate round washers reflected above.",
+    "L111": "From the window, hold both men well back across the aisle. Keep both of Zero's open hands on his knees, Max's coins high by the machine. Clean expanse of floor nearest camera.",
+    "L112": "Level with seated Zero. Chin lifted a fraction, eyes up past the blue streak low across both lenses. Crop close below the shoulders with dark jacket filling the lower field.",
+    "L113": "Look straight down into the tray. Max's thumb and index enter from the side, just releasing the last coin nearest the lip with space around it. Leave uninterrupted chrome below.",
+    "L114": "Look past the shoulder at a steep angle to the tilted screen. One shut lock covers the dim icon on the phone held toward seated Zero. Leave both open hands visible on his knees beyond the device.",
+    "L115": "Three-quarter face, smile just gone slack. Keep phone and full grip tucked immediately under the chin beside his shoulder. Let faded jacket fabric fill the near lower field.",
+    "L116": "Lens at the held phone's height. Shoulders stay against the bench as his eyes lift toward off-camera Max. Only diffuse light at the foot of the shot, phone itself outside the crop.",
+    "L117": "In side view, keep the lowered phone in the gap between standing and seated figures, near Zero's shoulder level. Palm conceals the display. Let the machine flank continue below.",
+    "L118": "Eye-level close shot. His gaze has just lifted out of frame. Keep the motionless thumb pressing the case beside his chin, entire grip clear against his jacket. Soft cloth below.",
+    "L119": "Sight across the tray lip. One last coin lies flat and separate on the tray. Beside it the sweeping fingertips reach the rim. The other coins are already gathered in the cupped palm directly below.",
+    "L120": "Low wide lens. Align the last coin on the raised near lip with the seated pair beyond it. Show his loose fist on his thigh and light across their shoes. Leave ample floor beneath both.",
+    "L121": "Wide, looking up from well down the stairs. Both soles sit a full stride inside matte dry stone. A clear dry strip separates them from the wet stair edge. Bag hangs from her forearm. Overcast sky light.",
+    "L122": "Aim up from below the near rail lip toward the back of her left hand. Thumb dents the softened corner of the blank flap, gold band beside pinky. A thin underside of brass below. Diffuse gray sky light.",
+    "L123": "Stay under the awning. Rain beads cross a single faint reflected face on continuous glass. The door behind shows through her cheek. Her eyes turn to it as a soft red brake reflection crosses her face.",
+    "L124": "Look along dry brass. The edge of the tipped board rests flush on the rail, anchored by a thin contact shadow between their coats. Gray tie against pale blue shirt. Soft overcast sky, dull brass.",
+    "L125": "From her side, the board tilts under his chin. Show a narrow white top plane above its dark near edge. The black nib visibly dents that white face a finger width below the clip. Blue cuff high by his tie.",
+    "L126": "At eye level the angled sheet is a single thin diagonal edge in front of her cheek. Eyes focus on its upper line. Let the whole old envelope and her fingers clutching it rest high beside her scarf.",
+    "L127": "Across the rail hold the blank flap level with the receipt with a pale empty grid, edges side by side beneath her chin. Fingers to either side. Her laugh line deepens, eyes lifted in soft gray winter light.",
+    "L128": "From her side, tip the clipboard just enough to see a sliver of paper with a soft ink trace under the clip. Isolate the nib above the clip with a bright gap. His eyes drop to the trace. Pale blue collar and cuff.",
+    "L129": "Pure profile by rain glass. The folded note projects halfway from the open envelope beneath her chin. Blank reverse toward camera, thumb planted on the fold. Hold both grips close to the scarf in gray daylight.",
+    "L130": "From the glass separate his raised pen from her chest. Show the inside pocket lip cutting across the folded note, its top corner protruding between her fingers. Other hand pins old envelope to bag strap.",
+    "L131": "Look over the blurred clipboard edge at front left. Right fingertips press her left inside pocket shut under the lapel. Shoulders square, gaze up at Ellis. Pearl visible in soft gray sky light.",
+    "L132": "At rail height, lift the curled upper leaf high enough to reveal a strip of the duplicate beneath, held by the clip. Hide the face in the curl. Keep the entire duplicate above a softly blurred brass rail.",
+    "L133": "Look over the board. His sleeve compresses against dry matte brass under cover. Eyeline rises from the duplicate, pen poised above it. Rain only on glass beyond. Cool diffuse light on face and blue cuff.",
+    "L134": "Reverse from the low eyeline. Soft gray daylight on her face. Lift her chin a fraction but aim her eyes slightly down toward Ellis just beside the lens. One mouth corner softens. Raised fingers hover short of the board.",
+    "L135": "Tight profile pair. Her fingertip presses the raised sheet flat at a corner, paper still bowed beside it. Opposite, his wrist rests on the board, knuckles fully hiding the pen tip. Cool diffuse daylight.",
+    "L136": "Ground level. Catch a small crown of water breaking on a distinct dark spot one finger width beyond the dry strip. Wall side completely dry. Puddles confined to the far rail side, separate from the spot. Empty step.",
+    "L137": "From low rail end frame him chest up offering a copy at chest height. Blank underside bows outward, fine perforation newly exposed. Eyes lifted. Single narrow handrail down one side only. Cool flat light.",
+    "L138": "Tight profiles at hand level. She holds the two corners of a level slip. Freeze his thumb a visible sliver of air above a faint unreadable ink trace. Keep both grips high between their coats.",
+    "L139": "Look past her left hand, one plain gold band beside pinky. Nail presses the wrap crease. Tilt the addressed face away along the uphill rail diagonal. One soft wet ink glint on the outward panel. Diffuse gray light.",
+    "L140": "Side view from well down the stairs. Bag hangs from her forearm as one shoe lands on the next tread. Folded receipt faces out, ink soft against the coat. He stays above at the rail. Flat gray sky light.",
+    "L141": "Medium wide across curb. Seated at right, bomber zipped to throat. Palm presses the upper right tip of the curling map flush to scuffed acrylic. Only colored lines. Bag touches his boots. Pale late morning sun.",
+    "L142": "Look down the curb. Zero enters left, ticket low at his thigh. Max stays seated with palm flat on the map. Group both figures, his bag and all shoe soles in the middle distance above open pavement.",
+    "L143": "Stay close on Max turning left in profile. The curling corner clears his lifted fingertips at cheek height. His boot stays hooked in the strap below the crop. Fill the base with zipped bomber.",
+    "L144": "Over Max's shoulder, hold Zero on the shade line. Align the whole blank ticket and offering fingers with the bench halfway up the frame. Let soft bomber fabric fill the near lower third.",
+    "L145": "Shoot low past the soft ticket at center as Max's eyes rise to Zero. Set both resting hands high on the near knees with trouser folds extending unbroken below them.",
+    "L146": "Meet Max at eye level as his chin lifts and one mouth corner falls. Float the loose curl of map behind his shoulder. Crop close into zipped bomber across the base, hands outside.",
+    "L147": "Curb-height wide. A broad rectangular bus shadow extends a full handspan PAST a diagonal pavement joint. The joint remains visible inside the shade, crossing its edge obliquely. Bus and both men stay unseen.",
+    "L148": "Through scuffed acrylic, freeze the reflection across Zero's beard. Keep the low forearm level, hand and whole ticket just below center, with hazy acrylic filling the foreground beneath.",
+    "L149": "From bench end frame the offering hand alone at left. Max looks right toward the curb. Fingers thread through the lifted strap loop with the strap crossing over his knuckles. Bag stays by his boots.",
+    "L150": "Side medium two-shot. Max at right rises, bag hanging by its strap on his near shoulder. Keep Zero left, offering hand at bench height. Hold the bench edge just below their gestures. Crop through thighs.",
+    "L151": "From the curb end, catch Max looking back as one boot points toward the curb at mid-height. Use the receding curb to fit the stance above open pavement. Doors and listener stay outside.",
+    "L152": "Across the opening, freeze Max's downward glance on the ticket as Zero lowers it slightly between them. Nest the full hand and ticket near center against uninterrupted jacket fabric below.",
+    "L153": "From behind the bench, look past its open end at his boot turned back as he sits, strap still on shoulder. Keep the low hand of standing Zero clear of the slats. Shelter opens at right.",
+    "L154": "Low detail at the acrylic foot. Two thin pale bands of reflected light meet just above the bracket. Empty curb behind it under soft late morning daylight. Doors stay outside the crop.",
+    "L155": "Down the curb, hold the lifted jacket edge in front of Max's bag just touching the bench. Separate the two silhouettes at mid-height and leave clean pavement across the bottom third.",
+    "L156": "From bench height, catch Max looking up, fingers loose on the strap high against his knees. Keep his planted feet under him below the crop. Let the near trouser fabric fill the base.",
+    "L157": "Isolate Zero's thumb on the crease at the instant both worn corners meet. Hold the full folded blank ticket and thumb pad midway up the macro view, blurred slats continuing below.",
+    "L158": "Look slightly up over Max's shoulder as Zero meets his eyes. Hold the folded ticket low against Zero's jacket just below center. Keep the full grip above the soft foreground shoulder.",
+    "L159": "Medium front angle. His gaze holds on Zero outside frame. The bag has just landed on his knees. Keep the newly empty slat visible beside it, with unbroken trouser fabric under the bag.",
+    "L160": "Across the curb show Zero seated left of Max. A folded edge peeks from the fist resting on his thigh. Max faces the lane with bag on his knees. Keep both sets of boots back on the distant pavement.",
+    "L161": "Low wide through the hall. Eva stands behind the table, sliding the bill toward herself. Both feet and every table leg meet the floor in perspective below the paper. Stove a step behind. Cloudy window light.",
+    "L162": "Low across the wood in diffuse cloud light. In razor focus the phone lies face down, its flat side kissing the ceramic rim. Only one soft out-of-focus slice of bread high in the corner. No motion marks.",
+    "L163": "Look up the lower flight from well back. Both shoes meet the distant half landing, phone to right ear. Catch the loose gray tie falling off vertical against pale blue sleeves in green fluorescent light.",
+    "L164": "Strict profile from her left at table height. Only one eye, nose breaking silhouette. Mobile at her near ear. Far right arm pins the bill high on the table. Bare right fingers. One shoulder lifts in soft cloud light.",
+    "L165": "Above him at a medium distance, the far empty flight descends in soft focus beyond his shoulder. Tucked chin. His right hand cups the slim mobile at his ear. Fit his wrist and blue cuff above the loose tie.",
+    "L166": "From the box end. Head tilted, eyes steeply down at the scratch touching her right thumb on the bill. Everyday mobile at left ear. Show daylight between paper edge and receipt box. The earlier flip phone is gone.",
+    "L167": "Skim the wood as Eva's right thumb turns the near corner away. Catch the blank reverse almost flat beside the box. Keep the full paper edge and thumb high above uninterrupted wood grain.",
+    "L168": "Window side, stand back to frame Eva from above her crown to below the waist. Table at her hip, clear space beside her upright torso. Flat right palm on the blank bill, phone at left ear. Stove behind, kettle off camera.",
+    "L169": "At eye level her right cheek faces the camera. The open doorway catches her lifted gaze as her jaw tightens. Keep only a glimpse of the phone against the far cheek. Frame above the table.",
+    "L170": "From the landing foot, frame the bunched blue sleeve bearing down on the brass rail at center. Keep the phone at Ellis's right ear, the rail contact high above the soft lower flight.",
+    "L171": "From the wall, keep Ellis chest-up as his eyes drop down the stairs. His left fingers just open over the high near rail, phone at right ear. Continue soft blue cloth below both hands.",
+    "L172": "High profile from the step above his right shoulder. Show clear air between ear and handset, its top edge stopped against the jaw. Far blue sleeve still bears down on the rail under greenish light.",
+    "L173": "Right hand enters horizontally from the right. A notch on the knob meets a raised stop at twelve o'clock. Thumb below the knob. Bend the forearm down after the wrist so only rolled sweater reaches the low corner.",
+    "L174": "From the stair bend, catch his shoulders pressed flush to the wall. Show a clear gap between elbow and brass under green fluorescent light. Phone touches right ear. Hold him back above empty steps.",
+    "L175": "From the open landing, freeze the slight brow lift toward the far wall. Show the relaxed grip high at his right ear. Blue cuff touches the underside of his jaw. Include three buttons below his gray knot.",
+    "L176": "Overhead. Right hand reaches straight in from the stove side. Two bare fingertips touch only the brown crust, pressing it flush against the plate's chip. Zero gap there. Thumb on the near side. All other fingers raised.",
+    "L177": "Profile from her left. Phone stays at near ear. Far hand lifts one slice and her lips close on a small corner. Aim her gaze down at the plate high on the far edge of the tabletop. Soft cloud light.",
+    "L178": "Close three quarter from the far corner. Left ear and grip mostly behind her face. Her right hand holds the bitten slice horizontally a finger-width above the plate. Gaze lifts.",
+    "L179": "Frame Ellis side-on between balusters, shoulders at the wall. Keep the open left hand against his thigh near mid-height and the phone at his right ear. Let the stairwell fall away below.",
+    "L180": "Low from plate end. Her right hand turns the curled bill face up just left of the chipped plate, low beneath her gaze. Catch a strip of its printed face in perspective. Her left hand keeps the phone at her ear.",
+    "L181": "From pavement level align the lit hairline in the pane’s putty seam and the rounded right bench post on one vertical near the right edge. The sweep of light catches that seam. Bare wall beyond the post.",
+    "L182": "Curb height down the wall. Hold Max at left. Keep the upright bag on pavement directly below the empty middle slat, with clear floor between bag and his boots. Weak afternoon sun.",
+    "L183": "Bench height from the street. Max seated left looks curbward, Zero far right with jacket open. Show daylight between their legs and the upright bag directly under the vacant seat between them.",
+    "L184": "From Zero's seat, catch a single lifted mouth corner as Max keeps his eyes down toward the curb. Stay tight above the hands, using soft olive bomber folds for the lower third.",
+    "L185": "Reverse at Max's eye line. Hold the thin sunlight across Zero's glasses and both hands flat high on his bent knees. Frame the nearest knees close enough for trouser fabric to fill the base.",
+    "L186": "Look slightly up in three-quarter close-up as Max's mouth settles. Aim his eyes down just past frame right. Keep Zero's hands outside the crop and let the bomber fill the base.",
+    "L187": "From the street, hold Max in true profile as his eyes rise toward Zero outside frame. Align the pale sweep behind his curls, with olive fabric below and hands outside the close crop.",
+    "L188": "Past Max's soft left shoulder, catch Zero's lips just parting as the last glare clears his lenses. Keep both eyes clear over the shoulder and carry soft jacket cloth across the foreground.",
+    "L189": "Hold Zero at his eye level with jaw just easing, eyes fixed toward the curb beyond the unseen shoulder. Keep hands and Max outside this tight reaction, dark jacket along the base.",
+    "L190": "Angle across the lower pane as two washer light bands cross the wire grid near center. At far right place the thin putty crack exactly over the rounded end post. Worn wood continues to the left.",
+    "L191": "From beside Zero at eye height, hold Max's chin slightly down, eyes locked on his unseen listener and lips still. End the close crop in olive bomber cloth above his hands.",
+    "L192": "Crop from collar to lap on the street side. Set Zero's halted thumb midway along the raised sleeve crease at center. Keep the entire visible hand above the quiet fabric of his lap.",
+    "L193": "At the left bench end, hold Max in profile facing Zero outside frame. Let the open hand settle by the strap low in the action, just below center, with a deep band of pavement beneath.",
+    "L194": "Low three quarter. Hold the centered bag in front of the shin by one taut strap. Show a clear band of air separating bag from its shadow on the pavement. Zero behind it just starts to speak.",
+    "L195": "From the right bench end, Max faces the listener beside camera. His fist grips the taut strap at the outside knee, top of the bag visible beyond that knee. Leave the gap between seats clear.",
+    "L196": "From Max's seated eye height, catch Zero meeting his gaze. Bring the near thigh into the foreground with his fingers resting together just below center. Continue trouser folds underneath.",
+    "L197": "Over Max's left shoulder as it relaxes, hold Zero's head steady above the empty slat. Run the slat low through the action just below center, soft olive cloth framing the base.",
+    "L198": "Low beside Max. Show the bag halfway under the slat, its near panel indented by his heel. Strap has fallen in a loose curve onto the ground. Keep the empty ground in front clear.",
+    "L199": "Street side. Zero settles on the next slat beside Max. Contrast its shallow dip under his weight with the straight edge behind it. Max turns curbward. Keep slat low within the action above quiet fabric.",
+    "L200": "Locked from the curb, hold their shoulders a handspan apart under the last sweep on wired glass. Fit boots and the bag beneath Max high in the wide view above open pavement.",
+    "L201": "From the curb, hold the doubled edges of one warm window in scuffed glass high over the empty bench end. Let the bare curb and cool street fill the lower third under the sodium glow.",
+    "L202": "Street side, hold Adela standing at the right bench end. Left fingers gather plum wool at her chin, two right fingers carry the groceries. Fit the full bag above a deep foreground curb.",
+    "L203": "Inside, look down the bench. Ellis enters left, palms loose and visibly empty. At right her left hand drops clear of the scarf. The groceries still hang from the right hand. Keep them well back.",
+    "L204": "Over Ellis's coat shoulder, catch Adela's eyes meeting his as one laugh line deepens. Keep the glance high and his empty hands outside the crop. Soft coat fills the lower third.",
+    "L205": "From seated height at the bench end, hold Ellis chest-up as he stops mid-breath. Set the loose gray knot high between settling coat fronts. Continue dark coat below, hands outside the crop.",
+    "L206": "From Adela's side, keep a soft plum edge at right. Hold Ellis at the bottom of a small nod, eyes meeting hers, sodium light on half his face. Fill the base with coat fabric.",
+    "L207": "Inside, waist up. Show the back of her left hand beneath the tan shoulder bag. Taut paper loops cross the ring beside the little finger. Right fingers spread clear of those loops, releasing the weight.",
+    "L208": "Side view. Lift the open left palm to waist height, fingers directed down toward a clearly lower vacant seat. His eyes drop toward the grocery bag beyond the crop. Keep the palm silhouetted against his coat.",
+    "L209": "Tight bench-end profile after the hand clears the crop. Follow Ellis's raised eyes to the reflected window high at the far glass edge. Leave only soft coat and glass along the base.",
+    "L210": "Along the glass, catch Ellis turning back to Adela standing right, groceries hanging from her left hand. Keep the entire bag above the open pavement that fills the lower third.",
+    "L211": "At Adela's eye line, freeze Ellis just after his mouth closes, his gaze still on her beyond the crop. Keep his face high over the coat collar and both hands out of this tight reaction.",
+    "L212": "At knee height from the curb, catch the bag base just buckling on the seat, left fingers still looped through the handles. Set the contact at center above the bench front and clear paving.",
+    "L213": "From just below Ellis's eye line, catch Adela's slight chin lift and steady pale eyes. The plum scarf wraps high beneath her jaw and continues to the base. Keep hands outside the crop.",
+    "L214": "Chest up from the glass. The coat pocket lip hides the bottom of the emerging black appointment book. Show a short wooden pencil tucked in the fold with a clear end projecting beyond the cover.",
+    "L215": "Look squarely down at the open book resting on a shelter bench slat as the thin leaf settles flat on the left. Keep the blank right page and one short pencil against the black cover.",
+    "L216": "From her side, hold the open book level at chest height on one hand. Isolate the pencil point against a light background with a visible gap above the page. His eyes rise to meet hers beyond camera.",
+    "L217": "Keep one soft book corner at frame left as Adela looks up to answer. Use the near bench end to bring the grocery handles and her looped fingertips just below center, with quiet paper below.",
+    "L218": "Tight side view as Ellis writes against the post. Hold his fingers and pencil high on the metal behind the raised black cover, page fully screened. Let coat and post run down the base.",
+    "L219": "Wide along the bench. The black covers meet at his chest as both turn curbward. Reflected headlights cross her plum scarf and his coat. Bag remains on the bench beneath her hooked fingers.",
+    "L220": "Wide from curb. Show a sliver of air between the grocery bag and bench beneath the taut left grip. His closed black book hangs at his side. Frame both standing figures back under the shelter.",
+    "L221": "High wide under pendant. Tip the blank lid back toward us halfway open. Its corner crowds one complete plate rim with barely a sliver of wood between. Keep a second separate dinner plate visible. No diner.",
+    "L222": "From table level hold an empty dark jacket draped on the wall hook. Two ends of the same bright yellow loop disappear into the pocket opening just above the chair tops. The phone stays concealed.",
+    "L223": "Set the profile and faint low lens glint just above the lid. Keep its blank back at mid-height and the display turned away. Soft tabletop recedes across the bottom.",
+    "L224": "Near corner tight three quarter. Show the little drive still plugged into the side of the laptop. Stop the retreating fingertips a narrow strip of air clear of its exposed end. Chin just lifted kitchenward.",
+    "L225": "Skim the wood at spoon height. Hold the whole lit bowl and both plate rims across the middle, quiet amber grain stretching below. The source of the scrape stays out of view.",
+    "L226": "Kitchen side medium wide. One end of the steaming dish casts a tight contact shadow on wood. Show a wedge of air under the other end. Her grips stay on the folded towel with rolled cuffs clear. Zero sits beyond.",
+    "L227": "Freeze Eva's eyes just raised through steam toward her unseen partner. Hold the gap of wood and near plate rim halfway up, letting soft wood fill the base of the close view.",
+    "L228": "Reverse from the far end of the dish. Place the coaster and two pushing fingertips around mid-frame as Zero faces the far side of the laptop lid. Keep the near stretch of wood open below.",
+    "L229": "From the low corner show a full stripe of light between the lifted dish and round coaster under one corner only. Tension lines in the towel lead to the slim ring beside her left pinky. Keep both grips high.",
+    "L230": "Catch Zero's eyes lifted to Eva beyond the frame, two fingers still touching the coaster directly below his chest. Seat that contact mid-frame over a deep stretch of amber tabletop.",
+    "L231": "At seated eye level catch Eva's mouth settling through steam. Frame the suspended dish as the lowest action across her chest, above a broad foreground of softly lit wood.",
+    "L232": "Side view from the counter. Show the laptop in profile with the screen facing seated Zero and its blank back turned away from him. Keep the adjacent chair empty. Eva holds the dish clear of the table at her ribs.",
+    "L233": "Low beside the empty chair, look obliquely past the table end. See his face beyond the edge and both heels drawn in under his knees through the open space below. Hold both soles flat on the floor.",
+    "L234": "In profile catch the last amber line on his rims as the lid nears shut. Stage the lowering hand and blank lid back together at center height over a deep expanse of near tabletop.",
+    "L235": "Low across the plate. A clearly empty port lies just above his open palm. The small drive now rests entirely in that palm as his fingers begin curling over it. Keep lid completely shut.",
+    "L236": "Oblique down the table. The closed laptop reaches the counter end under one hand. Trouser pocket lip occludes half the small drive at his hip. Keep his other grip visible. Eva holds the dish clear above wood.",
+    "L237": "Freeze the dish flat between plates with the towel just clearing its handles and Zero reaching to the spoon. Group both actors' hands at mid-table, leaving the near wood open below.",
+    "L238": "Over his shoulder. Show the spoon handle crossing her palm as her fingers curl over its end. His grip releases the far end. Aim her gaze down at the browned corner nearest her plate. Separate both hands clearly.",
+    "L239": "Catch the lifted corner reaching Eva's plate. Keep her steady thumb, rim and food together at mid-height just beneath her profile. Allow a long unbroken strip of table below.",
+    "L240": "From doorway, show both seated figures as Zero pulls in. Hold the two places and fingertips together under amber light. Under the table, chair feet and all visible legs rest on the same floor.",
+    "L241": "Locked empty room from hall. Trace the low light from sink to table edge. Shut laptop at the kitchen end. Draw the visible table legs all the way to their contact shadows on the floor.",
+    "L242": "From table height catch the bill just clear of the box and her robe brushing it. Frame fingers, torn envelope and box together across the middle with bare tabletop beneath.",
+    "L243": "Freeze the second plate just above the first in the basin. Place both rims and Zero's fingers mid-frame below the glint on his glasses. Extend the near sink wall across the bottom.",
+    "L244": "From sink height, catch her gaze just lifted toward Zero beyond the frame. Place her waist and the whole blank bill back in her hands midway up, with robe and soft wood continuing below.",
+    "L245": "Tight from the side, suspend one drop just beneath the wrist. Keep knuckles and both near-parallel rims grouped at mid-height with a finger-width gap. Steel fills the near third.",
+    "L246": "Stay tight on Eva as her eyes settle just below her slight chin tilt toward the offscreen sink. Crop at the robe shoulders and let their folds fill the bottom, hands outside.",
+    "L247": "At the basin lip isolate two oblique ivory rims meeting at one bright contact point. Let a wedge of dark air open between them on each side so the contact reads clearly. Macro, steel surrounding both curves.",
+    "L248": "From just above the sink hold Zero's eyes at the level of the unseen table edge. Isolate the glint under both lenses above center. Fill below with henley and shoulder.",
+    "L249": "High beside the box. Tip the bill face inward. A soft patch of ink sits high on the sheet beyond her thumb stopped squarely on the lower fold. Her eyes follow the page. No readable characters.",
+    "L250": "Freeze the exhale at eye level, her gaze held across the room. Keep bill and hands wholly out of the close crop. Carry robe folds and an unfocused strip of table beneath her chin.",
+    "L251": "From the table corner hold the bunched towel motionless between Zero's fingers below his sternum. Fit the full grip at center height against his henley, cloth running below.",
+    "L252": "High over her shoulder. Let the bill protrude from under the torn flap. Show the back of her left hand, fingers turned slightly sideways so the gold band beside her pinky touches the crease. Flap stays raised.",
+    "L253": "Catch Eva looking at the closed lid between them. Align the open envelope, lid and Zero's towel grip midway up the lateral two-shot. Let the near table face fill the bottom.",
+    "L254": "At the laptop end catch Eva looking up toward her unseen partner, her hand loosely encircling the open envelope. Hold the full grip beneath her gaze at center height over quiet wood.",
+    "L255": "At seam height let exactly two fingertips enter sideways. The finger pads flatten against the lit top surface at the near corner, with tight contact shadows. Keep the dark seam shut beneath their touch.",
+    "L256": "On the reverse catch Zero's eyes meeting the offscreen gaze. Let the easing fingers just below his chest be the lowest action at mid-height, framed against the dark tabletop below.",
+    "L257": "Profile the pivot completed at the rail. Hold his fingers just releasing the towel as one corner turns under, all at center height. Let the lower kitchen surfaces fall into shadow.",
+    "L258": "Look down past the elbow. Freeze fingertips disappearing into her robe cuff beside the faceup dark phone angled toward her chair. Fit phone and open envelope fully at center over bare wood.",
+    "L259": "Medium wide from the table. Hold his thumb against the switch after the light dies. The counter and its lamp are dark. A single line of pale hall light separates his sleeve from the wall.",
+    "L260": "From the far corner skim a closed laptop lid. A single strip of pale hall light passes along it. Separate open cream envelope from the faceup dark phone just beyond the lid. Counter lamp off. No hands.",
+    "L261": "From the pavement set the bottom tread halfway up the wide frame. Hold seated Max, open bomber, shoes and tipped bag together in dim street spill over a long stretch of pavement.",
+    "L262": "Beside the riser catch the bag slumping against his calf just after release. Gather handles and retreating fingers at mid-height, the base above a stretch of dim concrete.",
+    "L263": "Isolate the still palm and slim everyday phone at hip height, screen turned away. Center the first rim glow against the dark hall. Leave unbroken clothing and shadow below the hand.",
+    "L264": "Catch Zero stopped in profile before the bedroom. Frame the full phone grip level with the lit glasses arm in the upper middle, warm henley folds continuing through the bottom.",
+    "L265": "At seated eye height freeze the attempted grin, eyes down toward the bag beyond the crop. Keep phone and hand beside his cheek. Open olive collar over maroon fills the dim foreground.",
+    "L266": "From the bedroom side hold his gaze on the doorway, phone grip high beside the amber lens rim. Tighten on glasses and cheek, leaving warm folds of henley across the base.",
+    "L267": "Look up past the knee at Max's chin lifting into the first cold light. Hold the bulb high and his face and phone grip clear at center with soft knee and concrete below.",
+    "L268": "Aim straight down onto the blank cream envelope yielding against the canvas. Center the whole spread palm and paper across the knees. Let quiet bag fabric extend below the fingers.",
+    "L269": "From step height align Max's upward profile with his phone hand. Keep the free palm flat on the envelope at mid-height just below his chest, the soft bag spreading across the base.",
+    "L270": "Macro from the far bag edge. Thumb sharply creases one side of the envelope while the other side stays open. Show the bare inner paper of the gaping mouth with no contents. Keep the whole grip high.",
+    "L271": "Stay frontal at seated height. Catch a twitch along the cold-lit jaw as Max looks down beyond the crop. Keep the phone grip high and let the open bomber frame the lower third.",
+    "L272": "Along the baseboard catch his heel just touching down as his back settles. Keep the phone at his ear and place the heel above a generous foreground of hall floor in the side view.",
+    "L273": "Keep the camera level with Zero's downcast eyes, back of head resting on the wall. Hold the phone and fingers beside his cheek above mid-height with warm shirt and wall beneath.",
+    "L274": "From two treads up catch his eyes past us, phone pressed to ear. The other hand folds the envelope over the bag handle and grips both together. Leave a short exposed section of loop on each side of the fist.",
+    "L275": "Tight three-quarter from the doorway, looking slightly down along his henley. Keep his face and phone near the top and the free hand opening beside his hem in the middle distance.",
+    "L276": "Step level close. Phone snug by his cheek. The inside lip of the open olive jacket covers half the creased envelope at chest height. His guiding fingertips stay on the exposed upper corners. Cold landing light.",
+    "L277": "Catch Max half risen, strap taut over the shoulder and one sneaker bearing weight. Compress the crouch in the low view with phone, hands and planted shoe above a broad foreground tread.",
+    "L278": "From behind catch the bag brushing his leg at the light change. Stage the climbing figure high enough for the phone grip, bag base and both shoes to clear the empty steps below.",
+    "L279": "Lock across the hall on Zero against the wall, gaze held still in the warm spill. Keep the complete grip high beside his ear, with rumpled henley and dark wall across the base.",
+    "L280": "Repeat the pavement wide, now empty. Pick out the small worn chip halfway up on the lowest tread beneath the lit landing. Carry undisturbed pavement across the whole lower third.",
+    "L281": "From just below the blank clock show two pointers meeting at one pivot. Long hand points exactly vertically up. Shorter hand points horizontally right. Blue edge light picks out both. Smooth bare dial, no marks.",
+    "L282": "From the far corner frame Eva alone in the pale spill. Place the loose belt end wholly above the far rim of the scratched table. Let the expanse of dark wood dominate below.",
+    "L283": "Catch the look back in tight profile at the jamb, her weight poised over the unseen lifted heel. Keep the bedroom gaze high above robe folds at the base. Empty space behind her.",
+    "L284": "Look high at the open envelope beside dark everyday phone glass. Keep the full pair and the hall glint gathered in the middle, shifting the near table edge low beneath clear grain.",
+    "L285": "Square overhead. Show only two fingertips holding the folded edge of the bill. Lift the blank reverse above the open cream envelope. A continuous long scratch emerges below the lifted paper in pale side light.",
+    "L286": "Hold Eva's closed mouth and stopped gaze above the bill tilted into pale light. Lift the sheet and her grip to chest height at center. Keep its face toward her, table stretching below.",
+    "L287": "From table height hold sharp eyes just lifted over a soft folded paper edge at mid-height. Let the defocused foreground fill the lower third. Hands stay outside this close crop.",
+    "L288": "Take Eva's standing view into the empty passage. Set the unlit bedroom opening high against the faint spill at the threshold. Quiet floor leads up from below. No figure or reflection.",
+    "L289": "From the side freeze the guiding finger flattening the fold against the open flap. Set both hands and the partially inserted bill high on the far half of the table, dark grain beneath.",
+    "L290": "From the far end look obliquely across the shut lid. She bends close above the back of her flat left hand. A thin gold band at the base of the finger next to the pinky catches pale hall light.",
+    "L291": "Stay at hinge side as Eva looks down at her resting hand. Keep hand and lid mid-height beneath the tucked chin, empty chair barely clear of her elbow and near wood below.",
+    "L292": "At the front seam show two bent fingertips slipping just under the small overhang. A hairline glint follows the fully closed seam from side to side. The lid remains flat against the base. No face.",
+    "L293": "Face Eva alone from the threshold after the turn. Fix her eyes on the offscreen bedroom doorway in pale light. Keep the reaction tight over cream robe folds, hands outside the crop.",
+    "L294": "Low beside the jamb. Eva just seated after clearing the table, space at her knees. Open envelope fully visible by her elbow. Chair legs land naturally on the same floor as table legs and shoes.",
+    "L295": "At laptop height capture the first matching reflections in Eva's eyes. Keep the top rim of the rising lid just below her face at mid-height. The blank exterior fills the bottom.",
+    "L296": "From the envelope end freeze Eva's left ring hand closing around the phone beside her. Keep the grip and phone midway up below her fixed gaze. Hide the display angle behind its edge.",
+    "L297": "From just over the lid center the raised phone and grip at cheek height as Eva goes still. Let light shape her cheeks, both displays turned away. Soft lid back extends below.",
+    "L298": "Face the screen squarely. A ten column grid of tiny anonymous account busts. Four full rows. Fifth row has seven from the left with the final three positions blank. Exactly 47 busts. Blur the detail fields.",
+    "L299": "Look over the phone rim. Inside one sharp preview, show four full rows of ten anonymous busts and seven on the last row, aligned left. Place the sharp portrait of Max beside that grid, inside the glass only.",
+    "L300": "From table height behind the phone show her wrist touching the scratch, fingertip tapping the clear screen margin. Keep four rows of ten icons then seven aligned left beside the portrait of Max. No figure outside glass."
+  },
+  "landmarks": {
+    "L001": [
+      "the lowest bend of the yellow curl beside the shut lid",
+      "silver-striped scratched dark wood"
+    ],
+    "L002": [
+      "the far table edge just below seated Zero",
+      "a broad plane of dark kitchen tabletop"
+    ],
+    "L003": [
+      "the bottom lip of the buzzing case and lifting cord",
+      "soft wood grain along the scratch"
+    ],
+    "L004": [
+      "Eva's lowest fingertips beside the robe knot",
+      "cream robe folds and a soft olive shoulder"
+    ],
+    "L005": [
+      "the lowest fingertips beneath the stained cuff button",
+      "the same dark wood crossed by silver gray light"
+    ],
+    "L006": [
+      "the cold cup base beside Eva's touching index finger",
+      "scratched tabletop in amber light"
+    ],
+    "L007": [
+      "the end of the chestnut wave against Eva's cheek",
+      "soft cream folds of her robe"
+    ],
+    "L008": [
+      "the rounded edge of Zero's tucked beard",
+      "creased olive shirt cloth"
+    ],
+    "L009": [
+      "the fingertips just beyond the stained cuff",
+      "bare dark wood crossed by silver gray bands"
+    ],
+    "L010": [
+      "the shut hinge beside the shadow of Zero's knuckles",
+      "soft foreground grain on the scratched table"
+    ],
+    "L011": [
+      "the underside of the shut phone below her relaxed hand",
+      "a long quiet stretch of dark tabletop"
+    ],
+    "L012": [
+      "the near cream edge just below the pushing fingertips",
+      "empty wood crossed by silver gray light"
+    ],
+    "L013": [
+      "the near cream edge under the pinning fingertip",
+      "dark grain beneath cool silver gray stripes"
+    ],
+    "L014": [
+      "the lower paper edge immediately below the lifted fingertips",
+      "dark wood beneath silver gray blind stripes"
+    ],
+    "L015": [
+      "the illuminated contour of Eva's chin beneath her parted lips",
+      "the soft cream shoulder of her robe"
+    ],
+    "L016": [
+      "the lowest visible fingertip near the far table edge",
+      "soft robe fabric and tabletop"
+    ],
+    "L017": [
+      "the lower lip of the closed handset beneath the hovering fingertips",
+      "scratched wood in shallow focus"
+    ],
+    "L018": [
+      "the heel of Zero's flat palm beside the shut case",
+      "clear dark wood along the grain"
+    ],
+    "L019": [
+      "Zero's flat fingertips beside the near edge of the envelope",
+      "the empty near half of the table"
+    ],
+    "L020": [
+      "the lowest bend of the open yellow cord",
+      "the same dark grain crossed by silver light"
+    ],
+    "L021": [
+      "the lower cream corner beside the keypad",
+      "uninterrupted desk under cool light"
+    ],
+    "L022": [
+      "the lowest paper corner just below his raised grip",
+      "blue shirt and softly lit unoccupied desk"
+    ],
+    "L023": [
+      "the lowest slack bend of the cord beside the closed hinge",
+      "soft dark grain along the amber-edged scratch"
+    ],
+    "L024": [
+      "the near edge of the amber-lit envelope by Zero's wrist",
+      "a clear spread of striped tabletop"
+    ],
+    "L025": [
+      "the yellow cord tip below the raised hinge",
+      "soft wood grain crossed by blind light"
+    ],
+    "L026": [
+      "the lowest edge of the loose tie knot beneath the grip",
+      "soft blue shirt and gray tie length"
+    ],
+    "L027": [
+      "the lower edge of the handset and raised grip",
+      "creases in the olive work shirt"
+    ],
+    "L028": [
+      "the mug base beside the damp crescent on the letter",
+      "bare desk in soft focus"
+    ],
+    "L029": [
+      "Ellis's planted elbow level with his free fingertips",
+      "the near desk under fading cold light"
+    ],
+    "L030": [
+      "the near crease under the pressing finger",
+      "unbroken cold desk surface"
+    ],
+    "L031": [
+      "the near corner of the letter at the far desk edge",
+      "cold unoccupied desk grain"
+    ],
+    "L032": [
+      "the near flap edge and closest sealed corner",
+      "softly focused grain below the envelope"
+    ],
+    "L033": [
+      "the complete near envelope edge beneath his lowered gaze",
+      "a broad empty plane of dark wood"
+    ],
+    "L034": [
+      "the flat contact of the loose chair foot with the tile",
+      "a long sweep of clear office tile"
+    ],
+    "L035": [
+      "both chair feet and the sole tucked below the swivel chair",
+      "clear office tiles in cold dawn light"
+    ],
+    "L036": [
+      "the lowest fingertip of Zero's grip below the earpiece",
+      "his creased olive shoulder in soft focus"
+    ],
+    "L037": [
+      "the full loose knot under his open collar",
+      "pale blue shirt and the long gray tie blade"
+    ],
+    "L038": [
+      "the fingertips resting fully on his thigh",
+      "uninterrupted trouser fabric"
+    ],
+    "L039": [
+      "the lower sheet corner beside the lamp at the far edge",
+      "the uninterrupted near desktop"
+    ],
+    "L040": [
+      "the envelope edge and cup base below the hanging yellow cord",
+      "a quiet stretch of near tabletop"
+    ],
+    "L041": [
+      "the contact of both of Zero's boots with the floor",
+      "empty cool corridor flooring"
+    ],
+    "L042": [
+      "the cuff supporting the last granule beneath the tear",
+      "light blue shirt and loose gray tie"
+    ],
+    "L043": [
+      "the lowest fingertip at the edge of the frosted pane",
+      "the near shoulder of Zero's dark jacket"
+    ],
+    "L044": [
+      "the clean cup base level with Zero's chair grip",
+      "a soft sweep of table and floor"
+    ],
+    "L045": [
+      "the lower edge of the pinned photograph at upper left",
+      "bare cool slate felt"
+    ],
+    "L046": [
+      "Ellis's open fingertips beside the cup base",
+      "bare table and the soft edge of Zero's shoulder"
+    ],
+    "L047": [
+      "the underside of Zero's slightly lifted chin",
+      "dark jacket folds in cool light"
+    ],
+    "L048": [
+      "the loose knot beneath his slight smile",
+      "light blue shirt and gray tie length"
+    ],
+    "L049": [
+      "the nearest phone edge level with the end of the pen",
+      "clear desk surface under fluorescent light"
+    ],
+    "L050": [
+      "the two cup bases beside Ellis's phone and lowest fingertips",
+      "an uninterrupted run of tabletop"
+    ],
+    "L051": [
+      "the full lower edge of the loose gray knot",
+      "plain blue shirt and long gray tie blade"
+    ],
+    "L052": [
+      "the blunt drive edge against Zero's right thumb inside the pocket",
+      "taut dark jacket fabric"
+    ],
+    "L053": [
+      "the soft base of the cup beneath Zero's glasses",
+      "a broad plane of empty table"
+    ],
+    "L054": [
+      "the pressure point below the pinned right elbow",
+      "quiet dark jacket cloth"
+    ],
+    "L055": [
+      "the lower contour of Ellis's chin beneath his still mouth",
+      "soft blue shirt cloth and gray tie"
+    ],
+    "L056": [
+      "both cup bases close together on Ellis's side",
+      "a blurred shoulder and the bare near tabletop"
+    ],
+    "L057": [
+      "the grain on the turned cuff beside the sealed cap seam",
+      "bare softly focused desk"
+    ],
+    "L058": [
+      "the visitor chair feet against the office floor",
+      "the clear office floor"
+    ],
+    "L059": [
+      "the lowest knuckle ridge inside Zero's right pocket",
+      "dark jacket folds and soft floor"
+    ],
+    "L060": [
+      "the lower edges of both cups in front of the door",
+      "empty desk beneath cold light"
+    ],
+    "L061": [
+      "the boot soles and near tire contact",
+      "open pavement on our side of the fence"
+    ],
+    "L062": [
+      "the amber edge of Zero's shoulder beneath the glasses hinge",
+      "dark jacket cloth in soft shadow"
+    ],
+    "L063": [
+      "the opening of Vincent's pale coat over his black shirt",
+      "the softly focused front passenger fender"
+    ],
+    "L064": [
+      "Zero's lowest fingertip just past the passenger handle",
+      "the uninterrupted painted door surface"
+    ],
+    "L065": [
+      "the lowered chin above the pale lapels",
+      "soft black shirt and pale coat cloth"
+    ],
+    "L066": [
+      "the edge of Zero's beard above his turning shoulder",
+      "the dark jacket shoulder in soft focus"
+    ],
+    "L067": [
+      "the contour of Vincent's chin below the returning smile",
+      "the pale coat over soft black fabric"
+    ],
+    "L068": [
+      "the bottom of Zero's beard beneath the tightened cheek",
+      "a broad plane of dark jacket fabric"
+    ],
+    "L069": [
+      "the bent free tip of the wire against blue sky",
+      "soft fence surfaces and hazy light through the gap"
+    ],
+    "L070": [
+      "the two pocket openings where Zero's wrists disappear",
+      "a broad fall of dark jacket fabric"
+    ],
+    "L071": [
+      "Vincent's ringed right little finger beneath the blank card",
+      "the clear blue passenger glass"
+    ],
+    "L072": [
+      "the bare wrist crease below the little finger gripping the card",
+      "the full width of his lapels and shirt"
+    ],
+    "L073": [
+      "the lower ridges of Zero's knuckles inside both pockets",
+      "dark jacket cloth beneath the pocket openings"
+    ],
+    "L074": [
+      "the lower card corner and the turned wrist together",
+      "length of sleeve and pale coat below his breast pocket"
+    ],
+    "L075": [
+      "the lowest fingertips beneath the card during the handoff",
+      "soft clothing and the closed passenger door"
+    ],
+    "L076": [
+      "the lowest fingertip beneath the tilted cream card",
+      "Zero's dark jacket in soft shadow"
+    ],
+    "L077": [
+      "the feet of both men beyond the hanging cream card",
+      "the open service lane beside the car"
+    ],
+    "L078": [
+      "the point where card corner meets dark drive edge",
+      "dark jacket cloth beneath the pocket"
+    ],
+    "L079": [
+      "the pocket seam beneath the half inserted card",
+      "hanging dark jacket cloth"
+    ],
+    "L080": [
+      "the lower corner of the glass at the rear pillar",
+      "painted door extending to the bottom"
+    ],
+    "L081": [
+      "both tips of the diagonal scratch in front of the box",
+      "ordinary unbroken dark wood grain"
+    ],
+    "L082": [
+      "the lowest corner of the flap up envelope beside the box",
+      "uninterrupted tabletop fading into shadow"
+    ],
+    "L083": [
+      "the lowest fold of the carried jacket and the box base",
+      "quiet near wood in soft focus"
+    ],
+    "L084": [
+      "the lowest cream edge directly beneath the two fingertips",
+      "a broad empty plane of wood beneath the lamp"
+    ],
+    "L085": [
+      "the pocket seam just below his pressing thumb",
+      "soft draped jacket fabric"
+    ],
+    "L086": [
+      "the pocket opening just under his releasing fingers",
+      "the dark hanging coat on the chair back"
+    ],
+    "L087": [
+      "the lower envelope edge below her raised thumb",
+      "quiet table grain and a soft shoulder edge"
+    ],
+    "L088": [
+      "the lowest paper corner just under both grips",
+      "plain creased olive shirt fabric"
+    ],
+    "L089": [
+      "the torn envelope beneath the point of contact",
+      "a long empty plane of wood toward the lens"
+    ],
+    "L090": [
+      "the sharp buckled edge beneath the two pale blurs",
+      "a soft dark plane of wooden grain"
+    ],
+    "L091": [
+      "the paper's soft upper edge immediately below his beard",
+      "unfocused blank paper"
+    ],
+    "L092": [
+      "the lowest knuckle of the high grip beside her face",
+      "soft knit fabric and out-of-focus kitchen shadow"
+    ],
+    "L093": [
+      "the pouring vessel base and lower bill edge",
+      "uninterrupted dark wood nearest the lens"
+    ],
+    "L094": [
+      "the lowest part of the kettle below the first splash",
+      "the unoccupied near slope of the basin"
+    ],
+    "L095": [
+      "the left pocket opening directly below the emerging card",
+      "hanging unworn jacket fabric"
+    ],
+    "L096": [
+      "the crooked paper tear beneath the hovering corner",
+      "wood grain falling away from the contact"
+    ],
+    "L097": [
+      "the planted box edge across from the rocking corner",
+      "empty wood nearly level with the lens"
+    ],
+    "L098": [
+      "the base of the upright bill and box",
+      "unoccupied softly focused wood"
+    ],
+    "L099": [
+      "the lowest rocking box edge below their grips",
+      "a deep expanse of clear near wood"
+    ],
+    "L100": [
+      "the contact line of the box base against the scratch",
+      "undisturbed table grain extending toward the viewer"
+    ],
+    "L101": [
+      "the bottom of the reflected curve below the wet cuff",
+      "soft blue chrome and glass"
+    ],
+    "L102": [
+      "the lowest trouser fold compressed against chrome",
+      "smooth enamel and quiet trouser cloth"
+    ],
+    "L103": [
+      "the upright coin rim meeting the raised lip at right",
+      "a deep sweep of unmarked soft chrome"
+    ],
+    "L104": [
+      "the bottom of his pressed thumb beside his cheek",
+      "the machine face beside olive cloth"
+    ],
+    "L105": [
+      "the lowest open fingertip beside his bent knee",
+      "soft machine base and aisle floor"
+    ],
+    "L106": [
+      "the men's shoe soles at the far end",
+      "open aisle floor reflecting cool blue light"
+    ],
+    "L107": [
+      "the lowest edge of his palm around the coins",
+      "soft machine enamel and olive fabric"
+    ],
+    "L108": [
+      "the lowest relaxed finger beside the distant bench",
+      "blue enamel below the raised coins"
+    ],
+    "L109": [
+      "the heel of the palm poised over the slot",
+      "quiet machine enamel beside jacket cloth"
+    ],
+    "L110": [
+      "the bottom of the last wedge of light",
+      "the empty aisle floor"
+    ],
+    "L111": [
+      "the seated man's shoe soles below his open hands",
+      "a long depth of empty aisle floor"
+    ],
+    "L112": [
+      "the beard below his raised gaze",
+      "dark jacket and unbroken shoulder fabric"
+    ],
+    "L113": [
+      "the bottom arc of the coin nearest the lip",
+      "a wide unmarked band of chrome within the image"
+    ],
+    "L114": [
+      "the fingertips resting on both knees past the phone",
+      "soft foreground cloth and empty aisle"
+    ],
+    "L115": [
+      "the bottom phone corner beneath his grip",
+      "faded jacket fabric"
+    ],
+    "L116": [
+      "the beard line above his settled shoulders",
+      "quiet jacket fabric with diffuse reflected glow"
+    ],
+    "L117": [
+      "the lower corner of the concealed phone between them",
+      "soft clothing beside plain enamel"
+    ],
+    "L118": [
+      "the case edge under the arrested thumb",
+      "a broad field of softly lit bomber fabric"
+    ],
+    "L119": [
+      "the lowest edge of the cupped receiving palm",
+      "bare machine front in soft focus"
+    ],
+    "L120": [
+      "the lower coin edge and the shoes beyond it",
+      "unoccupied floor and a soft near chrome edge"
+    ],
+    "L121": [
+      "the boundary of wet stone beyond both shoes",
+      "several unoccupied rain darkened treads"
+    ],
+    "L122": [
+      "the softened blank flap corner below her thumb",
+      "the blurred underside of the brass rail"
+    ],
+    "L123": [
+      "the bottom of the translucent reflected chin",
+      "muted rain streaks on the same pane"
+    ],
+    "L124": [
+      "the board edge seated on the rail beneath their hands",
+      "quiet wool and softly lit dry brass"
+    ],
+    "L125": [
+      "the front rim below the nib touching the sheet",
+      "the plain dark back of the board"
+    ],
+    "L126": [
+      "the lower corner of the envelope tucked under her chin",
+      "soft dark coat front"
+    ],
+    "L127": [
+      "the two level paper edges and her lowest fingertip",
+      "a soft stretch of rail and dark coat"
+    ],
+    "L128": [
+      "the lowest visible ink trace just below the clip",
+      "only the dark unmarked back of the clipboard"
+    ],
+    "L129": [
+      "the full lower edge of the envelope beneath both grips",
+      "plain wool in diffuse window light"
+    ],
+    "L130": [
+      "the lowest fingertip pinching the envelope against the strap",
+      "soft wool below their lifted hands"
+    ],
+    "L131": [
+      "the fingers crossing the closed pocket above the board",
+      "the dark blurred back of the clipboard"
+    ],
+    "L132": [
+      "the lower corner of the revealed duplicate",
+      "unmarked paper back and blurred brass"
+    ],
+    "L133": [
+      "the sleeve pressed flush to dry brass above the board",
+      "the plain dark back of the clipboard"
+    ],
+    "L134": [
+      "the lowest fingertip rising toward the board",
+      "plain softly textured coat fabric"
+    ],
+    "L135": [
+      "the lower edge pinned to the board beneath her fingertip",
+      "soft dry brass and dark wool"
+    ],
+    "L136": [
+      "the near rim of the isolated impact spot",
+      "a broad plane of dry stone"
+    ],
+    "L137": [
+      "the lowest arc of the separated copy",
+      "open space and softly focused steps"
+    ],
+    "L138": [
+      "the lowest fingertip supporting the level receipt",
+      "plain cloth below both grips"
+    ],
+    "L139": [
+      "the lowest folded edge beneath the pressing nail",
+      "a broad field of dark wool"
+    ],
+    "L140": [
+      "the sole meeting the next tread below the landing",
+      "unoccupied steps leading toward the lens"
+    ],
+    "L141": [
+      "the base of the bag at his planted boots",
+      "open pavement beside the curb"
+    ],
+    "L142": [
+      "the lowest shoe sole by the curb",
+      "empty pavement and open lane"
+    ],
+    "L143": [
+      "the heel of the lifted hand beside Max's cheek",
+      "the zipped olive bomber"
+    ],
+    "L144": [
+      "the bottom edge of the blank ticket and offering fingertips",
+      "soft olive cloth over Max's shoulder"
+    ],
+    "L145": [
+      "the fingertips of both hands on Max's knees",
+      "the folds of his work trousers"
+    ],
+    "L146": [
+      "the underside of Max's slightly raised chin",
+      "the front of his zipped bomber"
+    ],
+    "L147": [
+      "the leading edge of shade beyond the diagonal joint",
+      "unshadowed empty pavement"
+    ],
+    "L148": [
+      "the underside of Zero's level ticket grip",
+      "the soft haze of scuffed acrylic"
+    ],
+    "L149": [
+      "the base of the bag at his boots",
+      "empty pavement below the bench"
+    ],
+    "L150": [
+      "the offered fingertip just beneath the ticket at bench height",
+      "quiet lower jacket and trouser fabric"
+    ],
+    "L151": [
+      "the sole of the boot angled curbward",
+      "open pavement along the curb"
+    ],
+    "L152": [
+      "the underside of Zero's lowered grip on the ticket",
+      "the dark folds of Zero's jacket"
+    ],
+    "L153": [
+      "the returning boot toe visible beyond the bench end",
+      "quiet bench back and empty pavement"
+    ],
+    "L154": [
+      "the full bottom rim of the acrylic bracket",
+      "bare pavement in soft daylight"
+    ],
+    "L155": [
+      "the bag base just touching the bench",
+      "clear pavement along the curb"
+    ],
+    "L156": [
+      "Max's loose fingertips against the strap",
+      "soft trouser cloth over the near knees"
+    ],
+    "L157": [
+      "the lowest frayed corner of the folded ticket",
+      "blurred bench slats"
+    ],
+    "L158": [
+      "the base of Zero's grip on the folded ticket",
+      "the soft curve of Max's shoulder"
+    ],
+    "L159": [
+      "the underside of the bag on Max's knees",
+      "Max's trousers and the bench structure"
+    ],
+    "L160": [
+      "the sole line of the seated pair above the roadway",
+      "a broad uninterrupted stretch of empty road"
+    ],
+    "L161": [
+      "the whole bill in front of the box",
+      "continuous table legs reaching the floor with feet between them"
+    ],
+    "L162": [
+      "the underside of the phone against the plate rim",
+      "smooth bare tabletop"
+    ],
+    "L163": [
+      "the shoe soles meeting the half landing",
+      "unoccupied green lit treads"
+    ],
+    "L164": [
+      "the far hand and entire paper clear of the near edge",
+      "a continuous tabletop with soft grain"
+    ],
+    "L165": [
+      "the exposed wrist where the gripping hand meets the blue cuff",
+      "blue shirt and loose gray tie"
+    ],
+    "L166": [
+      "the entire fine diagonal scratch at the thumb",
+      "a deep unbroken foreground of wooden grain"
+    ],
+    "L167": [
+      "the near paper corner beneath Eva's turning thumb",
+      "the uninterrupted grain of the table"
+    ],
+    "L168": [
+      "the bare wrist and turned bill beside her standing hip",
+      "a deep continuous plane of near tabletop"
+    ],
+    "L169": [
+      "the jawline and the far wrist if visible",
+      "the front of the soft sweater"
+    ],
+    "L170": [
+      "the bunched sleeve between Ellis's left elbow and brass rail",
+      "the softly focused lower flight"
+    ],
+    "L171": [
+      "the lower wrist of his opening hand above the rail",
+      "blue shirt cloth below the hands"
+    ],
+    "L172": [
+      "the bare right wrist and the bunched far sleeve",
+      "soft blue shirt folds above receding steps"
+    ],
+    "L173": [
+      "the entire exposed wrist beside the burner knob",
+      "plain stove enamel and the rolled sleeve corner"
+    ],
+    "L174": [
+      "the lowest part of his stance on the landing",
+      "unoccupied treads in cool green light"
+    ],
+    "L175": [
+      "the heel of the phone hand at the blue cuff",
+      "cool blue shirt fabric and loose tie"
+    ],
+    "L176": [
+      "the chipped rim in contact with the bread crust",
+      "unbroken wooden tabletop grain"
+    ],
+    "L177": [
+      "the near rim of the plate below the bite",
+      "a clear length of wooden table"
+    ],
+    "L178": [
+      "the plate rim beneath the bitten slice",
+      "empty wooden tabletop in diffuse light"
+    ],
+    "L179": [
+      "Ellis's left fingertips resting against his thigh",
+      "the greenish stairwell between balusters"
+    ],
+    "L180": [
+      "the paper curl beside the near rim of the plate",
+      "the clear near end of the wooden table"
+    ],
+    "L181": [
+      "the rounded right bench support immediately below the lit putty crack",
+      "dark bench back ending at the support with a slice of wall to its right"
+    ],
+    "L182": [
+      "the lowest contact of boots and bag on the pavement",
+      "empty pavement in soft afternoon light"
+    ],
+    "L183": [
+      "the lowest shoe sole beside the planted bag",
+      "open pavement in front of the bench"
+    ],
+    "L184": [
+      "the line of Max's chin beneath the half smile",
+      "soft olive bomber folds"
+    ],
+    "L185": [
+      "the fingertips of Zero's flat hands on his knees",
+      "trouser cloth over the near knees"
+    ],
+    "L186": [
+      "Max's jaw beneath the settling mouth corner",
+      "the front of his faded bomber"
+    ],
+    "L187": [
+      "the tip of Max's angled chin in profile",
+      "soft olive fabric beneath his face"
+    ],
+    "L188": [
+      "Zero's jaw beneath his parting lips",
+      "the soft jacket cloth of Max's near shoulder"
+    ],
+    "L189": [
+      "the underside of Zero's easing jaw",
+      "the dark front of his open jacket"
+    ],
+    "L190": [
+      "the lower edge of the crossing light bands",
+      "the dark worn bench back"
+    ],
+    "L191": [
+      "the tip of Max's lowered chin",
+      "the olive cloth of his bomber"
+    ],
+    "L192": [
+      "the underside of Zero's halted hand against the sleeve crease",
+      "quiet fabric across his lap"
+    ],
+    "L193": [
+      "the lowest fingertip of Max's open hand beside the strap",
+      "a deep stretch of pavement"
+    ],
+    "L194": [
+      "the suspended bottom of the bag just past the shin",
+      "clear pavement and a soft detached shadow"
+    ],
+    "L195": [
+      "the outer knee beneath the strap grip",
+      "soft trouser folds and the upper bag fabric"
+    ],
+    "L196": [
+      "Zero's resting fingertips against his near thigh",
+      "soft folds of trouser cloth"
+    ],
+    "L197": [
+      "the lower edge of the empty bench slat",
+      "soft olive fabric on Max's near shoulder"
+    ],
+    "L198": [
+      "the slack strap loop at the foot of the seat",
+      "open pavement toward the lens"
+    ],
+    "L199": [
+      "the low point of the dipping slat between knees",
+      "quiet trouser cloth and paving"
+    ],
+    "L200": [
+      "the bottom of the bag beneath Max's boots",
+      "open curbside pavement"
+    ],
+    "L201": [
+      "the empty bench end below the doubled window reflection",
+      "the bare curb and cool street"
+    ],
+    "L202": [
+      "the bag base below Adela's two right fingers",
+      "the broad curb in the foreground"
+    ],
+    "L203": [
+      "the shoe soles beneath the standing pair",
+      "unoccupied shelter flooring"
+    ],
+    "L204": [
+      "Adela's chin beneath the deepening laugh line",
+      "the soft shoulder of Ellis's coat"
+    ],
+    "L205": [
+      "the lower edge of Ellis's loose gray tie knot",
+      "the settling fronts of his dark coat"
+    ],
+    "L206": [
+      "the tip of Ellis's chin at the nod",
+      "soft dark coat cloth"
+    ],
+    "L207": [
+      "the last fingertip beside the taut paper handles",
+      "plain grocery bag paper"
+    ],
+    "L208": [
+      "the open palm above the vacant slats",
+      "quiet coat fabric and bench surface"
+    ],
+    "L209": [
+      "the lower edge of Ellis's chin in profile",
+      "soft coat fabric and shelter glass"
+    ],
+    "L210": [
+      "the grocery bag base beneath Adela's left hand",
+      "open pavement along the glass"
+    ],
+    "L211": [
+      "Ellis's jaw beneath his closed mouth",
+      "the collar and front of his coat"
+    ],
+    "L212": [
+      "the buckled paper base against the bench seat",
+      "the bench front and clear paving"
+    ],
+    "L213": [
+      "Adela's lifted chin above the plum wool",
+      "the soft folds of her plum scarf"
+    ],
+    "L214": [
+      "the grip at the pocket opening beneath the emerging book",
+      "the uninterrupted front of his coat"
+    ],
+    "L215": [
+      "the lower black cover edge beside the short pencil",
+      "uninterrupted shelter bench slats"
+    ],
+    "L216": [
+      "the supporting fingertips beneath the open book",
+      "soft dark coat cloth"
+    ],
+    "L217": [
+      "Adela's looped fingertips in the grocery handles",
+      "the plain paper of the bag"
+    ],
+    "L218": [
+      "the lower corner of the book against the metal post",
+      "the dark coat and shelter post"
+    ],
+    "L219": [
+      "the sole line of the standing pair by the bench",
+      "open pavement beneath the shelter"
+    ],
+    "L220": [
+      "the lowest pair of soles against the curb",
+      "a broad strip of empty street"
+    ],
+    "L221": [
+      "the nearest edge of laptop base and crowded plate rim",
+      "unoccupied scratched dark wood"
+    ],
+    "L222": [
+      "the lowest curve of cord above the chairs",
+      "unworn jacket cloth and soft chair backs"
+    ],
+    "L223": [
+      "the edge of the laptop back below the lens glint",
+      "unoccupied amber tabletop"
+    ],
+    "L224": [
+      "the underside of the drive projecting from the port",
+      "clear dark tabletop in soft focus"
+    ],
+    "L225": [
+      "the spoon bowl and near plate rims",
+      "warm grain of the table"
+    ],
+    "L226": [
+      "the dish corner touching wood beneath the towel grips",
+      "bare wooden tabletop"
+    ],
+    "L227": [
+      "the plate rim below the patch of bare wood",
+      "softly focused table grain"
+    ],
+    "L228": [
+      "the coaster edge and both pushing fingertips",
+      "unbroken near wood"
+    ],
+    "L229": [
+      "the circular coaster beneath the single raised corner",
+      "a deep length of bare tabletop"
+    ],
+    "L230": [
+      "both resting fingertips and the coaster edge",
+      "softly lit table grain"
+    ],
+    "L231": [
+      "the base of the suspended dish",
+      "soft amber tabletop"
+    ],
+    "L232": [
+      "the suspended dish base beneath both grips",
+      "the near side of the wooden table"
+    ],
+    "L233": [
+      "the tucked heels planted beneath the table",
+      "bare kitchen floor"
+    ],
+    "L234": [
+      "the fingertips lowering the lid and its front edge",
+      "near tabletop in soft focus"
+    ],
+    "L235": [
+      "the palm below the small detached drive",
+      "soft near plate rim and wood"
+    ],
+    "L236": [
+      "the pocket opening below the drive and fingertips",
+      "the clear near end of the table"
+    ],
+    "L237": [
+      "the reaching fingertips and towel clearing the dish handles",
+      "unoccupied near tabletop"
+    ],
+    "L238": [
+      "the taking fingertips beside the browned dish corner",
+      "quiet wood and soft foreground shoulder"
+    ],
+    "L239": [
+      "the steadying thumb and lower plate rim",
+      "bare table grain"
+    ],
+    "L240": [
+      "both place settings and all visible fingertips",
+      "the area under the table and the floor beneath"
+    ],
+    "L241": [
+      "the lit table edge under the closed laptop",
+      "the table supports reaching the dark floor"
+    ],
+    "L242": [
+      "the bill grip and torn envelope edge beside the box",
+      "the near stretch of dark tabletop"
+    ],
+    "L243": [
+      "the lower plate rim beneath the fingers",
+      "the near steel basin wall"
+    ],
+    "L244": [
+      "the blank bill edge beneath the fingers",
+      "robe folds and softly focused wood"
+    ],
+    "L245": [
+      "the falling drop and lower ivory rim",
+      "brushed basin steel"
+    ],
+    "L246": [
+      "the chin just below the settled gaze",
+      "soft robe folds at the shoulders"
+    ],
+    "L247": [
+      "the single point of contact between the ivory rims",
+      "softly brushed basin steel"
+    ],
+    "L248": [
+      "the glint along the lower lens rims",
+      "henley fabric and softly shaded shoulders"
+    ],
+    "L249": [
+      "the bottom fold of the angled bill under her thumb",
+      "unbroken dark wood"
+    ],
+    "L250": [
+      "the chin beneath the parted lips",
+      "robe folds and a dark strip of table"
+    ],
+    "L251": [
+      "the lowest towel fold between the fingers",
+      "plain henley fabric"
+    ],
+    "L252": [
+      "the open envelope lip under the ringed finger",
+      "scratched wood under low counter light"
+    ],
+    "L253": [
+      "the closed lid edge and the towel grip",
+      "the near face of the table"
+    ],
+    "L254": [
+      "the cupped fingers and the lower envelope edge",
+      "softly focused dark tabletop"
+    ],
+    "L255": [
+      "the closed seam immediately under both finger pads",
+      "a shallow sweep of tabletop"
+    ],
+    "L256": [
+      "the relaxed fingertips below the chin",
+      "softly lit dark wood"
+    ],
+    "L257": [
+      "the folded towel corner below the releasing fingers",
+      "shadowed kitchen surfaces"
+    ],
+    "L258": [
+      "the withdrawing fingertips and lower phone and envelope edges",
+      "bare tabletop"
+    ],
+    "L259": [
+      "the lower edge of the switch beneath the thumb",
+      "wall shadow and softly edged sleeve"
+    ],
+    "L260": [
+      "the near closed seam below the pale reflection",
+      "unlit wood at the near table corner"
+    ],
+    "L261": [
+      "the shoe sole and tipped bag base",
+      "dimly lit pavement"
+    ],
+    "L262": [
+      "the base of the slumping bag against the calf",
+      "the concrete tread in dim spill"
+    ],
+    "L263": [
+      "the lower palm and glowing phone edge",
+      "soft fabric in hallway shadow"
+    ],
+    "L264": [
+      "the phone grip beside the glasses arm",
+      "warm folds of the henley"
+    ],
+    "L265": [
+      "the phone grip beside the tentative grin",
+      "open olive jacket and maroon cloth"
+    ],
+    "L266": [
+      "the lower phone grip beneath the amber lens glint",
+      "henley fabric in warm shadow"
+    ],
+    "L267": [
+      "the lifted chin catching the first cold light",
+      "soft knee fabric and concrete"
+    ],
+    "L268": [
+      "the spread palm and near edge of the envelope",
+      "soft bag canvas"
+    ],
+    "L269": [
+      "the fingertips resting on the paper over the bag",
+      "the unbroken canvas of the bag"
+    ],
+    "L270": [
+      "the lowest pinched fold beside the empty opening",
+      "soft unbroken bag canvas"
+    ],
+    "L271": [
+      "the cold edge of the twitching jaw",
+      "the open bomber and maroon cloth"
+    ],
+    "L272": [
+      "the heel meeting the floor beside the wall",
+      "a deep stretch of hallway floor"
+    ],
+    "L273": [
+      "the fingers holding the phone beside the cheek",
+      "warm shirt fabric and wall shadow"
+    ],
+    "L274": [
+      "the base of the fist gripping paper and handle",
+      "plain bag fabric and empty lower steps"
+    ],
+    "L275": [
+      "the lowest hand contour where it meets the hem",
+      "dark trouser cloth and hallway shadows"
+    ],
+    "L276": [
+      "the jacket opening below the sliding envelope",
+      "quiet olive jacket folds"
+    ],
+    "L277": [
+      "the sole of the planted sneaker",
+      "the bare concrete tread"
+    ],
+    "L278": [
+      "the lower shoe sole and the swinging bag base",
+      "the empty lower steps"
+    ],
+    "L279": [
+      "the heel of the gripping palm and the wrist",
+      "rumpled dark fabric and wall in shadow"
+    ],
+    "L280": [
+      "the worn chip on the lowest tread",
+      "unoccupied pavement"
+    ],
+    "L281": [
+      "the shared pivot of the two perpendicular pointers",
+      "plain blue shaded clock face"
+    ],
+    "L282": [
+      "the hanging belt tip above the far table rim",
+      "scratched dark wood"
+    ],
+    "L283": [
+      "the turned chin at the jamb",
+      "cream robe folds and soft doorway shadow"
+    ],
+    "L284": [
+      "the near edges of the open envelope and phone",
+      "dark table grain"
+    ],
+    "L285": [
+      "the last newly exposed point of the scratch",
+      "bare scratched wood"
+    ],
+    "L286": [
+      "the fingers holding the lower edge of the bill",
+      "the shadowed near tabletop"
+    ],
+    "L287": [
+      "the blurred fold just beneath the lifted gaze",
+      "softly blurred paper and table tones"
+    ],
+    "L288": [
+      "the threshold of the empty bedroom",
+      "quiet hallway floor"
+    ],
+    "L289": [
+      "the flattening fingertip and lower envelope edge",
+      "dark scratched wood"
+    ],
+    "L290": [
+      "the heel of the left palm resting on the lid",
+      "unoccupied shadowed tabletop"
+    ],
+    "L291": [
+      "the resting fingers and near seam of the lid",
+      "quiet near tabletop"
+    ],
+    "L292": [
+      "the lowest fingertip beneath the overhang",
+      "dark uninterrupted tabletop grain"
+    ],
+    "L293": [
+      "the chin below the fixed gaze",
+      "soft cream robe folds"
+    ],
+    "L294": [
+      "the open envelope beside the elbow",
+      "table legs and chair feet in shadow"
+    ],
+    "L295": [
+      "the rising lid rim below both reflected rectangles",
+      "the plain exterior of the lid"
+    ],
+    "L296": [
+      "the lower edge of the phone in the ringed grip",
+      "bare near wood"
+    ],
+    "L297": [
+      "the phone base and steady fingertips",
+      "the softly focused lid back"
+    ],
+    "L298": [
+      "the bottom of the short fifth row of seven",
+      "the softly defocused detail fields"
+    ],
+    "L299": [
+      "the lower edge of the short fifth row and portrait",
+      "soft dark glass beneath the preview"
+    ],
+    "L300": [
+      "the wrist on the scratch below the preview",
+      "the dark expanse of near wood"
+    ]
+  },
+  "surfaces": {
+    "L001": "Keep the sealed cream envelope blank. Its seams and natural folds define it.",
+    "L012": "Keep the sealed cream envelope blank. Its seams and natural folds define it.",
+    "L013": "Keep the sealed cream envelope blank. Its seams and natural folds define it.",
+    "L014": "Keep the sealed cream envelope blank. Its seams and natural folds define it.",
+    "L019": "Keep the sealed cream envelope blank. Its seams and natural folds define it.",
+    "L021": "On the exposed fold put two tiny diffuse gray dashes of print. Keep the redial key and flap plain.",
+    "L022": "Face the blank reverse toward the lens. The name stays below the crop.",
+    "L024": "Keep the sealed cream envelope blank. Its seams and natural folds define it.",
+    "L028": "A single damp crescent darkens the bare paper margin. Keep ink outside that margin.",
+    "L030": "Two short rows of soft gray ink dashes above the pressed crease. Leave the name line entirely outside the shot.",
+    "L032": "Keep the sealed cream envelope blank. Its seams and natural folds define it.",
+    "L033": "Keep the sealed cream envelope blank. Its seams and natural folds define it.",
+    "L039": "Keep the lifted corner of the letter plain.",
+    "L040": "Keep the sealed cream envelope blank. Its seams and natural folds define it.",
+    "L045": "The photograph stands alone. Leave the felt bare except for old pinholes.",
+    "L049": "Wash the caller details completely into the reflected fluorescent stripe.",
+    "L071": "Keep the small cream card completely unmarked on the visible side.",
+    "L072": "Keep the small cream card completely unmarked on the visible side.",
+    "L073": "Show only the plain cream card edge beside the glass.",
+    "L074": "Keep the small cream card completely unmarked on the visible side.",
+    "L075": "Keep the small cream card completely unmarked on the visible side.",
+    "L076": "Keep the small cream card completely unmarked on the visible side.",
+    "L077": "Keep the small cream card completely unmarked on the visible side.",
+    "L078": "Keep the small cream card completely unmarked on the visible side.",
+    "L079": "Keep the small cream card completely unmarked on the visible side.",
+    "L080": "Let reflected light alone make the soft cream rectangle on the window.",
+    "L082": "Keep the flap sealed and unmarked. The paper crease catches the light.",
+    "L084": "Keep the flap sealed and unmarked. The paper crease catches the light.",
+    "L087": "Keep the cream paper plain so the lifted flap edge reads clearly.",
+    "L088": "Keep the cream paper unmarked on both sides of the diagonal tear.",
+    "L089": "Keep the torn envelope plain. On visible bill print use only diffuse grey patches.",
+    "L090": "Show exactly two soft grey blurs above the sharp buckle. No headings, strokes, figures or symbols.",
+    "L091": "Only the soft upper edge of the bill faces the lens. Keep the printed area out of sight.",
+    "L093": "Keep the torn envelope plain. On visible bill print use only diffuse grey patches.",
+    "L095": "Keep the smaller card's reverse completely blank.",
+    "L096": "Keep the small card plain and its straight edge separate from the ragged envelope tear.",
+    "L097": "Keep the visible card plain as it disappears behind the box.",
+    "L098": "Render the total as one soft grey haze on the outward face. Only the fingers and upper edge are sharp.",
+    "L099": "Keep any visible print on the upright bill diffuse. The card stays hidden behind the box.",
+    "L100": "Keep any visible print on the upright bill diffuse. The card stays hidden behind the box.",
+    "L114": "Use only a closed padlock over a dim account icon. Leave the rest of the display dark.",
+    "L122": "Keep the softened flap completely blank.",
+    "L125": "Keep the board back plain. On the narrow paper face show the nib touching, with any existing ink soft.",
+    "L126": "Show just the sheet edge. The written face points at Adela and her gaze locates the addressee.",
+    "L127": "Leave the flap blank. Only a pale empty grid shows on the receipt, with its address line out of view.",
+    "L128": "Show one soft ink stroke on the paper sliver just below the clip. Keep the raised nib clear and the board back plain.",
+    "L129": "Turn all handwriting inward toward Adela. Only the fold interrupts the blank reverse.",
+    "L130": "Fold the handwriting inside. Leave the exposed corner of the note plain.",
+    "L131": "The closed pocket conceals the note. Keep the blurred clipboard edge plain.",
+    "L132": "Plain curved underside over a thin edge of the duplicate beneath it. The form face stays hidden.",
+    "L133": "Keep the clipboard back plain. The poised pen has yet to mark the duplicate.",
+    "L135": "His knuckles hide the nib. Where paper shows behind them, let a short wet stroke catch the light.",
+    "L137": "Keep the bowed underside completely blank except for the fine perforated edge.",
+    "L138": "Place a short glistening ink trace on the level receipt directly beneath the hovering thumb. Preserve the air gap.",
+    "L139": "Let a single glint of wet ink show on the outward panel as it angles away. Keep the envelope plain.",
+    "L140": "Reduce the fresh ink to a soft dark smudge on the outward fold against her coat.",
+    "L141": "Use only colored route lines on the visible map. Keep it free of labels.",
+    "L142": "Keep only colored lines on the map and leave the visible ticket plain.",
+    "L143": "Use only colored route lines on the visible map. Keep it free of labels.",
+    "L144": "Keep the worn ticket's visible back blank. Let the frayed edge identify it.",
+    "L145": "Keep the worn ticket's visible back blank. Let the frayed edge identify it.",
+    "L146": "Use only colored route lines on the visible map. Keep it free of labels.",
+    "L148": "Keep the worn ticket's visible back blank. Let the frayed edge identify it.",
+    "L150": "Keep the worn ticket's visible back blank. Let the frayed edge identify it.",
+    "L152": "Keep the worn ticket's visible back blank. Let the frayed edge identify it.",
+    "L157": "Keep the exposed reverse of the folded ticket blank, with a worn crease.",
+    "L158": "Keep the exposed reverse of the folded ticket blank, with a worn crease.",
+    "L160": "Keep the exposed reverse of the folded ticket blank, with a worn crease.",
+    "L161": "Keep any exposed bill print soft and indistinct. Leave the receipt box unlabelled.",
+    "L164": "Keep any exposed bill print soft and indistinct. Leave the receipt box unlabelled.",
+    "L166": "Keep any exposed bill print soft and indistinct. Leave the receipt box unlabelled.",
+    "L167": "Leave the overturned bill's reverse completely blank.",
+    "L168": "Leave the overturned bill's reverse completely blank.",
+    "L180": "Reveal a foreshortened strip of the front with faint gray bars of print on the curl. No readable marks.",
+    "L214": "Keep the small black book cover plain and unlettered.",
+    "L215": "Leave the right page entirely blank, without dates, rules or headings. Keep the thin left leaf plain.",
+    "L216": "Keep the waiting page blank until Ellis writes.",
+    "L217": "Show only the soft unmarked corner of the open book.",
+    "L218": "Show the pencil hand writing behind the raised black cover. Keep the page and pencil marks hidden.",
+    "L219": "Keep the small black book cover plain and unlettered.",
+    "L220": "Keep the small black book cover plain and unlettered.",
+    "L221": "Keep the visible laptop lid plain and the display concealed.",
+    "L223": "Keep the visible laptop lid plain and the display concealed.",
+    "L234": "Keep the visible laptop lid plain and the display concealed.",
+    "L242": "Leave the torn envelope unmarked. Any exposed bill print stays diffuse.",
+    "L244": "Face the bill's plain reverse toward the lens, with all printing toward Eva.",
+    "L249": "Use one soft patch on the inward face for the due date. No distinct marks or digits.",
+    "L252": "Fold the bill print inward and keep the torn cream flap plain and open.",
+    "L253": "Fold the bill print inward and keep the torn cream flap plain and open.",
+    "L254": "Fold the bill print inward and keep the torn cream flap plain and open.",
+    "L258": "Keep the open cream envelope unmarked. Only reflected light shows on the dark phone glass.",
+    "L260": "Keep the open cream envelope unmarked. Only reflected light shows on the dark phone glass.",
+    "L268": "Keep the cream rent envelope completely blank and empty.",
+    "L269": "Keep the cream rent envelope completely blank and empty.",
+    "L270": "Show plain paper inside the open mouth. Leave the envelope empty and unmarked.",
+    "L274": "Keep the cream rent envelope completely blank and empty.",
+    "L276": "Keep the cream rent envelope completely blank and empty.",
+    "L281": "Leave the clock face unmarked. The two hands alone show the hour.",
+    "L284": "Keep the open cream envelope unmarked. Only reflected light shows on the dark phone glass.",
+    "L285": "Keep the folded reverse facing straight up and completely blank.",
+    "L286": "Keep the bill's folded reverse blank toward the lens, with its printed face toward Eva.",
+    "L287": "Keep the folded paper edge soft and bare in the foreground.",
+    "L289": "Keep any print inside the fold. Leave the caught flap open and plain.",
+    "L294": "Keep the print folded inside the open cream envelope. Leave the flap unmarked.",
+    "L295": "The cool rectangles in her eyes are plain light. Keep the lid back unmarked.",
+    "L296": "Keep the laptop display hidden and the phone glass dark where visible.",
+    "L297": "Conceal both displays. Let reflected light alone suggest the screen.",
+    "L298": "Use icons alone. Leave the last three positions empty and reduce the detail fields to soft blur.",
+    "L299": "Keep the grid unlabelled and the detail fields blurred. Max's photo sits beside the grid inside the phone glass.",
+    "L300": "Keep the grid unlabelled and the detail fields blurred. Max's photo sits beside the grid inside the phone glass."
+  }
+}

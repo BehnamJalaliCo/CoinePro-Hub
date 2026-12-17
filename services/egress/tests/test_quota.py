@@ -85,6 +85,34 @@ def test_normal_text_is_never_a_usage_limit(text: str) -> None:
     assert not Q.hit(text)
 
 
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "برای این ریلز سه کپشن آماده کردم. در سناریو، بازیگر به سقف استفاده رسیده و تصویر محو می‌شود.",
+        "Draft caption: when you have reached the daily usage limit, make a plan for tomorrow.",
+        "The hero finds the image generation limit was reached and edits the caption.",
+    ],
+)
+def test_chat_text_answer_does_not_hold_the_shared_image_queue(answer: str) -> None:
+    assert Q.hit(answer)
+    assert not Q.chat_text_limit_notice(answer)
+
+
+@pytest.mark.parametrize(
+    "notice",
+    [
+        "You’ve reached our limit of messages per hour. Please try again later.",
+        "You've hit the Plus plan limit for image generation requests. Try again in 22 hours.",
+        "Message limit reached. Try again later.",
+        "به محدودیت روزانه‌ی ساخت تصویر رسیده‌اید. لطفاً بعداً دوباره امتحان کنید.",
+        "فعلاً سهمیهٔ ساخت تصویرتان تمام شده است. برای سهمیهٔ بیشتر تا ساعت 16:37 صبر کنید.",
+        "سهمیهٔ شما برای ساخت تصاویر تمام شده است.",
+    ],
+)
+def test_chat_text_still_recognizes_provider_notices(notice: str) -> None:
+    assert Q.chat_text_limit_notice(notice)
+
+
 def test_a_reset_time_past_or_too_far_is_not_believed() -> None:
     assert Q.reset_at("The limit resets at 05:00 UTC on December 5.", NOW) is None  # already past
     assert Q.reset_at("The limit resets on December 9 at 10:00 UTC.", NOW) is None  # > 48 h

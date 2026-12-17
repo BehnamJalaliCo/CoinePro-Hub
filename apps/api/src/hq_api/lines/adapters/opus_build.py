@@ -1,6 +1,6 @@
 """`opus_build`: the build of a piece: a render spec, the caption and the hashtags (§30.2).
 
-The LLM router with the top Claude model at effort `high` (task class `line_build`, ledgered there;
+The LLM router with GPT-6.2 Sol at effort `xhigh` (task class `line_build`, ledgered there;
 the line's `caps.opus_per_day` is the engine's to check before this step). The answer is ONE JSON
 object in the media studio's own formats (domain/studio.py, hq_common.composition):
 
@@ -26,8 +26,8 @@ from hq_api.lines.adapters import _common as C
 from hq_api.lines.base import StepContext, StepFailed, StepOutput, register
 from hq_common import composition as COMP
 
-MODEL = "claude-opus-5-5"
-EFFORT = "high"
+MODEL = "gpt-6.2-sol"
+EFFORT = "xhigh"
 TASK_CLASS = "line_build"
 MAX_OUTPUT_TOKENS = 32_000
 HASHTAGS = 30  # Instagram's own cap
@@ -118,7 +118,7 @@ class OpusBuild:
                     "actor_ref": f"{ctx.company}-LINES",
                     "task_class": TASK_CLASS,
                     "priority": 2,
-                    "model": str(C.setting(ctx, "model", MODEL)),
+                    "model": MODEL,
                     "effort": str(C.setting(ctx, "effort", EFFORT)),
                     "system": SYSTEM,
                     "prompt": asked,

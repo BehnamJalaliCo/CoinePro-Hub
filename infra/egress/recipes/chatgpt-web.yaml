@@ -75,13 +75,14 @@
 # 12-06.2 «چت» click never landed while the page was in «کار» (the image, cover and slides tasks stayed in «کار»), and
 # switching «کار» → «چت» breaks the page once. Those tasks now click «چت» unless it is the selected side, then load their
 # page again; the text task (a temporary chat, answered even in «کار») is unchanged.
-# The slides task takes an opt-in «کار»: a job with style «کار» draws there (not verified yet: on 12-09 00:00Z «کار»
-# said «سهمیه استفاده از Codex و کار تمام شده است … در ۱۹ آذر، ۸:۱۳ بازنشانی می‌شود», i.e. 2026-12-10 08:13).
+# 2026-12-13: Images start in Chat with 6 Pro, or use verified GPT-6.2 Instant if 6 Pro is unavailable.
+# The editor selector enforces both conditions when filling and again at submission, including every continuation.
 key: chatgpt-web
-version: "2026-12-09.1"
+version: "2026-12-13.3"
 site: chatgpt.com
-# A temporary chat: nothing of the job stays in the account's history.
-start_url: "https://chatgpt.com/?temporary-chat=true"
+# Text jobs start with GPT-6.2 Instant in a temporary chat. The browser remembers selections,
+# so name the text model before use even when the previous image job selected 6 Pro.
+start_url: "https://chatgpt.com/?model=gpt-6-2-instant&temporary-chat=true"
 # The only hosts the profile may reach (and their subdomains): the site, its
 # static and file hosts, and the challenge page it puts in front of a chat.
 hosts:
@@ -151,9 +152,9 @@ tasks:
             and normalize-space(.)!='' and normalize-space(.)!='ChatGPT'
             and not(ancestor-or-self::button)][1]
   image:
-    timeout_s: 180
+    timeout_s: 300
     steps:
-      - {do: goto, url: "https://chatgpt.com/"}
+      - {do: goto, url: "https://chatgpt.com/?model={image_model}"}
       # 2026-12-06.2: the page can open in «کار» (Work) mode, whose own quota ran out (send greyed out,
       # «سهمیه استفاده از Work شما تمام شده است»): every task goes back to «چت» first
       # 2026-12-09.1: seen live, on a page in «کار» the old optional click (5 s) never landed: the toggle's «چت» takes
@@ -168,19 +169,42 @@ tasks:
         timeout_s: 25
         optional: true
       - {do: pause, ms: 1500}
-      - {do: goto, url: "https://chatgpt.com/"}
-      - {do: wait, selector: "div[contenteditable=true]", timeout_s: 30}
-      - {do: fill, selector: "div[contenteditable=true]", text: "{prompt}"}
-      - {do: press, selector: "div[contenteditable=true]", key: Enter}
-      - {do: click, selector: "[data-testid=send-button]", optional: true}
+      # 2026-12-14 timing only. The interactive picker can arrive well after DOM ready.
+      - &image_pro_available
+        do: wait
+        selector: >-
+          button:is([aria-label='انتخاب مدل ChatGPT'],[aria-label='Select ChatGPT model']):not([aria-disabled=true]):not(:disabled){image_model_picker}:visible
+        timeout_s: 65
+      - do: wait
+        selector: &chat_pro_editor >-
+          body:has(button:is([aria-label='تغییر حالت، حالت فعلی: ChatGPT'],[aria-label='Switch mode, current mode: ChatGPT']):visible):not(:has(button:is(:text-is('کار'),:text-is('Work'))[aria-pressed=true]:visible)):has(button:is([aria-label='انتخاب مدل ChatGPT'],[aria-label='Select ChatGPT model']){image_model_picker}:visible) [contenteditable=true][role=textbox]:is([aria-label='از ChatGPT بپرس'],[aria-label='Ask ChatGPT']):visible
+        timeout_s: 30
+      - &read_image_model
+        do: read
+        selector: >-
+          button:is([aria-label='انتخاب مدل ChatGPT'],[aria-label='Select ChatGPT model']){image_model_picker}:visible
+        note: image_model
+      - &read_image_mode
+        do: read
+        selector: >-
+          button:is(:text-is('چت'),:text-is('Chat'))[aria-pressed=true]:visible
+        alt:
+          - >-
+            button:is([aria-label='تغییر حالت، حالت فعلی: ChatGPT'],[aria-label='Switch mode, current mode: ChatGPT']):visible
+        note: image_mode
+      - do: fill
+        selector: *chat_pro_editor
+        text: "{prompt}"
+      - do: press
+        selector: *chat_pro_editor
+        key: Enter
       - {do: wait, selector: "[data-testid=stop-button], button[aria-label*='توقف'], button[aria-label*='Stop']", timeout_s: 20, optional: true}
-      - {do: wait_gone, selector: "[data-testid=stop-button], button[aria-label*='توقف'], button[aria-label*='Stop']", timeout_s: 150}
       - do: wait
         selector: >-
-          img[alt^='تصویر تولیدشده'], img[alt^='Generated image'],
-          img[src*='/backend-api/estuary/content'], img[src*='oaiusercontent.com']
-        timeout_s: 30
+          img[alt^='تصویر تولیدشده'], img[alt^='Generated image']
+        timeout_s: 180
         quota: true
+      - {do: wait_gone, selector: "[data-testid=stop-button], button[aria-label*='توقف'], button[aria-label*='Stop']", timeout_s: 40, optional: true}
       - do: wait
         selector: >-
           [data-testid=copy-turn-action-button], [data-testid=good-response-turn-action-button],
@@ -190,8 +214,7 @@ tasks:
       - {do: pause, ms: 2000}
       - do: download_image
         selector: >-
-          img[alt^='تصویر تولیدشده'], img[alt^='Generated image'],
-          img[src*='/backend-api/estuary/content'], img[src*='oaiusercontent.com']
+          img[alt^='تصویر تولیدشده'], img[alt^='Generated image']
         attr: src
   cover:
     # 2026-11-21: GPT-6.2 Sol thinks before it draws: CR-0656 (DotCoin, 8 files) was still «در حال فکر کردن» when
@@ -199,7 +222,7 @@ tasks:
     # The wait is 240 s now, inside egress's cap for a cover (TASK_CAP_S 300)
     timeout_s: 300
     steps:
-      - {do: goto, url: "https://chatgpt.com/"}
+      - {do: goto, url: "https://chatgpt.com/?model={image_model}"}
       # 2026-12-06.2: the page can open in «کار» (Work) mode, whose own quota ran out (send greyed out,
       # «سهمیه استفاده از Work شما تمام شده است»): every task goes back to «چت» first
       # 2026-12-09.1: seen live, on a page in «کار» the old optional click (5 s) never landed: the toggle's «چت» takes
@@ -214,19 +237,26 @@ tasks:
         timeout_s: 25
         optional: true
       - {do: pause, ms: 1500}
-      - {do: goto, url: "https://chatgpt.com/"}
-      - {do: wait, selector: "div[contenteditable=true]", timeout_s: 30}
+      - *image_pro_available
+      - do: wait
+        selector: *chat_pro_editor
+        timeout_s: 30
       - {do: attach, selector: "input[type=file]"}
       - {do: pause, ms: 3000}
-      - {do: fill, selector: "div[contenteditable=true]", text: "{prompt}"}
-      - {do: press, selector: "div[contenteditable=true]", key: Enter}
+      - *read_image_model
+      - *read_image_mode
+      - do: fill
+        selector: *chat_pro_editor
+        text: "{prompt}"
+      - do: press
+        selector: *chat_pro_editor
+        key: Enter
       - {do: wait, selector: "[data-testid=stop-button], button[aria-label*='توقف'], button[aria-label*='Stop']", timeout_s: 20, optional: true}
       # 2026-11-21: the thinking phase shows no stop button, so the wait_gone above it ended at once and
       # download_image found «no image» (3 covers, 18:43Z): the picture itself is now what is waited for
       - do: wait
         selector: >-
-          img[alt^='تصویر تولیدشده'], img[alt^='Generated image'],
-          img[src*='/backend-api/estuary/content'], img[src*='oaiusercontent.com']
+          img[alt^='تصویر تولیدشده'], img[alt^='Generated image']
         timeout_s: 230
         quota: true
       - {do: wait_gone, selector: "[data-testid=stop-button], button[aria-label*='توقف'], button[aria-label*='Stop']", timeout_s: 40, optional: true}
@@ -239,8 +269,7 @@ tasks:
       - {do: pause, ms: 2000}
       - do: download_image
         selector: >-
-          img[alt^='تصویر تولیدشده'], img[alt^='Generated image'],
-          img[src*='/backend-api/estuary/content'], img[src*='oaiusercontent.com']
+          img[alt^='تصویر تولیدشده'], img[alt^='Generated image']
         attr: src
   # 2026-11-17.1: a set of slides in ONE chat (the owner: «چت جی پی تی میتونه ۱۰ الی ۱۵ عکس رو یکجا
   # طراحی بکنه و تحویل بده در اسلاید های مجزا»): the brief asks for each slide as a picture of its
@@ -249,7 +278,7 @@ tasks:
   slides:
     timeout_s: 1500
     steps:
-      - {do: goto, url: "https://chatgpt.com/"}
+      - {do: goto, url: "https://chatgpt.com/?model={image_model}"}
       # 2026-12-06.2: the page can open in «کار» (Work) mode, whose own quota ran out (send greyed out,
       # «سهمیه استفاده از Work شما تمام شده است»): every task goes back to «چت» first
       # 2026-12-09.1: seen live, on a page in «کار» the old optional click (5 s) never landed: the toggle's «چت» takes
@@ -264,16 +293,20 @@ tasks:
         timeout_s: 25
         optional: true
       - {do: pause, ms: 1500}
-      - {do: goto, url: "https://chatgpt.com/"}
-      # 2026-12-09.1: OPT-IN «کار» (Work) mode, which has its own usage limit (shared with Codex): a job whose `style`
-      # is «کار» switches to it here (seen live: the toggle's visible «کار»); every other job (the hub never sends a
-      # style to chatgpt-web) skips this step at once and stays in «چت». The next job's «چت» step above switches back.
-      - {do: click, selector: "text=\"{style}\" >> visible=true", optional: true}
-      - {do: wait, selector: "div[contenteditable=true]:visible", timeout_s: 30}
+      - *image_pro_available
+      - do: wait
+        selector: *chat_pro_editor
+        timeout_s: 30
       - {do: attach, selector: "input[type=file]", optional: true}
       - {do: pause, ms: 3000}
-      - {do: fill, selector: "div[contenteditable=true]:visible", text: "{prompt}"}
-      - {do: press, selector: "div[contenteditable=true]:visible", key: Enter}
+      - *read_image_model
+      - *read_image_mode
+      - do: fill
+        selector: *chat_pro_editor
+        text: "{prompt}"
+      - do: press
+        selector: *chat_pro_editor
+        key: Enter
       - {do: wait, selector: "[data-testid=stop-button], button[aria-label*='توقف'], button[aria-label*='Stop']", timeout_s: 20, optional: true}
       # 2026-11-27.1: the thinking phase shows no stop button: the first drawn picture itself is waited for
       # (by its alt only: an attached reference picture is on the same file addresses)
@@ -290,9 +323,11 @@ tasks:
       # slides: the rest are asked for in the same chat, one by one, until the set is whole
       - do: more_images
         selector: >-
-          img[alt^='تصویر تولیدشده'], img[alt^='Generated image'],
-          img[src*='/backend-api/estuary/content'], img[src*='oaiusercontent.com']
-        composer: "div[contenteditable=true]:visible"
+          img[alt^='تصویر تولیدشده'], img[alt^='Generated image']
+        # In a started Chat the mode toggle is replaced by the current-mode header and
+        # the composer displays the fixed Pro model in a disabled picker. Require both.
+        composer: >-
+          body:has(button:is([aria-label='تغییر حالت، حالت فعلی: ChatGPT'],[aria-label='Switch mode, current mode: ChatGPT']):visible):not(:has(button:is(:text-is('کار'),:text-is('Work'))[aria-pressed=true]:visible)):has(button:is([aria-label='انتخاب مدل ChatGPT'],[aria-label='Select ChatGPT model']){image_model_picker}:visible) [contenteditable=true][role=textbox]:is([aria-label='از ChatGPT بپرس'],[aria-label='Ask ChatGPT']):not([aria-disabled=true]):visible
         busy: "[data-testid=stop-button], button[aria-label*='توقف'], button[aria-label*='Stop']"
         timeout_s: 1300
         # 2026-11-27.1: a «continue» that cannot be typed (GPT thinking again, no stop button) no longer
@@ -301,6 +336,5 @@ tasks:
       - {do: pause, ms: 3000}
       - do: download_images
         selector: >-
-          img[alt^='تصویر تولیدشده'], img[alt^='Generated image'],
-          img[src*='/backend-api/estuary/content'], img[src*='oaiusercontent.com']
+          img[alt^='تصویر تولیدشده'], img[alt^='Generated image']
         attr: src

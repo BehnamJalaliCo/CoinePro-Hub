@@ -133,7 +133,7 @@ class SubstituteSettings(BaseModel):
     """⟨1.5⟩ the substitute players (contract §21.13; §0.8 #11 default)."""
 
     behind_ratio: float = 0.4
-    creative_default_image: Literal["gpt", "gemini"] = "gpt"
+    creative_default_image: Literal["gpt"] = "gpt"
 
 
 class AutoMemoIn(BaseModel):
@@ -151,7 +151,7 @@ class AdvisorSettingsIn(BaseModel):
 class SubstituteSettingsIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     behind_ratio: float | None = Field(default=None, ge=0, le=1)
-    creative_default_image: Literal["gpt", "gemini"] | None = None
+    creative_default_image: Literal["gpt"] | None = None
 
 
 def _merged(cur: dict[str, Any] | None, patch: BaseModel | None) -> str | None:
@@ -463,7 +463,7 @@ def _settings_out(row: dict[str, Any]) -> OwnerSettings:
         watch_after_hours=row["watch_after_hours"],
         provision_ssh_sources=list(row["provision_ssh_sources"] or []),
         advisor=AdvisorSettings.model_validate(row.get("advisor") or {}),
-        substitutes=SubstituteSettings.model_validate(row.get("substitutes") or {}),
+        substitutes=SubstituteSettings.model_validate({**(row.get("substitutes") or {}), "creative_default_image": "gpt"}),
         version=row["version"],
         audio_briefings=row.get("audio_briefings"),
         ceo_weekly_letter=row.get("ceo_weekly_letter"),

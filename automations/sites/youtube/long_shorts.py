@@ -55,7 +55,29 @@ REF_RE = re.compile(r"W-\d{3,9}")
 TRIES, THUMB_TRIES, CUT_TRIES = 3, 3, 2
 AFTER_LONG = timedelta(minutes=60)
 VERIFY_AFTER, VERIFY_GIVE_UP = timedelta(minutes=10), timedelta(minutes=40)
-MAX_LOAD = 6.0  # a 4-core hub: no cut while it is this busy
+# Cuts are serialized and niced. Load includes unrelated containers and I/O wait.
+MIN_FREE_BYTES = 2 * 1024**3
+
+
+def cut_capacity() -> str:
+    if shutil.disk_usage(STUDIO_OUT.parent).free < MIN_FREE_BYTES:
+        return "less than 2 GiB of staging space"
+    root = Path("/sys/fs/cgroup")
+    try:
+        cap = (root / "memory.max").read_text().strip()
+        current = int((root / "memory.current").read_text())
+        stats = dict(line.split() for line in (root / "memory.stat").read_text().splitlines())
+        reclaimable = int(stats.get("inactive_file", 0))
+        if cap != "max" and int(cap) - current + reclaimable < MIN_FREE_BYTES:
+            return "less than 2 GiB available to the hub"
+        pressure = (root / "memory.pressure").read_text()
+        match = re.search(r"full avg10=([0-9.]+)", pressure)
+        if match and float(match[1]) >= 10:
+            return "sustained memory pressure on the hub"
+    except (OSError, ValueError):
+        if os.getloadavg()[0] > len(os.sched_getaffinity(0)):
+            return "busy and no local memory metrics"
+    return ""
 
 CHANNELS = {
     "bjtech": {
@@ -85,7 +107,7 @@ DUE_SQL = """
       FROM work.work w
      WHERE w.run_meta -> 'flow' ->> 'key' IN ('bjtech_long', 'dotcoin_long')
        AND w.run_meta -> 'flow' ->> 'youtube' = 'queued'
-       AND w.created_at > now() - interval '3 days'
+       AND w.created_at > now() - interval '7 days'
      ORDER BY w.created_at"""
 HASHTAG_OK = re.compile(r"^#[^\s#]{2,40}$")
 
@@ -123,9 +145,10 @@ def cut(state: dict, row: dict, dry: bool) -> bool:
         elif v.get("status") != "waiting":
             v.update(status="waiting", why="out/ has no video.mp4 or subtitles yet")
         return False
-    load1 = os.getloadavg()[0]
-    if load1 > MAX_LOAD:
-        Y.log(f"{key}: the hub is busy (load {load1:.1f}): cut next pass")
+    reason = cut_capacity()
+    if reason:
+        v.update(status="waiting", why=reason)
+        Y.log(f"{key}: {reason}: cut next pass")
         return False
     if dry:
         Y.log(f"{key}: would cut now")
@@ -438,9 +461,10 @@ def upload_pass(state: dict, dry: bool) -> None:
         if feed is None:
             continue
         if not v.get("public_at"):
-            if not any(f["id"] == long_["id"] for f in feed):
+            entry = next((f for f in feed if f["id"] == long_["id"]), None)
+            if entry is None:
                 continue
-            v["public_at"] = Y.iso()
+            v["public_at"] = Y.iso(Y.parse(entry.get("published")) or Y.now())
         if any(s.get("status") == "ready" and not s.get("slot") for s in shorts):
             plan(state, ch, v, Y.parse(v["public_at"]))
             Y.log(f"{ch}|{v['ref']}: planned " + ", ".join(

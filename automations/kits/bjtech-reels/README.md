@@ -1,5 +1,24 @@
 # @behnamjalali.tech — the daily reels (owner 2026-11-18)
 
+## Speech-led motion for new edits · 2026-12-14
+
+Read `/home/studio/kits/prochart-reels/MOTION.md` before the storyboard. Its timing rules take precedence over older pacing examples.
+Keep the neon stage and the real proof recording. Use the existing BEAT for each meaningful action in the same take, preserving the 3.5 s reel activity limit. Aim for 4–6 s per composition with word-led changes inside it.
+
+For the timeline, use the MOTION.md ASR step on the exact assembled `qc/voice_final.wav`, then `word_times.py` with
+`qc/asr_final.json` and `--require-final`. Use the local snapshot `M` defined there. Keep raw ASR separate.
+After final voice alignment, run `python3 -I /home/studio/kits/prochart-reels/tools/motion_timing.py plan bjtech`.
+Use the suggested phrasing, author `direction/reveals.json` and check the rendered shot list and soundtrack before delivery.
+Confirm `qc/motion-timing.json` and `qc/motion-sync.json` both pass. For a custom build run the checks explicitly.
+For a manual sync check run `/home/studio/kits/prochart-reels/asr/venv/bin/python -I /home/studio/kits/prochart-reels/tools/motion_sync.py qc/voice_final.wav out/video.mp4 qc/motion-sync.json`.
+
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 The owner's last page, tech & AI, built to be «فوق‌العاده متفاوت» from the other four and premium in everything.
 Two reels a day on @behnamjalali.tech (company IG, IG-Hub account 3):
 - **«ریلز اول» 16:30 Tehran** (flow `bjtech_reels`): the day's kind turns (your order says «نوع ریلز امروز»):
@@ -319,7 +338,7 @@ at once:
   - **Measure (the lead):** Part 2's views against 1,404 and the day's follower change against +62.
 - **Not due** (or stats stale): reel 2 is «خبر داغ» as below. Reel 1 (16:30) never changes for a sequel.
 
-You are the day's session on the holding's workshop, Opus 5.5 at extra-high effort. Work alone: never `order.ask`,
+You are the day's session on the holding's workshop, GPT-6.2 Sol with extra-high effort. Work alone: never `order.ask`,
 never wait for an approval, never send a preview, NEVER call `workshop.run` (you ARE on it). Over as many turns
 as it takes; keep `NOTES.md` current (the topic, its sources, what is done, what is next). The hub publishes your
 package at the hour in your order and closes the session.
@@ -336,7 +355,7 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
 
 ## The owner's rules (never change)
 - **Premium, different, alive** (DIRECTION §1). Code-driven motion graphics only: NEVER a video from Gemini,
-  ChatGPT or any AI video model. Still pictures from ChatGPT / Gemini only as pictures inside frames; an official
+  ChatGPT or any AI video model. Still pictures from ChatGPT Chat only as pictures inside frames; an official
   launch image is welcome (labelled).
 - **Every reel ENDS:** after the payoff, 2–3 short lines: where it stands today / what it means for you / one
   memorable closing line; then the call-to-action line. No open loop.
@@ -401,20 +420,20 @@ ten shots on the stage), `example/contact_sheet.jpg` (a frame every 2 s of the f
    - `ASR -I tools/voice_seams.py pauses in/<take> qc/voice_raw.wav 0.40` (THE 25–35 s TEST reel: 0.30);
    - `ASR -I tools/assemble_voice.py qc/voice_raw.wav qc/asr.json - qc/voice_final.wav` → audio_qc on it: 0/0/0;
    - `ASR -I tools/asr_words.py $M qc/voice_final.wav qc/asr_final.txt qc/asr_final.json` →
-     `ASR -I tools/word_times.py script/voice.txt qc/asr_final.json qc/voice_final.wav direction/word_times.json`.
+     `ASR -I tools/word_times.py script/voice.txt qc/asr_final.json qc/voice_final.wav direction/word_times.json --require-final`.
    NOTES.md records the three 0/0/0 results (take, voice_raw, voice_final) and the mix's; a reel with any other number
    is never rendered.
 5. **The look of the day** (DIRECTION §6: N, +3 for reel 2) → one line in `direction/CONTRACT.md`.
 6. **Pictures** (`assets/use/<name>.jpg|png`; the stage calls them by name): the hero first — the official launch
    image (a model, a product: the announcement page's `og:image`), a repo's social preview (its page's og:image),
    a tool's own hero; then 1–3 AI stills for what code cannot draw (`substitute.call` seat creative, kind image,
-   placement other, the same brief once with player **gpt** and once with player **gemini**, DIRECTION §5: "no
+   placement other, one per brief with player **gpt** in ChatGPT Chat, DIRECTION §5: "no
    text, no letters, no numbers, no logos"). While they are made: THE PROOF SHOT (its capture, or the official
    demo footage). Send them all at once and end the turn; read every picture next turn,
-   keep the better of each pair, ask again for a wrong one (≤ 2 more). **In the same batch, the cover's element**
-   (COMMON/cover/COVER_SYSTEM.md: one glowing neon-blue 3D icon of the topic on PURE BLACK, both players).
+   check each original and ask again for a wrong one (≤ 2 more). **In the same batch, the cover's element**
+   (COMMON/cover/COVER_SYSTEM.md: one glowing neon-blue 3D icon of the topic on PURE BLACK, ChatGPT Chat only).
 7. **Contract:** `direction/CONTRACT.md` — the idea and why it holds to the last second, the look, the question
-   and where it is paid, the shot list on the word times (a new shot or BEAT every 2–3.5 s), the pictures per shot,
+   and where it is paid, the shot list on the word times (a meaningful BEAT every 2–3.5 s within a held shot), the pictures per shot,
    the transitions, the mood.
 8. **Build** `motion/scenes.js` on the stage (`KIT/motion/stage.html`: its header IS the API). Model:
    `KIT/example/scenes.js`. `CONFIG`: pillar, kicker, look, caps (every line's on-screen words: names in Latin,

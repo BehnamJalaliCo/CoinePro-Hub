@@ -189,3 +189,24 @@ async def test_the_hub_path_cleans_every_part_and_a_single_clip(
 
 async def test_a_voice_that_cannot_be_read_is_kept_as_it_came() -> None:
     assert await SM.cleaned(b"not audio", "audio/wav", job="j") == (b"not audio", "audio/wav")
+
+
+def test_adjacent_pair_of_terminal_pulses_only() -> None:
+    rng = np.random.default_rng(108)
+    body = speech(2.4, -22)
+    # Shape broadband noise to Gemini's measured HF share (white noise can exceed 78%).
+    def pulse(seconds: float) -> F64:
+        noise = rng.standard_normal(round(seconds * RATE))
+        return np.convolve(noise, [0.30, 0.15], mode="same")
+
+    first = pulse(0.040)
+    second = pulse(0.085)
+    gap = np.zeros(round(0.030 * RATE))
+    pair = np.concatenate([body, first, gap, second])
+    p = seams.clean_part(pair, RATE)
+    assert p.burst_s == pytest.approx(body.size / RATE, abs=0.006)
+    assert loud_noise_frames(p.x) == 0
+    for end in (first, second, np.concatenate([first, gap, speech(0.08, -16)])):
+        q = seams.clean_part(np.concatenate([body, end]), RATE)
+        assert q.burst_s is None
+        assert q.cut[1] >= (body.size + end.size) / RATE - 0.01

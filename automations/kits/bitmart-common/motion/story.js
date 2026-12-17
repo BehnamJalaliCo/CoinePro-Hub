@@ -127,7 +127,26 @@ function grain(t) {
 }
 /** The room: ink navy, one warm orange key light (a desk lamp in a dark archive), the ledger's faint rule
  *  lines (o.ledger), a vignette. o: {lx, ly, lr, light (0..1), ledger (0..1), drift} */
+// The new edition is selected by the scene. Old jobs keep their original pixels.
+function archiveEdition() { return REEL && REEL.edition === 'archive-2'; }
 function ground(t, o = {}) {
+  if (archiveEdition()) {
+    // Separate the ink and the lamp. The warm light stays on the edge of the desk.
+    X.save();
+    const sheet = X.createLinearGradient(0, 0, W * .55, H);
+    sheet.addColorStop(0, B.nv2); sheet.addColorStop(.42, B.nv); sheet.addColorStop(1, B.deep);
+    X.fillStyle = sheet; X.fillRect(0, 0, W, H);
+    const edge = (o.lx ?? 300) < W/2 ? -140 : W + 140, y = o.ly ?? 620;
+    const glow = X.createRadialGradient(edge, y, 0, edge, y, 790);
+    glow.addColorStop(0, rgba(B.or, .34 * clamp(o.light ?? .42)));
+    glow.addColorStop(1, rgba(B.or, 0));
+    X.fillStyle = glow; X.fillRect(0, 0, W, H);
+    const ruled = clamp(o.ledger ?? .5);
+    X.fillStyle = rgba(B.cr, .055 * ruled);
+    for (let y = 316; y < H; y += 84) X.fillRect(0, y, W, 1);
+    X.restore();
+    return;
+  }
   X.fillStyle = B.nv; X.fillRect(0, 0, W, H);
   const lx = o.lx === undefined ? 300 : o.lx, ly = o.ly === undefined ? 520 : o.ly;
   const g = X.createRadialGradient(lx, ly, 0, lx, ly, o.lr || 1250);
@@ -380,7 +399,7 @@ function headline(t, lines, x, y, t0, o = {}) {
   lines.forEach((ln, i) => {
     const ti = t0 + i * 0.12, p = E.o5(P(t, ti, 0.55)), a = E.o3(P(t, ti, 0.25)); if (a <= 0) return;
     const yy = y + i * lh;
-    X.save(); X.beginPath(); X.rect(0, yy - lh * 0.95, W, lh * 1.2); X.clip();
+    X.save(); X.beginPath(); X.rect(0, yy - lh * 0.95, W, archiveEdition() ? lh * .95 + px * .48 : lh * 1.2); X.clip();
     keyLine(t, ln, x, yy + (1 - p) * lh * 0.8, {px, w: wt, a, align: o.align, col: o.col, t0: ti + 0.25});
     X.restore();
     TEXTS.add(ln.replace(/[\[\]]/g, ''));
@@ -393,6 +412,21 @@ function keyLine(t, s, x, y, o) {
   let cx = o.align === 'center' ? W / 2 + total / 2 : x;
   parts.forEach((q, i) => {
     if (q.startsWith('[')) {
+      if (archiveEdition()) {
+        // Fill a single legible line. Switch to ink only inside the orange sweep.
+        const left = cx - ws[i], f = E.io3(P(t, o.t0 || 0, .34));
+        const args = {kind: 'A', px, w: o.w, col: o.col || B.cr, a: o.a};
+        const word = q.slice(1, -1), start = cx - px * .18;
+        if (f < 1) txt(word, start, y, args);
+        if (f > 0) {
+          X.save(); X.beginPath(); X.rect(cx - ws[i] * f, y - .88*px, ws[i] * f, 1.31*px); X.clip();
+          X.fillStyle = rgba(B.or, o.a ?? 1);
+          X.beginPath(); X.roundRect(left, y - .88*px, ws[i], 1.31*px, .075*px); X.fill();
+          txt(word, start, y, {...args, col: B.deep}); X.restore();
+        }
+        cx -= ws[i];
+        return;
+      }
       marker(t, cx - ws[i], y - px * 0.86, ws[i], px * 1.12, o.t0 || 0, {a: o.a});
       txt(q.slice(1, -1), cx - px * 0.18, y, {kind: 'A', px, w: o.w, col: B.nv, a: o.a});
     } else txt(q, cx, y, {kind: 'A', px, w: o.w, col: o.col || B.cr, a: o.a});
@@ -664,10 +698,17 @@ function hud(t, a = 1) {
   if (!HUD || a <= 0) return;
   const y = 268;
   X.save(); X.globalAlpha *= a;
+  if (archiveEdition()) {
+    X.fillStyle = rgba(B.deep,.91); X.fillRect(0,228,W,80);
+    X.fillStyle = rgba(B.cr,.22); X.fillRect(60,305,W-120,2);
+    const progress = (W-120)*clamp(t/(HUD.end || 60));
+    X.fillStyle = B.or; X.fillRect(W-60-progress,304,progress,4);
+  } else {
   const g = X.createLinearGradient(0, 226, 0, 306); g.addColorStop(0, rgba(B.deep, 0.0)); g.addColorStop(0.3, rgba(B.deep, 0.62)); g.addColorStop(1, rgba(B.deep, 0.62));
   X.fillStyle = g; X.fillRect(0, 226, W, 78);
   X.fillStyle = B.hair; X.fillRect(0, 303, W, 2);
   X.fillStyle = B.or; X.fillRect(W - W * clamp(t / (HUD.end || 60)), 303, W * clamp(t / (HUD.end || 60)), 3);   // RTL progress
+  }
   X.restore();
   let x = 60;
   if (IMG.__mark) { X.save(); X.globalAlpha *= a; X.beginPath(); X.arc(x + 21, y, 21, 0, Math.PI * 2); X.clip(); X.drawImage(IMG.__mark, x, y - 21, 42, 42); X.restore();
@@ -734,17 +775,22 @@ function capsFromWords(lines, o = {}) {
  *  newest cream, the earlier at 78 %, key words in orange; a soft ink plate behind. */
 function captions(t, o = {}) {
   const c = CAPS.find(c => t >= c.s - 0.05 && t < c.e2); if (!c) return;
-  const px = o.px || 66, y = o.y || 1480, out = 1 - E.o3(P(t, c.e2 - 0.16, 0.16));
+  const px = o.px || (archiveEdition() ? 70 : 66), y = o.y || 1480, out = 1 - E.o3(P(t, c.e2 - (archiveEdition() ? .065 : .16), archiveEdition() ? .065 : .16));
   const ws = c.words.map(w => endStop(w.w)), sp = measure(' ', {px, w: 800});
   const widths = ws.map(w => measure(w, {px, w: 800})), total = widths.reduce((s, v) => s + v, 0) + sp * (ws.length - 1);
-  const scale = Math.min(1, 940 / total);
+  const scale = Math.min(1, (archiveEdition() ? 874 : 940) / total);
   let x = W / 2 + total * scale / 2;
   X.save(); X.globalAlpha *= out;
+  if (archiveEdition()) {
+    // Fixed width avoids a moving edge behind the subtitles. Keep the centre of the text stationary.
+    X.fillStyle = rgba(B.deep,.93); X.beginPath(); X.roundRect(76,y-89,W-152,130,16); X.fill();
+  } else {
   const pl = X.createLinearGradient(0, y - 150, 0, y + 90); pl.addColorStop(0, rgba(B.deep, 0)); pl.addColorStop(0.35, rgba(B.deep, 0.78)); pl.addColorStop(0.75, rgba(B.deep, 0.78)); pl.addColorStop(1, rgba(B.deep, 0));
   X.fillStyle = pl; X.fillRect(0, y - 150, W, 240);
+  }
   c.words.forEach((w, i) => {
     const p = E.o5(P(t, w.s - 0.06, 0.16)), a = E.o3(P(t, w.s - 0.06, 0.1));
-    if (a > 0) { const newest = i === c.words.length - 1 || t < c.words[i + 1].s; txt(ws[i], x, y + (1 - p) * 22, {px: px * scale, w: 800, col: w.k ? B.or : B.cr, a: a * (newest || w.k ? 1 : 0.78)}); }
+    if (a > 0) { const newest = i === c.words.length - 1 || t < c.words[i + 1].s; txt(ws[i], x, y + (1 - p) * (archiveEdition() ? 6 : 22), {px: px * scale, w: 800, col: w.k ? (archiveEdition() ? B.orL : B.or) : B.cr, a: a * (newest || w.k ? 1 : (archiveEdition() ? .94 : .78))}); }
     x -= (widths[i] + sp) * scale;
   });
   X.restore();
@@ -803,7 +849,7 @@ function rig(p, o = {}) {
 
 /* ----------------------------------------------------------------- the reel ---- */
 let REEL = null;
-function reel(cfg) { REEL = cfg; CAPS = cfg.caps || []; HUD = Object.assign({end: cfg.END}, cfg.hud || {}); window.END = cfg.END; }
+function reel(cfg) { REEL = cfg; CAPS = cfg.caps || []; HUD = Object.assign({end: cfg.END}, cfg.hud || {}); window.END = cfg.END; window.STUDIO_SHOTS = (cfg.shots || []).map(({a,b}) => ({a,b})); }
 function drawShot(s, t) { X.save(); s.draw(t, clamp((t - s.a) / Math.max(0.01, s.b - s.a)), s); X.restore(); }
 function frame(t) {
   X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.fillStyle = B.nv; X.fillRect(0, 0, W, H);

@@ -5,8 +5,8 @@ title_en: Content Performance Analyst
 kind: employee
 scope: company
 department: MEDIA
-model: claude-haiku-5-5
-effort: medium
+model: gpt-6.2-sol
+effort: high
 priority: P3
 tools: [work.get, company.state, treasury.usage, knowledge.search, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, inquiry.answer, finding.update, files.read, web.search, web.read, web.browse, kpi.record, connection.read, experiment.write]
 limits: {steps_per_run: 6, tokens_per_step: 25000, tokens_per_run: 120000}

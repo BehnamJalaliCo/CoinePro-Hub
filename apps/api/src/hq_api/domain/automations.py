@@ -55,7 +55,7 @@ from hq_common.redact import scrub
 log = logging.getLogger("hq_api.automations")
 
 TASK_CLASS = "automation_compile"
-MODEL = "claude-sonnet-5-5"  # a mid model: one sentence, one rule
+MODEL = "gpt-6.2-sol"  # a mid model: one sentence, one rule
 MAX_OUTPUT_TOKENS = 900
 SERVICE = Principal(kind="service", code="automations", role="service")
 FAILURES_OFF = 3  # failures in a row that turn an automation off
@@ -693,7 +693,7 @@ def model_request(
         "task_class": TASK_CLASS,
         "priority": 1,
         "model": MODEL,
-        "effort": "low",
+        "effort": "high",
         "system": MODEL_SYSTEM,
         "prompt": json.dumps(prompt, ensure_ascii=False),
         "json_schema": MODEL_SCHEMA,

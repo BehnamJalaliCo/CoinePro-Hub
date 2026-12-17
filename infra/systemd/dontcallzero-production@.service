@@ -1,0 +1,14 @@
+[Unit]
+Description=DontCallZero season production (%i)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=Hub
+Group=Hub
+Nice=10
+Environment=DCZ_GPT_MODE=chat
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /home/Hub/CoinePro-Hub/automations/kits/dontcallzero-common/tools/daily/production.py %i
+TimeoutStartSec=5h

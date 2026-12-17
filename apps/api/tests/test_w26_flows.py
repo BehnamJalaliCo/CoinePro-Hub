@@ -684,7 +684,7 @@ def test_dotcoins_day_is_two_reels_at_fixed_hours_and_twelve_slides() -> None:
     assert all(s.effort == "xhigh" for s in FV.steps_of(FL.FLOWS["dotcoin_reels"]) if s.model)
 
 
-async def test_the_keeper_wakes_an_idle_day_only_while_an_account_has_room(
+async def test_the_keeper_wakes_an_unstarted_day_once_without_production_evidence(
     client: httpx.AsyncClient,
     hub: Hub,
     owner: dict[str, str],
@@ -693,10 +693,7 @@ async def test_the_keeper_wakes_an_idle_day_only_while_an_account_has_room(
     no_model: list[Any],  # noqa: F811
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """⟨2026-11-24⟩ the owner: «نباید سیستم قطع باشد و هیچ کاری نکند بجز مواقعی که حساب مسدود یا
-    لیمیت خورده باشد». A day's session with nothing queued or running, quiet for KEEP_IDLE, is woken
-    by the clock's keeper while an account has room; never while none has, never twice at once, and
-    at most KEEP_MAX times in 24 hours."""
+    """An idle order gets one first dispatch. Availability alone cannot repeat it."""
     pc = await new_company()
     fk = f"t{uuid.uuid4().hex[:8]}"
     monkeypatch.setattr(FL, "FLOWS", {fk: a_flow(pc["code"], fk)})
@@ -707,15 +704,14 @@ async def test_the_keeper_wakes_an_idle_day_only_while_an_account_has_room(
     assert r.status_code == 201, r.text
     work_ref = r.json()["work"]
     w = await su.fetchrow("SELECT id FROM work.work WHERE ref = $1", work_ref)
-    # the day's turns all failed and its continues are spent: nothing queued, nothing running
+    # The initial dispatch ends before a workshop job is registered.
     await su.execute(
         "UPDATE agents.runs SET state = 'failed', finished_at = now() WHERE work_id = $1"
         " AND state IN ('queued', 'claimed', 'running')",
         w["id"],
     )
-    await su.execute(
-        "UPDATE infra.server_jobs SET state = 'failed' WHERE work_ref = $1 AND state IN ('queued', 'dispatched', 'running')",
-        work_ref,
+    assert not await su.fetchval(
+        "SELECT 1 FROM infra.server_jobs WHERE kind = 'claude' AND work_ref = $1", work_ref
     )
     later = datetime.now(UTC) + timedelta(hours=1)  # quiet for an hour
 
@@ -731,10 +727,11 @@ async def test_the_keeper_wakes_an_idle_day_only_while_an_account_has_room(
         return False
 
     monkeypatch.setattr(FL, "claude_room", no_room)
+    monkeypatch.setattr(SV, "codex_ready", no_room)
     # ⟨2026-11-27⟩ ...and no Hydrogen to take the turns either (the owner's fallback off)
     monkeypatch.setattr(SV, "hydrogen_ready", no_hydrogen)
     assert work_ref not in await FL.keep(hub, later, force=True)  # every account blocked or full
-    # Claude out but Hydrogen ready: the day is woken (its turns run on Hydrogen)
+    monkeypatch.setattr(SV, "codex_ready", room)
     monkeypatch.setattr(SV, "hydrogen_ready", room)
     assert work_ref in await FL.keep(hub, later, force=True)
     await su.execute(
@@ -744,20 +741,13 @@ async def test_the_keeper_wakes_an_idle_day_only_while_an_account_has_room(
     )
     monkeypatch.setattr(SV, "hydrogen_ready", no_hydrogen)
     monkeypatch.setattr(FL, "claude_room", room)
-    assert work_ref in await FL.keep(hub, later, force=True)
+    assert work_ref not in await FL.keep(hub, later, force=True)
     kept = await su.fetchval(
         "SELECT count(*) FROM work.work_events WHERE work_id = $1 AND kind = 'flow_kept'", w["id"]
     )
-    assert kept == 2  # the Hydrogen wake above and this one
-    assert work_ref not in await FL.keep(hub, later, force=True)  # its run is queued now
+    assert kept == 1
     assert await FL.keep(hub, later.replace(minute=7), force=False) == []  # not the keeper's minute
-    # at most KEEP_MAX wakes in 24 hours
-    monkeypatch.setattr(FL, "KEEP_MAX", 1)
-    await su.execute(
-        "UPDATE agents.runs SET state = 'failed', finished_at = now() WHERE work_id = $1"
-        " AND state IN ('queued', 'claimed', 'running')",
-        w["id"],
-    )
+    # Elapsed time is neither a new input nor production progress.
     assert work_ref not in await FL.keep(hub, later + timedelta(hours=1), force=True)
 
 

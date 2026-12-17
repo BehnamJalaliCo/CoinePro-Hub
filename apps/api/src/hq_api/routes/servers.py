@@ -260,7 +260,8 @@ async def runner(request: Request, hub: Hub = Depends(get_hub)) -> dict[str, Any
                 raise ApiError(410, "runner_revoked")
             raise ApiError(401, "unauthenticated")
         hub.limiter.check(f"runner:{r['id']}", max(RUNNER_PER_MIN, hub.settings.rate_per_principal))
-        await SV.seen(tx, r, via if via in ("private", "public") else None, rtt, version, agy)
+        await SV.seen(tx, r, via if via in ("private", "public") else None, rtt, version, agy,
+                      codex=request.headers.get("x-hq-runner-codex") == "1")
     return r
 
 
@@ -404,17 +405,21 @@ async def runner_next(
             # ⟨2026-11-27⟩ a runner that runs agy takes the Gemini turns, and every Claude turn
             # while no Claude account has room (the owner's Hydrogen fallback, on by default)
             agy = slots > 0 and request.headers.get("x-hq-runner-agy") == "1"
+            codex = slots > 0 and request.headers.get("x-hq-runner-codex") == "1"
             hydrogen = (
                 agy and not SV.claude_has_room(hub, pick) and await SV.hydrogen_fallback_on(tx)
             )
             job = (
-                await SV.dispatch(tx, r, hold_claude=pick.hold, agy=agy, hydrogen=hydrogen)
+                await SV.dispatch(tx, r, hold_claude=pick.hold, agy=agy, hydrogen=hydrogen, codex=codex)
                 if slots > 0
                 else None
             )
-            if job is not None and job["kind"] == "claude" and not SV.is_agy_job(job) and hydrogen:
+            is_codex = job is not None and SV.is_codex_job(job)
+            if job is not None and job["kind"] == "claude" and not is_codex and not SV.is_agy_job(job) and hydrogen:
                 job = await SV.to_hydrogen(tx, job, "no_room")
-            if job is not None and job["kind"] == "claude" and not SV.is_agy_job(job):
+            if is_codex:
+                pick = SV.NO_PICK
+            elif job is not None and job["kind"] == "claude" and not SV.is_agy_job(job):
                 # ⟨2026-11-11⟩ the account is written on the job: its usage and its rate-limit
                 # events are that account's (a turn the limit stopped takes the other one)
                 pick = await SV.claim_account(tx, hub, job, pick)

@@ -5,7 +5,7 @@ title_en: Department manager
 kind: manager
 scope: company
 department: null
-model: claude-sonnet-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P3
 tools: [work.get, company.state, treasury.usage, knowledge.search, memory.read, memory.write, deliver, propose, message.owner, message.thread, work.accept, work.progress, work.fail, work.delegate, work.split, work.request, activity.set, files.read, web.search, web.read, web.browse, http.request, mcp.call, inquiry.answer, finding.update, revenue.read, funnel.read, feedback.tag, meeting.statement, meeting.item, knowledge.propose, kpi.record, okr.checkin, outcome.note, risk.raise, risk.update, calendar.read, calendar.add, authority.read, governance.read, role.draft, connection.read]

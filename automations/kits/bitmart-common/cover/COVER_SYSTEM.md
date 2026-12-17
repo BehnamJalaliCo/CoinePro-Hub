@@ -1,5 +1,12 @@
 # bitmart — the cover system: DotCoin's package, in bitmart's two colours (owner, 2026-11-26)
 
+> **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
+> player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,
+> original file and approved assets. If unavailable, held or slow, record the pending step and resume it
+> on the next turn, however long it takes. Check the existing call before retrying a failed request.
+> No Work mode, other generator, image API, local substitute or reused placeholder. Continue ordinary
+> editing, type, animation, verified source material and speech. Do not deliver a missing picture.
+
 The owner, 2026-11-26, after my first code-made samples: «نه نه نه نه، باید از همون پکیج دات‌کوین استفاده
 بکنی با دو رنگ سازمانی خود پیج بیت‌مارت … از کاوری که ساختی خوشم نیومد و کیفیت به شدت پایینی داره». So the
 @bitmart cover IS DotCoin's cover system (his own Behnam_Cover_System_v1: ChatGPT draws the WHOLE cover from his
@@ -91,10 +98,10 @@ for craft, not one fixed template.
   element, thinking, surprised, seated on a designer chair, three-quarter, adjusting a cuff…
 - **The title fits the video; the element fits the video:** one object or symbol of the reel's
   idea (a hardware wallet, a padlock, a newspaper, a key, a calendar page, a magnifier, a phone…),
-  photoreal or 3D, cut out; or drawn by you in the two colours.
+  photoreal or 3D, drawn by ChatGPT Chat inside the full cover.
 
 ## How to make it (the reel's cover step) — ChatGPT makes the WHOLE cover (owner, 2026-11-16)
-**⟨2026-11-21⟩ HARD (the owner: «کاورهاشون خیلی مبتدی و کپی همدیگه هستند و از پکیجی که دادم ساخته نشدن»):** the 11-20 covers (bitcoin, tether) were a cut-out of his photo pasted on the orange layout of the cover before, the same suit, no 2026 accessory, no element: made while ChatGPT's image quota was used up and Gemini was down. **Only ChatGPT (or Gemini) draws a cover, from his pack (the nine files), every time.** No image maker answers (limit, down, refused): `order.progress` «کاور منتظر ChatGPT» and end the turn; the next turn (30 min or more later) asks again. NEVER a cut-out of his photo, never `cutout.py` or `cover_make.py` with his photo as the cover, never the last cover's layout with a new title: a new suit, a 2026 accessory, a pose and ONE element of the topic, different from the last four covers. The reel waits for its cover (the hub holds a reel without one).
+**⟨2026-11-21⟩ HARD (the owner: «کاورهاشون خیلی مبتدی و کپی همدیگه هستند و از پکیجی که دادم ساخته نشدن»):** the 11-20 covers (bitcoin, tether) were a cut-out of his photo pasted on the orange layout of the cover before, the same suit, no 2026 accessory, no element: made while ChatGPT's image quota was used up. **Only ChatGPT Chat draws a cover, from his pack (the nine files), every time.** When ChatGPT cannot finish, `order.progress` «کاور منتظر ChatGPT» and end the turn; resume the existing request on the next turn. Retry only after a confirmed failure. NEVER a cut-out of his photo, never `cutout.py` or `cover_make.py` with his photo as the cover, never the last cover's layout with a new title: a new suit, a 2026 accessory, a pose and ONE element of the topic, different from the last four covers. The reel waits for its cover (the hub holds a reel without one).
 
 The owner, after the first sample: «کاور جالب نشده؛ باید فولدر رو به چت جی پی تی بدی و دقیقا مدل و
 استایل رو توضیح بدی، خودش میسازه؛ به شخصیت من توی فولدر اشاره کن و بگو چه شکلی و چه استایلی داشته
@@ -144,7 +151,7 @@ cover itself — him, the words, the Persian title, the chip, the pill, the arro
 | `3617566d-05be-46cf-bd20-692d76df804d` | image 7 — HIS cover «CRYPTO CHANNEL» (the target style) |
 | `23b125b7-3259-4a55-92aa-5cb43d6e56cf` | image 8 — HIS cover «FOREX CHANNEL» (the target style) |
 | `9ec79180-d4e3-4f19-bf89-aa2bb4202f22` | photo 9 — the bitmart page's own photo: orange backdrop, navy pinstripe double-breasted suit, red knit tie, gold frames (its two colours on him) |
-(files.files is in the hub wipe: after a wipe, the hub's Claude registers them again and puts the
+(files.files is in the hub wipe: after a wipe, the hub's Codex session registers them again and puts the
 new ids here — DotCoin's from dotcoin-common/cover/refs/ and samples/, the bitmart photo from COMMON/brand/owner_cover.jpg.)
 
 ### The brief (fill every «…»; keep the Persian EXACT)

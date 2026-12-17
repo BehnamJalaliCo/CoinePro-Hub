@@ -5,7 +5,7 @@ title_en: Head of AI Operations
 kind: manager
 scope: holding
 department: AIOPS
-model: claude-sonnet-5-5
+model: gpt-6.2-sol
 effort: high
 priority: P3
 tools: [work.get, company.state, health.hub, treasury.usage, knowledge.search, audit.recent, memory.read, memory.write, deliver, propose, message.owner, message.thread, work.accept, work.progress, work.fail, work.delegate, work.split, activity.set, notify, files.read, web.search, web.read, mcp.call, inquiry.answer, finding.update, eval.run, teach.draft, lesson.write, meeting.statement, meeting.item, knowledge.propose, risk.raise, calendar.read, governance.read, hub.ops]

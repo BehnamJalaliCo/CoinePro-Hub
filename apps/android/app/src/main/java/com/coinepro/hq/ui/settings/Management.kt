@@ -137,11 +137,7 @@ fun ManagementSettingsCard() {
             SettingRow("بازیکن‌های ذخیره", "اگر روز ۱۵ ماه ارزش مصرف زیر این نسبت باشد، پیشنهاد باز کردن جایگاه میاید؛ خودبه‌خود باز نمیشود", link = "بازیکن‌ها" to { nav.go("substitutes") }) {
                 Ratio(d.substitutes.behindRatio) { set(d.copy(substitutes = d.substitutes.copy(behindRatio = it))) }
             }
-            Text("بازیکن پیش‌فرض عکس", style = Divan.type.caption, color = c.textMuted, modifier = Modifier.padding(bottom = 6.dp))
-            Segmented(
-                listOf(SegOption("gpt", "ChatGPT"), SegOption("gemini", "Gemini")), d.substitutes.creativeDefaultImage,
-                { set(d.copy(substitutes = d.substitutes.copy(creativeDefaultImage = it))) }, Modifier.fillMaxWidth(),
-            )
+            Text("تصاویر فقط در ChatGPT Chat ساخته می‌شوند.", style = Divan.type.caption, color = c.textMuted, modifier = Modifier.padding(bottom = 6.dp))
         }
         Row(Modifier.fillMaxWidth().padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HqButton("ذخیره‌ی ابزار مدیریت", {

@@ -1,6 +1,6 @@
 """The substitute players (prompt 12 §9.1, contract §21.13): ChatGPT and
 Gemini on the owner's subscriptions, and DeepSeek's free chat, called onto
-the pitch for one bounded task at a time. Claude holds the project.
+the pitch for one bounded task at a time. Still images always use ChatGPT Chat.
 
 The bench's rules, in code:
   - A substitute answers one bounded question (a seat call): no thread, no
@@ -125,7 +125,7 @@ DEFAULT_PLAYERS: dict[str, dict[str, Any]] = {
             {"id": "gemini-3.8", "label": "Gemini 3.8", "tier": "strong", "available": True}
         ],
         # ⟨1.7.2⟩: Google ended the Gemini CLI for individuals; text runs on the web.
-        "capabilities": {"text": "web", "image": "web", "video": "web"},
+        "capabilities": {"text": "web", "image": "off", "video": "web"},
     },
     "deepseek": {
         "connection": "deepseek-free",
@@ -370,7 +370,9 @@ class CallIn(Model):
             raise ValueError("image and video only in the creative seat")
         if self.duration_s is not None and self.kind != "video":
             raise ValueError("duration_s is for a video")
-        if self.images > 1 and (self.kind != "image" or self.player not in (None, "gpt")):
+        if self.kind == "image":
+            self.player = "gpt"
+        if self.images > 1 and self.kind != "image":
             raise ValueError("a set of pictures is a ChatGPT image")
         return self
 
@@ -525,7 +527,7 @@ async def seed(tx: Tx, holding_id: UUID) -> int:
 # ------------------------------------------------------------------ render --
 async def _settings(tx: Tx) -> dict[str, Any]:
     raw = await tx.scalar("SELECT substitutes FROM owner.settings WHERE id = 1")
-    return {"behind_ratio": 0.4, "creative_default_image": "gpt", **(raw or {})}
+    return {"behind_ratio": 0.4, **(raw or {}), "creative_default_image": "gpt"}
 
 
 async def render_all(tx: Tx, only: str | None = None) -> list[Substitute]:
@@ -577,7 +579,7 @@ async def render_all(tx: Tx, only: str | None = None) -> list[Substitute]:
                 limited_until=p["limited_until"],
                 status_reason=p["status_reason"],
                 models=[ModelRow.model_validate(x) for x in p["models"] or []],
-                capabilities=dict(p["capabilities"] or {}),
+                capabilities={**(p["capabilities"] or {}), "image": "web" if p["player"] == "gpt" else "off"},
                 web=Web(
                     account=p["web_account"],
                     state="error" if web_error(p) else p["web_state"],
@@ -698,11 +700,9 @@ async def _player(tx: Tx, player: str, *, lock: bool = False) -> dict[str, Any]:
 async def holder(
     tx: Tx, seat: str, player: str | None, kind: str = "text"
 ) -> tuple[dict[str, Any], dict[str, Any]] | None:
-    """(player row, seat row) that takes the call: the named player if it
-    holds the seat, else the default holder (an enabled seat first; for an
-    image, owner_settings.substitutes.creative_default_image). ⟨2026-11-11⟩
-    Unnamed, a seat several players hold goes to the first one that can take
-    it now (a signed-out ChatGPT never refuses a draft Gemini can write)."""
+    """Images are exclusively ChatGPT Chat, including explicit legacy requests."""
+    if kind == "image":
+        player = "gpt"
     rows = await tx.all(
         """SELECT s.*, p.player AS p FROM substitutes.seats s JOIN substitutes.players p ON p.player = s.player
            WHERE s.seat = :seat ORDER BY s.enabled DESC,
@@ -711,12 +711,8 @@ async def holder(
     )
     if player is not None:
         rows = [r for r in rows if r["player"] == player]
-    elif seat == "creative":
-        if kind == "video":
-            rows = sorted(rows, key=lambda r: r["player"] != "gemini")
-        else:
-            default = (await _settings(tx)).get("creative_default_image", "gpt")
-            rows = sorted(rows, key=lambda r: (not r["enabled"], r["player"] != default))
+    elif seat == "creative" and kind == "video":
+        rows = sorted(rows, key=lambda r: r["player"] != "gemini")
     elif len(rows) > 1:
         now = datetime.now(UTC)
         ready = {}
@@ -869,6 +865,8 @@ async def seat_call(
     player takes text only are `no_files`."""
     now = now or datetime.now(UTC)
     day = owner_day(now)
+    if task == "image":
+        player = "gpt"
     found = await holder(tx, seat, player, task)
     lock = await gate.automation_lock(tx)
     masked = scrub(input_md)
@@ -880,6 +878,12 @@ async def seat_call(
         p, s_row = found
         p_name = p["player"]
         reason = _skip_reason(p, s_row, now)
+        if task == "image":
+            if s_row["via"] != "web" or p_name != "gpt" or p["web_account"] != "chatgpt-web":
+                reason = "off"
+            elif reason in {"limited", "error", "browser_unavailable"} and web_error(p, now):
+                # Store incoming orders during a temporary hold. Dispatch only after its reset.
+                reason = None
         if reason is None and s_row["via"] == "cli" and (p["runner"] is None or not runner_on(hub)):
             reason = "off"  # nothing would ever claim it (infra/substitutes/dispatch.sh is off)
         if reason is None and s_row["via"] == "web" and len(masked) > WEB_PROMPT_LIMIT:
@@ -936,6 +940,11 @@ async def seat_call(
         mkey=month_key(day),
         images=images,
     )
+    if task == "image" and reason is None and web_error(p, now):
+        row = await tx.one(
+            "UPDATE substitutes.calls SET queued_at=:until WHERE id=:id RETURNING *",
+            until=p["web_error_until"], id=row["id"],
+        )
     holding = await hub.companies.holding()
     await events.emit(
         tx,
@@ -2198,9 +2207,9 @@ async def create_creative(
 ) -> dict[str, Any]:
     """⟨1.9⟩ `source_creative`: a picked image this video is made from
     (contract §27.2 animate): its file goes with the call. ⟨2026-11-15⟩ `reference_files`: an
-    image's reference pictures (a brand's cover pack: its colours and its title font), attached to
-    ChatGPT's chat (the worker runs it as its `cover` task); ⟨2026-11-28⟩ or Gemini's when the
-    creative names Gemini (its `image` task attaches them)."""
+    image's reference pictures, attached to the signed-in Chat through the cover recipe."""
+    if kind == "image":
+        player = "gpt"
     if kind == "video" and player == "gpt":
         raise ApiError(422, "validation_failed", fields={"player": "videos are Gemini's"})
     refs = list(reference_files or [])[:REFERENCE_MAX]
@@ -2213,10 +2222,7 @@ async def create_creative(
                            message_fa="چند عکس در یک گفتگو فقط با ChatGPT ساخته می‌شود.")  # fmt: skip
         player = "gpt"
     if refs:
-        # ⟨2026-11-28⟩ the owner: the covers of @fxbyfx ONLY by Gemini, his face from his
-        # photos: Gemini's image task attaches the call's files too (gemini-web 2026-11-28.1);
-        # a creative that names no player stays ChatGPT's
-        if kind != "image" or player not in (None, "gpt", "gemini"):
+        if kind != "image":
             raise ApiError(422, "validation_failed",
                            fields={"file_ids": "reference pictures go with an image only"},
                            message_fa="عکس راهنما فقط همراه ساخت تصویر می‌رود.")  # fmt: skip
@@ -2654,6 +2660,9 @@ async def expire_stale(tx: Tx, hub: Any, now: datetime | None = None) -> int:
         now=now,
     )
     for c in stale:
+        if _chat_image(c):
+            await _wait_for_chat(tx, c, "timeout" if c["state"] == "running" else "not_claimed")
+            continue
         reason = "timeout" if c["state"] == "running" else "not_claimed"
         done += await _reap(tx, hub, c, "failed", reason, budget)
     if await gate.holding_lock(tx) == "holding":
@@ -2800,6 +2809,70 @@ async def ended_since(tx: Tx, work_ids: list[UUID], since: datetime) -> list[dic
     ]
 
 
+def _chat_image(c: dict[str, Any]) -> bool:
+    return c.get("task") == "image" and c.get("via") == "web" and c.get("player") == "gpt"
+
+
+def chat_receipt(account: str, answer: dict[str, Any]) -> dict[str, Any] | None:
+    """Only native output with the Chat-only recipe's mode and model evidence."""
+    notes = answer.get("notes") or {}
+    if account != "chatgpt-web" or answer.get("recipe_version") != "2026-12-13.3":
+        return None
+    if not isinstance(notes, dict) or str(notes.get("image_mode", "")).strip() not in {"چت", "Chat", "ChatGPT"}:
+        return None
+    model = notes.get("image_model_slug")
+    label = "".join(str(notes.get("image_model", "")).replace("‑", "-").split())
+    fallback = notes.get("image_model_fallback")
+    if model == "gpt-6-pro":
+        if label not in {"6Pro", "GPT-6Pro"} or fallback:
+            return None
+    elif model == "gpt-6-2-instant":
+        if label.lower() not in {"instant", "فوری"} or fallback not in {"pro_message_limit", "pro_model_unavailable"}:
+            return None
+    else:
+        return None
+    return {"engine": "chatgpt-web/chat", "model": model, "recipe": answer["recipe_version"],
+            "fallback": fallback}
+
+
+async def _image_inactive(tx: Tx, c: dict[str, Any]) -> bool:
+    """Never revive an abandoned flow, or build past a pause or the owner's stop."""
+    if c.get("purpose_kind") != "creative":
+        return False
+    return bool(await tx.scalar(
+        """SELECT 1 FROM substitutes.creatives cr
+           JOIN work.work w ON w.id=cr.work_id
+           LEFT JOIN automations.flows f ON f.key=w.run_meta->'flow'->>'key'
+           LEFT JOIN owner.orders o ON o.ref=w.run_meta->'flow'->>'order'
+           LEFT JOIN owner.order_reports r ON r.order_id=o.id
+           WHERE cr.call_id=:id AND w.run_meta ? 'flow'
+             AND (w.status IN ('cancelled','done') OR w.run_meta->'flow'->>'sent' IS NOT NULL
+                  OR f.state IS DISTINCT FROM 'on' OR r.closed_at IS NOT NULL
+                  OR r.talk_stopped_at IS NOT NULL OR r.ended_at IS NOT NULL
+                  OR w.run_meta->'flow'->>'day' = ANY(CAST(f.skips AS text[]))) LIMIT 1""", id=c["id"]
+    ))
+
+
+async def _wait_for_chat(tx: Tx, c: dict[str, Any], error: str) -> None:
+    """Retry the same request without losing prompts, references or consent.
+
+    A deferred job leaves room for other orders. The DB limits attempt to three;
+    this is the retry delay tier, never a reason to switch the image provider.
+    """
+    attempt = int(c.get("attempt") or 1)
+    delay = 75 if error == "busy" else (120, 420, 1200)[min(3, max(1, attempt))-1]
+    await tx.exec(
+        """UPDATE substitutes.calls SET state='queued', claimed_at=NULL,
+                  queued_at=now()+make_interval(secs => :delay),
+                  attempt=least(3,attempt+:step), state_reason=:reason
+           WHERE id=:id AND state=:previous AND claimed_at IS NOT DISTINCT FROM :started
+             AND player='gpt' AND via='web' AND task='image' AND input_md IS NOT NULL""",
+        delay=delay, step=0 if error in {"busy","not_claimed"} else 1,
+        reason=f"chat_wait: {error}, retry in {delay}s", previous=c["state"],
+        started=c.get("claimed_at"), id=c["id"],
+    )
+
+
 async def web_jobs(hub: Any, egress: Any, now: datetime | None = None) -> dict[str, Any]:
     """The worker's pass over queued web calls: ⟨2026-11-11⟩ ONE browser job at
     a time for every player (browser-web's memory holds one browser), the
@@ -2846,7 +2919,9 @@ async def web_jobs(hub: Any, egress: Any, now: datetime | None = None) -> dict[s
             return {"ran": 0, "wiped": wiped, "expired": expired}
         heads = await tx.all(
             """SELECT DISTINCT ON (player) id, player, created_at FROM substitutes.calls
-               WHERE via = 'web' AND state = 'queued' ORDER BY player, created_at"""
+               WHERE via = 'web' AND state = 'queued'
+              AND (task <> 'image' OR queued_at IS NULL OR queued_at <= :ready)
+            ORDER BY player, created_at""", ready=now
         )
         picked: tuple[dict[str, Any], str] | None = None
         for h in sorted(heads, key=lambda r: r["created_at"]):
@@ -2879,6 +2954,14 @@ async def web_jobs(hub: Any, egress: Any, now: datetime | None = None) -> dict[s
             )
             if c is None:
                 continue
+            if _chat_image(c):
+                if web_error(p, now):
+                    await tx.exec("UPDATE substitutes.calls SET queued_at=:u WHERE id=:id",
+                                  u=p["web_error_until"], id=c["id"])
+                    continue
+                if await _image_inactive(tx, c):
+                    await _skip_web(tx, hub, c, "inactive_order")
+                    continue
             # claimed as it really starts: egress is called right after this commit
             c = await tx.one(
                 """UPDATE substitutes.calls SET state = 'running', claimed_at = now()
@@ -2937,6 +3020,10 @@ async def _web_job(hub: Any, egress: Any, c: dict[str, Any], account: str) -> in
     """⟨2026-11-11⟩ One picked web job: egress (with the call's own files), then its answer.
     Anything that goes wrong here ends the call `failed` `worker_error` (its caller hears it); the
     next pass goes on with the next call. 1 when egress answered and the answer was applied."""
+    if c["task"] == "image" and (account != "chatgpt-web" or not _chat_image(c)):
+        async with hub.db.tx(await hub.companies.ids()) as tx:
+            await _skip_web(tx, hub, c, "chat_only")
+        return 0
     try:
         files = await _web_files(hub, c)
         if files is None:
@@ -2970,7 +3057,10 @@ async def _web_job(hub: Any, egress: Any, c: dict[str, Any], account: str) -> in
         )
     try:
         async with hub.db.tx(await hub.companies.ids()) as tx:
-            await _end_safely(tx, hub, c["id"], "failed", "worker_error")
+            if _chat_image(c):
+                await _wait_for_chat(tx, c, "worker_error")
+            else:
+                await _end_safely(tx, hub, c["id"], "failed", "worker_error")
     except Exception:
         log.exception(
             "a failed substitute web job could not be ended", extra={"call": str(c["id"])}
@@ -2988,6 +3078,9 @@ async def _web_lost(tx: Tx, hub: Any) -> int:
         g=WEB_STALE_GRACE_S,
     )
     for c in rows:
+        if _chat_image(c):
+            await _wait_for_chat(tx, c, "timeout")
+            continue
         failed = await tx.one(
             """UPDATE substitutes.calls SET state = 'failed', state_reason = 'timeout',
                    finished_at = now(), input_md = NULL WHERE id = :id RETURNING *""",
@@ -3058,6 +3151,11 @@ async def apply_web(hub: Any, c: dict[str, Any], account: str, answer: dict[str,
     got = [f for f in answer.get("files") or [] if isinstance(f, dict)][:SLIDES_MAX]
     if not got and isinstance(answer.get("file"), dict):
         got = [answer["file"]]
+    receipt = chat_receipt(account, answer) if _chat_image(c) else None
+    if ok and _chat_image(c) and (not receipt or not got or any(
+        item.get("mime") not in {"image/png", "image/jpeg", "image/webp"} for item in got
+    )):
+        ok, error = False, "chat_unverified"
     made: list[tuple[bytes, str]] = []
     stored: list[tuple[UUID, UUID | None]] = []
     if ok:
@@ -3091,7 +3189,9 @@ async def apply_web(hub: Any, c: dict[str, Any], account: str, answer: dict[str,
         # ⟨2026-11-11⟩ the call first (the order finish and the reaper lock in): an answer
         # that comes after the reaper ended the call changes nothing
         now_state = await tx.scalar(
-            "SELECT state FROM substitutes.calls WHERE id = :id FOR UPDATE", id=c["id"]
+            "SELECT state FROM substitutes.calls WHERE id = :id"
+            " AND (task <> 'image' OR claimed_at IS NOT DISTINCT FROM :started) FOR UPDATE",
+            id=c["id"], started=c.get("claimed_at")
         )
         if now_state != "running":
             log.info(
@@ -3129,13 +3229,16 @@ async def apply_web(hub: Any, c: dict[str, Any], account: str, answer: dict[str,
                        WHERE id = :id""",
                     o=[str(original) for original, _ in stored],
                     c=stored[0][1],
-                    s=json.dumps(source({**c, "finished_at": datetime.now(UTC)})),
+                    s=json.dumps({**source({**c, "finished_at": datetime.now(UTC)}), **(receipt or {})}),
                     id=creative["id"],
                 )
                 holding = await hub.companies.holding()
                 await events.emit(
                     tx, holding.code, "creative.updated", creative["ref"], {"state": "review"}
                 )
+            return
+        if _chat_image(c) and error in {"busy", "timeout", "off", "chat_unverified", "recipe_failed"}:
+            await _wait_for_chat(tx, c, error)
             return
         if error == "quota":
             await _quota_wait(tx, hub, c, p, answer)
@@ -3172,7 +3275,7 @@ async def apply_web(hub: Any, c: dict[str, Any], account: str, answer: dict[str,
             await _end_safely(tx, hub, c["id"], "failed", "browser_unavailable", why=why)
             for other in await tx.all(
                 """SELECT id FROM substitutes.calls WHERE player = :p AND via = 'web'
-                   AND state = 'queued' ORDER BY created_at FOR UPDATE SKIP LOCKED""",
+                   AND state = 'queued' AND task <> 'image' ORDER BY created_at FOR UPDATE SKIP LOCKED""",
                 p=c["player"],
             ):
                 await _end_safely(tx, hub, other["id"], "failed", "browser_unavailable", why=why)
@@ -3231,7 +3334,7 @@ async def apply_web(hub: Any, c: dict[str, Any], account: str, answer: dict[str,
                 why=f"not made: {error or 'failed'}",
                 ref=c["purpose_ref"],
             )
-        if error == "recipe_failed":
+        if error == "recipe_failed" and c.get("task") != "image":
             await recipe_fallback(tx, hub, c, account, answer, shot)
         await _applied(tx, hub, failed)
 

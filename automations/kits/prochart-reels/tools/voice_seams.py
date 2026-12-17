@@ -106,6 +106,35 @@ def fade(x, rate=SR, fin_s=FADE_IN_S, fout_s=FADE_OUT_S):
     return y
 
 
+def paired_tail_start(x, db, level, rate, hop):
+    """Find Gemini's two loud noise pulses ending a part, even without a silent gap."""
+    active = np.flatnonzero(db > min(QUIET_DB, level - 30.0))
+    if not active.size:
+        return None
+    end = int(active[-1]) + 1
+    # Inspect only the last 240 ms. A single consonant or a voiced ending must survive.
+    start = max(0, end - 48)
+    frames = x[start * hop : end * hop].reshape(-1, hop)
+    hf = np.asarray([hf_share(frame, rate) for frame in frames])
+    loud = (db[start:end] > level + 4.0) & (hf >= 0.20) & (hf <= 0.78)
+    for left, right in runs(~loud):
+        if left > 0 and right < len(loud) and right - left <= 1:
+            loud[left:right] = True
+    pulses = runs(loud)
+    if len(pulses) < 2:
+        return None
+    (a, b), (c, d) = pulses[-2:]
+    # 5 ms frames: short pulse, a trough, then the longer terminal pulse.
+    if not (5 <= b - a <= 11 and 2 <= c - b <= 9 and 11 <= d - c <= 22):
+        return None
+    if len(loud) - d > 9 or not 24 <= d - a <= 37:
+        return None
+    onset = start + a
+    if onset < 6 or np.min(db[onset - 4 : onset]) > level - 10:
+        return None
+    return onset
+
+
 def find_junk(x, rate=SR):
     """(click_end, burst_start, onset, speech_end) in samples of a DC-free clip; None when absent."""
     hop = max(1, int(rate * HOP_S))
@@ -122,7 +151,11 @@ def find_junk(x, rate=SR):
         click_end = b * hop
         segs.pop(0)
     burst = None
-    for _ in range(2):
+    paired = paired_tail_start(x, db, level, rate, hop)
+    if paired is not None and segs and paired > segs[0][0]:
+        burst = paired * hop
+        segs = [(a, min(b, paired)) for a, b in segs if a < paired]
+    for _ in range(2 if burst is None else 0):
         if len(segs) < 2:
             break
         a, b = segs[-1]

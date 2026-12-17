@@ -616,6 +616,13 @@ class Runner:
                 model = a["model"]
             if a["effort"] is not None:
                 effort = a["effort"]
+        # Historical employee overrides may outlive their charter. ⟨2026-12-17⟩ the owner's engine
+        # switch (hq_api.engine): the other engine's names map onto this one's.
+        if model:
+            from hq_api import engine
+
+            model, mapped = engine.normalize(model, effort)
+            effort = mapped if mapped is not None else effort
         return model, effort
 
     async def _work_ref(self, tx: Tx, work_id: UUID | None) -> str | None:

@@ -5,8 +5,8 @@ title_en: Video Director
 kind: employee
 scope: company
 department: MEDIA
-model: claude-sonnet-5-5
-effort: medium
+model: gpt-6.2-sol
+effort: high
 priority: P3
 tools: [work.get, knowledge.search, memory.read, memory.write, deliver, propose, message.thread, work.accept, work.progress, work.fail, activity.set, inquiry.answer, finding.update, web.search, web.read, files.read, media.item, speech.make]
 limits: {steps_per_run: 5, tokens_per_step: 30000, tokens_per_run: 100000}

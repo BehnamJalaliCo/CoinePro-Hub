@@ -47,7 +47,7 @@ CURATED: dict[str, dict[str, Any]] = {
             "title_en": "SEO Specialist",
             "reason": "رشد ارگانیک",
             "duties": ["پایش کلیدواژه‌ها", "پیشنهاد محتوا"],
-            "model": "claude-sonnet-5-5",
+            "model": "gpt-6.2-sol",
             "effort": "high",
             "permissions": ["A0", "A1"],
             "quota_estimate_month": {"tokens": 2000000, "usd": "40.000000"},
@@ -76,7 +76,7 @@ CURATED: dict[str, dict[str, Any]] = {
         "produced_with": {
             "connection": "claude-max",
             "provider": "anthropic",
-            "model": "claude-sonnet-5-5",
+            "model": "gpt-6.2-sol",
             "effort": "high",
         },
         "usage": {
@@ -132,7 +132,7 @@ HINTS: dict[str, Any] = {
     "note": "یادداشت",
     "reason": "دلیل",
     "message_fa": "پیدا نشد.",
-    "model": "claude-sonnet-5-5",
+    "model": "gpt-6.2-sol",
     "connection": "claude-max",
     "provider": "anthropic",
     "effort": "high",

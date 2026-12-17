@@ -1,0 +1,82 @@
+#!/usr/bin/python3 -I
+"""Run Codex turns as a Linux child subreaper and clean up their render processes."""
+
+import ctypes
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+PR_SET_CHILD_SUBREAPER = 36
+
+
+def children():
+    return [int(pid) for pid in Path(f"/proc/self/task/{os.getpid()}/children").read_text().split()]
+
+
+def signal_child(pid, signum):
+    try:
+        fd = os.pidfd_open(pid)
+    except ProcessLookupError:
+        return
+    try:
+        signal.pidfd_send_signal(fd, signum)
+    except ProcessLookupError:
+        pass
+    finally:
+        os.close(fd)
+
+
+def drain(proc):
+    for signum, grace in ((signal.SIGTERM, 0.7), (signal.SIGKILL, 0.9)):
+        deadline = time.monotonic() + grace
+        while time.monotonic() < deadline:
+            proc.poll()
+            remaining = children()
+            if not remaining:
+                return
+            for pid in remaining:
+                if pid != proc.pid:
+                    try:
+                        waited, _ = os.waitpid(pid, os.WNOHANG)
+                    except ChildProcessError:
+                        continue
+                    if waited:
+                        continue
+                signal_child(pid, signum)
+            time.sleep(0.04)
+
+
+def main():
+    native = str(Path(__file__).resolve().with_name("codex-native"))
+    if sys.argv[1:2] != ["exec"]:
+        os.execv(native, sys.argv)
+
+    libc = ctypes.CDLL(None, use_errno=True)
+    if libc.prctl(PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0) != 0:
+        raise OSError(ctypes.get_errno(), "Could not supervise Codex descendants")
+
+    interrupted = 0
+
+    def stop(signum, _frame):
+        nonlocal interrupted
+        interrupted = signum
+
+    for signum in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(signum, stop)
+    proc = subprocess.Popen(sys.argv, executable=native)
+    try:
+        while not interrupted and proc.poll() is None:
+            time.sleep(0.08)
+    finally:
+        drain(proc)
+    if interrupted:
+        return 128 + interrupted
+    code = proc.wait()
+    return code if code >= 0 else 128 - code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

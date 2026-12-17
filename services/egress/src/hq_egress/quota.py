@@ -120,6 +120,60 @@ def hit(text: str | None) -> bool:
     return bool(_FA_LIMIT.search(t) and _FA_WHAT.search(t) and _FA_STATE.search(t))
 
 
+_CHAT_LIMIT_NOTICE_EN = re.compile(
+    rf"^you(?:{_APOS}ve|\s+have)\s+(?:hit|reached|exceeded)\s+[^.!?]{{0,85}}"
+    r"\b(?:limit|quota|allowance)\b"
+    r"|^(?:(?:your|the)\s+)?(?:daily\s+|hourly\s+|weekly\s+)?"
+    r"(?:message|usage|rate|image\s+generation|image\s+creation)\s+(?:limit|quota)\s+"
+    r"(?:(?:has been|is)\s+)?(?:reached|exceeded)\b",
+    re.I,
+)
+_CHAT_LIMIT_NOTICE_FA = re.compile(
+    r"^به\s+(?:محدودیت|سقف|سهمیه)[^.!؟\n]{1,95}\bرسیده\s*اید\b"
+    r"|^(?:فعلا[ً]?\s+)?(?:سهمیه|محدودیت|سقف)(?:ٔ|‌)?\s+"
+    r"[^.!؟\n]{0,80}(?:شما|تان)[^.!؟\n]{0,45}(?:تمام|پر)\s+شده",
+)
+
+
+def chat_text_limit_notice(text: str) -> bool:
+    """Require a direct Chat limit notice at the start, not a limit discussed in a reply."""
+    normalized = " ".join(text.replace("\u200c", " ").split())
+    return len(normalized) <= MAX_CHARS and bool(
+        _CHAT_LIMIT_NOTICE_EN.match(normalized) or _CHAT_LIMIT_NOTICE_FA.match(normalized)
+    )
+
+
+
+_PRO_MODEL = re.compile(
+    r"\b(?:gpt[-\s]*6\s+pro|6\s+pro|pro\s+(?:reasoning\s+)?model)\b"
+    r"|مدل\s*(?:GPT[-\s]*6\s*)?(?:پرو|Pro)|(?:GPT[-\s]*)?6\s*(?:پرو|Pro)",
+    re.I,
+)
+_IMAGE_LIMIT = re.compile(
+    r"\b(?:image\s+(?:generation|creation)(?:\s+requests?)?|images?)\s+(?:(?:daily|weekly|usage)\s+)?(?:limits?|quota|allowance)\b"
+    r"|\b(?:limits?|quota|allowance)\s+(?:for|on|of)\s+(?:image\b|images\b|creat(?:e|ing)\s+images\b)"
+    r"|(?:محدودیت|سهمیه|سقف)[^.!؟،]{0,48}(?:(?:ساخت|تولید)\s+(?:عکس|تصویر)|(?:عکس|تصویر)(?:ها)?(?:یی)?\b)",
+    re.I,
+)
+
+
+def pro_message_limit(text: str | None) -> bool:
+    """A limit on the Pro chat model, separate from the image tool's quota."""
+    if not text:
+        return False
+    normalized = " ".join(text.translate(_FA_DIGITS).replace("\u200c", " ").split())
+    if not normalized or len(normalized) > MAX_CHARS:
+        return False
+    # Model names may occur in the UI explanation of a genuinely exhausted image tool.
+    if _IMAGE_LIMIT.search(normalized) or not _PRO_MODEL.search(normalized):
+        return False
+    if hit(normalized):
+        return True
+    if re.search(r"\b(?:limit|allowance|quota)\b", normalized, re.I) and _STATE.search(normalized):
+        return True
+    return bool(_FA_LIMIT.search(normalized) and _FA_STATE.search(normalized))
+
+
 def _offset(sign_hm: str | None) -> timedelta:
     if not sign_hm:
         return timedelta(0)
