@@ -1,0 +1,10 @@
+[Unit]
+Description=Hourly: stop orphan Codex command sandboxes (hq-sandbox-reaper)
+
+[Timer]
+OnBootSec=20min
+OnUnitActiveSec=1h
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

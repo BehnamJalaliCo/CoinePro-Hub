@@ -1,0 +1,24 @@
+#!/bin/sh
+# hq-sandbox-reaper (owner 2026-12-18): a Codex command sandbox whose Codex is gone (parent = init)
+# and that is older than 2 h has nobody reading it. Its children (e2e browsers, pipes) were left
+# burning CPU for days on Pro-Chart. Stop each such tree in every running box: TERM, then KILL.
+# Usage: hq-sandbox-reaper [--dry]   (host, root; timer hq-sandbox-reaper.timer, hourly)
+DRY=${1:-}
+MIN_AGE=${MIN_AGE:-7200}
+for box in $(incus list -c n,s -f csv | awk -F, '$2=="RUNNING"{print $1}'); do
+  incus exec "$box" -- env DRY="$DRY" MIN_AGE="$MIN_AGE" BOX="$box" sh -s <<'IN'
+roots=$(ps -eo pid=,ppid=,etimes=,args= | awk -v a="$MIN_AGE" '$2==1 && $3>a && $4=="codex-linux-sandbox"{print $1}')
+[ -z "$roots" ] && exit 0
+tree() { echo "$1"; for c in $(ps -eo pid=,ppid= | awk -v p="$1" '$2==p{print $1}'); do tree "$c"; done; }
+for r in $roots; do
+  pids=$(tree "$r" | tr '\n' ' ')
+  n=$(echo $pids | wc -w)
+  cpu=$(ps -o pcpu= -p $(echo $pids | tr ' ' ',') 2>/dev/null | awk '{s+=$1} END{printf "%.0f", s}')
+  echo "$BOX: orphan Codex sandbox $r, $n processes, ${cpu}% cpu, age $(ps -o etime= -p $r | tr -d ' ')"
+  [ "$DRY" = "--dry" ] && continue
+  kill -TERM $pids 2>/dev/null; sleep 5
+  for p in $pids; do kill -0 "$p" 2>/dev/null && kill -KILL "$p" 2>/dev/null; done
+  logger -t hq-sandbox-reaper "$BOX: stopped orphan Codex sandbox $r ($n processes)"
+done
+IN
+done

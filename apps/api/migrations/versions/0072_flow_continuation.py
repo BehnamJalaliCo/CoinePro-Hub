@@ -159,25 +159,28 @@ BEGIN
         RETURN 'progress';
     END IF;
 
-    -- Retry after an observed recovery on the same workshop and model, once per
-    -- failure streak. An exited job, elapsed time or a heartbeat alone is insufficient.
+    -- ⟨2026-12-18 hub⟩ (owner: «کارهای ناموفق کدکس هرچی بود درستش کن») the old rule waited for
+    -- another good job on the same workshop and allowed one recovery: seven days stuck forever
+    -- (a timeout on an idle workshop, the switch test). Now: a failed turn is retried 10 min
+    -- later, 3 times per failure streak (since the last good turn of this order).
     IF cause IN ('continue', 'session_idle', 'workspace_failed')
-       AND last_job.state = 'failed' AND last_job.finished_at <= now() - interval '5 minutes'
-       AND EXISTS (
-           SELECT 1 FROM infra.server_jobs good JOIN infra.servers s ON s.id = good.server_id
-            WHERE good.kind = 'claude' AND good.server_id = last_job.server_id
-              AND good.state = 'done' AND good.args ->> 'model' IS NOT DISTINCT FROM last_job.model
-              AND good.finished_at > last_job.finished_at AND good.finished_at > now() - interval '2 hours'
-              AND s.state = 'online' AND s.last_seen_at > now() - interval '2 minutes'
-       )
-       AND NOT EXISTS (
-           SELECT 1 FROM work.work_events e WHERE e.work_id = p_work AND e.kind = 'flow_recovery'
+       AND last_job.state = 'failed' AND last_job.finished_at <= now() - interval '10 minutes'
+       AND (SELECT count(*) FROM work.work_events e WHERE e.work_id = p_work AND e.kind = 'flow_recovery'
              AND e.at > coalesce((
                  SELECT max(j.finished_at) FROM infra.server_jobs j
                   WHERE j.work_ref = order_row.ref AND j.kind = 'claude' AND j.state = 'done'
-             ), '-infinity'::timestamptz)
-       ) THEN
+             ), '-infinity'::timestamptz)) < 3 THEN
         RETURN 'recovery';
+    END IF;
+
+    -- ⟨2026-12-18 hub⟩ a finished turn that left no evidence (a picture that landed while it ran:
+    -- its arrival wake was dropped by the run guard and never came again; or waiting for the
+    -- morning) was never woken again. The keeper may wake it 45 min after the turn, 4 times a day.
+    IF cause IN ('continue', 'session_idle')
+       AND last_job.state = 'done' AND last_job.finished_at <= now() - interval '45 minutes'
+       AND (SELECT count(*) FROM work.work_events e WHERE e.work_id = p_work AND e.kind = 'flow_auto_wake'
+             AND e.data ->> 'signal' = 'idle' AND e.at > now() - interval '24 hours') < 4 THEN
+        RETURN 'idle';
     END IF;
     RETURN NULL;
 END $$;
@@ -229,7 +232,7 @@ UPGRADE = RULES + WAKE.format(
     END IF;
     """,
     recovery_event="""
-    IF run_id IS NOT NULL AND signal IN ('start', 'progress', 'repair', 'recovery') THEN
+    IF run_id IS NOT NULL AND signal IN ('start', 'progress', 'repair', 'recovery', 'idle') THEN
         INSERT INTO work.work_events (work_id, company_id, kind, actor_kind, actor_code, data)
         VALUES (w.id, w.company_id, CASE signal WHEN 'recovery' THEN 'flow_recovery' ELSE 'flow_auto_wake' END,
                 'service', 'production', jsonb_build_object('run', run_id, 'signal', signal));

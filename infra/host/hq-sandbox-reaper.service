@@ -1,0 +1,7 @@
+[Unit]
+Description=Stop orphan Codex command sandboxes older than 2 h in every box (owner 2026-12-18)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/hq-sandbox-reaper
+TimeoutStartSec=600
