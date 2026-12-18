@@ -78,7 +78,8 @@
 | ۳ | کد و کانتینرها | `.env`: `HQ_ENGINE=claude`؛ ساخت ایمیج api (اگر کلید در آن نیست) و claude-runtime؛ بالا آمدن claude-runtime؛ `up --no-deps api worker llm-router` | `HQ_ENGINE=codex`؛ توقف claude-runtime؛ همان up |
 | ۴ | ابزار متنی | `/opt/hq-codex/bin/codex-text` ← `claude-text` (اصلش `codex-text.codex` می‌ماند) | اصل برمی‌گردد |
 | ۵ | گزارش‌ها | دو تایمر Codex روی میزبان خاموش؛ `claude-relay.timer` روشن (هر ۲ دقیقه یک مورد در tmux `CoinePro-HQ`: `[AUTOWATCH …]`، `[SCOUT …]`، `[DCZ REEL …]`) | برعکس |
-| ۶ | نشست‌ها | `codex-company-remote` در چهار Incus خاموش؛ Claude RC اگر خاموش بود روشن می‌شود | Codex Remote روشن؛ Claude RC هم می‌ماند |
+| ۶ | تریدیار (۱۲-۱۸) | دو نام `claude-bridge` و `codex-bridge` به Claude: پل اصلی Claude (`tradeyar/claude-bridge:3.0.0`، حساب `oauth-3`، Sonnet، بدون docker.sock و کلید SSH) و مبدل `claude_codex_compat.py` روی نام Codex؛ آزمایش زنده (PONG)، اگر نشد خودش به Codex برمی‌گردد | فایل compose دقیق Codex (`/etc/tradeyar/engine/codex.yml`) برمی‌گردد؛ آزمایش زنده |
+| ۷ | نشست‌ها | `codex-company-remote` و Claude RC در همهٔ Incusها **روی هر موتور روشن می‌مانند** (مالک ۱۲-۱۸: بیکار توکن نمی‌خورند و ورود دوباره لازم نمی‌شود) | همان |
 
 در کد، `HQ_ENGINE` (`apps/api/src/hq_api/engine.py`) این‌ها را تعیین می‌کند:
 - مدل ساخت کارگاه (`hands.MODEL`، `flows.DEFAULT_BUILD_MODEL`، `settings.workshop_model`). Codex: `gpt-6.2-sol`/high. Claude: `claude-opus-5-5`/max، مثل قبل از Codex.
@@ -104,3 +105,33 @@
 - **تغییر کد زنده:** to-claude ایمیج api را از checkout زنده می‌سازد، که کار commit‌نشدهٔ Codex را هم دارد.
 - **Codex خودِ میزبان** (`/home/hub/.codex`، گفت‌وگوی مالک با Codex) خاموش نمی‌شود. فقط نشست‌های Remote شرکت‌ها و تایمرهایی که به Codex گزارش می‌دهند خاموش می‌شوند.
 - بعد از هر جابه‌جایی، `hub-engine status` و یک دور `verify-live` اجرا شود.
+
+## ۵. تریدیار در کلید (مالک ۲۰۲۶-۱۲-۱۸)
+
+همهٔ کارهای متنی هوشمند تریدیار (سئو، بلاگ، خبر، تصویر خبر، پنل ادمین، KLEOS، ARGUS) از دو نام داکری رد می‌شوند:
+- `claude-bridge`: کلاینت‌های قدیمی (`claude_client.py`).
+- `codex-bridge`: ایمیج‌هایی که Codex ساخت (`CODEX_BRIDGE_URL`).
+
+حالت در `/etc/tradeyar/codex-bridge.yml` است، فایلی که همهٔ اجراهای compose تریدیار دارند؛ پس استقرار بعدی پل‌ها حالت را نگه می‌دارد. فقط همین دو کانتینر بازساخته می‌شوند. ربات، اسکنر، معامله و وب دست نمی‌خورند.
+- **ابزار:** `infra/engine-switch/tradeyar/ty-engine` با دستورهای `status`، `check`، `claude` و `codex`، که hub-engine با گام `tradeyar` صدا می‌زند.
+- **فایل‌ها:** منبع‌ها در `/etc/tradeyar/engine/src`. توکن در `/etc/tradeyar/engine/claude-bridge.env` (root، 600).
+- **آزمون جدا (۱۲-۱۸، با کانتینرهای موقت روی شبکهٔ جدا):** سلامت، پاسخ، ادامهٔ گفتگو با session، استریم و رد رمز اشتباه، همه سبز.
+- **مدل:** Opus روی CLI ایمیج قدیمی (2.1.240) پشتیبانی نمی‌شود، پس همه Sonnet 5.5 است، مثل قبل از Codex.
+- **پس از ورود حساب Claude تازه:** `hub-engine tradeyar-sync` توکن تازه را به پل می‌دهد.
+
+## ۶. در اضطراری مالک (بدون Claude و Codex)
+
+**Termius:** `owner@65.109.212.82`، پورت `1367`، با رمز owner. ForceCommand همان `/usr/local/bin/hub-claude` است (منبع: `infra/engine-switch/hub-door`؛ نسخهٔ قبلی `hub-claude.20261209`). اگر SSH هم بسته بود، از کنسول وب هتزنر وارد شو و `sudo hub-claude` بزن.
+
+منو هیچ هوش مصنوعی‌ای لازم ندارد:
+
+| # | کار |
+|---|---|
+| ۱–۳ | باز کردن سشن Claude هاب، سشن Codex هاب، یا سشن Claude یک شرکت (خروج بی‌توقف: Ctrl+b بعد d) |
+| ۴ | وضعیت کامل (`hub-engine status`) |
+| ۵ / ۶ | کل سرور ← Claude یا ← Codex. با تایپ کلمهٔ `claude` یا `codex` تأیید می‌شود. داخل tmux `engine` اجرا می‌شود و قطع گوشی آن را نمی‌بُرد |
+| ۷ | برگشت به قبل از آخرین سوییچ (با تایپ `back`) |
+| ۸ | ورود حساب Claude، قدیمی یا تازه (`claude-login`). توکن پنهان می‌ماند، پیش از ذخیره آزمایش می‌شود، قبلی نگه داشته می‌شود و تریدیار به‌روز می‌شود |
+| ۹ | ورود حساب Codex، قدیمی یا تازه: ورود اصلی میزبان (`codex login --device-auth`)، سپس پخش به همه‌جا (`hq-codex-sync-auth`)، و یک ورود جدا برای پل Codex تریدیار |
+
+نشست‌های Remote-Control، چه Claude شرکت‌ها و چه سشن هاب، ورود جدای خود را دارند. اگر حساب عوض شد، هر کدام را از منو باز کن و `/login` بزن.

@@ -1,0 +1,5 @@
+# codex-bridge API answered by Claude (hub-engine, TradeYar Claude mode). Same base as the
+# legacy bridge (python + aiohttp, user node, read-only friendly).
+FROM tradeyar/legacy-codex-bridge:20261213.1
+COPY claude_codex_compat.py /srv/bridge/claude_codex_compat.py
+ENTRYPOINT ["/opt/bridge-venv/bin/python", "/srv/bridge/claude_codex_compat.py"]

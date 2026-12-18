@@ -1,0 +1,295 @@
+#!/usr/bin/python3 -I
+"""ty-engine — the TradeYar layer of hub-engine (owner 2026-12-18). Runs as root in the tradeyar box.
+
+    ty-engine status                 which engine the two bridges run, images, health (JSON)
+    ty-engine check                  could both directions run now (changes nothing)
+    ty-engine claude                 Claude mode; the Claude account token comes on stdin (one line;
+                                     empty stdin keeps the token already stored)
+    ty-engine codex                  Codex mode (the exact compose file Codex wrote, kept aside)
+
+Two docker DNS names carry every AI text call of TradeYar:
+  claude-bridge  old clients (claude_client.py, KLEOS, ARGUS)    Codex mode: legacy_codex_bridge.py
+  codex-bridge   app images built by Codex (CODEX_BRIDGE_URL)    Codex mode: the real Codex bridge
+In Claude mode claude-bridge is the original Claude bridge (tradeyar/claude-bridge:3.0.0) and
+codex-bridge is claude_codex_compat.py (the Codex API answered through claude-bridge). Only these
+two containers are recreated; trading, bot, scanner, web and every other service are never touched.
+
+The mode lives in /etc/tradeyar/codex-bridge.yml (the file every TradeYar compose run already
+includes), so a later redeploy of the bridges keeps the engine. The Codex version of that file is
+kept byte for byte in /etc/tradeyar/engine/codex.yml. A Claude switch that fails its live test
+(a real reply through codex-bridge -> claude-bridge -> Claude) puts the Codex file back by itself.
+"""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ETC = Path("/etc/tradeyar")
+LIVE = ETC / "codex-bridge.yml"
+ENG = ETC / "engine"
+SRC = ENG / "src"  # pushed by hub-engine: claude.yml, Dockerfile.compat, claude_codex_compat.py
+CODEX_YML = ENG / "codex.yml"
+CLAUDE_YML = ENG / "claude.yml"
+TOKEN_ENV = ENG / "claude-bridge.env"
+LOG = ENG / "LOG.md"
+PROJECT = Path("/home/crypto/tradeyarbot")
+COMPAT_IMAGE = "tradeyar/claude-codex-compat:20261218.1"
+CLAUDE_IMAGE = "tradeyar/claude-bridge:3.0.0"
+SERVICES = ("claude-bridge", "codex-bridge")
+CONTAINERS = ("tradeyar-claude-bridge", "tradeyar-codex-bridge")
+MARK = "# hq-engine: claude"
+PROBE = r"""
+import json, os, urllib.request
+req = urllib.request.Request("http://127.0.0.1:8765/chat", method="POST",
+    data=json.dumps({"prompt": "Reply with exactly the word PONG and nothing else.", "model": "fast",
+                     "timeout_sec": 150}).encode(),
+    headers={"Content-Type": "application/json", "X-Bridge-Secret": os.environ.get("CODEX_BRIDGE_SECRET", "")})
+try:
+    body = json.load(urllib.request.urlopen(req, timeout=170))
+except Exception as e:
+    print("ERR", type(e).__name__); raise SystemExit(1)
+ok = bool(body.get("ok")) and "PONG" in str(body.get("reply", "")).upper()
+print("PONG" if ok else "ERR " + str(body.get("error"))[:120]); raise SystemExit(0 if ok else 1)
+"""
+
+
+class Fail(Exception):
+    pass
+
+
+def say(msg: str) -> None:
+    print(msg, flush=True)
+
+
+def log(line: str) -> None:
+    ENG.mkdir(mode=0o700, exist_ok=True)
+    with LOG.open("a") as f:
+        f.write(f"- {time.strftime('%Y-%m-%d %H:%M:%SZ', time.gmtime())} {line}\n")
+
+
+def sh(cmd: list[str], *, check: bool = True, timeout: int = 600) -> subprocess.CompletedProcess:
+    r = subprocess.run(cmd, text=True, capture_output=True, timeout=timeout)
+    if check and r.returncode != 0:
+        raise Fail(f"{' '.join(cmd[:6])}… exit {r.returncode}: {(r.stderr or r.stdout).strip()[-400:]}")
+    return r
+
+
+def compose(live: Path = LIVE) -> list[str]:
+    # CODEX_BRIDGE_SECRET lives only in the legacy bridge env file (as Codex deployed it)
+    return ["docker", "compose", "-p", "tradeyar", "--project-directory", str(PROJECT),
+            "--env-file", str(PROJECT / ".env"), "--env-file", str(ETC / "codex-legacy-bridge.env"),
+            "-f", str(PROJECT / "docker-compose.yml"), "-f", str(PROJECT / "docker-compose.kleos.yml"),
+            "-f", str(live)]
+
+
+def mode_of(text: str) -> str:
+    if MARK in text:
+        return "claude"
+    if "tradeyar/codex-bridge:" in text:
+        return "codex"
+    return "unknown"
+
+
+def mode() -> str:
+    try:
+        return mode_of(LIVE.read_text())
+    except OSError:
+        return "missing"
+
+
+def image_exists(ref: str) -> bool:
+    return sh(["docker", "image", "inspect", ref], check=False).returncode == 0
+
+
+def container(name: str) -> dict:
+    r = sh(["docker", "inspect", name, "--format",
+            "{{.Config.Image}}|{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{end}}"], check=False)
+    if r.returncode != 0:
+        return {"image": "-", "state": "absent", "health": "-"}
+    image, state, health = (r.stdout.strip().split("|") + ["", "", ""])[:3]
+    return {"image": image, "state": state, "health": health or "-"}
+
+
+def keep_codex_file() -> None:
+    ENG.mkdir(mode=0o700, exist_ok=True)
+    if CODEX_YML.exists():
+        return
+    if mode() != "codex":
+        raise Fail(f"{LIVE} is not the Codex version and no copy is kept in {CODEX_YML}: stop")
+    shutil.copy2(LIVE, CODEX_YML)
+    log(f"kept the Codex compose file as {CODEX_YML}")
+
+
+def take_sources() -> None:
+    if (SRC / "claude.yml").exists():
+        shutil.copyfile(SRC / "claude.yml", CLAUDE_YML)
+    if not CLAUDE_YML.exists() or mode_of(CLAUDE_YML.read_text()) != "claude":
+        raise Fail(f"{CLAUDE_YML} missing or without the '{MARK}' line")
+
+
+def compat_image() -> None:
+    if image_exists(COMPAT_IMAGE):
+        return
+    if not (SRC / "Dockerfile.compat").exists():
+        raise Fail("the compat image is missing and its sources were not pushed")
+    say(f"  building {COMPAT_IMAGE} (small: one python file on the legacy bridge image)…")
+    sh(["docker", "build", "-q", "-t", COMPAT_IMAGE, "-f", str(SRC / "Dockerfile.compat"), str(SRC)], timeout=900)
+
+
+def install(src: Path) -> None:
+    fd, tmp = tempfile.mkstemp(dir=str(ETC), prefix=".codex-bridge.")
+    os.close(fd)
+    shutil.copyfile(src, tmp)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, LIVE)
+
+
+def config_ok(live: Path) -> None:
+    sh([*compose(live), "config", "-q"], timeout=120)
+
+
+def up() -> None:
+    sh([*compose(), "up", "-d", "--no-deps", "--no-build", *SERVICES], timeout=600)
+
+
+def wait_healthy(seconds: int = 180) -> None:
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        states = [container(c) for c in CONTAINERS]
+        if all(s["state"] == "running" and s["health"] in ("healthy", "-") for s in states):
+            return
+        if any(s["health"] == "unhealthy" for s in states):
+            break
+        time.sleep(5)
+    raise Fail("bridges not healthy: " + json.dumps({c: container(c) for c in CONTAINERS}))
+
+
+def probe() -> str:
+    """A real reply through codex-bridge (Claude mode: -> claude-bridge -> Claude)."""
+    for attempt in (1, 2):
+        r = sh(["docker", "exec", "tradeyar-codex-bridge", "python3", "-c", PROBE], check=False, timeout=200)
+        if r.returncode == 0:
+            return "PONG"
+        if attempt == 1:
+            time.sleep(10)
+    raise Fail(f"live test through codex-bridge failed: {(r.stdout or r.stderr).strip()[-200:]}")
+
+
+def store_token() -> None:
+    token = sys.stdin.read().strip() if not sys.stdin.isatty() else ""
+    if token:
+        if "\n" in token or len(token) < 40:
+            raise Fail("the token on stdin is not one line")
+        ENG.mkdir(mode=0o700, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=str(ENG), prefix=".tok.")
+        with os.fdopen(fd, "w") as f:
+            f.write(f"CLAUDE_CODE_OAUTH_TOKEN={token}\n")
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, TOKEN_ENV)
+    elif not TOKEN_ENV.exists():
+        raise Fail("no Claude token given and none stored")
+
+
+def to_claude() -> int:
+    store_token()
+    keep_codex_file()
+    take_sources()
+    compat_image()
+    if not image_exists(CLAUDE_IMAGE):
+        raise Fail(f"{CLAUDE_IMAGE} is missing")
+    config_ok(CLAUDE_YML)
+    before = mode()
+    install(CLAUDE_YML)
+    try:
+        up()
+        wait_healthy()
+        say(f"  live test: {probe()} (codex-bridge -> claude-bridge -> Claude)")
+    except Exception as e:  # noqa: BLE001 — put Codex back, then report
+        say(f"  FAILED: {e}")
+        if before == "codex":
+            install(CODEX_YML)
+            up()
+            say("  put the Codex bridges back")
+        log(f"to claude FAILED: {str(e)[:200]} (back to {before})")
+        return 1
+    log("to claude: done (live test PONG)")
+    say("tradeyar: claude")
+    return 0
+
+
+def to_codex() -> int:
+    if mode() == "codex":
+        say("  already codex (compose file); recreating only if a container differs")
+    keep_codex_file() if mode() == "codex" else None
+    if not CODEX_YML.exists():
+        raise Fail(f"{CODEX_YML} missing: cannot restore the Codex bridges")
+    config_ok(CODEX_YML)
+    install(CODEX_YML)
+    up()
+    wait_healthy()
+    say(f"  live test: {probe()} (codex-bridge -> Codex)")
+    log("to codex: done (live test PONG)")
+    say("tradeyar: codex")
+    return 0
+
+
+def status() -> int:
+    print(json.dumps({"mode": mode(), "codex file kept": CODEX_YML.exists(), "claude token stored": TOKEN_ENV.exists(),
+                      "compat image": image_exists(COMPAT_IMAGE), "claude image": image_exists(CLAUDE_IMAGE),
+                      "containers": {c: container(c) for c in CONTAINERS}}, ensure_ascii=False))
+    return 0
+
+
+def check() -> int:
+    problems = []
+    m = mode()
+    if m not in ("codex", "claude"):
+        problems.append(f"{LIVE}: unknown content ({m})")
+    if not CODEX_YML.exists() and m != "codex":
+        problems.append(f"no Codex copy kept in {CODEX_YML}")
+    if not image_exists(CLAUDE_IMAGE):
+        problems.append(f"{CLAUDE_IMAGE} missing")
+    if not image_exists(COMPAT_IMAGE) and not (SRC / "Dockerfile.compat").exists():
+        problems.append("compat image missing and sources not pushed")
+    try:
+        config_ok(CODEX_YML if CODEX_YML.exists() else LIVE)
+    except Fail as e:
+        problems.append(f"codex compose config: {e}")
+    if TOKEN_ENV.exists() and (CLAUDE_YML.exists() or (SRC / "claude.yml").exists()):
+        try:
+            config_ok(CLAUDE_YML if CLAUDE_YML.exists() else SRC / "claude.yml")
+        except Fail as e:
+            problems.append(f"claude compose config: {e}")
+    print(json.dumps({"mode": m, "problems": problems}, ensure_ascii=False))
+    return 0 if not problems else 1
+
+
+def main() -> int:
+    if os.geteuid() != 0:
+        say("ty-engine runs as root")
+        return 2
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+    try:
+        if cmd == "status":
+            return status()
+        if cmd == "check":
+            return check()
+        if cmd == "claude":
+            return to_claude()
+        if cmd == "codex":
+            return to_codex()
+    except Fail as e:
+        say(f"ty-engine: STOP: {e}")
+        log(f"{cmd} STOP: {str(e)[:200]}")
+        return 1
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

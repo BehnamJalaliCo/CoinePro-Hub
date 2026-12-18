@@ -1,0 +1,96 @@
+#!/bin/bash
+# hub-door — the owner's door (installed on the host as /usr/local/bin/hub-claude).
+# 2026-12-09: Termius login (user owner, port 1367) lands here via ForceCommand.
+# 2026-12-18 (owner): an emergency menu that needs NO AI: open Claude / Codex, see the engine,
+# switch the WHOLE server between Codex and Claude, sign a new Claude or Codex account in.
+#   hub-claude                 -> the menu
+#   hub-claude hub|tradeyar|prochart|ighub   -> that Claude session straight away (old behaviour)
+# Inside a session: leave without stopping it with Ctrl+b then d (you come back to this menu).
+set -u
+export LANG=C.UTF-8
+ENG=/home/Hub/CoinePro-Hub/infra/engine-switch
+
+hub_claude() { incus exec hub -- su - Hub -c "tmux attach -t CoinePro-HQ 2>/dev/null || tmux new -s CoinePro-HQ 'cd /home/Hub && claude --dangerously-skip-permissions --remote-control CoinePro-HQ --continue || claude --dangerously-skip-permissions --remote-control CoinePro-HQ'"; }
+hub_codex()  { incus exec hub -- su - Hub -c "tmux attach -t codex 2>/dev/null || tmux new -s codex 'cd /home/Hub/CoinePro-Hub && CODEX_HOME=/var/lib/hq-codex/Hub /opt/hq-codex/codex; exec bash'"; }
+box_claude() {
+  case "$1" in
+    tradeyar) incus exec tradeyar -- su - crypto -c "tmux attach -t claude 2>/dev/null || tmux new -s claude 'cd /home/crypto/tradeyarbot && claude --remote-control TradeYar'" ;;
+    prochart) incus exec prochart -- su - app -c "tmux attach -t claude 2>/dev/null || tmux new -s claude 'cd /opt/prochart && claude --remote-control Pro-Chart'" ;;
+    ighub)    incus exec ighub -- su - ighub -c "tmux attach -t claude 2>/dev/null || tmux new -s claude 'cd /srv/ig-hub && claude --remote-control IG-Hub'" ;;
+  esac
+}
+# a switch runs inside tmux «engine» in the hub box: a dropped phone connection never cuts it
+in_engine_tmux() {
+  if incus exec hub -- su - Hub -c "tmux has-session -t engine 2>/dev/null" </dev/null; then
+    echo "یک سوییچ قبلی هنوز باز است؛ همان را نشان می‌دهم (تمام شده بود؟ Enter بزن و دوباره انتخاب کن)."; sleep 3
+    incus exec hub -- su - Hub -c "tmux attach -t engine"; return
+  fi
+  incus exec hub -- su - Hub -c "tmux new -s engine \"$ENG/hub-engine $1; echo; echo '--- Enter = back to the menu ---'; read x\""
+}
+engine_now() {
+  local e t
+  e=$(incus exec hub -- cat /home/Hub/engine-switch/ENGINE 2>/dev/null </dev/null | grep -o '"HQ_ENGINE": *"[a-z]*"' | grep -o '[a-z]*"$' | tr -d '"')
+  t=$(incus exec tradeyar -- sh -c "grep -q '^# hq-engine: claude' /etc/tradeyar/codex-bridge.yml && echo claude || echo codex" 2>/dev/null </dev/null)
+  echo "هاب: ${e:-codex}  |  تریدیار: ${t:-?}"
+}
+confirm() {  # $1 = the word to type
+  local a
+  printf '\nبرای اجرا کلمهٔ  %s  را تایپ کن و Enter بزن (هر چیز دیگر = لغو): ' "$1"
+  read -r a
+  [ "$a" = "$1" ]
+}
+codex_login() {
+  echo; echo "== ورود حساب Codex برای کل سرور =="
+  echo "۱) ورود اصلی سرور: لینک و کد را می‌بینی؛ لینک را باز کن و کد را همان‌جا وارد کن."
+  sudo -u hub -H /home/hub/.local/bin/codex login --device-auth || { echo "ورود کامل نشد؛ چیزی تغییر نکرد."; return 1; }
+  echo "پخش ورود به هاب، کارگاه‌ها و نشست‌های Codex شرکت‌ها…"
+  sudo -u hub -H /usr/local/libexec/hq-codex-sync-auth || echo "پخش کامل نشد (بعداً هر ۶ ساعت خودش تکرار می‌کند)."
+  for b in hub tradeyar prochart ighub; do incus exec "$b" -- systemctl restart codex-company-remote.service 2>/dev/null </dev/null; done
+  echo; echo "۲) ورود پل Codex تریدیار (جدا ورود دارد): یک لینک و کد دیگر."
+  incus exec tradeyar -t -- docker run --rm -it -v tradeyar-codex-stage_codex_sessions:/var/lib/tradeyar-codex \
+    -e CODEX_HOME=/var/lib/tradeyar-codex --entrypoint codex tradeyar/codex-bridge:sol62-high-20261213 login --device-auth \
+    && incus exec tradeyar -- sh -c "docker inspect -f '{{.Config.Image}}' tradeyar-codex-bridge | grep -q codex-bridge: && docker restart tradeyar-codex-bridge >/dev/null; echo تریدیار: انجام شد" </dev/null \
+    || echo "ورود تریدیار کامل نشد."
+}
+
+case "${1:-menu}" in
+  tradeyar|prochart|ighub) box_claude "$1"; exit ;;
+  hub) hub_claude; exit ;;
+esac
+
+while true; do
+  clear
+  cat <<EOF
+========================================
+   در اضطراری CoinePro  (بدون هوش مصنوعی)
+   $(engine_now)
+========================================
+ 1) سشن Claude هاب          (Claude session)
+ 2) سشن Codex هاب           (Codex session)
+ 3) سشن Claude یک شرکت      (TradeYar / Pro-Chart / IG-Hub)
+ ----------------------------------------
+ 4) وضعیت کامل               (status)
+ 5) کل سرور -> Claude        (switch to Claude)
+ 6) کل سرور -> Codex         (switch to Codex)
+ 7) برگشت به قبل از آخرین سوییچ (rollback)
+ ----------------------------------------
+ 8) ورود حساب Claude (قدیمی یا جدید)
+ 9) ورود حساب Codex  (قدیمی یا جدید)
+ 0) خروج
+EOF
+  printf '\nشماره: '
+  read -r c || exit 0
+  case "$c" in
+    1) hub_claude ;;
+    2) hub_codex ;;
+    3) printf '\n t) TradeYar   p) Pro-Chart   i) IG-Hub : '; read -r b
+       case "$b" in t) box_claude tradeyar ;; p) box_claude prochart ;; i) box_claude ighub ;; esac ;;
+    4) echo "چند ثانیه…"; incus exec hub -- su - Hub -c "$ENG/hub-engine status" </dev/null; printf '\nEnter = منو'; read -r _ ;;
+    5) confirm claude && in_engine_tmux to-claude ;;
+    6) confirm codex && in_engine_tmux to-codex ;;
+    7) confirm back && in_engine_tmux rollback ;;
+    8) incus exec hub -t -- su - Hub -c "$ENG/claude-login"; printf '\nEnter = منو'; read -r _ ;;
+    9) codex_login; printf '\nEnter = منو'; read -r _ ;;
+    0|q|exit) exit 0 ;;
+  esac
+done

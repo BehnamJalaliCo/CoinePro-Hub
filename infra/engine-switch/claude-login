@@ -1,0 +1,123 @@
+#!/usr/bin/python3 -I
+"""claude-login — the owner signs a Claude account in for the whole server (owner 2026-12-18).
+
+Run by the owner's emergency menu (host /usr/local/bin/hub-claude, item «حساب Claude»), as Hub in the
+hub box, with no AI involved:
+  1. `claude setup-token` runs on screen: the owner opens the link, signs in (any account: the old
+     one or a new Max/Ultra one), pastes the code back
+  2. the token it prints is caught and HIDDEN (never shown, never logged)
+  3. it is written to OpenBao kv/claude-runtime/oauth-3 (the slot the hub and TradeYar use); the
+     token that was there is kept, not deleted, at kv/claude-runtime/oauth-3-prev-<time>
+  4. read back + a live call (PONG) with it; on failure the previous token is put back
+  5. if the server is on Claude now, the TradeYar bridges take the new token at once
+     (hub-engine tradeyar-sync); the hub reads the slot on every turn
+"""
+
+import json
+import os
+import pty
+import re
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+HOME = Path("/home/Hub")
+CLAUDE = HOME / ".local/bin/claude"
+BAO = "http://127.0.0.1:8200/v1/kv/data/claude-runtime/"
+SLOT = "oauth-3"
+ADMIN = HOME / ".secrets/openbao-admin.token"
+ENGINE = HOME / "CoinePro-Hub/infra/engine-switch/hub-engine"
+ENGINE_FILE = HOME / "engine-switch/ENGINE"
+ANSI = re.compile(rb"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07|\x1b[()][A-Z0-9]")
+captured = bytearray()
+hidden = False
+
+
+def bao(path: str, value: str | None = None) -> str:
+    adm = ADMIN.read_text().strip()
+    if value is None:
+        req = urllib.request.Request(BAO + path, headers={"X-Vault-Token": adm})
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                return json.load(r)["data"]["data"].get("token") or ""
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return ""
+            raise
+    req = urllib.request.Request(BAO + path, data=json.dumps({"data": {"token": value}}).encode(), method="POST",
+                                 headers={"X-Vault-Token": adm, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return str(r.status)
+
+
+def pong(token: str) -> bool:
+    env = {**os.environ, "CLAUDE_CODE_OAUTH_TOKEN": token}
+    try:
+        r = subprocess.run([str(CLAUDE), "-p", "Reply with exactly: PONG", "--model", "claude-sonnet-5-5",
+                            "--output-format", "text", "--no-session-persistence"], env=env, capture_output=True,
+                           text=True, timeout=180, cwd="/tmp")
+    except subprocess.TimeoutExpired:
+        return False
+    return r.returncode == 0 and "PONG" in r.stdout
+
+
+def show(fd: int) -> bytes:
+    """Pass the screen through, but hide everything from the token on."""
+    global hidden
+    data = os.read(fd, 4096)
+    captured.extend(data)
+    if hidden:
+        return b""
+    plain = ANSI.sub(b"", bytes(captured[-8192:]))
+    if b"sk-ant-" in plain:
+        hidden = True
+        cut = data.find(b"sk-ant-")
+        return (data[:cut] if cut >= 0 else b"") + "\r\n\r\n   [توکن گرفته شد و پنهان است]\r\n".encode()
+    return data
+
+
+def main() -> int:
+    if not ADMIN.exists():
+        print("OpenBao admin token missing: cannot store a sign-in")
+        return 2
+    print("\n== ورود حساب Claude برای کل سرور ==")
+    print("لینک پایین را باز کن، وارد حساب Claude شو، کد را کپی کن و همین‌جا Paste کن و Enter بزن.\n")
+    time.sleep(1)
+    pty.spawn([str(CLAUDE), "setup-token"], show)
+    plain = ANSI.sub(b"", bytes(captured)).decode("utf-8", "replace")
+    found = re.findall(r"sk-ant-oat[A-Za-z0-9_-]+", re.sub(r"\s+", "", plain))
+    token = max(found, key=len) if found else ""
+    captured.clear()
+    if len(token) < 100:
+        print("\nتوکنی گرفته نشد (ورود کامل نشد). هیچ چیزی تغییر نکرد. دوباره امتحان کن.")
+        return 1
+    print("\nآزمایش توکن تازه…")
+    if not pong(token):
+        print("توکن تازه جواب نداد (حساب محدود/مسدود است؟). هیچ چیزی تغییر نکرد.")
+        return 1
+    old = bao(SLOT)
+    if old and old != token:
+        bao(f"{SLOT}-prev-{time.strftime('%Y%m%d-%H%M%S', time.gmtime())}", old)
+    bao(SLOT, token)
+    if bao(SLOT) != token:
+        if old:
+            bao(SLOT, old)
+        print("ذخیره درست خوانده نشد؛ توکن قبلی برگشت.")
+        return 1
+    print("ذخیره شد و آزمایش شد (PONG). توکن قبلی هم نگه داشته شد.")
+    try:
+        on_claude = json.loads(ENGINE_FILE.read_text()).get("HQ_ENGINE") == "claude"
+    except (OSError, ValueError):
+        on_claude = False
+    if on_claude:
+        print("سرور روی Claude است: تریدیار هم توکن تازه را می‌گیرد…")
+        r = subprocess.run([str(ENGINE), "tradeyar-sync"], text=True)
+        print("تریدیار: " + ("انجام شد" if r.returncode == 0 else "نشد؛ «وضعیت» را ببین"))
+    print("\nنکته: نشست‌های Claude شرکت‌ها (Remote Control) ورود جدا دارند: از منو بازشان کن و /login بزن.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

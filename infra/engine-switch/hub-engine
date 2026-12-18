@@ -14,6 +14,8 @@ The owner: «هر وقت خواستیم بین کدکس و کلود مثل یک 
                                                   worker restart; no other layer moves)
     hub-engine rollback [--dry]                   back to the state before the last switch
     hub-engine resume                             finish a switch that was cut off (power, ssh)
+    hub-engine tradeyar-sync                      TradeYar bridges follow the primary again (after a
+                                                  new Claude sign-in, or to fix drift)
 
 Engines (apps/api/src/hq_api/engine.py): HQ_ENGINE = the primary; HQ_ENGINE_HELPERS = engines
 that run turns beside it (a flow naming a helper's model runs on it); HQ_ENGINE_FALLBACK = where a
@@ -28,8 +30,11 @@ Layers (docs/ops/ENGINE_SWITCH.md has the map):
   text      /opt/hq-codex/bin/codex-text: the Codex tool or its Claude twin claude-text
   reports   host Codex review timers (to the Codex threads) or claude-relay.timer (into tmux
             CoinePro-HQ)
-  sessions  codex-company-remote.service in the four boxes (kept on while Codex is primary or a
-            helper) and the Claude Remote-Control tmux sessions (kept up on every engine)
+  tradeyar  the two TradeYar text bridges (claude-bridge + codex-bridge DNS names) follow the
+            primary: tradeyar/ty-engine in the box, live-tested (a real reply) or put back
+  sessions  codex-company-remote.service in the four boxes and the Claude Remote-Control tmux
+            sessions: both kept up on every engine (owner 2026-12-18: idle, no tokens, and no new
+            sign-in after each switch)
 
 Safety:
   * one switch at a time (a lock); every run is journaled step by step (~/engine-switch/journal.json)
@@ -83,6 +88,8 @@ CLAUDE_RC = {  # box: (user, cwd, Remote-Control name)
 }
 WORKSHOP_BOXES = ("hub", "tradeyar", "workshop-3", "workshop-4")  # each runs a studio runner
 NEW_ACCOUNT = "claude-max-3"
+TY_SRC = HERE / "tradeyar"
+TY_SLOT = "oauth-3"  # the TradeYar Claude bridge uses the hub's Claude account
 API_IMAGE = "coinepro-hq/api:0.1.0"
 API_SRC = REPO / "apps/api/src/hq_api"
 BAO = "http://127.0.0.1:8200/v1/"
@@ -567,10 +574,50 @@ def reports_to(engine: str) -> None:
         host("sudo -n systemctl enable --now " + " ".join(HOST_CODEX_TIMERS))
 
 
-def sessions_to(codex_on: bool) -> None:
-    verb = "enable --now" if codex_on else "disable --now"
+def ty(cmd: str, *, stdin: str | None = None, check: bool = True) -> subprocess.CompletedProcess:
+    """ty-engine in the tradeyar box: the sources (no secrets) are pushed fresh, then run."""
+    import io
+    import tarfile
+
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w") as tar:
+        for f in ("claude.yml", "Dockerfile.compat", "claude_codex_compat.py", "ty-engine"):
+            tar.add(str(TY_SRC / f), arcname=f)
+    push = ("sudo -n incus exec tradeyar -T -- sh -c 'mkdir -p -m 700 /etc/tradeyar/engine/src && "
+            "tar -x -C /etc/tradeyar/engine/src --no-same-owner'")
+    if not DRY or cmd in ("status", "check"):
+        subprocess.run([*SSH, push], input=buf.getvalue(), capture_output=True, check=True, timeout=120)
+    script = f"sudo -n incus exec tradeyar -T -- python3 -I /etc/tradeyar/engine/src/ty-engine {cmd}"
+    if DRY and cmd not in ("status", "check"):
+        say(f"  (dry) tradeyar: ty-engine {cmd}")
+        return subprocess.CompletedProcess([], 0, "", "")
+    r = subprocess.run([*SSH, script], input=stdin or "", text=True, capture_output=True, timeout=1500)
+    for line in (r.stdout or "").splitlines():
+        if line.strip():
+            say(f"  tradeyar: {line}")
+    if check and r.returncode != 0:
+        raise RuntimeError(f"tradeyar ty-engine {cmd} failed: {(r.stdout + r.stderr).strip()[-300:]}")
+    return r
+
+
+def tradeyar_to(engine: str) -> None:
+    if engine == "claude":
+        ty("claude", stdin=bao_secret(f"claude-runtime/{TY_SLOT}") if not DRY else "")
+    else:
+        ty("codex")
+
+
+def tradeyar_state() -> dict:
+    try:
+        r = ty("status", check=False)
+        return json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception as e:  # noqa: BLE001
+        return {"mode": f"unreadable ({type(e).__name__})"}
+
+
+def sessions_to(codex_on: bool) -> None:  # noqa: ARG001 — both kinds stay up on every engine
     for box in BOXES:
-        host(f"sudo -n incus exec {box} -- systemctl {verb} codex-company-remote.service", check=False)
+        host(f"sudo -n incus exec {box} -- systemctl enable --now codex-company-remote.service", check=False)
     for box, (user, cwd, name) in CLAUDE_RC.items():
         up = host(f"sudo -n incus exec {box} -- su - {user} -c 'tmux has-session -t claude 2>/dev/null && echo up'",
                   read_only=True)
@@ -647,6 +694,12 @@ def preflight(plan: dict) -> list[str]:
         miss = workshops_claude_missing()
         if miss:
             problems.append("Claude Code missing for studio on: " + ", ".join(miss))
+    try:
+        r = ty("check", check=False)
+        tyc = json.loads(r.stdout.strip().splitlines()[-1])
+        problems += [f"tradeyar: {p}" for p in tyc.get("problems", [])]
+    except Exception as e:  # noqa: BLE001
+        problems.append(f"tradeyar: ty-engine check did not answer ({type(e).__name__})")
     if plan["codex_on"] and not codex_runner_online():
         problems.append("no online workshop runner reports Codex (labels.codex): Codex turns would wait")
     if plan["fallback"]:
@@ -658,7 +711,7 @@ def preflight(plan: dict) -> list[str]:
     return problems
 
 
-STEPS = ("policy", "database", "image", "compose", "verify", "text", "reports", "sessions")
+STEPS = ("policy", "database", "image", "compose", "verify", "text", "reports", "tradeyar", "sessions")
 
 
 def do_step(step: str, plan: dict, journal: dict) -> None:
@@ -678,6 +731,8 @@ def do_step(step: str, plan: dict, journal: dict) -> None:
         text_tool_to(primary)
     elif step == "reports":
         reports_to(primary)
+    elif step == "tradeyar":
+        tradeyar_to(primary)
     elif step == "sessions":
         sessions_to(plan["codex_on"])
 
@@ -710,6 +765,8 @@ def undo(journal: dict) -> None:
                 text_tool_to(snap.get("codex_text", "codex"))
             elif step == "reports":
                 reports_to(prev)
+            elif step == "tradeyar":
+                tradeyar_to(prev)
             elif step == "sessions":
                 sessions_to(prev_plan["codex_on"])
         except Exception as e:  # noqa: BLE001
@@ -805,6 +862,7 @@ def status(as_json: bool = False) -> int:
                                  read_only=True) for b in BOXES},
         "claude RC": {n: host(f"sudo -n incus exec {b} -- su - {u} -c 'tmux has-session -t claude 2>/dev/null "
                               f"&& echo up || echo down'", read_only=True) for b, (u, _, n) in CLAUDE_RC.items()},
+        "tradeyar bridges": tradeyar_state(),
         "codex runner online": codex_runner_online(),
         "workshops without claude": workshops_claude_missing() or "none",
         "host / free GiB": round(host_root_free_gib(), 1),
@@ -818,6 +876,9 @@ def status(as_json: bool = False) -> int:
             drift.append(f"{c} differs from .env (restart pending or a manual change)")
     if isinstance(d, dict) and d.get("problems"):
         drift.append(f"engine values rejected: {d['problems']}")
+    tym = (rows["tradeyar bridges"] or {}).get("mode") if isinstance(rows["tradeyar bridges"], dict) else None
+    if tym != (env["HQ_ENGINE"] or "codex"):
+        drift.append(f"tradeyar bridges run {tym}, the hub primary is {env['HQ_ENGINE'] or 'codex'}")
     rows["DRIFT"] = drift or "none"
     if as_json:
         print(json.dumps(rows, ensure_ascii=False, indent=1, default=str))
@@ -868,6 +929,9 @@ def main() -> int:
             primary = env_engine()
             # every layer runs (idempotent): tokens, runtime and sessions follow the lanes that are on
             return execute(plan_for(primary, helpers, fb), f"before-helpers-{primary}")
+        if cmd == "tradeyar-sync":  # the TradeYar bridges follow the primary again (new token, drift)
+            tradeyar_to(env_engine())
+            return 0
         if cmd == "rollback":
             if not j:
                 raise Stop("no switch journal to roll back")

@@ -1,0 +1,71 @@
+# hq-engine: claude
+# TradeYar in Claude mode (hub-engine, owner 2026-12-18). Installed as /etc/tradeyar/codex-bridge.yml
+# while the server is on Claude; the Codex version is kept in /etc/tradeyar/engine/codex.yml.
+#   claude-bridge  the original Claude bridge (tradeyar/claude-bridge:3.0.0, claude -p, the hub's
+#                  Claude account from OpenBao kv/claude-runtime/oauth-3), no docker socket, no
+#                  repo, no ssh keys: it writes text only
+#   codex-bridge   claude_codex_compat.py: the Codex API on the same name, answered via claude-bridge
+services:
+  claude-bridge:
+    image: tradeyar/claude-bridge:3.0.0
+    env_file: !override ["/etc/tradeyar/engine/claude-bridge.env"]
+    environment: !override
+      BRIDGE_HOST: "0.0.0.0"
+      BRIDGE_PORT: "8765"
+      CLAUDE_MODEL: claude-sonnet-5-5
+      CLAUDE_TIMEOUT_SEC: "480"
+      CLAUDE_MAX_PROMPT_LEN: "65536"
+      CLAUDE_WORKSPACE: /home/bridge
+      BRIDGE_SHARED_SECRET: ${CLAUDE_BRIDGE_SECRET:-}
+      LOG_LEVEL: INFO
+    read_only: false
+    cap_drop: !reset []
+    security_opt: !reset []
+    tmpfs: !reset []
+    deploy: !override
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+    healthcheck: !override
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8765/health > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+  codex-bridge:
+    image: tradeyar/claude-codex-compat:20261218.1
+    container_name: tradeyar-codex-bridge
+    restart: unless-stopped
+    init: true
+    environment:
+      CODEX_BRIDGE_SECRET: ${CODEX_BRIDGE_SECRET:?required}
+      CLAUDE_BRIDGE_URL: http://claude-bridge:8765
+      CLAUDE_BRIDGE_SECRET: ${CLAUDE_BRIDGE_SECRET:-}
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [backend]
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 160M
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health', timeout=5).close()"]
+      interval: 15s
+      timeout: 7s
+      start_period: 15s
+      retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  codex_private_session:
+    external: true
+    name: tradeyar-codex-stage_codex_sessions
