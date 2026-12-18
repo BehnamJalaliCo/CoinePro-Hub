@@ -10,14 +10,16 @@ codex-text.codex and comes back with `hub-engine to-codex`).
 
 Read-only: Claude Code in print mode with only the Read tool, inside --dir (+ the images' folders).
 Model: xhigh -> Opus 5.5, high -> Sonnet 5.5 (never a Fable model, owner 2026-11-20).
-Account: CLAUDE_CODE_OAUTH_TOKEN when the caller has one (a workshop job), else the hub's stored
-account token (OpenBao kv/claude-runtime/oauth-3, the account of 12-17), else the
-user's own Claude Code login.
+Account: CLAUDE_CODE_OAUTH_TOKEN when the caller has one (a workshop job), else the token
+hub-engine left for this user in /var/lib/hq-codex/<user>/claude-oauth.token (the workshop boxes),
+else the hub's stored account token (OpenBao kv/claude-runtime/oauth-3), else the user's own login.
+Installed in the hub box AND in every workshop box (tradeyar, workshop-3, workshop-4) on Claude.
 """
 
 import argparse
 import json
 import os
+import pwd
 from pathlib import Path
 import subprocess
 import sys
@@ -34,10 +36,18 @@ def tokens() -> list[str]:
     if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
         return [os.environ["CLAUDE_CODE_OAUTH_TOKEN"]]
     out: list[str] = []
+    # the workshop boxes (no OpenBao there): hub-engine to-claude leaves the account token for the
+    # studio user next to its Codex login, /var/lib/hq-codex/<user>/claude-oauth.token (mode 600)
+    try:
+        own = (Path("/var/lib/hq-codex") / pwd.getpwuid(os.getuid()).pw_name / "claude-oauth.token").read_text().strip()
+        if own:
+            out.append(own)
+    except (OSError, KeyError):
+        pass
     try:
         head = {"X-Vault-Token": BAO_TOKEN.read_text().strip()}
     except OSError:
-        return [""]
+        return out + [""]
     for name in ACCOUNTS:
         try:
             with urllib.request.urlopen(urllib.request.Request(BAO + name, headers=head), timeout=10) as r:

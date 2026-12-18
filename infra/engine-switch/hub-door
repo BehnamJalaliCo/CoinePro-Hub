@@ -8,7 +8,9 @@
 # Inside a session: leave without stopping it with Ctrl+b then d (you come back to this menu).
 set -u
 export LANG=C.UTF-8
-ENG=/home/Hub/CoinePro-Hub/infra/engine-switch
+# the pinned copy (root-owned, outside the live checkout that Codex edits); the checkout as a fallback
+ENG=/opt/hub-engine
+incus exec hub -- test -x $ENG/hub-engine </dev/null 2>/dev/null || ENG=/home/Hub/CoinePro-Hub/infra/engine-switch
 
 hub_claude() { incus exec hub -- su - Hub -c "tmux attach -t CoinePro-HQ 2>/dev/null || tmux new -s CoinePro-HQ 'cd /home/Hub && claude --dangerously-skip-permissions --remote-control CoinePro-HQ --continue || claude --dangerously-skip-permissions --remote-control CoinePro-HQ'"; }
 hub_codex()  { incus exec hub -- su - Hub -c "tmux attach -t codex 2>/dev/null || tmux new -s codex 'cd /home/Hub/CoinePro-Hub && CODEX_HOME=/var/lib/hq-codex/Hub /opt/hq-codex/codex; exec bash'"; }
@@ -28,10 +30,16 @@ in_engine_tmux() {
   incus exec hub -- su - Hub -c "tmux new -s engine \"$ENG/hub-engine $1; rc=\\\$?; echo; if [ \\\$rc = 0 ]; then echo '>>> انجام شد. Enter = برگشت به منو'; else echo '>>> انجام نشد؛ همه‌چیز به حالت قبل برگشت (جزئیات بالا). Enter = منو'; fi; read x\""
 }
 engine_now() {
-  local e t
-  e=$(incus exec hub -- cat /home/Hub/engine-switch/ENGINE 2>/dev/null </dev/null | grep -o '"HQ_ENGINE": *"[a-z]*"' | grep -o '[a-z]*"$' | tr -d '"')
+  local e t j
+  if e=$(incus exec hub -- sh -c 'cat /home/Hub/engine-switch/ENGINE 2>/dev/null || echo "{}"' </dev/null 2>/dev/null); then
+    e=$(echo "$e" | grep -o '"HQ_ENGINE": *"[a-z]*"' | grep -o '[a-z]*"$' | tr -d '"'); e=${e:-codex}
+  else
+    e="? (جعبهٔ هاب جواب نمی‌دهد)"
+  fi
+  j=$(incus exec hub -- sh -c 'grep -o "\"status\": *\"running\"" /home/Hub/engine-switch/journal.json 2>/dev/null' </dev/null 2>/dev/null)
+  [ -n "$j" ] && echo "   !!! یک سوییچ نیمه‌کاره مانده: گزینهٔ r (ادامه) یا 7 (برگشت)"
   t=$(incus exec tradeyar -- sh -c "grep -q '^# hq-engine: claude' /etc/tradeyar/codex-bridge.yml && echo claude || echo codex" 2>/dev/null </dev/null)
-  echo "هاب: ${e:-codex}  |  تریدیار: ${t:-?}"
+  echo "   هاب: $e  |  تریدیار: ${t:-?}"
 }
 confirm() {  # $1 = the word to type
   local a
@@ -63,7 +71,7 @@ while true; do
   cat <<EOF
 ========================================
    در اضطراری CoinePro  (بدون هوش مصنوعی)
-   $(engine_now)
+$(engine_now)
 ========================================
  1) سشن Claude هاب          (Claude session)
  2) سشن Codex هاب           (Codex session)
@@ -73,6 +81,7 @@ while true; do
  5) کل سرور -> Claude        (switch to Claude)
  6) کل سرور -> Codex         (switch to Codex)
  7) برگشت به قبل از آخرین سوییچ (rollback)
+ r) ادامهٔ سوییچ نیمه‌کاره (resume)
  ----------------------------------------
  8) ورود حساب Claude (قدیمی یا جدید)
  9) ورود حساب Codex  (قدیمی یا جدید)
@@ -89,6 +98,7 @@ EOF
     5) confirm claude && in_engine_tmux to-claude ;;
     6) confirm codex && in_engine_tmux to-codex ;;
     7) confirm back && in_engine_tmux rollback ;;
+    r) confirm resume && in_engine_tmux resume ;;
     8) incus exec hub -t -- su - Hub -c "$ENG/claude-login"; printf '\nEnter = منو'; read -r _ ;;
     9) codex_login; printf '\nEnter = منو'; read -r _ ;;
     0|q|exit) exit 0 ;;

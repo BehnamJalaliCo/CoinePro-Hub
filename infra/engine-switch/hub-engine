@@ -64,7 +64,7 @@ import time
 from datetime import UTC, datetime
 
 REPO = Path("/home/Hub/CoinePro-Hub")
-HERE = REPO / "infra/engine-switch"
+HERE = Path(__file__).resolve().parent  # /opt/hub-engine (pinned copy, the owner menu) or the checkout
 COMPOSE = REPO / "infra/compose"
 HQ = [str(COMPOSE / "hq.sh")]
 ENV = COMPOSE / ".env"
@@ -107,11 +107,12 @@ GUARD = {
     "apps/api/src/hq_api/domain/flows.py": ("engine.foreign(selected)",),
     "apps/api/src/hq_api/agents/clients.py": ("engine.normalize(",),
     "apps/api/src/hq_api/agents/runner.py": ("engine.normalize(",),
+    "apps/api/src/hq_api/secrets.py": ("runner_claude_token_3",),
     "infra/compose/compose.yaml": ("HQ_ENGINE: ${HQ_ENGINE:-codex}", "HQ_ENGINE_HELPERS"),
 }
 # The files whose image copy must equal the checkout (else the image is rebuilt).
 IMAGE_FILES = ("engine.py", "domain/servers.py", "routes/servers.py", "domain/hands.py",
-               "domain/flows.py", "agents/clients.py", "agents/runner.py", "config.py")
+               "domain/flows.py", "agents/clients.py", "agents/runner.py", "config.py", "secrets.py")
 ARGS = sys.argv[1:]
 DRY = "--dry" in ARGS
 
@@ -464,10 +465,22 @@ def bao_policy() -> None:
         pass
 
 
-def image_ready(journal: dict) -> None:
+def need_build(primary: str) -> list[str]:
+    """The switch files to build into the api image now ([] = keep the image).
+    to-claude: the image must carry the checkout's switch code. to-codex (the emergency direction):
+    an image that already passes the engine self-test is kept as it is, even if the checkout moved
+    on, so a Codex switch never depends on building the live tree."""
+    stale = image_stale_files()
+    if stale and primary == "codex" and selftest()[0]:
+        say(f"  api image passes the self-test: kept for Codex (checkout differs in {', '.join(stale)})")
+        return []
+    return stale
+
+
+def image_ready(journal: dict, primary: str = "claude") -> None:
     """The api image carries the switch code of the checkout: built only if it differs; the old
     image keeps a rollback tag; the new one passes the self-test before anything restarts."""
-    stale = image_stale_files()
+    stale = need_build(primary)
     if not stale:
         ok, out = selftest()
         if not ok:
@@ -529,7 +542,44 @@ def verify(env_values: dict[str, str]) -> None:
     say(f"  verified: {d}")
 
 
+BOX_TEXT = r"""
+set -eu
+b=/opt/hq-codex/bin
+case "$1" in
+  claude)
+    [ -e $b/codex-text.codex ] || cp -p $b/codex-text $b/codex-text.codex
+    t=$(mktemp $b/.codex-text.XXXXXX); cat > "$t"; chmod 0755 "$t"; chown root:root "$t"; mv -f "$t" $b/codex-text ;;
+  codex)
+    cat > /dev/null
+    if [ -e $b/codex-text.codex ]; then cp -p $b/codex-text.codex $b/.codex-text.back && mv -f $b/.codex-text.back $b/codex-text; fi ;;
+  token)
+    d=/var/lib/hq-codex/studio; test -d $d
+    t=$(mktemp $d/.claude-oauth.XXXXXX); cat > "$t"; chmod 0600 "$t"; chown studio:studio "$t"; mv -f "$t" $d/claude-oauth.token ;;
+esac
+grep -q "Claude twin" $b/codex-text && echo "text tool: claude" || echo "text tool: codex"
+"""
+
+
+def box_text(box: str, action: str, data: str = "") -> str:
+    if DRY:
+        say(f"  [dry] {box}: text tool {action}")
+        return ""
+    import base64
+
+    script = base64.b64encode(BOX_TEXT.encode()).decode()
+    if box == "hub":
+        cmd = ["sudo", "-n", "sh", "-c", base64.b64decode(script).decode(), "sh", action]
+    else:
+        cmd = [*SSH, f"sudo -n incus exec {box} -T -- sh -c \"$(echo {script} | base64 -d)\" sh {action}"]
+    r = subprocess.run(cmd, input=data, text=True, capture_output=True, timeout=120)
+    if r.returncode:
+        raise RuntimeError(f"{box}: text tool {action} failed: {(r.stderr or r.stdout).strip()[-300:]}")
+    return r.stdout.strip()
+
+
 def text_tool_to(engine: str) -> None:
+    """codex-text -> its Claude twin (and back) in the hub box AND every workshop box: the picture
+    check and the other text helpers keep working when the other engine's account is gone."""
     if engine == "claude":
         if not CODEX_TEXT_KEEP.exists():
             run(["sudo", "-n", "cp", "-p", str(CODEX_TEXT), str(CODEX_TEXT_KEEP)])
@@ -538,6 +588,15 @@ def text_tool_to(engine: str) -> None:
     elif CODEX_TEXT_KEEP.exists():
         run(["sudo", "-n", "install", "-m", "0755", "-o", "root", "-g", "root",
              str(CODEX_TEXT_KEEP), str(CODEX_TEXT)])
+    twin = (HERE / "claude-text").read_text()
+    token = bao_secret(f"claude-runtime/{TY_SLOT}") if engine == "claude" and not DRY else ""
+    for box in WORKSHOP_BOXES:
+        if engine == "claude":
+            box_text(box, "token", token)  # the studio user's account for the twin (workshop boxes)
+            if box != "hub":
+                say(f"  {box}: {box_text(box, 'claude', twin)}")
+        elif box != "hub":
+            say(f"  {box}: {box_text(box, 'codex')}")
 
 
 RELAY_UNIT = """[Unit]
@@ -547,7 +606,7 @@ Type=oneshot
 User=Hub
 Environment=HOME=/home/Hub
 TimeoutStartSec=120
-ExecStart=/usr/bin/python3 -I /home/Hub/CoinePro-Hub/infra/engine-switch/claude_relay.py
+ExecStart=/usr/bin/python3 -I {here}/claude_relay.py
 """
 RELAY_TIMER = """[Unit]
 Description=Claude-mode relay every 2 minutes (hub-engine)
@@ -563,7 +622,7 @@ def reports_to(engine: str) -> None:
     if engine == "claude":
         host("sudo -n systemctl disable --now " + " ".join(HOST_CODEX_TIMERS), check=False)
         if not DRY:
-            for name, body in (("claude-relay.service", RELAY_UNIT), ("claude-relay.timer", RELAY_TIMER)):
+            for name, body in (("claude-relay.service", RELAY_UNIT.format(here=HERE)), ("claude-relay.timer", RELAY_TIMER)):
                 subprocess.run(["sudo", "-n", "tee", f"/etc/systemd/system/{name}"], input=body,
                                text=True, capture_output=True, check=True)
             run(["sudo", "-n", "systemctl", "daemon-reload"])
@@ -601,10 +660,18 @@ def ty(cmd: str, *, stdin: str | None = None, check: bool = True) -> subprocess.
 
 
 def tradeyar_to(engine: str) -> None:
-    if engine == "claude":
-        ty("claude", stdin=bao_secret(f"claude-runtime/{TY_SLOT}") if not DRY else "")
-    else:
-        ty("codex")
+    """Never stops the hub's switch: TradeYar puts itself back (Claude) or keeps the Codex file,
+    and the warning says what to do (status shows the drift)."""
+    try:
+        if engine == "claude":
+            ty("claude", stdin=bao_secret(f"claude-runtime/{TY_SLOT}") if not DRY else "")
+        else:
+            ty("codex")
+    except Exception as e:  # noqa: BLE001
+        say(f"  WARNING tradeyar did not move to {engine}: {str(e)[:300]}")
+        say("  (the hub switch goes on; TradeYar keeps working on its previous engine — fix it, then "
+            "`hub-engine tradeyar-sync`)")
+        log(f"tradeyar to {engine} WARNING: {str(e)[:200]}")
 
 
 def tradeyar_state() -> dict:
@@ -682,8 +749,12 @@ def preflight(plan: dict) -> list[str]:
                         "reissue it as infra/openbao/provision.sh does (root token -> hq-admin, period 768h)")
     missing = code_guard()
     if missing:
-        problems.append("the live checkout lost switch code (Codex may have edited it); restore it from "
-                        "branch server/engine-switch-20261217 before switching:\n      " + "\n      ".join(missing))
+        msg = ("the live checkout lost switch code (Codex may have edited it); restore it from "
+               "branch server/engine-switch-20261217 before switching:\n      " + "\n      ".join(missing))
+        if plan["primary"] == "claude" or need_build(plan["primary"]):
+            problems.append(msg)
+        else:
+            say("  warning (no build needed, the running image has the switch code): " + msg)
     free = host_root_free_gib()
     if free < 8:
         problems.append(f"host disk: only {free:.1f} GiB free on / (needs >= 8)")
@@ -694,12 +765,13 @@ def preflight(plan: dict) -> list[str]:
         miss = workshops_claude_missing()
         if miss:
             problems.append("Claude Code missing for studio on: " + ", ".join(miss))
-    try:
+    try:  # TradeYar: warnings only, never a stop (the hub must be able to switch on its own)
         r = ty("check", check=False)
         tyc = json.loads(r.stdout.strip().splitlines()[-1])
-        problems += [f"tradeyar: {p}" for p in tyc.get("problems", [])]
+        for w in tyc.get("problems", []):
+            say(f"  warning: tradeyar: {w}")
     except Exception as e:  # noqa: BLE001
-        problems.append(f"tradeyar: ty-engine check did not answer ({type(e).__name__})")
+        say(f"  warning: tradeyar: ty-engine check did not answer ({type(e).__name__})")
     if plan["codex_on"] and not codex_runner_online():
         problems.append("no online workshop runner reports Codex (labels.codex): Codex turns would wait")
     if plan["fallback"]:
@@ -722,7 +794,7 @@ def do_step(step: str, plan: dict, journal: dict) -> None:
     elif step == "database":
         db_apply(primary, plan["claude_on"], last_snapshot("before-to-claude") if primary == "codex" else None)
     elif step == "image":
-        image_ready(journal)
+        image_ready(journal, primary)
     elif step == "compose":
         compose_apply(plan["env"], plan["claude_on"])
     elif step == "verify":
@@ -833,6 +905,14 @@ def execute(plan: dict, tag: str, *, resume: dict | None = None) -> int:
 
 
 # ------------------------------------------------------------------ commands --
+def safe(fn, default="(unreadable)"):
+    """status never dies on one broken part (the database down, a box stopped): it says so."""
+    try:
+        return fn()
+    except Exception as e:  # noqa: BLE001
+        return f"{default}: {type(e).__name__}"
+
+
 def status(as_json: bool = False) -> int:
     env = env_read()
     d = container_describe()
@@ -846,18 +926,21 @@ def status(as_json: bool = False) -> int:
         "api image stale files": image_stale_files() or "none",
         "code guard": code_guard() or "all switch points present",
         "claude-runtime": health("coinepro-hq-claude-runtime-1"),
-        "connections": {k: s for k, s in sql("SELECT key, status FROM llm.connections WHERE key LIKE "
-                                             "'claude-max%' OR key = 'chatgpt-plus' ORDER BY 1")},
-        "assignments": {m: int(n) for m, n in sql("SELECT coalesce(model,'-'), count(*) FROM llm.assignments "
-                                                  "GROUP BY 1 ORDER BY 1")},
-        "flows": [f"{st} {n} x {m}" for st, m, n in sql("SELECT state, coalesce(model,'-'), count(*) FROM "
-                                                       "automations.flows GROUP BY 1,2 ORDER BY 1,2")],
+        "connections": safe(lambda: {k: s for k, s in sql("SELECT key, status FROM llm.connections WHERE key "
+                                                          "LIKE 'claude-max%' OR key = 'chatgpt-plus' ORDER BY 1")}),
+        "assignments": safe(lambda: {m: int(n) for m, n in sql("SELECT coalesce(model,'-'), count(*) FROM "
+                                                               "llm.assignments GROUP BY 1 ORDER BY 1")}),
+        "flows": safe(lambda: [f"{st} {n} x {m}" for st, m, n in sql("SELECT state, coalesce(model,'-'), count(*) "
+                                                                    "FROM automations.flows GROUP BY 1,2 ORDER BY 1,2")]),
         "running turns": {m: int(n) for m, n in running_turns()},
         "text tool": "claude-text" if CODEX_TEXT.exists() and "Claude twin" in CODEX_TEXT.read_text(errors="replace")
         else "codex",
         "host codex timers": host("systemctl is-enabled " + " ".join(HOST_CODEX_TIMERS) + " | paste -sd' '",
                                   read_only=True),
         "claude-relay.timer": read(["systemctl", "is-enabled", "claude-relay.timer"]) or "absent",
+        "workshop text tools": {b: safe(lambda b=b: host(f"sudo -n incus exec {b} -- sh -c 'grep -q \"Claude twin\" "
+                                                       f"/opt/hq-codex/bin/codex-text && echo claude || echo codex'",
+                                                       read_only=True)) for b in WORKSHOP_BOXES if b != "hub"},
         "codex remote": {b: host(f"sudo -n incus exec {b} -- systemctl is-enabled codex-company-remote.service",
                                  read_only=True) for b in BOXES},
         "claude RC": {n: host(f"sudo -n incus exec {b} -- su - {u} -c 'tmux has-session -t claude 2>/dev/null "
@@ -890,10 +973,12 @@ def status(as_json: bool = False) -> int:
         print(f"موتور اصلی هاب      : {fa.get(env['HQ_ENGINE'] or 'codex')}")
         print(f"کمک‌کار             : {env['HQ_ENGINE_HELPERS'] or 'ندارد'}")
         print(f"پل‌های تریدیار       : {fa.get(ty_.get('mode'), ty_.get('mode'))}")
+        print(f"ابزار متنی هاب       : {fa.get(rows['text tool'], rows['text tool'])}")
+        print("ابزار متنی کارگاه‌ها  : " + "، ".join(f"{k} {fa.get(v, v)}" for k, v in rows["workshop text tools"].items()))
         print(f"هاب (api / worker)  : {ok(health('coinepro-hq-api-1'))} / {ok(health('coinepro-hq-worker-1'))}")
         print("نشست‌های Codex       : " + "، ".join(f"{b} {ok(v)}" for b, v in rows["codex remote"].items()))
         print("نشست‌های Claude      : " + "، ".join(f"{n} {ok(v)}" for n, v in rows["claude RC"].items()))
-        print(f"کار در حال اجرا      : {sum(rows['running turns'].values())}")
+        print(f"کار در حال اجرا      : {sum(rows['running turns'].values()) if isinstance(rows['running turns'], dict) else '?'}")
         print(f"فضای آزاد دیسک       : {rows['host / free GiB']} گیگ")
         print(f"کلید OpenBao         : {'سالم' if 'valid' in rows['openbao admin token'] else 'منقضی'}")
         print(f"آخرین سوییچ          : {rows['last journal']}")

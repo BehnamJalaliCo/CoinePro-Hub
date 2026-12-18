@@ -28,7 +28,7 @@ CLAUDE = HOME / ".local/bin/claude"
 BAO = "http://127.0.0.1:8200/v1/kv/data/claude-runtime/"
 SLOT = "oauth-3"
 ADMIN = HOME / ".secrets/openbao-admin.token"
-ENGINE = HOME / "CoinePro-Hub/infra/engine-switch/hub-engine"
+ENGINE = Path(__file__).resolve().parent / "hub-engine"  # the pinned copy or the checkout
 ENGINE_FILE = HOME / "engine-switch/ENGINE"
 ANSI = re.compile(rb"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07|\x1b[()][A-Z0-9]")
 captured = bytearray()
@@ -78,6 +78,33 @@ def show(fd: int) -> bytes:
     return data
 
 
+TOKEN_CHARS = re.compile(r"[A-Za-z0-9_-]+")
+
+
+def parse_token(plain: str) -> str:
+    """The token setup-token printed. The screen may wrap it over several lines (with indentation);
+    text after it (a sentence, a blank line) ends it. The longest candidate wins."""
+    best = ""
+    lines = plain.replace("\r\n", "\n").replace("\r", "\n").split("\n")  # a pty ends lines with \r\n
+    for i, line in enumerate(lines):
+        at = line.find("sk-ant-oat")
+        if at < 0:
+            continue
+        m = TOKEN_CHARS.match(line, at)
+        tok = m.group(0) if m else ""
+        rest = line[at + len(tok):].strip()
+        j = i + 1
+        while not rest and j < len(lines):  # the token ran to the end of the line: wrapped?
+            nxt = lines[j].strip()
+            if not nxt or not TOKEN_CHARS.fullmatch(nxt):
+                break
+            tok += nxt
+            j += 1
+        if len(tok) > len(best):
+            best = tok
+    return best
+
+
 def main() -> int:
     if not ADMIN.exists():
         print("OpenBao admin token missing: cannot store a sign-in")
@@ -86,9 +113,7 @@ def main() -> int:
     print("لینک پایین را باز کن، وارد حساب Claude شو، کد را کپی کن و همین‌جا Paste کن و Enter بزن.\n")
     time.sleep(1)
     pty.spawn([str(CLAUDE), "setup-token"], show)
-    plain = ANSI.sub(b"", bytes(captured)).decode("utf-8", "replace")
-    found = re.findall(r"sk-ant-oat[A-Za-z0-9_-]+", re.sub(r"\s+", "", plain))
-    token = max(found, key=len) if found else ""
+    token = parse_token(ANSI.sub(b"", bytes(captured)).decode("utf-8", "replace"))
     captured.clear()
     if len(token) < 100:
         print("\nتوکنی گرفته نشد (ورود کامل نشد). هیچ چیزی تغییر نکرد. دوباره امتحان کن.")
@@ -106,7 +131,7 @@ def main() -> int:
             bao(SLOT, old)
         print("ذخیره درست خوانده نشد؛ توکن قبلی برگشت.")
         return 1
-    print("ذخیره شد و آزمایش شد (PONG). توکن قبلی هم نگه داشته شد.")
+    print("ذخیره شد و آزمایش شد (PONG)." + (" توکن قبلی هم نگه داشته شد." if old and old != token else ""))
     try:
         on_claude = json.loads(ENGINE_FILE.read_text()).get("HQ_ENGINE") == "claude"
     except (OSError, ValueError):
