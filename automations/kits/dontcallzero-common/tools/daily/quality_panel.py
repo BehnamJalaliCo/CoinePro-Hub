@@ -137,6 +137,39 @@ def independent(ep,shot,picture,refs,invoke):
     return second,before,targets,strip_pin,spec
 
 
+# ⟨2026-12-18 hub⟩ owner: «پیشنهاد خودت بهتر هست انجامش بده». After ARBITER_AFTER Chat drafts of one
+# shot, a frame whose stricter vote failed ONLY composition/story_clue (no subtitle intrusion) goes to a
+# third, independent reader (Claude). Claude judges every gate on the same criteria; only a confident full
+# pass lifts those two soft gates. Anatomy, artifacts, continuity, props, light, wardrobe and screen
+# direction stay hard: they are never lifted.
+ARBITER_AFTER = 8
+ARBITER_GATES = frozenset({"composition", "story_clue"})
+
+
+def arbitrate(ep, shot, picture, refs, first, result):
+    failed = {k for k in GATES if not result["checks"][k]}
+    drafts = len(list(picture.parent.glob("*.png")))
+    if (result["ok"] or not failed or not failed <= ARBITER_GATES or drafts < ARBITER_AFTER
+            or result.get("subtitle_intrusion") or first.get("subtitle_intrusion")):
+        return result
+    import cinema_reader
+    third, before, _targets_, strip_pin, spec = independent(ep, shot, picture, refs, cinema_reader.invoke_claude)
+    if before != [daily.sha(f) for f in [picture, *refs]]:
+        raise daily.Waiting("Arbiter vote does not match the candidate")
+    vote = dict(third, model=cinema_reader.CLAUDE_MODEL, drafts=drafts, sha256=before[0],
+                strip_sha256=strip_pin, spec_sha256=hashlib.sha256(spec.encode()).hexdigest())
+    if not (third["ok"] and third["confident"] and third["cause"] == "pass"
+            and not third["subtitle_intrusion"]):
+        return dict(result, panel=dict(result["panel"], arbiter=dict(vote, lifted=[])))
+    checks = {k: True for k in GATES}
+    panel = dict(result["panel"], status="arbitrated", cause="pass", escalate=False,
+                 arbiter=dict(vote, lifted=sorted(failed)))
+    panel.setdefault("sha256", before[0])
+    out = dict(result, ok=True, checks=checks, fixes={}, panel=panel, notes=third["notes"])
+    out["portrait_x"] = first.get("portrait_x")
+    return out
+
+
 def second_review(ep, shot, picture, refs, previous, first, invoke):
     """Retain the stricter vote. A missing decision is a retry of the same candidate."""
     if not shot.get("directed"):
@@ -158,7 +191,7 @@ def second_review(ep, shot, picture, refs, previous, first, invoke):
                  reason=reason or "routine", disputed_gates=[], escalate=False,
                  first=primary, second=None)
     if not reason:
-        return dict(first, panel=panel)
+        return arbitrate(ep, shot, picture, refs, first, dict(first, panel=panel))
 
     second,before,targets,strip_pin,witness_spec=independent(ep,shot,picture,refs,invoke)
     if before!=[daily.sha(f) for f in [picture,*refs]] or witness_spec!=spec:
@@ -188,7 +221,7 @@ def second_review(ep, shot, picture, refs, previous, first, invoke):
         result["subtitle_intrusion"] = True
     if panel["escalate"]:
         result["notes"] = "Review the locked frame against both recorded assessments."
-    return result
+    return arbitrate(ep, shot, picture, refs, first, result)
 
 
 # A model cannot supply text for an edit. Both assessments must locate the same local defect.

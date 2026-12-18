@@ -100,7 +100,26 @@ def approved_chat(row):
     if 'cinema' in row:
         panel=row.get('panel',{})
         status=panel.get('status')
-        if (status not in ('agreed','single') or panel.get('cause')!='pass'
+        if status=='arbitrated':
+            # ⟨2026-12-18 hub⟩ quality_panel.arbitrate: Claude, the third reader, lifted only the soft
+            # gates (composition/story_clue) after ARBITER_AFTER drafts; every hard gate passed both votes.
+            from quality_panel import ARBITER_AFTER, ARBITER_GATES
+            arb=panel.get('arbiter') or {}
+            lifted=set(arb.get('lifted') or ())
+            votes=[v for v in (panel.get('first'),panel.get('second')) if isinstance(v,dict)]
+            if (panel.get('cause')!='pass' or panel.get('escalate') is not False or not lifted
+                    or not lifted<=ARBITER_GATES or arb.get('ok') is not True or arb.get('confident') is not True
+                    or arb.get('cause')!='pass' or arb.get('subtitle_intrusion') is not False
+                    or not str(arb.get('model','')).startswith('claude-') or type(arb.get('drafts')) is not int
+                    or arb['drafts']<ARBITER_AFTER or arb.get('sha256')!=row.get('sha256')
+                    or arb.get('checks')!=row.get('checks') or not all(v is True for v in row.get('checks',{}).values())
+                    or row.get('subtitle_intrusion') or not votes
+                    or any(v.get('checks',{}).get(k) is not True for v in votes for k in row.get('checks',{}) if k not in lifted)
+                    or row.get('subtitle_evidence')!='bottom-sixth-v1'
+                    or row.get('model_policy')!='dcz-chat-instant-v1' or 'direction' not in row
+                    or row.get('cinema',{}).get('cohort')!='dcz-board-chat-v1'):
+                return False
+        elif (status not in ('agreed','single') or panel.get('cause')!='pass'
                 or panel.get('escalate') is not False or panel.get('disputed_gates')!=[]
                 or panel.get('first',{}).get('ok') is not True
                 or panel.get('first',{}).get('checks')!=row.get('checks')
@@ -113,7 +132,7 @@ def approved_chat(row):
             if (panel.get('sha256')!=row.get('sha256') or second.get('ok') is not True
                     or second.get('checks')!=row.get('checks') or second.get('confident') is not True):
                 return False
-        elif panel.get('reason')!='routine' or panel.get('second') is not None:
+        elif status!='arbitrated' and (panel.get('reason')!='routine' or panel.get('second') is not None):
             return False
     if "direction" in row:
         from director import CHECKS
