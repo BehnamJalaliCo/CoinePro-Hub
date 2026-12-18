@@ -163,6 +163,22 @@ def allowed_window(starting=False):
     zone = ZoneInfo("Asia/Tehran")
     current = datetime.now(zone)
     slot = datetime.fromtimestamp(release_at, zone)
+    evening_end = int(os.environ.get("DCZ_LONG_EVENING_END", "0") or "0")
+    asap = int(os.environ.get("DCZ_ASAP_UNTIL", "0") or "0")
+    if asap:
+        # ⟨2026-12-18 hub⟩ owner: «هر ساعتی ویدیو بلند و یا ریلز و شورت آماده شد منتشرشون کن»: a verified
+        # episode goes out as soon as it is ready (publish_asap.py), between 08:00 and 24:00 Tehran (the night rule).
+        if not (8 <= slot.hour <= 23 and slot <= current and current.date() == slot.date()
+                and current < datetime.fromtimestamp(asap, zone)):
+            return False
+        return KIND=="short" or (current-slot).total_seconds() < (60 if starting else 2100)
+    if KIND=="long" and evening_end:
+        end = datetime.fromtimestamp(evening_end, zone)
+        if (slot.date().isoformat() != "2026-12-18" or not 21 <= slot.hour <= 23
+                or end.date().isoformat() != "2026-12-19" or (end.hour,end.minute,end.second)!=(0,0,0)
+                or not slot <= current < end):
+            return False
+        return (current-slot).total_seconds() < (60 if starting else 2100)
     if (slot.hour,slot.minute,slot.second) != (12 if KIND=="long" else 21,0,0):
         return False
     if current < slot or current.date() != slot.date():

@@ -96,11 +96,29 @@ def refs_for(shot, episode=None):
     return refs
 
 
+# ⟨2026-12-18 hub⟩ the hub's own pick (tools/daily/hub_pick.py), see approved_chat.
+HUB_PICK_ORDER = "owner-2026-12-18"
+HUB_PICK_AFTER = 6
+
+
 def approved_chat(row):
     if 'cinema' in row:
         panel=row.get('panel',{})
         status=panel.get('status')
-        if status=='arbitrated':
+        if status=='hub_pick':
+            # ⟨2026-12-18 hub⟩ owner «انجامش بده و برای فردا آمادش کن»: after at least HUB_PICK_AFTER Chat
+            # drafts of one shot, the hub's Claude looked at the drafts itself and picked one whose only misses
+            # were fine pose details. It names the exact bytes it looked at; every other rule still holds.
+            pick=panel.get('hub_pick') or {}
+            if (not str(pick.get('model','')).startswith('claude-') or pick.get('sha256')!=row.get('sha256')
+                    or pick.get('order')!=HUB_PICK_ORDER or type(pick.get('drafts')) is not int
+                    or pick['drafts']<HUB_PICK_AFTER or not str(pick.get('why','')).strip()
+                    or not all(v is True for v in row.get('checks',{}).values())
+                    or row.get('subtitle_intrusion') or row.get('subtitle_evidence')!='bottom-sixth-v1'
+                    or row.get('model_policy')!='dcz-chat-instant-v1' or 'direction' not in row
+                    or row.get('cinema',{}).get('cohort')!='dcz-board-chat-v1'):
+                return False
+        elif status=='arbitrated':
             # ⟨2026-12-18 hub⟩ quality_panel.arbitrate: Claude, the third reader, lifted only the soft
             # gates (composition/story_clue) after ARBITER_AFTER drafts; every hard gate passed both votes.
             from quality_panel import ARBITER_AFTER, ARBITER_GATES
@@ -132,7 +150,7 @@ def approved_chat(row):
             if (panel.get('sha256')!=row.get('sha256') or second.get('ok') is not True
                     or second.get('checks')!=row.get('checks') or second.get('confident') is not True):
                 return False
-        elif status!='arbitrated' and (panel.get('reason')!='routine' or panel.get('second') is not None):
+        elif status not in ('arbitrated','hub_pick') and (panel.get('reason')!='routine' or panel.get('second') is not None):
             return False
     if "direction" in row:
         from director import CHECKS
@@ -1473,9 +1491,9 @@ def handoff(episode, final, reel, receipt):
           "caption": caption.name, "caption_sha256": sha(caption)})
 
 
-def release_pass(allow_publish):
+def release_pass(allow_publish, episodes=None):
     current = now()
-    for episode in releases():
+    for episode in releases() if episodes is None else episodes:
         final = episode / "final"
         schedule = read(final / "release.json", {})
         if not schedule:

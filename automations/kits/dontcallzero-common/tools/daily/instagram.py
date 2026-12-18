@@ -68,9 +68,20 @@ async def main():
                                  by_code=FL.FLOW.code, width=1080, height=1920, duration_s=90.0,
                                  meta={"dontcallzero": job["key"]})
             f = {"id": fid, "name": job["name"], "mime": "video/mp4", "size": len(data)}
+            cover = None
+            if job.get("cover_path"):
+                pic = open(job["cover_path"], "rb").read()
+                ckey, csha = await hub.storage.put(pic)
+                if csha != job["cover_sha256"]:
+                    raise SystemExit("the cover changed on its way into the hub")
+                cid = await F.insert(tx, company_id=co["id"], name=job["cover_name"], mime="image/jpeg",
+                                     size=len(pic), sha256=csha, storage_key=ckey, kind="image",
+                                     by_kind="service", by_code=FL.FLOW.code, width=1080, height=1920,
+                                     meta={"dontcallzero": job["key"], "cover_of": str(fid)})
+                cover = {"id": cid, "name": job["cover_name"], "mime": "image/jpeg", "size": len(pic)}
             d = {"ref": job["key"], "company": co["code"], "company_id": co["id"], "title": job["title"][:200],
                  "work_ref": None}
-            j = await SPB._send(tx, FL.FLOW, d, f, None, hub=hub, what="reel", account=job["account"],
+            j = await SPB._send(tx, FL.FLOW, d, f, cover, hub=hub, what="reel", account=job["account"],
                                 caption=job["caption"], route=route, order=None,
                                 scheduled_at=datetime.fromisoformat(job["at"]),
                                 publication={"topic_fa": job["title"][:300]})
@@ -119,14 +130,26 @@ def publish(episode: Path, reel: Path, receipt: dict, at: datetime, *, dry: bool
     job = {"key": key, "account": ACCOUNT, "company": COMPANY, "switch": SWITCH, "caption": caption,
            "title": title, "at": at.isoformat(), "name": f"DontCallZero-{episode.name[2:4]}-Reel-90s.mp4",
            "sha256": receipt["sha256"], "path": f"/tmp/{key}.mp4"}
+    # ⟨2026-12-18⟩ owner: the reel goes out with its own cover, in the Episode 1 reel cover's design
+    # (final/reel-cover.jpg + reel-cover.json, tools/reel/episode_cover.py); the same cover is the Short's thumbnail.
+    cover = final / "reel-cover.jpg"
+    meta = json.loads((final / "reel-cover.json").read_text()) if (final / "reel-cover.json").is_file() else {}
+    if cover.is_file():
+        if meta.get("sha256") != sha(cover):
+            raise ValueError(f"{episode.name}: the reel cover changed since it was made")
+        job.update(cover_path=f"/tmp/{key}-cover.jpg", cover_sha256=meta["sha256"],
+                   cover_name=f"DontCallZero-{episode.name[2:4]}-Reel-Cover.jpg")
     if dry:
         return {"dry": True, **{k: v for k, v in job.items() if k != "caption"}, "caption_chars": len(caption)}
     subprocess.run(["docker", "cp", str(reel), f"{API}:{job['path']}"], check=True, timeout=600)
+    if job.get("cover_path"):
+        subprocess.run(["docker", "cp", str(cover), f"{API}:{job['cover_path']}"], check=True, timeout=120)
     try:
         run = subprocess.run(["docker", "exec", "-i", API, "python", "-c", SEND], input=json.dumps(job),
                              capture_output=True, text=True, timeout=600)
     finally:
-        subprocess.run(["docker", "exec", "-u", "0", API, "rm", "-f", job["path"]], timeout=60)
+        subprocess.run(["docker", "exec", "-u", "0", API, "rm", "-f", job["path"], job.get("cover_path") or job["path"]],
+                       timeout=60)
     lines = [ln for ln in run.stdout.splitlines() if ln.startswith("{")]
     out = json.loads(lines[-1]) if lines else {"ok": False, "why": (run.stderr or "no answer")[-300:]}
     if out.get("ok") and out.get("job"):
