@@ -101,6 +101,21 @@ HUB_PICK_ORDER = "owner-2026-12-18"
 HUB_PICK_AFTER = 6
 
 
+def hub_pick_kept(ledger, name, row):
+    """A hub pick may come from an earlier brief of the same shot (the later briefs drew worse frames).
+    It stays valid while its own draft and review are on disk with the same bytes and the same brief."""
+    pick=row.get('panel',{}).get('hub_pick') or {}
+    stem=pick.get('draft','')
+    if row.get('panel',{}).get('status')!='hub_pick' or not re.fullmatch('[a-f0-9]{12}-[123]',stem):
+        return False
+    if stem[:12]!=str(row.get('brief',''))[:12] or pick.get('sha256')!=row.get('sha256'):
+        return False
+    draft=ledger/name/(stem+'.png')
+    review=read(ledger/'reviews'/name/(stem+'.json'),{})
+    return (draft.is_file() and sha(draft)==row['sha256'] and review.get('brief')==row.get('brief')
+            and review.get('sha256')==row['sha256'])
+
+
 def approved_chat(row):
     if 'cinema' in row:
         panel=row.get('panel',{})
@@ -688,7 +703,8 @@ def render_image(episode, shot, review_pool=None, *, on_send=None):
             if not re.fullmatch('[a-f0-9]{12}-[123]',stem):
                 raise Waiting("Invalid directed approval reference")
             verify_focus_chain(ledger/name/(stem+'.txt'),record)
-        if not (approved_chat(record) and record.get("brief")==digest and pinned(pic,record,"sha256")):
+        if not (approved_chat(record) and (record.get("brief")==digest or hub_pick_kept(ledger,name,record))
+                and pinned(pic,record,"sha256")):
             raise Waiting(f"{name} has a changed approval. Keep the existing frame and investigate its receipt.")
         return
     had_result=bool(record)
