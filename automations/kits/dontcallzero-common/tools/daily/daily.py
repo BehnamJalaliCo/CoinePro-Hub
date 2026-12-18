@@ -1489,6 +1489,15 @@ def release_pass(allow_publish):
                 or not pinned(final / "instagram-caption.txt", receipt, "caption_sha256")):
             raise ValueError(f"{episode.name} Short or its captions changed since review")
         handoff(episode, final, reel, receipt)
+        if allow_publish:
+            # ⟨2026-12-18 hub⟩ the owner connected @dontcallzero to IG-Hub: the same reel goes out there itself
+            # (instagram.py; once, its own record; a failure never stops the YouTube Short)
+            try:
+                import instagram
+                got = instagram.publish(episode, reel, receipt, night)
+                print(f"{episode.name}: Instagram {json.dumps(got, ensure_ascii=False, default=str)}", flush=True)
+            except Exception as exc:  # noqa: BLE001
+                print(f"{episode.name}: Instagram not sent ({type(exc).__name__}: {str(exc)[:200]})", flush=True)
         if not allow_publish or (final / "published.json").is_file():
             continue
         out = final / "studio"

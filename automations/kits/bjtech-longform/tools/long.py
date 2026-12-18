@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""@behnamjalali.tech long video (KIT/tools/long.py; stdlib + ffmpeg/ffprobe): the chapters of the day → one file,
+"""@behnamjalali_tech long video (KIT/tools/long.py; stdlib + ffmpeg/ffprobe): the chapters of the day → one file,
 the YouTube text, the Persian subtitles.
 
 The day's folder holds one sub-folder per chapter, `ch/00` (the cold open) … `ch/NN` (the end), each a small reel

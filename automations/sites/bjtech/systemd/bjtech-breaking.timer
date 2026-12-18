@@ -1,5 +1,5 @@
 [Unit]
-Description=@behnamjalali.tech: the breaking-news watcher, every 4 minutes (each source at its own interval)
+Description=@behnamjalali_tech: the breaking-news watcher, every 4 minutes (each source at its own interval)
 
 [Timer]
 OnBootSec=4min

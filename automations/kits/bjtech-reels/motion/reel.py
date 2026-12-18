@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""@behnamjalali.tech LUMEN engine (KIT/motion/reel.py): the day's scenes (motion/scenes.js) on the kit's stage
+"""@behnamjalali_tech LUMEN engine (KIT/motion/reel.py): the day's scenes (motion/scenes.js) on the kit's stage
 (KIT/motion/stage.html) -> stills, a contact sheet, the 60 fps render and the final file. One engine for both
 sizes: the reel (1080x1920) and, with an empty file motion/WIDE in the day's folder, the long YouTube video
 (1920x1080; the long-video kit renders it chapter by chapter).

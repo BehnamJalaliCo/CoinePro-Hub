@@ -13,7 +13,7 @@ made while the reel was at most SEEN_H hours old (the state file keeps when each
 sequel is DUE for VIRAL_DUE_H hours after the crossing, until a later reel of the page opens with «پارت ۲»
 (or «پارت ۳» …: the viral's part + 1).
 
-usage: page_stats.py [--account behnamjalali.tech] [--kit bjtech-reels] [--print]   (--print: no writes)
+usage: page_stats.py [--account behnamjalali_tech] [--kit bjtech-reels] [--print]   (--print: no writes)
 """
 
 from __future__ import annotations
@@ -27,9 +27,16 @@ import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-IGQ = ["ssh", "-p", "1367", "-i", "/home/Hub/.ssh/hubcenter_ed25519", "-o", "BatchMode=yes",
-       "-o", "ConnectTimeout=20", "hub@65.109.212.82",
-       "sudo incus exec ighub -- su postgres -c 'psql -d ighub -X -A -t -P pager=off'"]
+# ⟨2026-12-18⟩ pages of the SECOND Meta app live on the second IG-Hub (box ighub-2, database ighub2):
+# @behnamjalali_tech (the old @behnamjalali.tech was disabled) and @dontcallzero
+IG2 = frozenset({"behnamjalali_tech", "dontcallzero"})
+
+
+def igq(account: str) -> list[str]:
+    box, db = ("ighub-2", "ighub2") if account in IG2 else ("ighub", "ighub")
+    return ["ssh", "-p", "1367", "-i", "/home/Hub/.ssh/hubcenter_ed25519", "-o", "BatchMode=yes",
+            "-o", "ConnectTimeout=20", "hub@65.109.212.82",
+            f"sudo incus exec {box} -- su postgres -c 'psql -d {db} -X -A -t -P pager=off'"]
 STATE_DIR = Path("/home/Hub/sites/page-stats")
 DAYS = 14
 FACTOR = 5.0
@@ -49,7 +56,7 @@ def fetch(account: str) -> list[dict]:
   FROM account_posts p JOIN ig_accounts a ON a.id = p.account_id
   WHERE a.username = '{account}' AND p.posted_at > now() - interval '{DAYS} days'
     AND (p.product_type = 'REELS' OR p.media_type = 'VIDEO')) r;"""
-    r = subprocess.run(IGQ, input=sql.encode(), capture_output=True, timeout=180)
+    r = subprocess.run(igq(account), input=sql.encode(), capture_output=True, timeout=180)
     if r.returncode != 0:
         raise SystemExit(f"IG-Hub query failed: {r.stderr.decode('utf-8', 'replace')[:300]}")
     return json.loads(r.stdout.decode("utf-8") or "[]")
@@ -136,7 +143,7 @@ def write_kit(kit: str, doc: dict) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--account", default="behnamjalali.tech")
+    ap.add_argument("--account", default="behnamjalali_tech")
     ap.add_argument("--kit", default="bjtech-reels")
     ap.add_argument("--print", action="store_true", help="print the document, write nothing")
     a = ap.parse_args()

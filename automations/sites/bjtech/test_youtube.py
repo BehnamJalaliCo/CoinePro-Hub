@@ -19,7 +19,7 @@ CAPTION = """🔴 فوری: Gemini رسید به گوشی‌های کم‌حاف
 📌 خبرها و ابزارهای هوش مصنوعی هر روز در تلگرام:
 https://t.me/behnamjalali_tech
 #جمنای #هوش_مصنوعی #گوگل #Shorts"""
-LINKS = {"telegram": "https://t.me/behnamjalali_tech", "instagram": "https://www.instagram.com/behnamjalali.tech"}
+LINKS = {"telegram": "https://t.me/behnamjalali_tech", "instagram": "https://www.instagram.com/behnamjalali_tech"}
 
 
 class Shorts(unittest.TestCase):
@@ -34,7 +34,7 @@ class Shorts(unittest.TestCase):
     def test_description_keeps_the_text_and_says_each_link_once(self) -> None:
         d = Y.make_description(CAPTION, LINKS)
         self.assertEqual(d.count("https://t.me/behnamjalali_tech"), 1)
-        self.assertIn("https://www.instagram.com/behnamjalali.tech", d)
+        self.assertIn("https://www.instagram.com/behnamjalali_tech", d)
         self.assertNotIn("کامنت", d)
         self.assertIn("گوگل اپ Gemini رو برای گوشی‌های Android Go از نو ساخته", d)
         tags = d.rsplit("\n\n", 1)[-1].split()

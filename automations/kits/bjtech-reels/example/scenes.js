@@ -1,4 +1,4 @@
-// @behnamjalali.tech — the sample reel (2026-11-18): Claude Fable 5.2, a model explainer (pillar «معرفی مدل»).
+// @behnamjalali_tech — the sample reel (2026-11-18): Claude Fable 5.2, a model explainer (pillar «معرفی مدل»).
 // Facts: anthropic.com/claude/fable (read 2026-11-18): released Nov 9, 2026; $8 / $40 per 1M tokens (Fable 5.1:
 // $10 / $50); FrontierCode 2.0 49.1 / Opus 5.5 45.5 / GPT-6 Astra 42.8 / Gemini 4 Carbon 41.1; AutomationBench
 // 51.4 / 42.5 / 41.4 / 53.9; Discovered Materials: 13 phonon benchmark cases 3.3 h -> under 4 min (~36x).

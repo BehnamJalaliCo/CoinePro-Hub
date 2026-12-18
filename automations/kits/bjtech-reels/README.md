@@ -1,4 +1,4 @@
-# @behnamjalali.tech — the daily reels (owner 2026-11-18)
+# @behnamjalali_tech — the daily reels (owner 2026-11-18)
 
 ## Speech-led motion for new edits · 2026-12-14
 
@@ -20,7 +20,7 @@ For a manual sync check run `/home/studio/kits/prochart-reels/asr/venv/bin/pytho
 > editing, type, animation, verified source material and speech. Do not deliver a missing picture.
 
 The owner's last page, tech & AI, built to be «فوق‌العاده متفاوت» from the other four and premium in everything.
-Two reels a day on @behnamjalali.tech (company IG, IG-Hub account 3):
+Two reels a day on @behnamjalali_tech (company IG, IG-Hub account 3):
 - **«ریلز اول» 16:30 Tehran** (flow `bjtech_reels`): the day's kind turns (your order says «نوع ریلز امروز»):
   ریپو (a fast-rising, genuinely useful GitHub repo) · معرفی مدل (a model you can use: free / open weights / a
   free tier first) · ابزار (an AI tool). ⟨2026-12-06⟩ ترفند and پشت صحنه / explain are out of the cycle (the

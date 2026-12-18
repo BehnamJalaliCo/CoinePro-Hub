@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""@behnamjalali.tech: each reel published on Instagram -> ONE public YouTube Short on @behnamjalali-tech, its
+"""@behnamjalali_tech: each reel published on Instagram -> ONE public YouTube Short on @behnamjalali-tech, its
 thumbnail the reel's own Instagram cover (stdlib + ffprobe/ffmpeg).
 
 The owner (2026-11-19): every reel of the page also goes to the page's YouTube channel as a Short, with its
@@ -9,7 +9,7 @@ infra/egress/recipes/youtube-bj.yaml), without the site steps. It shares youtube
 job at a time), its egress client, its spool into the profile browser and its channel guard.
 
 One pass (bjtech-shorts.timer, every 15 minutes, user Hub):
-  1. finds the page's reels published on Instagram (infra.server_jobs: kind publish, account behnamjalali.tech,
+  1. finds the page's reels published on Instagram (infra.server_jobs: kind publish, account behnamjalali_tech,
      kind reel, result.url set; the hub DB is only read) that the state lacks;
   2. THE CHANNEL GUARD (youtube_long.py's): uploads only while the profile's active channel is the page's
      (`youtube_channel_name` and `youtube_channel_handle` in automations/kits/bjtech-common/brand/config.json);
@@ -68,7 +68,9 @@ L = _long()
 HOME, LOCK, SHOTS = L.HOME, L.LOCK, L.SHOTS
 STATE, LONG_STATE = HOME / "bjtech-shorts.json", L.STATE
 API, PROFILE = "coinepro-hq-api-1", L.PROFILE
-ACCOUNT, CHANNEL = "behnamjalali.tech", "youtube:@behnamjalali-tech"
+# ⟨2026-12-18⟩ @behnamjalali.tech was disabled; the page is @behnamjalali_tech (second IG-Hub) — both names
+ACCOUNT, CHANNEL = "behnamjalali_tech", "youtube:@behnamjalali-tech"
+ACCOUNTS_IN = "('behnamjalali.tech', 'behnamjalali_tech')"
 RECIPE = L.REPO / "infra" / "egress" / "recipes" / "youtube-bj.yaml"
 FFMPEG_IMAGE = "jrottenberg/ffmpeg:7.1-alpine"
 MAX_VIDEO = 300 * 1024 * 1024  # a reel's original (read limit)
@@ -131,12 +133,12 @@ REELS_SQL = f"""
                     WHERE c.kind = 'publish' AND c.args -> 'session' ->> 'work' = j.args -> 'session' ->> 'work'
                       AND x ->> 'role' = 'cover' AND x ->> 'file_id' ~ '^[0-9a-f]{{8}}(-[0-9a-f]{{4}}){{3}}-[0-9a-f]{{12}}$'
                     ORDER BY c.created_at DESC LIMIT 1))) cover ON true
-     WHERE j.kind = 'publish' AND j.args ->> 'account' = '{ACCOUNT}' AND j.args ->> 'kind' = 'reel'
+     WHERE j.kind = 'publish' AND j.args ->> 'account' IN {ACCOUNTS_IN} AND j.args ->> 'kind' = 'reel'
        AND ((j.state = 'done' AND j.result ->> 'url' LIKE 'https://www.instagram.com/%')
             -- ⟨2026-11-30⟩ made but not on Instagram (IG-Hub still holds it) HELD_AFTER_MIN past its hour: to
             -- Shorts alone (the owner's YouTube growth order; DotCoin's rule of 2026-11-21); never one cancelled
             OR EXISTS (SELECT 1 FROM media.publications p
-                        WHERE p.kind = 'reel' AND p.account = '{ACCOUNT}' AND p.chain @> ARRAY[j.id]
+                        WHERE p.kind = 'reel' AND p.account IN {ACCOUNTS_IN} AND p.chain @> ARRAY[j.id]
                           AND p.state IN ('scheduled', 'publishing', 'held')
                           AND p.at < now() - interval '{HELD_AFTER_MIN} minutes'))
        AND j.created_at > now() - interval '30 days'

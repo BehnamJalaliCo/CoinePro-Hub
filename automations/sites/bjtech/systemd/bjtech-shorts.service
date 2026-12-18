@@ -1,5 +1,5 @@
 [Unit]
-Description=@behnamjalali.tech: each reel published on Instagram, once, as a public YouTube Short on @behnamjalali-tech with its Instagram cover as the thumbnail (browser profile youtube-bj)
+Description=@behnamjalali_tech: each reel published on Instagram, once, as a public YouTube Short on @behnamjalali-tech with its Instagram cover as the thumbnail (browser profile youtube-bj)
 Requires=docker.service
 After=docker.service network-online.target
 Wants=network-online.target

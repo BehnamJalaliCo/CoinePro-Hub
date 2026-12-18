@@ -72,7 +72,7 @@ CREATE OR REPLACE VIEW work.studio_portable WITH (security_invoker=true) AS
     AND control.lock_state(w.company_id) IS NULL AND control.lock_state(j.company_id) IS NULL
     AND ((f.channel='instagram' AND f.kind IN ('reel','stories')
           AND f.key ~ '^(bitmart|zaribsad|dotcoin|fxbyfx|prochart|coinetrade)_'
-          AND f.account<>'behnamjalali.tech')
+          AND f.account NOT IN ('behnamjalali.tech','behnamjalali_tech'))
       OR (f.channel='telegram' AND f.kind='tg_post' AND f.key IN ('bjtech_tg','bjtech_tg_breaking')
           AND f.kit='/home/studio/kits/bjtech-telegram'))
     AND f.kit ~ '^/home/studio/kits/[a-z0-9-]+$'

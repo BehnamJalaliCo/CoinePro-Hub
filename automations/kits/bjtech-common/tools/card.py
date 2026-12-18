@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""@behnamjalali.tech LUMEN cards (COMMON/tools/card.py): every still picture of the page — the reel's cover,
+"""@behnamjalali_tech LUMEN cards (COMMON/tools/card.py): every still picture of the page — the reel's cover,
 the 12 daily story cards, the breaking-news flash story, the YouTube thumbnail — set in code, so every Persian
 letter is exact (an AI picture is only ever a picture inside the card, never its text).
 
@@ -64,7 +64,7 @@ def b64(path):
     return base64.b64encode(open(path, "rb").read()).decode()
 
 
-# ⟨2026-11-19⟩ the owner: the page's ROUND profile logo beside every «behnamjalali.tech» handle (never a coloured dot);
+# ⟨2026-11-19⟩ the owner: the page's ROUND profile logo beside every «behnamjalali_tech» handle (never a coloured dot);
 # COMMON/brand/logo_round.png is made by COMMON/tools/make_logo.py from the real Instagram profile picture
 LOGO_FILE = os.path.join(COMMON, "brand", "logo_round.png")
 
@@ -313,7 +313,7 @@ def page(spec, w, h):
            .replace("@@ACC@@", acc))
     keys = spec.get("keys") or []
     kicker = spec.get("kicker") or PILLAR_FA.get(pillar, "")
-    handle = cfg.get("handle", "behnamjalali.tech")
+    handle = cfg.get("handle", "behnamjalali_tech")
     image = img_url(spec.get("image")) if spec.get("image") else ""
     fit = spec.get("fit") or "cover"
     parts = ['<div class="bg"></div>']

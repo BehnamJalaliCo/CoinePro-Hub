@@ -9,7 +9,8 @@ daily/production/advance) works unchanged: the prompt on stdin, `--dir`, `--time
 codex-text.codex and comes back with `hub-engine to-codex`).
 
 Read-only: Claude Code in print mode with only the Read tool, inside --dir (+ the images' folders).
-Model: xhigh -> Opus 5.5, high -> Sonnet 5.5 (never a Fable model, owner 2026-11-20).
+Model: Opus 5.5 at the asked effort (owner 2026-12-18: «با اوپس ۵.۵ با افورت‌های کارشو بکنه»; was
+high -> Sonnet 5.5). Never a Fable model (owner 2026-11-20).
 Account: CLAUDE_CODE_OAUTH_TOKEN when the caller has one (a workshop job), else the token
 hub-engine left for this user in /var/lib/hq-codex/<user>/claude-oauth.token (the workshop boxes),
 else the hub's stored account token (OpenBao kv/claude-runtime/oauth-3), else the user's own login.
@@ -29,7 +30,7 @@ CLAUDE_BINS = (Path.home() / ".local/bin/claude", Path("/home/Hub/.local/bin/cla
 BAO = "http://127.0.0.1:8200/v1/kv/data/claude-runtime/"
 BAO_TOKEN = Path("/home/Hub/.secrets/openbao-admin.token")
 ACCOUNTS = ("oauth-3",)  # the owner's account of 12-17 (the two older ones are disabled orgs)
-MODELS = {"xhigh": "claude-opus-5-5", "high": "claude-sonnet-5-5"}
+MODELS = {"xhigh": "claude-opus-5-5", "high": "claude-opus-5-5"}
 
 
 def tokens() -> list[str]:

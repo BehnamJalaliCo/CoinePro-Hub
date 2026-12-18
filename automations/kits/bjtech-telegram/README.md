@@ -1,4 +1,4 @@
-# bjtech-telegram — the Telegram channel of @behnamjalali.tech (t.me/behnamjalali_tech, «Ai & TECH»)
+# bjtech-telegram — the Telegram channel of @behnamjalali_tech (t.me/behnamjalali_tech, «Ai & TECH»)
 
 **DEEP video recuts only · 2026-12-14.** Keep complete sentences and the original shot rhythm.
 Cut at a measured narration pause and place any fade outside speech. Check the first and last phrase after transcode.
@@ -105,7 +105,7 @@ counts it. Use `<blockquote expandable>` for a long quote or a transcript.
 {"posts": [
   {"at": "08:30", "type": "brief", "topic": "صبحانه‌ی هوش مصنوعی: GPT-6.2، Gemini 4 Neon و …",
    "text": "☕️ <b>صبحانه‌ی هوش مصنوعی</b> …\n\n🆔 @behnamjalali_tech",
-   "buttons": [[{"text": "اینستاگرام", "url": "https://www.instagram.com/behnamjalali.tech"},
+   "buttons": [[{"text": "اینستاگرام", "url": "https://www.instagram.com/behnamjalali_tech"},
                 {"text": "یوتیوب", "url": "https://www.youtube.com/@behnamjalali-tech"}]]},
   {"at": "10:30", "type": "tool", "topic": "Codex CLI: ایجنت کدنویسی OpenAI در ترمینال",
    "parts": [{"photo": "tg_02_card.jpg", "text": "🛠 <b>ابزار روز: Codex CLI</b> …"},

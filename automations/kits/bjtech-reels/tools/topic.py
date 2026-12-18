@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A @behnamjalali.tech topic bank (KIT/topics.md): take the next free topic, mark it, never repeat one.
+"""A @behnamjalali_tech topic bank (KIT/topics.md): take the next free topic, mark it, never repeat one.
 
 The bank names its own lanes and slots in two comment lines near its top:
   <!-- lanes: repo tool trick model explain behind -->

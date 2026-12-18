@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The page's ROUND profile logo (COMMON/brand/logo_round.png, 512x512 RGBA), the mark beside every «behnamjalali.tech»
+"""The page's ROUND profile logo (COMMON/brand/logo_round.png, 512x512 RGBA), the mark beside every «behnamjalali_tech»
 handle (the owner, 2026-11-19): the real Instagram profile picture (COMMON/brand/profile.jpg, IG-Hub account 3's
 profile_picture_url) cut to a clean circle, a hair of ink between it and a thin rim in the page's spectral light.
     PY -I COMMON/tools/make_logo.py [profile.jpg] [out.png]

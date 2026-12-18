@@ -1,5 +1,5 @@
 [Unit]
-Description=@behnamjalali.tech: the breaking-news watcher, one pass (official AI vendor sources through the hub's egress; a real new release starts the flows bjtech_flash and bjtech_breaking once)
+Description=@behnamjalali_tech: the breaking-news watcher, one pass (official AI vendor sources through the hub's egress; a real new release starts the flows bjtech_flash and bjtech_breaking once)
 Requires=docker.service
 After=docker.service network-online.target
 Wants=network-online.target

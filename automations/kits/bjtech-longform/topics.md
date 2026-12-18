@@ -1,4 +1,4 @@
-# @behnamjalali.tech — the long YouTube videos' topic bank (owner 2026-11-18: one 8–15 minute video a day)
+# @behnamjalali_tech — the long YouTube videos' topic bank (owner 2026-11-18: one 8–15 minute video a day)
 
 One topic per video, never twice. Seven lanes (README: the day's lane turns through them):
 - **deep**: one current model or product end to end (what it is, how it works, prices, best uses, limits, how to start);

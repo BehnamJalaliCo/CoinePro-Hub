@@ -1,4 +1,4 @@
-# @behnamjalali.tech reels — the topic bank (owner 2026-11-18; researched 2026-11-18, every row with its source)
+# @behnamjalali_tech reels — the topic bank (owner 2026-11-18; researched 2026-11-18, every row with its source)
 
 One topic per reel, never twice. Six lanes, one per kind of day (the order's «نوع ریلز امروز» names it):
 - **repo**: a genuinely useful GitHub repo, fast-rising (stars as of Nov 2026: the session re-checks them);

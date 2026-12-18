@@ -9,13 +9,25 @@ SOL='gpt-6.2-sol'
 ASTRA='gpt-6.3-astra'
 STAGING_POLICY='dcz-staging-v2'
 
+def claude_engine():
+    """True while the hub's text tool is the Claude twin (hub-engine to-claude)."""
+    try:
+        return b'Claude twin' in daily.CODEX.read_bytes()[:4096]
+    except OSError:
+        return False
+
+
 def invoke(prompt,images,*,effort='xhigh',model=SOL):
     if (model,effort) not in ((SOL,'high'),(SOL,'xhigh'),(ASTRA,'high')):
         raise daily.Waiting('Unconfigured visual reader')
     folder=images[-1].parent
-    if model==SOL:
+    # ⟨2026-12-18 hub⟩ the engine switch (hub-engine to-claude) swaps codex-text for its Claude twin; the
+    # Astra adviser called the codex binary itself, so it stayed on Codex. On Claude it goes through the
+    # same tool as Sol (Opus 5.5, high), the owner: «هر وقت کلید رو زدیم بچرخه به سمت کلود».
+    if model==SOL or claude_engine():
         args=[str(daily.CODEX),'--effort',effort,'--dir',str(folder),'--timeout','210']
         env=None
+        model=SOL
     else:
         root=Path('/var/lib/hq-codex')
         home=Path.home()

@@ -52,7 +52,7 @@ REDIRECT = "http://localhost"
 MAX_AGE_DAYS, PER_DAY = 60, 25
 GAP_MIN = (4, 14)
 CHANNELS = {
-    "bjtech": {"id": "UCM6vlhPvok-WkZnTMmqQbRg", "accounts": ("behnamjalali.tech",), "hint": "behnamjalali88@gmail.com",
+    "bjtech": {"id": "UCM6vlhPvok-WkZnTMmqQbRg", "accounts": ("behnamjalali.tech", "behnamjalali_tech"), "hint": "behnamjalali88@gmail.com",
                "telegram": "https://t.me/behnamjalali_tech",
                "states": (("bjtech-shorts.json", "short"), ("bjtech-youtube.json", "long"))},
     "dotcoin": {"id": "UCOGlmvdGd3Yc2uOSyeX_Z0g", "accounts": ("dotcoin.me", "dotcoinme", "dot.coin.me"),

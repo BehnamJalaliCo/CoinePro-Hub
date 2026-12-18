@@ -1,4 +1,4 @@
-# @behnamjalali.tech — the daily long YouTube video (owner 2026-11-18: «۸ تا ۱۰، ۱۲، ۱۵ دقیقه هر روز»)
+# @behnamjalali_tech — the daily long YouTube video (owner 2026-11-18: «۸ تا ۱۰، ۱۲، ۱۵ دقیقه هر روز»)
 
 ## Shared speech model · 2026-12-14
 

@@ -1,4 +1,4 @@
-# @behnamjalali.tech — the hub's host jobs for the page (owner 2026-11-18)
+# @behnamjalali_tech — the hub's host jobs for the page (owner 2026-11-18)
 
 - `breaking.py` — the always-awake breaking-news watcher (rules only, no model): every 4 minutes
   (`systemd/bjtech-breaking.timer`, as Hub) it reads the AI vendors' own feeds, API changelogs, model pages and

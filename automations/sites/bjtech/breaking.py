@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""@behnamjalali.tech — the always-awake breaking-news watcher (owner 2026-11-18; stdlib only, rules only, no model).
+"""@behnamjalali_tech — the always-awake breaking-news watcher (owner 2026-11-18; stdlib only, rules only, no model).
 
 The owner: «یک ایجنت که روی سرور همیشه بیداره: به محض اینکه مدل جدید یا ریلیز مهمی اومد (OpenAI، Anthropic، Google
 و بقیه) سریع با عکس رسمی خود سایت پست بشه، بعد ریلز کاملش». «اول قاعده، آخر هوش مصنوعی»: this pass is code; only a

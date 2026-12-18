@@ -58,7 +58,7 @@ SHORTS_DAYS = 30  # the Shorts mirrors only look at reels of the last 30 days (R
 # ⟨2026-12-04⟩ every Instagram name of the DotCoin page (dotcoin.me -> dotcoinme -> dot.coin.me, see dotcoin
 # youtube.py ACCOUNTS_SQL): only «dotcoin.me» was here, so dot.coin.me reels lost their video before the Short
 # (W-001513, 12-02 reel, no Short)
-SHORTS = {"behnamjalali.tech": SITES / "bjtech-shorts.json",
+SHORTS = {**{a: SITES / "bjtech-shorts.json" for a in ("behnamjalali.tech", "behnamjalali_tech")},
           **{a: SITES / "dotcoin-youtube.json" for a in ("dotcoin.me", "dotcoinme", "dot.coin.me")}}
 LONG_STATES = ((SITES / "bjtech-youtube.json", "runs"), (SITES / "dotcoin-youtube.json", "long_runs"))
 LONG_TMPS = (SITES / "bjtech-longform-tmp", SITES / "longform-tmp")

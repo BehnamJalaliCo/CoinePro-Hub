@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""@behnamjalali.tech: the daily long video (flow bjtech_long) -> ONE upload on its YouTube channel (stdlib + ffprobe).
+"""@behnamjalali_tech: the daily long video (flow bjtech_long) -> ONE upload on its YouTube channel (stdlib + ffprobe).
 
 The upload runs in the hub's signed-in browser profile `youtube-bj` (its own Google account; recipe
 infra/egress/recipes/youtube-bj.yaml), never through the YouTube Data API (an unaudited project's uploads are
@@ -18,7 +18,7 @@ A due pass (bjtech-longform.timer, every 10 minutes, as Hub) for each run of the
   6. then the video's tags and language (`details`), its Persian subtitles (`subtitles`) and, when the upload did
      not take it, its thumbnail (`thumbnail`), each tried again on later passes (at most 3 times).
   7. ⟨2026-11-19, the owner⟩ once the video is PUBLIC (its id in the channel's public feed, which lists public
-     videos only), ONE Instagram story on @behnamjalali.tech (a LUMEN story card made from the video's thumbnail:
+     videos only), ONE Instagram story on @behnamjalali_tech (a LUMEN story card made from the video's thumbnail:
      the bjtech-common card.py, type story) and ONE post on the page's Telegram channel (the thumbnail, the title,
      a hook from the description, the link as a button). Both go the hub's own ways, inside the api (`docker
      exec`, as breaking.py): the story is session_publish._send (IG-Hub's `publish` job, the stories flows'
@@ -584,7 +584,7 @@ def promote(state: dict, up: dict, public: set[str] | None) -> None:
         photo = (keep / "thumbnail.jpg").read_bytes()
         pv = probe(keep / "thumbnail.jpg")
         ps = next((s for s in pv.get("streams", []) if s.get("codec_type") == "video"), {})
-        job = {"video_id": vid, "work": ref, "account": str(config().get("handle") or "behnamjalali.tech"),
+        job = {"video_id": vid, "work": ref, "account": str(config().get("handle") or "behnamjalali_tech"),
                "company": "IG", "title": short_title(str(meta.get("title") or ""))[:200],
                "topic": f"ویدیوی یوتیوب: {short_title(str(meta.get('title') or ''))}"[:300],
                "day": state["runs"].get(ref, {}).get("day"), "flow_key": "bjtech_long",

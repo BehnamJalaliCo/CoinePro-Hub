@@ -26,13 +26,20 @@ import subprocess
 import sys
 from datetime import UTC, datetime, timedelta
 
-PAGES = {"behnamjalali.tech": "bjtech-reels", "fxbyfx": "fxbyfx-reels", "dot.coin.me": "dotcoin-reels"}
+PAGES = {"behnamjalali_tech": "bjtech-reels", "fxbyfx": "fxbyfx-reels", "dot.coin.me": "dotcoin-reels"}
 WINDOW_DAYS = 28
 KEEP = 12
 PG = "coinepro-hq-postgres-1"
-IGQ = ["ssh", "-p", "1367", "-i", "/home/Hub/.ssh/hubcenter_ed25519", "-o", "BatchMode=yes",
-       "-o", "ConnectTimeout=20", "hub@65.109.212.82",
-       "sudo incus exec ighub -- su postgres -c 'psql -d ighub -X -A -t -P pager=off'"]
+# ⟨2026-12-18⟩ pages of the SECOND Meta app live on the second IG-Hub (box ighub-2, database ighub2):
+# @behnamjalali_tech (the old @behnamjalali.tech was disabled) and @dontcallzero
+IG2 = frozenset({"behnamjalali_tech", "dontcallzero"})
+
+
+def igq(account: str) -> list[str]:
+    box, db = ("ighub-2", "ighub2") if account in IG2 else ("ighub", "ighub")
+    return ["ssh", "-p", "1367", "-i", "/home/Hub/.ssh/hubcenter_ed25519", "-o", "BatchMode=yes",
+            "-o", "ConnectTimeout=20", "hub@65.109.212.82",
+            f"sudo incus exec {box} -- su postgres -c 'psql -d {db} -X -A -t -P pager=off'"]
 QWORDS = re.compile(
     r"(چطور|چطوری|چجوری|چگونه|چرا|چیه|چیست|کدوم|کدام|آیا|^میشه|^می‌شه|چقدر|کجا|فرق|بهتره|یا\s+نه|"
     r"یعنی\s+چی|سوال|سؤال|راهنمایی)")
@@ -55,7 +62,7 @@ def fetch(account: str) -> list[dict]:
     AND c.from_id IS DISTINCT FROM a.ig_user_id
     AND lower(coalesce(c.from_username, '')) <> lower(coalesce(a.username, ''))
     AND length(coalesce(c.text, '')) BETWEEN 15 AND 400) r;"""
-    r = subprocess.run(IGQ, input=sql.encode(), capture_output=True, timeout=180)
+    r = subprocess.run(igq(account), input=sql.encode(), capture_output=True, timeout=180)
     if r.returncode != 0:
         raise SystemExit(f"IG-Hub query failed: {r.stderr.decode('utf-8', 'replace')[:300]}")
     return json.loads(r.stdout.decode("utf-8") or "[]")

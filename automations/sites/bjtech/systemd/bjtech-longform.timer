@@ -1,5 +1,5 @@
 [Unit]
-Description=@behnamjalali.tech: publish the long YouTube video of the flow bjtech_long at its hour, every 10 minutes
+Description=@behnamjalali_tech: publish the long YouTube video of the flow bjtech_long at its hour, every 10 minutes
 
 [Timer]
 OnBootSec=11min

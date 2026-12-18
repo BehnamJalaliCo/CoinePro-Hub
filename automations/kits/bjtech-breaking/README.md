@@ -1,4 +1,4 @@
-# @behnamjalali.tech — BREAKING NEWS (owner 2026-11-18: «همیشه بیدار … به محض اینکه مدل جدید یا ریلیز مهمی اومد»)
+# @behnamjalali_tech — BREAKING NEWS (owner 2026-11-18: «همیشه بیدار … به محض اینکه مدل جدید یا ریلیز مهمی اومد»)
 
 ## Speech-led motion for new edits · 2026-12-14
 

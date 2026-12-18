@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""@behnamjalali.tech LUMEN sound (KIT/motion/sound.py): the page's own sonic identity, made here in code (no
+"""@behnamjalali_tech LUMEN sound (KIT/motion/sound.py): the page's own sonic identity, made here in code (no
 licence issue, never another page's bed): glassy FM bells, a warm sub pulse, an airy pad, soft UI blips on the
 edit's beats, low airy whooshes on the designed transitions, the boot chime on frame 0 and the resolve chord under
 the end card. Then the final voice, mixed for Instagram / YouTube.

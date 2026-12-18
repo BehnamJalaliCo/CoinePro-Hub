@@ -38,7 +38,7 @@ the site's own rules (tools/seo_pack.py) and published, reviewed and indexed by 
 git in /home/studio/kits/seo-node (npm: lighthouse 12.6.1 with puppeteer-core; run through a pipe).
 
 bjtech-reels, bjtech-stories, bjtech-breaking, bjtech-longform (+ bjtech-common): the owner's last page
-@behnamjalali.tech («Behnam Jalali | AI & Tech», company IG, IG-Hub account 3) and its YouTube channel
+@behnamjalali_tech («Behnam Jalali | AI & Tech», company IG; since 2026-12-18 on the SECOND IG-Hub, ighub-2 account 1 — the old @behnamjalali.tech was disabled) and its YouTube channel
 @behnamjalali-tech (owner, 2026-11-18: «فوق‌العاده متفاوت … پریمیوم‌ترین حالت ممکن»). Its own language, LUMEN
 (bjtech-common/DIRECTION.md): an AI-native interface on ink, glass panels, live code, real benchmark bars, the
 spectral edge, Estedad + Geist (fonts-bj, OFL), its own sound (bjtech-reels/motion/sound.py) and its own engine

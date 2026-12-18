@@ -1,4 +1,4 @@
-# @behnamjalali.tech — the day's 12 stories (owner 2026-11-18: «۱۰ تا ۱۵ استوری در روز: آموزش، معرفی، تکنولوژی، خبرهای داغ»)
+# @behnamjalali_tech — the day's 12 stories (owner 2026-11-18: «۱۰ تا ۱۵ استوری در روز: آموزش، معرفی، تکنولوژی، خبرهای داغ»)
 
 > **All new artwork** must use native image generation inside ChatGPT **Chat** through the Hub web
 > player. Use `substitute.call` with seat `creative`, kind `image`, player `gpt`. Keep the call reference,

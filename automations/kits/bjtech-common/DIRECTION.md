@@ -1,4 +1,4 @@
-# @behnamjalali.tech — DIRECTION: the LUMEN language (owner 2026-11-18)
+# @behnamjalali_tech — DIRECTION: the LUMEN language (owner 2026-11-18)
 
 **Motion timing · new reels from 2026-12-14.** Preserve this visual language. One composition per idea, typically 4–6 s.
 Bring in only the next relevant detail on its spoken cue. A change of focus can happen inside the same composition.
@@ -58,7 +58,7 @@ The bar is `KIT/example/` of bjtech-reels (Claude Fable 5.2, 62 s): read its NOT
   No full stop, «،» or «؛» at the end of on-screen text. No word ever touches a frame edge or a panel border.
 
 ## 3.1 The handle and the counters (the owner, 2026-11-19; HARD)
-- **The page's round profile logo beside every «behnamjalali.tech» handle** (stories, reels, Shorts, long videos,
+- **The page's round profile logo beside every «behnamjalali_tech» handle** (stories, reels, Shorts, long videos,
   thumbnails, Telegram pictures, the end card): `COMMON/brand/logo_round.png` (the real Instagram profile picture,
   a clean circle with a thin spectral rim; `COMMON/tools/make_logo.py` makes it again only when the profile picture
   changes). Never a coloured dot. card.py, the stage (`brand`) and KIT/templates of Telegram draw it themselves.
