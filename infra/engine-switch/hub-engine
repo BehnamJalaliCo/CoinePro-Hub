@@ -593,7 +593,7 @@ def ty(cmd: str, *, stdin: str | None = None, check: bool = True) -> subprocess.
         return subprocess.CompletedProcess([], 0, "", "")
     r = subprocess.run([*SSH, script], input=stdin or "", text=True, capture_output=True, timeout=1500)
     for line in (r.stdout or "").splitlines():
-        if line.strip():
+        if line.strip() and cmd != "status":
             say(f"  tradeyar: {line}")
     if check and r.returncode != 0:
         raise RuntimeError(f"tradeyar ty-engine {cmd} failed: {(r.stdout + r.stderr).strip()[-300:]}")
@@ -882,6 +882,22 @@ def status(as_json: bool = False) -> int:
     rows["DRIFT"] = drift or "none"
     if as_json:
         print(json.dumps(rows, ensure_ascii=False, indent=1, default=str))
+        return 0
+    if "--fa" in ARGS:  # the owner's menu: a short Persian summary
+        fa = {"codex": "Codex", "claude": "Claude"}
+        ty_ = rows["tradeyar bridges"] if isinstance(rows["tradeyar bridges"], dict) else {}
+        ok = lambda v: "سالم" if v in ("healthy", "up", "enabled", True) else f"مشکل ({v})"  # noqa: E731
+        print(f"موتور اصلی هاب      : {fa.get(env['HQ_ENGINE'] or 'codex')}")
+        print(f"کمک‌کار             : {env['HQ_ENGINE_HELPERS'] or 'ندارد'}")
+        print(f"پل‌های تریدیار       : {fa.get(ty_.get('mode'), ty_.get('mode'))}")
+        print(f"هاب (api / worker)  : {ok(health('coinepro-hq-api-1'))} / {ok(health('coinepro-hq-worker-1'))}")
+        print("نشست‌های Codex       : " + "، ".join(f"{b} {ok(v)}" for b, v in rows["codex remote"].items()))
+        print("نشست‌های Claude      : " + "، ".join(f"{n} {ok(v)}" for n, v in rows["claude RC"].items()))
+        print(f"کار در حال اجرا      : {sum(rows['running turns'].values())}")
+        print(f"فضای آزاد دیسک       : {rows['host / free GiB']} گیگ")
+        print(f"کلید OpenBao         : {'سالم' if 'valid' in rows['openbao admin token'] else 'منقضی'}")
+        print(f"آخرین سوییچ          : {rows['last journal']}")
+        print("ناهماهنگی            : " + ("ندارد" if drift == [] else " | ".join(drift)))
         return 0
     for k, v in rows.items():
         say(f"{k:26}: {v}")
