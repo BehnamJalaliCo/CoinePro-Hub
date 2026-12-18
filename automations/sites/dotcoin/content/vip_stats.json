@@ -2,14 +2,14 @@
  "_note": "TradeYar's public record (its own public API, no key); written by seo.py --vip-stats, never by hand.",
  "source": "https://tradeyar.trade-future.ir/api/v1/public/performance/summary",
  "methodology": "1.2.0",
- "as_of": "2026-12-16T18:50:07+00:00",
+ "as_of": "2026-12-17T23:20:05+00:00",
  "from": "2026-05-17T15:13:12+00:00",
- "days": 213,
- "trades": 1931,
+ "days": 214,
+ "trades": 1936,
  "win_rate_pct": 63.5,
  "profit_factor": 1.8,
  "symbols": 108,
- "published_to_telegram": 1634,
+ "published_to_telegram": 1639,
  "d30_trades": 86,
  "d30_win_rate_pct": 70.9
 }

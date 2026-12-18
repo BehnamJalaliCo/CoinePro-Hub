@@ -1735,5 +1735,177 @@
     "note": "New URL."
    }
   }
+ },
+ {
+  "id": "exp-2026-12-18-01",
+  "page": "/learn/trend-line/",
+  "query": "خط روند چیست",
+  "change": "Added a new lesson on drawing and reading trend lines and two inbound editorial links.",
+  "baseline": {
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-17",
+   "in_export": false,
+   "indexed": null,
+   "inspected_on": null,
+   "query": {
+    "term": "خط روند چیست",
+    "metrics": null
+   },
+   "note": "New URL, absent from the source snapshot and previous exports."
+  },
+  "opened": "2026-12-18",
+  "judge_on": "2027-01-01",
+  "review_28d_on": "2027-01-15",
+  "verdict": null,
+  "measure": "At +14, compare URL inspection, crawl date and available position/CTR. At +28, record search impressions and clicks, and judge outcomes only with an adequate sample."
+ },
+ {
+  "id": "exp-2026-12-18-02",
+  "page": "/learn/swing-trading/",
+  "query": null,
+  "change": "Added one sentence with a trend-line link after the list of market structures.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-17",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-16",
+   "query": null,
+   "note": "No page row in the export."
+  },
+  "opened": "2026-12-18",
+  "judge_on": "2027-01-01",
+  "review_28d_on": "2027-01-15",
+  "verdict": null,
+  "measure": "At +14, compare URL inspection, crawl date and available position/CTR. At +28, record search impressions and clicks, and judge outcomes only with an adequate sample.",
+  "target": {
+   "page": "/learn/trend-line/",
+   "baseline": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-17",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": {
+     "term": "خط روند چیست",
+     "metrics": null
+    },
+    "note": "New URL, absent from the source snapshot and previous exports."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-18-03",
+  "page": "/learn/divergence/",
+  "query": null,
+  "change": "Added one sentence with a trend-line link after the numbered divergence checklist.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-17",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-17",
+   "query": null,
+   "note": "No page row in the export."
+  },
+  "opened": "2026-12-18",
+  "judge_on": "2027-01-01",
+  "review_28d_on": "2027-01-15",
+  "verdict": null,
+  "measure": "At +14, compare URL inspection, crawl date and available position/CTR. At +28, record search impressions and clicks, and judge outcomes only with an adequate sample.",
+  "target": {
+   "page": "/learn/trend-line/",
+   "baseline": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-17",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": {
+     "term": "خط روند چیست",
+     "metrics": null
+    },
+    "note": "New URL, absent from the source snapshot and previous exports."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-18-04",
+  "page": "/learn/ichimoku/",
+  "query": null,
+  "change": "Linked the existing simple moving average phrase in the range midpoint example.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-17",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-17",
+   "query": null,
+   "note": "No page row in the export."
+  },
+  "opened": "2026-12-18",
+  "judge_on": "2027-01-01",
+  "review_28d_on": "2027-01-15",
+  "verdict": null,
+  "measure": "At +14, compare URL inspection, crawl date and available position/CTR. At +28, record search impressions and clicks, and judge outcomes only with an adequate sample.",
+  "target": {
+   "page": "/learn/moving-average/",
+   "baseline": {
+    "clicks": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-17",
+    "in_export": false,
+    "indexed": false,
+    "inspected_on": "2026-12-17",
+    "query": {
+     "term": "میانگین متحرک چیست",
+     "metrics": null
+    },
+    "note": "No page row in the export."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-18-05",
+  "page": "/glossary/",
+  "query": null,
+  "change": "Added definitions for trend-line and trend-line-break with stable anchors.",
+  "baseline": {
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "ctr": 0.0,
+   "position": 48.5,
+   "window": "28-day export 2026-12-17",
+   "in_export": true,
+   "indexed": true,
+   "inspected_on": "2026-12-15",
+   "query": null,
+   "note": null
+  },
+  "opened": "2026-12-18",
+  "judge_on": "2027-01-01",
+  "review_28d_on": "2027-01-15",
+  "verdict": null,
+  "measure": "At +14, compare URL inspection, crawl date and available position/CTR. At +28, record search impressions and clicks, and judge outcomes only with an adequate sample."
  }
 ]

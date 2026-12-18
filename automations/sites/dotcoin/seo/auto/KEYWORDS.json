@@ -42,12 +42,12 @@
    "suggest": "suggest: کد رفرال ال بانک / کجاست",
    "gsc": {
     "clicks": 0.0,
-    "impressions": 7.0,
+    "impressions": 6.0,
     "ctr": 0.0,
-    "position": 60.14,
-    "window": "28-day export 2026-12-16"
+    "position": 58.17,
+    "window": "28-day export 2026-12-17"
    },
-   "updated": "2026-12-17"
+   "updated": "2026-12-18"
   },
   "کد رفرال اوربیت": {
    "page": "/exchanges/ourbit/",
@@ -58,9 +58,9 @@
     "impressions": 6.0,
     "ctr": 0.0,
     "position": 46.33,
-    "window": "28-day export 2026-12-16"
+    "window": "28-day export 2026-12-17"
    },
-   "updated": "2026-12-17"
+   "updated": "2026-12-18"
   },
   "صرافی weex": {
    "page": "/exchanges/weex/",
@@ -71,9 +71,9 @@
     "impressions": 2.0,
     "ctr": 0.0,
     "position": 63.5,
-    "window": "28-day export 2026-12-16"
+    "window": "28-day export 2026-12-17"
    },
-   "updated": "2026-12-17"
+   "updated": "2026-12-18"
   },
   "ال بانک ثبت نام": {
    "page": "/exchanges/lbank/",
@@ -84,9 +84,9 @@
     "impressions": 4.0,
     "ctr": 0.0,
     "position": 65.25,
-    "window": "28-day export 2026-12-16"
+    "window": "28-day export 2026-12-17"
    },
-   "updated": "2026-12-17"
+   "updated": "2026-12-18"
   },
   "ثبت نام در lbank": {
    "page": "/exchanges/lbank/",
@@ -97,9 +97,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 52.0,
-    "window": "28-day export 2026-12-16"
+    "window": "28-day export 2026-12-17"
    },
-   "updated": "2026-12-17"
+   "updated": "2026-12-18"
   },
   "صرافی ویکس": {
    "page": "/exchanges/weex/",
@@ -110,9 +110,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 65.0,
-    "window": "28-day export 2026-12-16"
+    "window": "28-day export 2026-12-17"
    },
-   "updated": "2026-12-17"
+   "updated": "2026-12-18"
   },
   "دپوزیت چیست": {
    "page": "/glossary/#deposit",
@@ -123,9 +123,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 88.0,
-    "window": "28-day export 2026-12-16"
+    "window": "28-day export 2026-12-17"
    },
-   "updated": "2026-12-17",
+   "updated": "2026-12-18",
    "note": "suggest «دپوزیت» 2026-11-28 mostly hotel/car/rent; the crypto how-to is longform #92 exchange-withdrawal-guide (reserved)"
   },
   "سیگنال ارز دیجیتال چیست": {
@@ -228,9 +228,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 8.0,
-    "window": "28-day export 2026-12-16"
+    "window": "28-day export 2026-12-17"
    },
-   "updated": "2026-12-17"
+   "updated": "2026-12-18"
   },
   "دانلود صرافی ال بانک": {
    "page": "/exchanges/lbank/",
@@ -241,9 +241,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 93.0,
-    "window": "28-day export 2026-12-16"
+    "window": "28-day export 2026-12-17"
    },
-   "updated": "2026-12-17"
+   "updated": "2026-12-18"
   },
   "usdc چیست": {
    "page": "/learn/usdc/",
@@ -806,11 +806,11 @@
    "updated": "2026-12-05"
   },
   "خط روند چیست": {
-   "page": null,
-   "cluster": null,
-   "suggest": "suggest «خط روند» 6/9 on-topic (در ترید، صعودی و نزولی، در تحلیل تکنیکال; phone-number noise) — 2026-12-08",
+   "page": "/learn/trend-line/",
+   "cluster": "trend-line",
+   "suggest": "suggest «خط روند» 6/9 on-topic (در ترید، صعودی و نزولی، در تحلیل تکنیکال; phone-number noise) — 2026-12-08 | Google Suggest «خط روند» (2026-12-17)",
    "gsc": null,
-   "updated": "2026-12-08"
+   "updated": "2026-12-18"
   },
   "استاپ لیمیت یعنی چه": {
    "page": null,
@@ -1045,9 +1045,9 @@
     "impressions": 2.0,
     "ctr": 0.0,
     "position": 6.5,
-    "window": "28-day export 2026-12-16"
+    "window": "28-day export 2026-12-17"
    },
-   "updated": "2026-12-17"
+   "updated": "2026-12-18"
   },
   "صندوق etf بیت کوین چیست": {
    "page": "/learn/bitcoin-etf/",
@@ -1259,6 +1259,69 @@
    "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو د»)",
    "gsc": null,
    "updated": "2026-12-17"
+  },
+  "خط روند صعودی و نزولی": {
+   "page": "/learn/trend-line/",
+   "cluster": "trend-line",
+   "suggest": "Google Suggest «خط روند» (2026-12-17)",
+   "gsc": null,
+   "updated": "2026-12-18"
+  },
+  "خط روند در تحلیل تکنیکال": {
+   "page": "/learn/trend-line/",
+   "cluster": "trend-line",
+   "suggest": "Google Suggest «خط روند» (2026-12-17)",
+   "gsc": null,
+   "updated": "2026-12-18"
+  },
+  "چطور خط روند بکشیم": {
+   "page": "/learn/trend-line/",
+   "cluster": "trend-line",
+   "suggest": "Google Suggest «خط روند چطور» (2026-12-17)",
+   "gsc": null,
+   "updated": "2026-12-18"
+  },
+  "شکست خط روند چیست": {
+   "page": "/learn/trend-line/",
+   "cluster": "trend-line",
+   "suggest": "Google Suggest «خط روند چیست» (2026-12-17)",
+   "gsc": null,
+   "updated": "2026-12-18"
+  },
+  "خط روند در تریدینگ ویو": {
+   "page": "/learn/trend-line/",
+   "cluster": "trend-line",
+   "suggest": "Google Suggest «خط روند د» (2026-12-17)",
+   "gsc": null,
+   "updated": "2026-12-18"
+  },
+  "خط روند صعودی چیست": {
+   "page": "/learn/trend-line/",
+   "cluster": "trend-line",
+   "suggest": "Google Suggest «خط روند چیست» (2026-12-17)",
+   "gsc": null,
+   "updated": "2026-12-18"
+  },
+  "خط روند نزولی چیست": {
+   "page": "/learn/trend-line/",
+   "cluster": "trend-line",
+   "suggest": "Google Suggest «خط روند چیست» (2026-12-17)",
+   "gsc": null,
+   "updated": "2026-12-18"
+  },
+  "خط روند داینامیک چیست": {
+   "page": "/learn/trend-line/",
+   "cluster": "trend-line",
+   "suggest": "Google Suggest «خط روند چیست» (2026-12-17)",
+   "gsc": null,
+   "updated": "2026-12-18"
+  },
+  "شکست خط روند و پولبک": {
+   "page": "/learn/trend-line/",
+   "cluster": "trend-line",
+   "suggest": "Google Suggest «خط روند پ» (2026-12-17)",
+   "gsc": null,
+   "updated": "2026-12-18"
   }
  }
 }
