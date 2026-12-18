@@ -403,7 +403,7 @@ def ensure_account_row() -> None:
                        secret_ref, api_base, models, default_model, pricing, limits, fallback_priority)
                   SELECT {q(NEW_ACCOUNT)}, kind, provider, 'Claude subscription (account of 2026-12-17)',
                          'disabled', 'the engine switch: on only while Claude is on',
-                         'kv/claude-runtime/oauth-3', api_base, models, default_model, pricing, limits, 0
+                         'kv/claude-runtime/oauth-3', api_base, models, default_model, pricing, limits, NULL
                     FROM llm.connections WHERE key = 'claude-max'""")
 
 
@@ -896,6 +896,9 @@ def execute(plan: dict, tag: str, *, resume: dict | None = None) -> int:
     journal["finished"] = datetime.now(UTC).isoformat()
     save_journal(journal)
     log(f"{tag} done: {plan['env']} (snapshot {Path(journal['snapshot']).name})")
+    if not DRY:
+        say(f"switch complete: primary {plan['primary']}. Final whole-hub check (make verify-live), up to 15 min…")
+        say("سوییچ کامل شد. حالا بررسی نهایی کل هاب (تا ۱۵ دقیقه)؛ صبر کنید، چیزی را نبندید.")
     live = subprocess.run(["make", "-C", str(REPO), "verify-live"], capture_output=True, text=True,
                           timeout=900) if not DRY else None
     if live is not None:
