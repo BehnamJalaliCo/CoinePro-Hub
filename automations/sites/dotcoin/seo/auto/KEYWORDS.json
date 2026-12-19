@@ -45,9 +45,9 @@
     "impressions": 6.0,
     "ctr": 0.0,
     "position": 58.17,
-    "window": "28-day export 2026-12-17"
+    "window": "28-day export 2026-12-18"
    },
-   "updated": "2026-12-18"
+   "updated": "2026-12-19"
   },
   "کد رفرال اوربیت": {
    "page": "/exchanges/ourbit/",
@@ -55,12 +55,12 @@
    "suggest": "suggest «کد رفرال» #3",
    "gsc": {
     "clicks": 0.0,
-    "impressions": 6.0,
+    "impressions": 4.0,
     "ctr": 0.0,
-    "position": 46.33,
-    "window": "28-day export 2026-12-17"
+    "position": 44.0,
+    "window": "28-day export 2026-12-18"
    },
-   "updated": "2026-12-18"
+   "updated": "2026-12-19"
   },
   "صرافی weex": {
    "page": "/exchanges/weex/",
@@ -68,12 +68,12 @@
    "suggest": null,
    "gsc": {
     "clicks": 0.0,
-    "impressions": 2.0,
+    "impressions": 1.0,
     "ctr": 0.0,
-    "position": 63.5,
-    "window": "28-day export 2026-12-17"
+    "position": 67.0,
+    "window": "28-day export 2026-12-18"
    },
-   "updated": "2026-12-18"
+   "updated": "2026-12-19"
   },
   "ال بانک ثبت نام": {
    "page": "/exchanges/lbank/",
@@ -84,9 +84,9 @@
     "impressions": 4.0,
     "ctr": 0.0,
     "position": 65.25,
-    "window": "28-day export 2026-12-17"
+    "window": "28-day export 2026-12-18"
    },
-   "updated": "2026-12-18"
+   "updated": "2026-12-19"
   },
   "ثبت نام در lbank": {
    "page": "/exchanges/lbank/",
@@ -97,9 +97,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 52.0,
-    "window": "28-day export 2026-12-17"
+    "window": "28-day export 2026-12-18"
    },
-   "updated": "2026-12-18"
+   "updated": "2026-12-19"
   },
   "صرافی ویکس": {
    "page": "/exchanges/weex/",
@@ -110,9 +110,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 65.0,
-    "window": "28-day export 2026-12-17"
+    "window": "28-day export 2026-12-18"
    },
-   "updated": "2026-12-18"
+   "updated": "2026-12-19"
   },
   "دپوزیت چیست": {
    "page": "/glossary/#deposit",
@@ -123,9 +123,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 88.0,
-    "window": "28-day export 2026-12-17"
+    "window": "28-day export 2026-12-18"
    },
-   "updated": "2026-12-18",
+   "updated": "2026-12-19",
    "note": "suggest «دپوزیت» 2026-11-28 mostly hotel/car/rent; the crypto how-to is longform #92 exchange-withdrawal-guide (reserved)"
   },
   "سیگنال ارز دیجیتال چیست": {
@@ -228,9 +228,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 8.0,
-    "window": "28-day export 2026-12-17"
+    "window": "28-day export 2026-12-18"
    },
-   "updated": "2026-12-18"
+   "updated": "2026-12-19"
   },
   "دانلود صرافی ال بانک": {
    "page": "/exchanges/lbank/",
@@ -241,9 +241,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 93.0,
-    "window": "28-day export 2026-12-17"
+    "window": "28-day export 2026-12-18"
    },
-   "updated": "2026-12-18"
+   "updated": "2026-12-19"
   },
   "usdc چیست": {
    "page": "/learn/usdc/",
@@ -799,11 +799,11 @@
    "updated": "2026-12-05"
   },
   "امواج الیوت چیست": {
-   "page": null,
+   "page": "/learn/elliott-wave/",
    "cluster": "elliott-wave",
-   "suggest": "suggest «امواج الیوت» 9 (pdf/teacher heavy; «چیست»، «به زبان ساده») (2026-12-05)",
+   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت») (102 distinct raw completions incl. noise)",
    "gsc": null,
-   "updated": "2026-12-05"
+   "updated": "2026-12-19"
   },
   "خط روند چیست": {
    "page": "/learn/trend-line/",
@@ -1042,12 +1042,12 @@
    "suggest": null,
    "gsc": {
     "clicks": 0.0,
-    "impressions": 2.0,
+    "impressions": 1.0,
     "ctr": 0.0,
-    "position": 6.5,
-    "window": "28-day export 2026-12-17"
+    "position": 10.0,
+    "window": "28-day export 2026-12-18"
    },
-   "updated": "2026-12-18"
+   "updated": "2026-12-19"
   },
   "صندوق etf بیت کوین چیست": {
    "page": "/learn/bitcoin-etf/",
@@ -1322,6 +1322,160 @@
    "suggest": "Google Suggest «خط روند پ» (2026-12-17)",
    "gsc": null,
    "updated": "2026-12-18"
+  },
+  "امواج الیوت به زبان ساده": {
+   "page": "/learn/elliott-wave/",
+   "cluster": "elliott-wave",
+   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت») (102 distinct raw completions incl. noise)",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "چگونه امواج الیوت را تشخیص دهیم": {
+   "page": "/learn/elliott-wave/",
+   "cluster": "elliott-wave",
+   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت چگونه») (102 distinct raw completions incl. noise)",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "امواج الیوت اصلاحی": {
+   "page": "/learn/elliott-wave/",
+   "cluster": "elliott-wave",
+   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ا») (102 distinct raw completions incl. noise)",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "امواج الیوت در ارز دیجیتال": {
+   "page": "/learn/elliott-wave/",
+   "cluster": "elliott-wave",
+   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ا») (102 distinct raw completions incl. noise)",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "اندیکاتور امواج الیوت تریدینگ ویو": {
+   "page": "/learn/elliott-wave/",
+   "cluster": "elliott-wave",
+   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ت») (102 distinct raw completions incl. noise)",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "امواج الیوت در تریدینگ ویو": {
+   "page": "/learn/elliott-wave/",
+   "cluster": "elliott-wave",
+   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ت») (102 distinct raw completions incl. noise)",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "آموزش امواج الیوت به زبان ساده": {
+   "page": "/learn/elliott-wave/",
+   "cluster": "elliott-wave",
+   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ب») (102 distinct raw completions incl. noise)",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "رسم امواج الیوت": {
+   "page": "/learn/elliott-wave/",
+   "cluster": "elliott-wave",
+   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ر») (102 distinct raw completions incl. noise)",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "شمارش امواج الیوت": {
+   "page": "/learn/elliott-wave/",
+   "cluster": "elliott-wave",
+   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ش») (102 distinct raw completions incl. noise)",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "قوانین امواج الیوت": {
+   "page": "/learn/elliott-wave/",
+   "cluster": "elliott-wave",
+   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ق») (102 distinct raw completions incl. noise)",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "امواج الیوت نزولی": {
+   "page": "/learn/elliott-wave/",
+   "cluster": "elliott-wave",
+   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ن») (102 distinct raw completions incl. noise)",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "معایب امواج الیوت": {
+   "page": "/learn/elliott-wave/",
+   "cluster": "elliott-wave",
+   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت م») (102 distinct raw completions incl. noise)",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "امواج الیوت در تحلیل تکنیکال": {
+   "page": "/learn/elliott-wave/",
+   "cluster": "elliott-wave",
+   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ت») (102 distinct raw completions incl. noise)",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "بهترین کانال سیگنال ارز دیجیتال رایگان نی نی سایت": {
+   "page": null,
+   "cluster": "crypto-signal-checklist",
+   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "بهترین کانال سیگنال ارز دیجیتال ایرانی": {
+   "page": null,
+   "cluster": "crypto-signal-checklist",
+   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "بهترین کانال سیگنال ارز دیجیتال تلگرام": {
+   "page": null,
+   "cluster": "crypto-signal-checklist",
+   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "بهترین کانال سیگنال ارز دیجیتال رایگان روبیکا": {
+   "page": null,
+   "cluster": "crypto-signal-checklist",
+   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "بهترین کانال سیگنال ارز دیجیتال خارجی": {
+   "page": null,
+   "cluster": "crypto-signal-checklist",
+   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "بهترین کانال سیگنال ارز دیجیتال ایرانی روبیکا": {
+   "page": null,
+   "cluster": "crypto-signal-checklist",
+   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "بهترین کانال سیگنال ارز دیجیتال رایگان تلگرام": {
+   "page": null,
+   "cluster": "crypto-signal-checklist",
+   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "بهترین کانال سیگنال ارز دیجیتال ایرانی تلگرام": {
+   "page": null,
+   "cluster": "crypto-signal-checklist",
+   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+   "gsc": null,
+   "updated": "2026-12-19"
+  },
+  "بهترین کانال سیگنال ارز دیجیتال رایگان": {
+   "page": null,
+   "cluster": "crypto-signal-checklist",
+   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+   "gsc": null,
+   "updated": "2026-12-19"
   }
  }
 }

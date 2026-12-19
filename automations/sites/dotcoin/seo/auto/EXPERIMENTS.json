@@ -885,7 +885,27 @@
   },
   "opened": "2026-12-05",
   "judge_on": "2026-12-19",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-19",
+   "result": "keep",
+   "note": "Only 31 property impressions, no page/query row in the 28-day export; too little data. Latest inspection 2026-12-12: indexed=False. Keep the existing lesson/link; no ranking conclusion. Recheck at +28 on 2027-01-02.",
+   "observed": {
+    "clicks": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-18",
+    "in_export": false,
+    "indexed": false,
+    "inspected_on": "2026-12-12",
+    "query": {
+     "term": "باند بولینگر چیست",
+     "metrics": null
+    },
+    "note": "No page row in the export."
+   }
+  },
+  "review_28d_on": "2027-01-02"
  },
  {
   "id": "exp-2026-12-05-02",
@@ -898,7 +918,27 @@
   },
   "opened": "2026-12-05",
   "judge_on": "2026-12-19",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-19",
+   "result": "keep",
+   "note": "Only 31 property impressions, no page/query row in the 28-day export; too little data. Latest inspection 2026-12-16: indexed=True. Keep the existing lesson/link; no ranking conclusion. Recheck at +28 on 2027-01-02.",
+   "observed": {
+    "clicks": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-18",
+    "in_export": false,
+    "indexed": true,
+    "inspected_on": "2026-12-16",
+    "query": {
+     "term": "(index state)",
+     "metrics": null
+    },
+    "note": "No page row in the export."
+   }
+  },
+  "review_28d_on": "2027-01-02"
  },
  {
   "id": "exp-2026-12-05-03",
@@ -911,7 +951,27 @@
   },
   "opened": "2026-12-05",
   "judge_on": "2026-12-19",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-19",
+   "result": "keep",
+   "note": "Only 31 property impressions, no page/query row in the 28-day export; too little data. Latest inspection 2026-12-12: indexed=False. Keep the existing lesson/link; no ranking conclusion. Recheck at +28 on 2027-01-02.",
+   "observed": {
+    "clicks": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-18",
+    "in_export": false,
+    "indexed": false,
+    "inspected_on": "2026-12-12",
+    "query": {
+     "term": "سفارش لیمیت چیست",
+     "metrics": null
+    },
+    "note": "No page row in the export."
+   }
+  },
+  "review_28d_on": "2027-01-02"
  },
  {
   "id": "exp-2026-12-06-01",
@@ -1907,5 +1967,224 @@
   "review_28d_on": "2027-01-15",
   "verdict": null,
   "measure": "At +14, compare URL inspection, crawl date and available position/CTR. At +28, record search impressions and clicks, and judge outcomes only with an adequate sample."
+ },
+ {
+  "id": "exp-2026-12-19-01",
+  "page": "/learn/elliott-wave/",
+  "query": "امواج الیوت چیست",
+  "change": "New evergreen beginner page: 5-wave impulse, corrective patterns, three rules, worked fictional-unit exercise, drawing tools and FAQ.",
+  "baseline": {
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-18",
+   "in_export": false,
+   "indexed": null,
+   "inspected_on": null,
+   "query": {
+    "term": "امواج الیوت چیست",
+    "metrics": null
+   },
+   "note": "New URL, absent from base and Search Console."
+  },
+  "opened": "2026-12-19",
+  "judge_on": "2027-01-02",
+  "review_28d_on": "2027-01-16",
+  "verdict": null,
+  "measure": "At +14, compare URL inspection, crawl date and available position/CTR. At +28, record page/query impressions and clicks; judge performance only with sufficient data. Safety correction retained for accuracy."
+ },
+ {
+  "id": "exp-2026-12-19-02",
+  "page": "/learn/trend-line/",
+  "query": null,
+  "change": "Added one contextual sentence after the two-anchor selection explanation, linking wave-count relations to the new lesson.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-18",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-18",
+   "query": null,
+   "note": "No page row in the export."
+  },
+  "opened": "2026-12-19",
+  "judge_on": "2027-01-02",
+  "review_28d_on": "2027-01-16",
+  "verdict": null,
+  "measure": "At +14, compare URL inspection, crawl date and available position/CTR. At +28, record page/query impressions and clicks; judge performance only with sufficient data. Safety correction retained for accuracy.",
+  "target": {
+   "page": "/learn/elliott-wave/",
+   "baseline": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-18",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": {
+     "term": "امواج الیوت چیست",
+     "metrics": null
+    },
+    "note": "New URL, absent from base and Search Console."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-19-03",
+  "page": "/learn/swing-trading/",
+  "query": null,
+  "change": "Added one contextual sentence after the major/minor wave paragraph, linking degree and subwaves to the new lesson.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-18",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-16",
+   "query": null,
+   "note": "No page row in the export."
+  },
+  "opened": "2026-12-19",
+  "judge_on": "2027-01-02",
+  "review_28d_on": "2027-01-16",
+  "verdict": null,
+  "measure": "At +14, compare URL inspection, crawl date and available position/CTR. At +28, record page/query impressions and clicks; judge performance only with sufficient data. Safety correction retained for accuracy.",
+  "target": {
+   "page": "/learn/elliott-wave/",
+   "baseline": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-18",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": {
+     "term": "امواج الیوت چیست",
+     "metrics": null
+    },
+    "note": "New URL, absent from base and Search Console."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-19-04",
+  "page": "/learn/crypto-wallet/",
+  "query": "کیف پول ارز دیجیتال چیست",
+  "change": "Corrected step 1 from comparing first and last characters to all characters against receiving screen, linked address-poisoning, updated real content date.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-18",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-12",
+   "query": {
+    "term": "کیف پول ارز دیجیتال چیست",
+    "metrics": null
+   },
+   "note": "No page row in the export."
+  },
+  "opened": "2026-12-19",
+  "judge_on": "2027-01-02",
+  "review_28d_on": "2027-01-16",
+  "verdict": null,
+  "measure": "At +14, compare URL inspection, crawl date and available position/CTR. At +28, record page/query impressions and clicks; judge performance only with sufficient data. Safety correction retained for accuracy.",
+  "target": {
+   "page": "/learn/address-poisoning/",
+   "baseline": {
+    "clicks": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-18",
+    "in_export": false,
+    "indexed": false,
+    "inspected_on": "2026-12-17",
+    "query": {
+     "term": "آدرس کیف پول مقصد چیست",
+     "metrics": null
+    },
+    "note": "No page row in the export."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-19-05",
+  "page": "/learn/usdt-networks/",
+  "query": "تتر را با کدام شبکه بفرستیم",
+  "change": "Corrected step 3 from comparing first and last characters to complete address against deposit screen before test transfer; linked address-poisoning, updated real content date.",
+  "baseline": {
+   "clicks": 1.0,
+   "impressions": 7.0,
+   "ctr": 14.29,
+   "position": 6.43,
+   "window": "28-day export 2026-12-18",
+   "in_export": true,
+   "indexed": true,
+   "inspected_on": "2026-12-11",
+   "query": {
+    "term": "تتر را با کدام شبکه بفرستیم",
+    "metrics": null
+   },
+   "note": null
+  },
+  "opened": "2026-12-19",
+  "judge_on": "2027-01-02",
+  "review_28d_on": "2027-01-16",
+  "verdict": null,
+  "measure": "At +14, compare URL inspection, crawl date and available position/CTR. At +28, record page/query impressions and clicks; judge performance only with sufficient data. Safety correction retained for accuracy.",
+  "target": {
+   "page": "/learn/address-poisoning/",
+   "baseline": {
+    "clicks": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-18",
+    "in_export": false,
+    "indexed": false,
+    "inspected_on": "2026-12-17",
+    "query": {
+     "term": "آدرس کیف پول مقصد چیست",
+     "metrics": null
+    },
+    "note": "No page row in the export."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-19-06",
+  "page": "/glossary/",
+  "query": null,
+  "change": "Added Elliott Wave and Impulse wave term anchors and concise definitions.",
+  "baseline": {
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "ctr": 0.0,
+   "position": 48.5,
+   "window": "28-day export 2026-12-18",
+   "in_export": true,
+   "indexed": true,
+   "inspected_on": "2026-12-15",
+   "query": null,
+   "note": null
+  },
+  "opened": "2026-12-19",
+  "judge_on": "2027-01-02",
+  "review_28d_on": "2027-01-16",
+  "verdict": null,
+  "measure": "At +14, compare URL inspection, crawl date and available position/CTR. At +28, record page/query impressions and clicks; judge performance only with sufficient data. Safety correction retained for accuracy."
  }
 ]
