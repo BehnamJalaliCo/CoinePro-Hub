@@ -18,6 +18,19 @@
    "on": "2026-12-06",
    "result": "keep",
    "note": "too little data (site 36 impressions in 28 days; page 0); index: now on Google. Link additions are kept; next judged with impressions at +28 (2026-12-20)."
+  },
+  "review_28d_on": "2026-12-20",
+  "review_28d": {
+   "on": "2026-12-21",
+   "result": "keep",
+   "note": "Too little data, only 5 property impressions. No page/query row or measurable loss. Retain the editorial link or lesson, continue indexing observation.",
+   "observed": {
+    "window": "28-day export 2026-12-20",
+    "page_metrics": null,
+    "query_metrics": null,
+    "indexed": true,
+    "inspected_on": "2026-12-17"
+   }
   }
  },
  {
@@ -36,6 +49,19 @@
    "on": "2026-12-06",
    "result": "keep",
    "note": "too little data (site 36 impressions in 28 days; page 0); index: still not on Google (crawled 2026-11-19, not indexed). Link additions are kept; next judged with impressions at +28 (2026-12-20)."
+  },
+  "review_28d_on": "2026-12-20",
+  "review_28d": {
+   "on": "2026-12-21",
+   "result": "keep",
+   "note": "Too little data, only 5 property impressions. No page/query row or measurable loss. Retain the editorial link or lesson, continue indexing observation.",
+   "observed": {
+    "window": "28-day export 2026-12-20",
+    "page_metrics": null,
+    "query_metrics": null,
+    "indexed": false,
+    "inspected_on": "2026-12-20"
+   }
   }
  },
  {
@@ -54,6 +80,19 @@
    "on": "2026-12-06",
    "result": "keep",
    "note": "too little data (site 36 impressions in 28 days; page 0); index: now on Google. Link additions are kept; next judged with impressions at +28 (2026-12-20)."
+  },
+  "review_28d_on": "2026-12-20",
+  "review_28d": {
+   "on": "2026-12-21",
+   "result": "keep",
+   "note": "Too little data, only 5 property impressions. No page/query row or measurable loss. Retain the editorial link or lesson, continue indexing observation.",
+   "observed": {
+    "window": "28-day export 2026-12-20",
+    "page_metrics": null,
+    "query_metrics": null,
+    "indexed": true,
+    "inspected_on": "2026-12-20"
+   }
   }
  },
  {
@@ -72,6 +111,19 @@
    "on": "2026-12-06",
    "result": "keep",
    "note": "too little data (site 36 impressions in 28 days; page 0); index: still not on Google (crawled 2026-11-22, not indexed). Link additions are kept; next judged with impressions at +28 (2026-12-20)."
+  },
+  "review_28d_on": "2026-12-20",
+  "review_28d": {
+   "on": "2026-12-21",
+   "result": "keep",
+   "note": "Too little data, only 5 property impressions. No page/query row or measurable loss. Retain the editorial link or lesson, continue indexing observation.",
+   "observed": {
+    "window": "28-day export 2026-12-20",
+    "page_metrics": null,
+    "query_metrics": null,
+    "indexed": false,
+    "inspected_on": "2026-12-14"
+   }
   }
  },
  {
@@ -90,6 +142,19 @@
    "on": "2026-12-06",
    "result": "keep",
    "note": "too little data (site 36 impressions in 28 days; page 0); index: now on Google. Link additions are kept; next judged with impressions at +28 (2026-12-20)."
+  },
+  "review_28d_on": "2026-12-20",
+  "review_28d": {
+   "on": "2026-12-21",
+   "result": "keep",
+   "note": "Too little data, only 5 property impressions. No page/query row or measurable loss. Retain the editorial link or lesson, continue indexing observation.",
+   "observed": {
+    "window": "28-day export 2026-12-20",
+    "page_metrics": null,
+    "query_metrics": null,
+    "indexed": true,
+    "inspected_on": "2026-12-20"
+   }
   }
  },
  {
@@ -985,7 +1050,27 @@
   },
   "opened": "2026-12-06",
   "judge_on": "2026-12-20",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-21",
+   "result": "keep",
+   "note": "Only 5 property impressions; no page or query row. Latest inspection still not indexed. Too little data to judge effects; retain and recheck at +28 on 2027-01-03.",
+   "observed": {
+    "clicks": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-20",
+    "in_export": false,
+    "indexed": false,
+    "inspected_on": "2026-12-12",
+    "query": {
+     "term": "دی پگ شدن چیست",
+     "metrics": null
+    },
+    "note": "No page row in the export."
+   }
+  },
+  "review_28d_on": "2027-01-03"
  },
  {
   "id": "exp-2026-12-06-02",
@@ -998,7 +1083,24 @@
   },
   "opened": "2026-12-06",
   "judge_on": "2026-12-20",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-21",
+   "result": "keep",
+   "note": "Only 5 property impressions; no page or query row. Latest inspection still not indexed. Too little data to judge effects; retain and recheck at +28 on 2027-01-03.",
+   "observed": {
+    "clicks": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-20",
+    "in_export": false,
+    "indexed": false,
+    "inspected_on": "2026-12-18",
+    "query": null,
+    "note": "No page row in the export."
+   }
+  },
+  "review_28d_on": "2027-01-03"
  },
  {
   "id": "exp-2026-12-06-03",
@@ -1011,7 +1113,24 @@
   },
   "opened": "2026-12-06",
   "judge_on": "2026-12-20",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-21",
+   "result": "keep",
+   "note": "Only 5 property impressions; no page or query row. Latest inspection still not indexed. Too little data to judge effects; retain and recheck at +28 on 2027-01-03.",
+   "observed": {
+    "clicks": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-20",
+    "in_export": false,
+    "indexed": false,
+    "inspected_on": "2026-12-13",
+    "query": null,
+    "note": "No page row in the export."
+   }
+  },
+  "review_28d_on": "2027-01-03"
  },
  {
   "id": "exp-2026-12-08-01",
@@ -2186,5 +2305,218 @@
   "review_28d_on": "2027-01-16",
   "verdict": null,
   "measure": "At +14, compare URL inspection, crawl date and available position/CTR. At +28, record page/query impressions and clicks; judge performance only with sufficient data. Safety correction retained for accuracy."
+ },
+ {
+  "id": "exp-2026-12-21-01",
+  "page": "/learn/scalping/",
+  "query": "اسکالپینگ چیست",
+  "change": "New TOPIC_MAP #18 lesson; definition, styles, order book, execution types, worked net-result accounting with explicit no double-counting, practice log and five FAQ.",
+  "baseline": {
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-20",
+   "in_export": false,
+   "indexed": null,
+   "inspected_on": null,
+   "query": {
+    "term": "اسکالپینگ چیست",
+    "metrics": null
+   },
+   "note": "New URL, absent from base and Search Console."
+  },
+  "opened": "2026-12-21",
+  "judge_on": "2027-01-04",
+  "review_28d_on": "2027-01-18",
+  "verdict": null,
+  "measure": "At +14 compare latest inspection/crawl and available position/CTR; at +28 page/query impressions and clicks. No ranking conclusion with fewer than 50 impressions."
+ },
+ {
+  "id": "exp-2026-12-21-02",
+  "page": "/learn/swing-trading/",
+  "query": null,
+  "change": "Style comparison introduction: unlinked Scalping mention -> contextual link to the new lesson.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-20",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-16",
+   "query": null,
+   "note": "No page row in the export."
+  },
+  "opened": "2026-12-21",
+  "judge_on": "2027-01-04",
+  "review_28d_on": "2027-01-18",
+  "verdict": null,
+  "measure": "At +14 compare latest inspection/crawl and available position/CTR; at +28 page/query impressions and clicks. No ranking conclusion with fewer than 50 impressions.",
+  "target": {
+   "page": "/learn/scalping/",
+   "baseline": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-20",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": {
+     "term": "اسکالپینگ چیست",
+     "metrics": null
+    },
+    "note": "New URL, absent from base and Search Console."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-21-03",
+  "page": "/learn/crypto-signal/",
+  "query": null,
+  "change": "Time dependency paragraph: added one contextual sentence about reference vs actual execution for short trades, linking the new lesson.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-20",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-18",
+   "query": null,
+   "note": "No page row in the export."
+  },
+  "opened": "2026-12-21",
+  "judge_on": "2027-01-04",
+  "review_28d_on": "2027-01-18",
+  "verdict": null,
+  "measure": "At +14 compare latest inspection/crawl and available position/CTR; at +28 page/query impressions and clicks. No ranking conclusion with fewer than 50 impressions.",
+  "target": {
+   "page": "/learn/scalping/",
+   "baseline": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-20",
+    "in_export": false,
+    "indexed": null,
+    "inspected_on": null,
+    "query": {
+     "term": "اسکالپینگ چیست",
+     "metrics": null
+    },
+    "note": "New URL, absent from base and Search Console."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-21-04",
+  "page": "/learn/how-to-buy-crypto/",
+  "query": null,
+  "change": "Registration step 4: added a contextual link to the two-factor-authentication lesson (zero editorial inbound links, unindexed 12-20).",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-20",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-13",
+   "query": null,
+   "note": "No page row in the export."
+  },
+  "opened": "2026-12-21",
+  "judge_on": "2027-01-04",
+  "review_28d_on": "2027-01-18",
+  "verdict": null,
+  "measure": "At +14 compare latest inspection/crawl and available position/CTR; at +28 page/query impressions and clicks. No ranking conclusion with fewer than 50 impressions.",
+  "target": {
+   "page": "/learn/two-factor-authentication/",
+   "baseline": {
+    "clicks": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-20",
+    "in_export": false,
+    "indexed": false,
+    "inspected_on": "2026-12-20",
+    "query": {
+     "term": "احراز هویت دو مرحله ای چیست",
+     "metrics": null
+    },
+    "note": "No page row in the export."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-21-05",
+  "page": "/learn/price-action/",
+  "query": null,
+  "change": "Support/resistance subsection: added contextual link to the support-resistance lesson (zero editorial inbound links, unindexed 12-19).",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-20",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-19",
+   "query": null,
+   "note": "No page row in the export."
+  },
+  "opened": "2026-12-21",
+  "judge_on": "2027-01-04",
+  "review_28d_on": "2027-01-18",
+  "verdict": null,
+  "measure": "At +14 compare latest inspection/crawl and available position/CTR; at +28 page/query impressions and clicks. No ranking conclusion with fewer than 50 impressions.",
+  "target": {
+   "page": "/learn/support-resistance/",
+   "baseline": {
+    "clicks": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null,
+    "window": "28-day export 2026-12-20",
+    "in_export": false,
+    "indexed": false,
+    "inspected_on": "2026-12-19",
+    "query": {
+     "term": "محدوده حمایت و مقاومت چیست",
+     "metrics": null
+    },
+    "note": "No page row in the export."
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-21-06",
+  "page": "/glossary/",
+  "query": null,
+  "change": "Added five glossary anchors and definitions: scalping, bid-ask spread, slippage, maker and taker.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-20",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-15",
+   "query": null,
+   "note": "No page row in the export."
+  },
+  "opened": "2026-12-21",
+  "judge_on": "2027-01-04",
+  "review_28d_on": "2027-01-18",
+  "verdict": null,
+  "measure": "At +14 compare latest inspection/crawl and available position/CTR; at +28 page/query impressions and clicks. No ranking conclusion with fewer than 50 impressions."
  }
 ]

@@ -815,9 +815,9 @@
   "استاپ لیمیت یعنی چه": {
    "page": null,
    "cluster": "limit-stop-order",
-   "suggest": "suggest «استاپ لیمیت» 9 (exchange-brand how-tos; «بای/سل استاپ لیمیت چیست») (2026-12-05)",
+   "suggest": "Google Suggest 2026-12-20, root deep «استاپ لیمیت»; existing FAQ and secondary query in market-vs-limit-order",
    "gsc": null,
-   "updated": "2026-12-05"
+   "updated": "2026-12-21"
   },
   "دی پگ شدن چیست": {
    "page": "/learn/stablecoin-depeg/",
@@ -946,11 +946,11 @@
    "updated": "2026-12-09"
   },
   "اسکالپینگ چیست": {
-   "page": null,
+   "page": "/learn/scalping/",
    "cluster": "scalping",
-   "suggest": "suggest «اسکالپینگ» 9: چیست، در ترید چیست، در ارز دیجیتال، ترید، در فارکس (1 off-topic: لاغری; «اسکالپ» alone = cosmetics) — 2026-12-09; one row in swing-trading's table",
+   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ»); 50 root, 9 exact-question raw completions including off-intent terms",
    "gsc": null,
-   "updated": "2026-12-09"
+   "updated": "2026-12-21"
   },
   "دی تریدینگ چیست": {
    "page": null,
@@ -1045,9 +1045,9 @@
     "impressions": 1.0,
     "ctr": 0.0,
     "position": 10.0,
-    "window": "28-day export 2026-12-18"
+    "window": "28-day export 2026-12-20"
    },
-   "updated": "2026-12-19"
+   "updated": "2026-12-21"
   },
   "صندوق etf بیت کوین چیست": {
    "page": "/learn/bitcoin-etf/",
@@ -1476,6 +1476,83 @@
    "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
    "gsc": null,
    "updated": "2026-12-19"
+  },
+  "اسکالپینگ در ترید چیست": {
+   "page": "/learn/scalping/",
+   "cluster": "scalping",
+   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ»); 50 root, 9 exact-question raw completions including off-intent terms",
+   "gsc": null,
+   "updated": "2026-12-21"
+  },
+  "اسکالپینگ در ارز دیجیتال": {
+   "page": "/learn/scalping/",
+   "cluster": "scalping",
+   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ»); 50 root, 9 exact-question raw completions including off-intent terms",
+   "gsc": null,
+   "updated": "2026-12-21"
+  },
+  "معاملات اسکالپینگ چیست": {
+   "page": "/learn/scalping/",
+   "cluster": "scalping",
+   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ چیست»); 50 root, 9 exact-question raw completions including off-intent terms",
+   "gsc": null,
+   "updated": "2026-12-21"
+  },
+  "استراتژی اسکالپینگ چیست": {
+   "page": "/learn/scalping/",
+   "cluster": "scalping",
+   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ چیست»); 50 root, 9 exact-question raw completions including off-intent terms",
+   "gsc": null,
+   "updated": "2026-12-21"
+  },
+  "اسکالپینگ یعنی چه": {
+   "page": "/learn/scalping/",
+   "cluster": "scalping",
+   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ یعنی»); 50 root, 9 exact-question raw completions including off-intent terms",
+   "gsc": null,
+   "updated": "2026-12-21"
+  },
+  "معنی اسکالپینگ چیست": {
+   "page": "/learn/scalping/",
+   "cluster": "scalping",
+   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ چیست م»); 50 root, 9 exact-question raw completions including off-intent terms",
+   "gsc": null,
+   "updated": "2026-12-21"
+  },
+  "اندیکاتور اسکالپینگ": {
+   "page": "/learn/scalping/",
+   "cluster": "scalping",
+   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ ا»); 50 root, 9 exact-question raw completions including off-intent terms",
+   "gsc": null,
+   "updated": "2026-12-21"
+  },
+  "آموزش اسکالپینگ ارز دیجیتال": {
+   "page": "/learn/scalping/",
+   "cluster": "scalping",
+   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ ا»); 50 root, 9 exact-question raw completions including off-intent terms",
+   "gsc": null,
+   "updated": "2026-12-21"
+  },
+  "استراتژی اسکالپینگ ارز دیجیتال": {
+   "page": "/learn/scalping/",
+   "cluster": "scalping",
+   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ ا»); 50 root, 9 exact-question raw completions including off-intent terms",
+   "gsc": null,
+   "updated": "2026-12-21"
+  },
+  "اندیکاتور های اسکالپینگ": {
+   "page": "/learn/scalping/",
+   "cluster": "scalping",
+   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ ه»); 50 root, 9 exact-question raw completions including off-intent terms",
+   "gsc": null,
+   "updated": "2026-12-21"
+  },
+  "سفارش استاپ لیمیت چیست": {
+   "page": "/learn/market-vs-limit-order/",
+   "cluster": "market-vs-limit-order",
+   "gsc": null,
+   "suggest": "Google Suggest 2026-12-20, root deep «استاپ لیمیت»; existing FAQ and secondary query in market-vs-limit-order",
+   "updated": "2026-12-21"
   }
  }
 }
