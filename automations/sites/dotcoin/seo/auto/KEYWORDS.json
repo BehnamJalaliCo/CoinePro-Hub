@@ -953,11 +953,11 @@
    "updated": "2026-12-21"
   },
   "دی تریدینگ چیست": {
-   "page": null,
+   "page": "/learn/day-trading/",
    "cluster": "day-trading",
-   "suggest": "suggest «دی ترید» 9: دی تریدر (چیست، کیست)، دی تریدینگ چیست، دی ترید چیست; «دی تریدینگ» 8 with TradingView noise — 2026-12-09; one row in swing-trading's table",
+   "suggest": "Google Suggest 2026-12-21, root «دی ترید» (24 deep) and «دی تریدینگ» (12 deep)",
    "gsc": null,
-   "updated": "2026-12-09"
+   "updated": "2026-12-22"
   },
   "سبک های معاملاتی ارز دیجیتال": {
    "page": null,
@@ -1553,6 +1553,41 @@
    "gsc": null,
    "suggest": "Google Suggest 2026-12-20, root deep «استاپ لیمیت»; existing FAQ and secondary query in market-vs-limit-order",
    "updated": "2026-12-21"
+  },
+  "دی ترید چیست": {
+   "page": "/learn/day-trading/",
+   "cluster": "day-trading",
+   "suggest": "Google Suggest 2026-12-21, root «دی ترید» (24 deep)",
+   "gsc": null,
+   "updated": "2026-12-22"
+  },
+  "دی تریدر کیست": {
+   "page": "/learn/day-trading/",
+   "cluster": "day-trading",
+   "suggest": "Google Suggest 2026-12-21, root «دی ترید» (24 deep) and «دی تریدر» (9)",
+   "gsc": null,
+   "updated": "2026-12-22"
+  },
+  "ترید روزانه چیست": {
+   "page": "/learn/day-trading/",
+   "cluster": "day-trading",
+   "suggest": "Google Suggest 2026-12-21, root «ترید روزانه» (30 deep, filtered off-intent forex/gold/Iran stock)",
+   "gsc": null,
+   "updated": "2026-12-22"
+  },
+  "ترید روزانه ارز دیجیتال": {
+   "page": "/learn/day-trading/",
+   "cluster": "day-trading",
+   "suggest": "Google Suggest 2026-12-21, root «ترید روزانه» (30 deep)",
+   "gsc": null,
+   "updated": "2026-12-22"
+  },
+  "آموزش دی تریدینگ": {
+   "page": "/learn/day-trading/",
+   "cluster": "day-trading",
+   "suggest": "Google Suggest 2026-12-21, root «دی تریدینگ» (12 deep)",
+   "gsc": null,
+   "updated": "2026-12-22"
   }
  }
 }

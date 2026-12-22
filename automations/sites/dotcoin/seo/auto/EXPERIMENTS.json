@@ -176,6 +176,19 @@
    "on": "2026-12-09",
    "result": "keep",
    "note": "too little data (site 36 impressions in 28 days to the 2026-12-08 export; page 0); index: /learn/crypto-signal/ now on Google. Judged again with impressions at +28 (2026-12-22)."
+  },
+  "review_28d_on": "2026-12-22",
+  "review_28d": {
+   "on": "2026-12-22",
+   "result": "keep",
+   "note": "Too little data: 0 reported page/query impressions in 28d export to 2026-12-21 (property total 1). Indexed (inspected 2026-12-18). Retain lesson and inbound links.",
+   "observed": {
+    "window": "28-day export 2026-12-21",
+    "page_metrics": null,
+    "query_metrics": null,
+    "indexed": true,
+    "inspected_on": "2026-12-18"
+   }
   }
  },
  {
@@ -194,6 +207,19 @@
    "on": "2026-12-09",
    "result": "keep",
    "note": "too little data (page 0 impressions); index: still not on Google (inspected 2026-12-05, last crawl 2026-11-20) though 12 content links in now. More links will not help: it waits for a recrawl (the hub's index request after 14:00 and IndexNow)."
+  },
+  "review_28d_on": "2026-12-22",
+  "review_28d": {
+   "on": "2026-12-22",
+   "result": "keep",
+   "note": "Too little data: 0 reported page impressions in 28d export to 2026-12-21. Now indexed (URL is on Google, inspected 2026-12-20 vs not on Google at baseline). Retain contextual link.",
+   "observed": {
+    "window": "28-day export 2026-12-21",
+    "page_metrics": null,
+    "query_metrics": null,
+    "indexed": true,
+    "inspected_on": "2026-12-20"
+   }
   }
  },
  {
@@ -212,6 +238,19 @@
    "on": "2026-12-09",
    "result": "keep",
    "note": "too little data (page 0 impressions); index: now on Google (the link in worked with the index request)."
+  },
+  "review_28d_on": "2026-12-22",
+  "review_28d": {
+   "on": "2026-12-22",
+   "result": "keep",
+   "note": "Too little data: 0 reported page impressions in 28d export to 2026-12-21. Indexed (inspected 2026-12-14). Retain contextual link.",
+   "observed": {
+    "window": "28-day export 2026-12-21",
+    "page_metrics": null,
+    "query_metrics": null,
+    "indexed": true,
+    "inspected_on": "2026-12-14"
+   }
   }
  },
  {
@@ -233,6 +272,19 @@
    "on": "2026-12-09",
    "result": "keep",
    "note": "too little data: /glossary/ 2 impressions, 0 clicks, position 48.5 (28d to 2026-12-08; was 1 at 88). Still on Google. Judged again at +28 (2026-12-22)."
+  },
+  "review_28d_on": "2026-12-22",
+  "review_28d": {
+   "on": "2026-12-22",
+   "result": "keep",
+   "note": "Too little data: 0 reported impressions for /glossary/ in 28d export to 2026-12-21 (property total 1). Indexed (inspected 2026-12-15). Retain glossary entries.",
+   "observed": {
+    "window": "28-day export 2026-12-21",
+    "page_metrics": null,
+    "query_metrics": null,
+    "indexed": true,
+    "inspected_on": "2026-12-15"
+   }
   }
  },
  {
@@ -1144,7 +1196,12 @@
   },
   "opened": "2026-12-08",
   "judge_on": "2026-12-22",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-22",
+   "result": "keep",
+   "note": "Too little data: 0 reported page/query impressions in 28d export to 2026-12-21 (property total 1). URL still not on Google (inspected 2026-12-14). Retain lesson and inbound links; reassess at +28 (2027-01-05)."
+  },
+  "review_28d_on": "2027-01-05"
  },
  {
   "id": "exp-2026-12-08-02",
@@ -1158,7 +1215,12 @@
   },
   "opened": "2026-12-08",
   "judge_on": "2026-12-22",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-22",
+   "result": "keep",
+   "note": "Too little data: 0 reported page impressions in 28d export to 2026-12-21. URL still not on Google (inspected 2026-12-13, 6 inbound editorial links). Retain contextual links; reassess at +28 (2027-01-05)."
+  },
+  "review_28d_on": "2027-01-05"
  },
  {
   "id": "exp-2026-12-09-01",
@@ -2518,5 +2580,189 @@
   "review_28d_on": "2027-01-18",
   "verdict": null,
   "measure": "At +14 compare latest inspection/crawl and available position/CTR; at +28 page/query impressions and clicks. No ranking conclusion with fewer than 50 impressions."
+ },
+ {
+  "id": "exp-2026-12-22-01",
+  "page": "/learn/day-trading/",
+  "query": "دی تریدینگ چیست",
+  "change": "New TOPIC_MAP #20 lesson: definition, 24/7 crypto vs stock settlement/funding comparison, intraday strategies & order execution, worked fictional-unit risk/fee/daily-loss table, 4 mistakes, 5 FAQ, 3 primary sources.",
+  "baseline": {
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-21",
+   "in_export": false,
+   "indexed": null,
+   "inspected_on": null,
+   "query": {
+    "term": "دی تریدینگ چیست",
+    "metrics": null
+   },
+   "note": "New URL, absent from base and Search Console."
+  },
+  "opened": "2026-12-22",
+  "judge_on": "2027-01-05",
+  "review_28d_on": "2027-01-19",
+  "verdict": null,
+  "measure": "At +14 compare URL inspection, crawl date and available position/CTR; at +28 compare page/query impressions and clicks (no ranking conclusion under 50 impressions)."
+ },
+ {
+  "id": "exp-2026-12-22-02",
+  "page": "/learn/scalping/",
+  "query": null,
+  "change": "Style comparison section: added contextual sentence and link to /learn/day-trading/.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-21",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-21",
+   "query": null,
+   "note": "Indexed 2026-12-21, no page row in export."
+  },
+  "opened": "2026-12-22",
+  "judge_on": "2027-01-05",
+  "review_28d_on": "2027-01-19",
+  "verdict": null,
+  "measure": "At +14 check target /learn/day-trading/ index status and crawl date; at +28 check page/query impressions.",
+  "target": {
+   "page": "/learn/day-trading/",
+   "baseline": {
+    "clicks": 0,
+    "impressions": 0,
+    "indexed": null
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-22-03",
+  "page": "/learn/swing-trading/",
+  "query": null,
+  "change": "Style comparison table intro: linked plain mention «دی تریدینگ (Day Trading)» to /learn/day-trading/.",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-21",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-16",
+   "query": null,
+   "note": "Indexed, no page row in export."
+  },
+  "opened": "2026-12-22",
+  "judge_on": "2027-01-05",
+  "review_28d_on": "2027-01-19",
+  "verdict": null,
+  "measure": "At +14 check target /learn/day-trading/ index status and crawl date; at +28 check page/query impressions.",
+  "target": {
+   "page": "/learn/day-trading/",
+   "baseline": {
+    "clicks": 0,
+    "impressions": 0,
+    "indexed": null
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-22-04",
+  "page": "/learn/margin-trading/",
+  "query": null,
+  "change": "Common mistakes section (no stop-loss bullet): added contextual link to /learn/stop-loss-vs-take-profit/ (target had 0 editorial links in, unindexed 2026-12-16).",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-21",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-21",
+   "query": null,
+   "note": "Source indexed, no page row."
+  },
+  "opened": "2026-12-22",
+  "judge_on": "2027-01-05",
+  "review_28d_on": "2027-01-19",
+  "verdict": null,
+  "measure": "At +14 check /learn/stop-loss-vs-take-profit/ URL inspection and crawl date; at +28 check impressions.",
+  "target": {
+   "page": "/learn/stop-loss-vs-take-profit/",
+   "baseline": {
+    "clicks": null,
+    "impressions": null,
+    "indexed": false,
+    "inspected_on": "2026-12-16"
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-22-05",
+  "page": "/learn/tether/",
+  "query": null,
+  "change": "Networks list: linked plain «ترون» (TRC20) to /learn/tron/ (target had 0 editorial links in, unindexed 2026-12-18).",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-21",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-21",
+   "query": null,
+   "note": "Source indexed, no page row."
+  },
+  "opened": "2026-12-22",
+  "judge_on": "2027-01-05",
+  "review_28d_on": "2027-01-19",
+  "verdict": null,
+  "measure": "At +14 check /learn/tron/ URL inspection and crawl date; at +28 check impressions.",
+  "target": {
+   "page": "/learn/tron/",
+   "baseline": {
+    "clicks": null,
+    "impressions": null,
+    "indexed": false,
+    "inspected_on": "2026-12-18"
+   }
+  }
+ },
+ {
+  "id": "exp-2026-12-22-06",
+  "page": "/learn/cryptocurrency/",
+  "query": null,
+  "change": "Uses section (investing and trading bullet): added one contextual sentence linking /learn/dca/ (target had 0 editorial links in, unindexed 2026-12-18).",
+  "baseline": {
+   "clicks": null,
+   "impressions": null,
+   "ctr": null,
+   "position": null,
+   "window": "28-day export 2026-12-21",
+   "in_export": false,
+   "indexed": true,
+   "inspected_on": "2026-12-21",
+   "query": null,
+   "note": "Source indexed, no page row."
+  },
+  "opened": "2026-12-22",
+  "judge_on": "2027-01-05",
+  "review_28d_on": "2027-01-19",
+  "verdict": null,
+  "measure": "At +14 check /learn/dca/ URL inspection and crawl date; at +28 check impressions.",
+  "target": {
+   "page": "/learn/dca/",
+   "baseline": {
+    "clicks": null,
+    "impressions": null,
+    "indexed": false,
+    "inspected_on": "2026-12-18"
+   }
+  }
  }
 ]
