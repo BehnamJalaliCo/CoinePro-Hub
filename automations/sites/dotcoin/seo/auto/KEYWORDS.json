@@ -792,11 +792,11 @@
    "updated": "2026-12-17"
   },
   "اسمارت مانی چیست": {
-   "page": null,
+   "page": "/learn/smart-money/",
    "cluster": "smart-money",
-   "suggest": "suggest «اسمارت مانی» 9 (teacher names, «کانسپت»، «در فارکس») (2026-12-05)",
+   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی» --deep (172 completions) and exact (9)",
    "gsc": null,
-   "updated": "2026-12-05"
+   "updated": "2026-12-24"
   },
   "امواج الیوت چیست": {
    "page": "/learn/elliott-wave/",
@@ -1041,13 +1041,13 @@
    "cluster": null,
    "suggest": null,
    "gsc": {
-    "clicks": 0.0,
-    "impressions": 1.0,
+    "impressions": 1,
+    "clicks": 0,
     "ctr": 0.0,
     "position": 10.0,
-    "window": "28-day export 2026-12-20"
+    "window": "28d to 2026-12-23"
    },
-   "updated": "2026-12-21"
+   "updated": "2026-12-24"
   },
   "صندوق etf بیت کوین چیست": {
    "page": "/learn/bitcoin-etf/",
@@ -1588,6 +1588,62 @@
    "suggest": "Google Suggest 2026-12-21, root «دی تریدینگ» (12 deep)",
    "gsc": null,
    "updated": "2026-12-22"
+  },
+  "اسمارت مانی یعنی چی": {
+   "page": "/learn/smart-money/",
+   "cluster": "smart-money",
+   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی» --deep (from «اسمارت مانی یعنی»)",
+   "gsc": null,
+   "updated": "2026-12-24"
+  },
+  "سبک اسمارت مانی چیست": {
+   "page": "/learn/smart-money/",
+   "cluster": "smart-money",
+   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی چیست» (9)",
+   "gsc": null,
+   "updated": "2026-12-24"
+  },
+  "استراتژی اسمارت مانی چیست": {
+   "page": "/learn/smart-money/",
+   "cluster": "smart-money",
+   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی چیست» (9)",
+   "gsc": null,
+   "updated": "2026-12-24"
+  },
+  "فرق اسمارت مانی با پرایس اکشن": {
+   "page": "/learn/smart-money/",
+   "cluster": "smart-money",
+   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی فرق» & «تفاوت اسمارت مانی» (4)",
+   "gsc": null,
+   "updated": "2026-12-24"
+  },
+  "فرق اسمارت مانی با ict": {
+   "page": "/learn/smart-money/",
+   "cluster": "smart-money",
+   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی فرق» & «تفاوت اسمارت مانی» (4)",
+   "gsc": null,
+   "updated": "2026-12-24"
+  },
+  "اوردر بلاک چیست": {
+   "page": "/learn/smart-money/",
+   "cluster": "smart-money",
+   "suggest": "Google Suggest 2026-12-23, «اوردر بلاک چیست» (9 completions) & «اسمارت مانی اوردر بلاک»",
+   "gsc": null,
+   "updated": "2026-12-24"
+  },
+  "fvg در اسمارت مانی چیست": {
+   "page": "/learn/smart-money/",
+   "cluster": "smart-money",
+   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی چیست» (9)",
+   "gsc": null,
+   "updated": "2026-12-24"
+  },
+  "تله اسمارت مانی چیست": {
+   "page": "/learn/smart-money/",
+   "cluster": "smart-money",
+   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی چیست» (9) & «اسمارت مانی ترپ چیست»",
+   "gsc": null,
+   "updated": "2026-12-24"
   }
  }
 }

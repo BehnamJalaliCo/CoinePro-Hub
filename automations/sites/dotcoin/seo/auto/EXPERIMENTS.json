@@ -316,6 +316,19 @@
     "indexed": true
    },
    "recheck_on": "2026-12-24"
+  },
+  "review_28d_on": "2026-12-24",
+  "review_28d": {
+   "on": "2026-12-24",
+   "result": "keep",
+   "note": "Too little data (<50 impressions): 0 reported impressions in 28d export to 2026-12-23 (property total 2). Indexed (inspected 2026-12-20). Retain lesson and inbound links.",
+   "observed": {
+    "window": "28-day export 2026-12-23",
+    "impressions": 0,
+    "clicks": 0,
+    "indexed": true,
+    "inspected_on": "2026-12-20"
+   }
   }
  },
  {
@@ -347,6 +360,22 @@
     "indexed": true
    },
    "recheck_on": "2026-12-24"
+  },
+  "review_28d_on": "2026-12-24",
+  "review_28d": {
+   "on": "2026-12-24",
+   "result": "keep",
+   "note": "Too little data: 0 reported impressions for bitcoin-halving in 28d export to 2026-12-23. Halving indexed (2026-12-19); targets bitcoin-mining (last crawl Nov 19, inspected 2026-12-20) and bitcoin-history (inspected 2026-12-18) still not indexed, re-requested 2026-12-23. Retain links.",
+   "observed": {
+    "window": "28-day export 2026-12-23",
+    "impressions": 0,
+    "clicks": 0,
+    "indexed": true,
+    "targets_indexed": {
+     "bitcoin-mining": false,
+     "bitcoin-history": false
+    }
+   }
   }
  },
  {
@@ -378,6 +407,19 @@
     "indexed": true
    },
    "recheck_on": "2026-12-24"
+  },
+  "review_28d_on": "2026-12-24",
+  "review_28d": {
+   "on": "2026-12-24",
+   "result": "keep",
+   "note": "Target /learn/proof-of-stake/ moved from not indexed to indexed (inspected 2026-12-18). 0 reported impressions (too little data). Retain link.",
+   "observed": {
+    "window": "28-day export 2026-12-23",
+    "impressions": 0,
+    "clicks": 0,
+    "target_indexed": true,
+    "inspected_on": "2026-12-18"
+   }
   }
  },
  {
@@ -409,6 +451,19 @@
     "indexed": true
    },
    "recheck_on": "2026-12-24"
+  },
+  "review_28d_on": "2026-12-24",
+  "review_28d": {
+   "on": "2026-12-24",
+   "result": "keep",
+   "note": "Too little data: 0 reported impressions in 28d export to 2026-12-23 (baseline Nov 25 click aged out of window). Indexed (2026-12-19). Retain link.",
+   "observed": {
+    "window": "28-day export 2026-12-23",
+    "impressions": 0,
+    "clicks": 0,
+    "indexed": true,
+    "inspected_on": "2026-12-19"
+   }
   }
  },
  {
@@ -1237,7 +1292,20 @@
   },
   "opened": "2026-12-09",
   "judge_on": "2026-12-23",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-24",
+   "result": "keep",
+   "note": "Due 2026-12-23 (missed because 12-23 run blocked). Too little data (<50 impressions): 0 reported impressions in 28d export to 2026-12-23; /learn/swing-trading/ indexed (2026-12-16). Recheck at +28 on 2027-01-06.",
+   "observed": {
+    "window": "28-day export 2026-12-23",
+    "impressions": 0,
+    "clicks": 0,
+    "indexed": true,
+    "inspected_on": "2026-12-16"
+   },
+   "recheck_on": "2027-01-06"
+  },
+  "review_28d_on": "2027-01-06"
  },
  {
   "id": "exp-2026-12-09-02",
@@ -1251,7 +1319,20 @@
   },
   "opened": "2026-12-09",
   "judge_on": "2026-12-23",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-24",
+   "result": "keep",
+   "note": "Due 2026-12-23 (missed because 12-23 run blocked). Too little data: 0 reported impressions; /learn/network-fee/ still not on Google (inspected 2026-12-23). Retain link, recheck at +28 on 2027-01-06.",
+   "observed": {
+    "window": "28-day export 2026-12-23",
+    "impressions": 0,
+    "clicks": 0,
+    "indexed": false,
+    "inspected_on": "2026-12-23"
+   },
+   "recheck_on": "2027-01-06"
+  },
+  "review_28d_on": "2027-01-06"
  },
  {
   "id": "exp-2026-12-09-03",
@@ -1265,7 +1346,20 @@
   },
   "opened": "2026-12-09",
   "judge_on": "2026-12-23",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-24",
+   "result": "keep",
+   "note": "Due 2026-12-23 (missed because 12-23 run blocked). Too little data: 0 reported impressions; /learn/bitcoin-energy/ still not on Google (inspected 2026-12-21, re-requested 2026-12-23). Retain link, recheck at +28 on 2027-01-06.",
+   "observed": {
+    "window": "28-day export 2026-12-23",
+    "impressions": 0,
+    "clicks": 0,
+    "indexed": false,
+    "inspected_on": "2026-12-21"
+   },
+   "recheck_on": "2027-01-06"
+  },
+  "review_28d_on": "2027-01-06"
  },
  {
   "id": "exp-2026-12-10-01",
@@ -1282,7 +1376,20 @@
   },
   "opened": "2026-12-10",
   "judge_on": "2026-12-24",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-24",
+   "result": "keep",
+   "note": "Too little data (<50 impressions): 0 reported impressions in 28d export to 2026-12-23; /learn/divergence/ indexed (2026-12-17). Recheck at +28 on 2027-01-07.",
+   "observed": {
+    "window": "28-day export 2026-12-23",
+    "impressions": 0,
+    "clicks": 0,
+    "indexed": true,
+    "inspected_on": "2026-12-17"
+   },
+   "recheck_on": "2027-01-07"
+  },
+  "review_28d_on": "2027-01-07"
  },
  {
   "id": "exp-2026-12-10-02",
@@ -1296,7 +1403,20 @@
   },
   "opened": "2026-12-10",
   "judge_on": "2026-12-24",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-24",
+   "result": "keep",
+   "note": "Too little data: 0 reported impressions; /learn/satoshi-nakamoto/ crawled Dec 10, still not indexed (inspected 2026-12-16). Retain link, recheck at +28 on 2027-01-07.",
+   "observed": {
+    "window": "28-day export 2026-12-23",
+    "impressions": 0,
+    "clicks": 0,
+    "indexed": false,
+    "inspected_on": "2026-12-16"
+   },
+   "recheck_on": "2027-01-07"
+  },
+  "review_28d_on": "2027-01-07"
  },
  {
   "id": "exp-2026-12-10-03",
@@ -1310,7 +1430,20 @@
   },
   "opened": "2026-12-10",
   "judge_on": "2026-12-24",
-  "verdict": null
+  "verdict": {
+   "on": "2026-12-24",
+   "result": "keep",
+   "note": "Too little data: 0 reported impressions; /learn/xrp/ moved from not indexed to indexed (inspected 2026-12-21). Retain link, recheck at +28 on 2027-01-07.",
+   "observed": {
+    "window": "28-day export 2026-12-23",
+    "impressions": 0,
+    "clicks": 0,
+    "indexed": true,
+    "inspected_on": "2026-12-21"
+   },
+   "recheck_on": "2027-01-07"
+  },
+  "review_28d_on": "2027-01-07"
  },
  {
   "id": "exp-2026-12-13-01",
@@ -2764,5 +2897,165 @@
     "inspected_on": "2026-12-18"
    }
   }
+ },
+ {
+  "id": "exp-2026-12-24-01",
+  "page": "/learn/smart-money/",
+  "query": "اسمارت مانی چیست",
+  "change": "new page (TOPIC_MAP #43): 2,187 words covering SMC/Wyckoff liquidity, BOS/CHoCH, Order Block, FVG, SMC vs price action/ICT/RTM table, worked 1,000-unit example, 5 FAQs, 3 primary sources.",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "ctr": null,
+   "position": null,
+   "window": "28d to 2026-12-23",
+   "note": "new page; suggest «اسمارت مانی» --deep 172 completions, «اوردر بلاک چیست» 9"
+  },
+  "opened": "2026-12-24",
+  "judge_on": "2027-01-07",
+  "review_28d_on": "2027-01-21",
+  "verdict": null,
+  "measure": "At +14 check URL inspection/indexation and crawl date; at +28 check page/query impressions and position."
+ },
+ {
+  "id": "exp-2026-12-24-02",
+  "page": "/learn/price-action/",
+  "query": null,
+  "change": "ICT/Smart Money paragraph: added 1 contextual sentence linking «اسمارت مانی در ارز دیجیتال» to /learn/smart-money/.",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "window": "28d to 2026-12-23",
+   "indexed": true,
+   "inspected_on": "2026-12-17"
+  },
+  "opened": "2026-12-24",
+  "judge_on": "2027-01-07",
+  "review_28d_on": "2027-01-21",
+  "verdict": null,
+  "target": {
+   "page": "/learn/smart-money/",
+   "baseline": {
+    "indexed": false
+   }
+  },
+  "measure": "At +14 check /learn/smart-money/ index status; at +28 check impressions."
+ },
+ {
+  "id": "exp-2026-12-24-03",
+  "page": "/learn/swing-trading/",
+  "query": null,
+  "change": "Swing high/low section: added 1 contextual sentence linking «سبک اسمارت مانی (SMC)» to /learn/smart-money/.",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "window": "28d to 2026-12-23",
+   "indexed": true,
+   "inspected_on": "2026-12-16"
+  },
+  "opened": "2026-12-24",
+  "judge_on": "2027-01-07",
+  "review_28d_on": "2027-01-21",
+  "verdict": null,
+  "target": {
+   "page": "/learn/smart-money/",
+   "baseline": {
+    "indexed": false
+   }
+  },
+  "measure": "At +14 check /learn/smart-money/ index status; at +28 check impressions."
+ },
+ {
+  "id": "exp-2026-12-24-04",
+  "page": "/learn/cold-wallet/",
+  "query": null,
+  "change": "Good habits section: added 1 contextual sentence linking «کیف پول چندامضایی» to /learn/multisig/ (target had 0 editorial links in, unindexed 2026-12-22).",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "window": "28d to 2026-12-23",
+   "indexed": true
+  },
+  "opened": "2026-12-24",
+  "judge_on": "2027-01-07",
+  "review_28d_on": "2027-01-21",
+  "verdict": null,
+  "target": {
+   "page": "/learn/multisig/",
+   "baseline": {
+    "indexed": false,
+    "inspected_on": "2026-12-22",
+    "content_links_in": 0
+   }
+  },
+  "measure": "At +14 check /learn/multisig/ URL inspection and crawl; at +28 check impressions."
+ },
+ {
+  "id": "exp-2026-12-24-05",
+  "page": "/learn/proof-of-stake/",
+  "query": null,
+  "change": "Linked existing mention «کاردانو» to /learn/cardano/ (target had 0 editorial links in, unindexed 2026-12-15).",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "window": "28d to 2026-12-23",
+   "indexed": true,
+   "inspected_on": "2026-12-18"
+  },
+  "opened": "2026-12-24",
+  "judge_on": "2027-01-07",
+  "review_28d_on": "2027-01-21",
+  "verdict": null,
+  "target": {
+   "page": "/learn/cardano/",
+   "baseline": {
+    "indexed": false,
+    "inspected_on": "2026-12-15",
+    "content_links_in": 0
+   }
+  },
+  "measure": "At +14 check /learn/cardano/ URL inspection and crawl; at +28 check impressions."
+ },
+ {
+  "id": "exp-2026-12-24-06",
+  "page": "/learn/bitcoin/",
+  "query": null,
+  "change": "21M cap and halving section: added 1 factual contrasting sentence linking «شبکهٔ دوج‌کوین» to /learn/dogecoin/ (target had 0 editorial links in, unindexed 2026-12-21).",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "window": "28d to 2026-12-23",
+   "indexed": true
+  },
+  "opened": "2026-12-24",
+  "judge_on": "2027-01-07",
+  "review_28d_on": "2027-01-21",
+  "verdict": null,
+  "target": {
+   "page": "/learn/dogecoin/",
+   "baseline": {
+    "indexed": false,
+    "inspected_on": "2026-12-21",
+    "content_links_in": 0
+   }
+  },
+  "measure": "At +14 check /learn/dogecoin/ URL inspection and crawl; at +28 check impressions."
+ },
+ {
+  "id": "exp-2026-12-24-07",
+  "page": "/glossary/",
+  "query": null,
+  "change": "Added glossary terms smart-money (links to /learn/smart-money/), order-block, and fair-value-gap.",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "window": "28d to 2026-12-23",
+   "indexed": true
+  },
+  "opened": "2026-12-24",
+  "judge_on": "2027-01-07",
+  "review_28d_on": "2027-01-21",
+  "verdict": null,
+  "measure": "At +14 verify glossary re-crawl and term impressions."
  }
 ]
