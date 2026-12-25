@@ -495,6 +495,19 @@
     "indexed": true
    },
    "recheck_on": "2026-12-25"
+  },
+  "review_28d_on": "2026-12-25",
+  "review_28d": {
+   "on": "2026-12-25",
+   "result": "keep",
+   "note": "Too little data (<50 impressions): 0 reported impressions in 28d export to 2026-12-24 (property total 2). Remains indexed (inspected 2026-12-15). Retain.",
+   "observed": {
+    "window": "28-day export 2026-12-24",
+    "impressions": 0,
+    "clicks": 0,
+    "indexed": true,
+    "inspected_on": "2026-12-15"
+   }
   }
  },
  {
@@ -526,6 +539,20 @@
     "indexed": true
    },
    "recheck_on": "2026-12-25"
+  },
+  "review_28d_on": "2026-12-25",
+  "review_28d": {
+   "on": "2026-12-25",
+   "result": "keep",
+   "note": "Too little data (<50 impressions): 1 reported impression, 0 clicks, position 10.0 in 28d export to 2026-12-24 (earlier Nov 26 impressions aged out). Remains indexed (inspected 2026-12-16). Retain link.",
+   "observed": {
+    "window": "28-day export 2026-12-24",
+    "impressions": 1,
+    "clicks": 0,
+    "position": 10.0,
+    "indexed": true,
+    "inspected_on": "2026-12-16"
+   }
   }
  },
  {
@@ -557,6 +584,19 @@
     "indexed": true
    },
    "recheck_on": "2026-12-25"
+  },
+  "review_28d_on": "2026-12-25",
+  "review_28d": {
+   "on": "2026-12-25",
+   "result": "keep",
+   "note": "Too little data (<50 impressions): 0 reported impressions in 28d export to 2026-12-24 (Nov 26 impressions aged out). Remains indexed (inspected 2026-12-16). Retain link.",
+   "observed": {
+    "window": "28-day export 2026-12-24",
+    "impressions": 0,
+    "clicks": 0,
+    "indexed": true,
+    "inspected_on": "2026-12-16"
+   }
   }
  },
  {
@@ -584,6 +624,20 @@
     "indexed": false
    },
    "recheck_on": "2026-12-25"
+  },
+  "review_28d_on": "2026-12-25",
+  "review_28d": {
+   "on": "2026-12-25",
+   "result": "keep",
+   "note": "Too little data (<50 impressions): 0 reported impressions. Still URL is not on Google (last crawl 2026-12-11, inspected 2026-12-20); already has 7 editorial links in, awaits recrawl.",
+   "observed": {
+    "window": "28-day export 2026-12-24",
+    "impressions": 0,
+    "clicks": 0,
+    "indexed": false,
+    "last_crawl": "2026-12-11",
+    "inspected_on": "2026-12-20"
+   }
   }
  },
  {
@@ -3055,6 +3109,165 @@
   "opened": "2026-12-24",
   "judge_on": "2027-01-07",
   "review_28d_on": "2027-01-21",
+  "verdict": null,
+  "measure": "At +14 verify glossary re-crawl and term impressions."
+ },
+ {
+  "id": "exp-2026-12-25-01",
+  "page": "/learn/trading-styles/",
+  "query": "سبک های معاملاتی ارز دیجیتال",
+  "change": "New hub/comparison lesson (TOPIC_MAP #45): time-horizon & analytical-approach tables, worked 1,000-unit fee/frequency comparison, 5 steps, 5 FAQs, 3 primary sources (Kraken Learn x2, FINRA), outbound links to scalping, day-trading, swing-trading, dca, price-action, smart-money, technical-analysis, exchange-fees, spot-vs-futures, risk-reward, /exchanges/.",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "window": "28d to 2026-12-24",
+   "indexed": false,
+   "note": "new URL; suggest 2026-12-25: «سبک های معاملاتی» 9/9 + 13 deep, «انواع سبک های معاملاتی» 4, «بهترین سبک معاملاتی» 6"
+  },
+  "opened": "2026-12-25",
+  "judge_on": "2027-01-08",
+  "review_28d_on": "2027-01-22",
+  "verdict": null,
+  "measure": "At +14 verify indexing and crawl; at +28 check query/page impressions and clicks."
+ },
+ {
+  "id": "exp-2026-12-25-02",
+  "page": "/learn/scalping/",
+  "query": null,
+  "change": "Style comparison section: added 1 contextual sentence linking «سبک‌های معاملاتی ارز دیجیتال» to /learn/trading-styles/.",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "window": "28d to 2026-12-24",
+   "indexed": true,
+   "inspected_on": "2026-12-21"
+  },
+  "opened": "2026-12-25",
+  "judge_on": "2027-01-08",
+  "review_28d_on": "2027-01-22",
+  "verdict": null,
+  "target": {
+   "page": "/learn/trading-styles/",
+   "baseline": {
+    "indexed": false
+   }
+  },
+  "measure": "At +14 check /learn/trading-styles/ index status; at +28 check impressions."
+ },
+ {
+  "id": "exp-2026-12-25-03",
+  "page": "/learn/day-trading/",
+  "query": null,
+  "change": "Style comparison section: added 1 contextual sentence linking «سبک‌های معاملاتی ارز دیجیتال» to /learn/trading-styles/.",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "window": "28d to 2026-12-24",
+   "indexed": true,
+   "inspected_on": "2026-12-22"
+  },
+  "opened": "2026-12-25",
+  "judge_on": "2027-01-08",
+  "review_28d_on": "2027-01-22",
+  "verdict": null,
+  "target": {
+   "page": "/learn/trading-styles/",
+   "baseline": {
+    "indexed": false
+   }
+  },
+  "measure": "At +14 check /learn/trading-styles/ index status; at +28 check impressions."
+ },
+ {
+  "id": "exp-2026-12-25-04",
+  "page": "/learn/how-to-buy-crypto/",
+  "query": null,
+  "change": "Step 1 fee bullet: added contextual link «کارمزد صرافی ارز دیجیتال» to /learn/exchange-fees/ (target had 0 editorial links in, unindexed 2026-12-24).",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "window": "28d to 2026-12-24",
+   "indexed": true,
+   "inspected_on": "2026-12-22"
+  },
+  "opened": "2026-12-25",
+  "judge_on": "2027-01-08",
+  "review_28d_on": "2027-01-22",
+  "verdict": null,
+  "target": {
+   "page": "/learn/exchange-fees/",
+   "baseline": {
+    "indexed": false,
+    "inspected_on": "2026-12-24",
+    "content_links_in": 0
+   }
+  },
+  "measure": "At +14 check /learn/exchange-fees/ URL inspection and crawl; at +28 check impressions."
+ },
+ {
+  "id": "exp-2026-12-25-05",
+  "page": "/learn/divergence/",
+  "query": null,
+  "change": "RSI divergence paragraph: added contextual sentence linking «اندیکاتور RSI چیست» to /learn/rsi-indicator/ (target had 0 editorial links in, unindexed 2026-12-24).",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "window": "28d to 2026-12-24",
+   "indexed": true,
+   "inspected_on": "2026-12-17"
+  },
+  "opened": "2026-12-25",
+  "judge_on": "2027-01-08",
+  "review_28d_on": "2027-01-22",
+  "verdict": null,
+  "target": {
+   "page": "/learn/rsi-indicator/",
+   "baseline": {
+    "indexed": false,
+    "inspected_on": "2026-12-24",
+    "content_links_in": 0
+   }
+  },
+  "measure": "At +14 check /learn/rsi-indicator/ URL inspection and crawl; at +28 check impressions."
+ },
+ {
+  "id": "exp-2026-12-25-06",
+  "page": "/topics/market/",
+  "query": null,
+  "change": "Added 1 contextual sentence linking «سبک‌های معاملاتی ارز دیجیتال» to /learn/trading-styles/.",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "window": "28d to 2026-12-24",
+   "indexed": true,
+   "inspected_on": "2026-12-22"
+  },
+  "opened": "2026-12-25",
+  "judge_on": "2027-01-08",
+  "review_28d_on": "2027-01-22",
+  "verdict": null,
+  "target": {
+   "page": "/learn/trading-styles/",
+   "baseline": {
+    "indexed": false
+   }
+  },
+  "measure": "At +14 check /learn/trading-styles/ index status; at +28 check impressions."
+ },
+ {
+  "id": "exp-2026-12-25-07",
+  "page": "/glossary/",
+  "query": null,
+  "change": "Added glossary terms trading-styles (links to /learn/trading-styles/) and position-trading.",
+  "baseline": {
+   "impressions": 0,
+   "clicks": 0,
+   "window": "28d to 2026-12-24",
+   "indexed": true
+  },
+  "opened": "2026-12-25",
+  "judge_on": "2027-01-08",
+  "review_28d_on": "2027-01-22",
   "verdict": null,
   "measure": "At +14 verify glossary re-crawl and term impressions."
  }

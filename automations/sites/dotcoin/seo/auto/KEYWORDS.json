@@ -1644,6 +1644,48 @@
    "suggest": "Google Suggest 2026-12-23, «اسمارت مانی چیست» (9) & «اسمارت مانی ترپ چیست»",
    "gsc": null,
    "updated": "2026-12-24"
+  },
+  "سبک های معاملاتی ارز دیجیتال": {
+   "page": "/learn/trading-styles/",
+   "cluster": "trading-styles",
+   "suggest": "Google Suggest 2026-12-25, «سبک های معاملاتی» (9/9, 13 deep) & «انواع/بهترین سبک های معاملاتی»",
+   "gsc": null,
+   "updated": "2026-12-25"
+  },
+  "انواع سبک های معاملاتی": {
+   "page": "/learn/trading-styles/",
+   "cluster": "trading-styles",
+   "suggest": "Google Suggest 2026-12-25, «انواع سبک های معاملاتی» (4) & «سبک های معاملاتی»",
+   "gsc": null,
+   "updated": "2026-12-25"
+  },
+  "سبک های معاملاتی ترید": {
+   "page": "/learn/trading-styles/",
+   "cluster": "trading-styles",
+   "suggest": "Google Suggest 2026-12-25, «سبک های معاملاتی» (9/9)",
+   "gsc": null,
+   "updated": "2026-12-25"
+  },
+  "بهترین سبک معاملاتی": {
+   "page": "/learn/trading-styles/",
+   "cluster": "trading-styles",
+   "suggest": "Google Suggest 2026-12-25, «بهترین سبک معاملاتی» (6)",
+   "gsc": null,
+   "updated": "2026-12-25"
+  },
+  "سبک های معاملاتی کریپتو": {
+   "page": "/learn/trading-styles/",
+   "cluster": "trading-styles",
+   "suggest": "Google Suggest 2026-12-25, «سبک های معاملاتی» (9/9)",
+   "gsc": null,
+   "updated": "2026-12-25"
+  },
+  "سبک های معاملاتی پرایس اکشن": {
+   "page": "/learn/trading-styles/",
+   "cluster": "trading-styles",
+   "suggest": "Google Suggest 2026-12-25, «سبک های معاملاتی» (9/9) & «انواع سبک های معاملاتی»",
+   "gsc": null,
+   "updated": "2026-12-25"
   }
  }
 }
