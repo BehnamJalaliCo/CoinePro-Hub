@@ -1,1691 +1,1719 @@
 {
- "_note": "query -> {page, cluster, suggest, gsc: {impressions, clicks, ctr, position, window}, updated}. Filled by the daily session from Search Console and Google suggest; never a guessed volume.",
- "queries": {
-  "کد رفرال چیست": {
-   "page": "/learn/referral-code/",
-   "cluster": "referral-code",
-   "suggest": "suggest «کد رفرال» #1 (2026-11-22)",
-   "gsc": null,
-   "updated": "2026-11-22"
-  },
-  "کد رفرال صرافی چیست": {
-   "page": "/learn/referral-code/",
-   "cluster": "referral-code",
-   "suggest": "suggest «کد رفرال چیست»",
-   "gsc": null,
-   "updated": "2026-11-22"
-  },
-  "چگونه کد رفرال بگیریم": {
-   "page": "/learn/referral-code/",
-   "cluster": "referral-code",
-   "suggest": "suggest «کد رفرال» --deep",
-   "gsc": null,
-   "updated": "2026-11-22"
-  },
-  "کد رفرال کجاست": {
-   "page": "/learn/referral-code/",
-   "cluster": "referral-code",
-   "suggest": "suggest «کد رفرال» --deep",
-   "gsc": null,
-   "updated": "2026-11-22"
-  },
-  "کد رفرال بروکر چیست": {
-   "page": "/learn/referral-code/",
-   "cluster": "referral-code",
-   "suggest": "suggest «کد رفرال»",
-   "gsc": null,
-   "updated": "2026-11-22"
-  },
-  "کد رفرال lbank": {
-   "page": "/exchanges/lbank/",
-   "cluster": "exchange-lbank",
-   "suggest": "suggest: کد رفرال ال بانک / کجاست",
-   "gsc": {
-    "clicks": 0.0,
-    "impressions": 6.0,
-    "ctr": 0.0,
-    "position": 58.17,
-    "window": "28-day export 2026-12-18"
-   },
-   "updated": "2026-12-19"
-  },
-  "کد رفرال اوربیت": {
-   "page": "/exchanges/ourbit/",
-   "cluster": "exchange-ourbit",
-   "suggest": "suggest «کد رفرال» #3",
-   "gsc": {
-    "clicks": 0.0,
-    "impressions": 4.0,
-    "ctr": 0.0,
-    "position": 44.0,
-    "window": "28-day export 2026-12-18"
-   },
-   "updated": "2026-12-19"
-  },
-  "صرافی weex": {
-   "page": "/exchanges/weex/",
-   "cluster": "exchange-weex",
-   "suggest": null,
-   "gsc": {
-    "clicks": 0.0,
-    "impressions": 1.0,
-    "ctr": 0.0,
-    "position": 67.0,
-    "window": "28-day export 2026-12-18"
-   },
-   "updated": "2026-12-19"
-  },
-  "ال بانک ثبت نام": {
-   "page": "/exchanges/lbank/",
-   "cluster": "exchange-lbank",
-   "suggest": null,
-   "gsc": {
-    "clicks": 0.0,
-    "impressions": 4.0,
-    "ctr": 0.0,
-    "position": 65.25,
-    "window": "28-day export 2026-12-18"
-   },
-   "updated": "2026-12-19"
-  },
-  "ثبت نام در lbank": {
-   "page": "/exchanges/lbank/",
-   "cluster": "exchange-lbank",
-   "suggest": null,
-   "gsc": {
-    "clicks": 0.0,
-    "impressions": 1.0,
-    "ctr": 0.0,
-    "position": 52.0,
-    "window": "28-day export 2026-12-18"
-   },
-   "updated": "2026-12-19"
-  },
-  "صرافی ویکس": {
-   "page": "/exchanges/weex/",
-   "cluster": "exchange-weex",
-   "suggest": null,
-   "gsc": {
-    "clicks": 0.0,
-    "impressions": 1.0,
-    "ctr": 0.0,
-    "position": 65.0,
-    "window": "28-day export 2026-12-18"
-   },
-   "updated": "2026-12-19"
-  },
-  "دپوزیت چیست": {
-   "page": "/glossary/#deposit",
-   "cluster": "deposit (longform exchange-withdrawal-guide owns واریز و برداشت)",
-   "suggest": null,
-   "gsc": {
-    "clicks": 0.0,
-    "impressions": 1.0,
-    "ctr": 0.0,
-    "position": 88.0,
-    "window": "28-day export 2026-12-18"
-   },
-   "updated": "2026-12-19",
-   "note": "suggest «دپوزیت» 2026-11-28 mostly hotel/car/rent; the crypto how-to is longform #92 exchange-withdrawal-guide (reserved)"
-  },
-  "سیگنال ارز دیجیتال چیست": {
-   "page": "/learn/crypto-signal/",
-   "cluster": "crypto-signal",
-   "suggest": "suggest «سیگنال ارز دیجیتال چ» (2026-11-24)",
-   "gsc": null,
-   "updated": "2026-11-24"
-  },
-  "سیگنال ارز دیجیتال یعنی چی": {
-   "page": "/learn/crypto-signal/",
-   "cluster": "crypto-signal",
-   "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
-   "gsc": null,
-   "updated": "2026-11-24"
-  },
-  "کانال سیگنال ارز دیجیتال": {
-   "page": "/learn/crypto-signal/",
-   "cluster": "crypto-signal",
-   "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
-   "gsc": null,
-   "updated": "2026-11-24"
-  },
-  "سیگنال ارز دیجیتال فیوچرز": {
-   "page": "/learn/crypto-signal/",
-   "cluster": "crypto-signal",
-   "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
-   "gsc": null,
-   "updated": "2026-11-24"
-  },
-  "سیگنال ارز دیجیتال رایگان": {
-   "page": "/learn/crypto-signal/",
-   "cluster": "crypto-signal",
-   "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
-   "gsc": null,
-   "updated": "2026-11-24"
-  },
-  "چگونه از سیگنال ارز دیجیتال استفاده کنیم": {
-   "page": "/learn/crypto-signal/",
-   "cluster": "crypto-signal",
-   "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
-   "gsc": null,
-   "updated": "2026-11-24"
-  },
-  "سیگنال ارز دیجیتال با هوش مصنوعی": {
-   "page": "/learn/crypto-signal/",
-   "cluster": "crypto-signal",
-   "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
-   "gsc": null,
-   "updated": "2026-11-24"
-  },
-  "سیگنال پامپ ارز دیجیتال": {
-   "page": "/learn/crypto-signal/",
-   "cluster": "crypto-signal",
-   "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
-   "gsc": null,
-   "updated": "2026-11-24"
-  },
-  "از کجا سیگنال ارز دیجیتال بگیریم": {
-   "page": "/learn/crypto-signal/",
-   "cluster": "crypto-signal",
-   "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
-   "gsc": null,
-   "updated": "2026-11-24"
-  },
-  "سیگنال ارز دیجیتال پولی": {
-   "page": "/learn/crypto-signal/",
-   "cluster": "crypto-signal",
-   "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
-   "gsc": null,
-   "updated": "2026-11-24"
-  },
-  "بهترین کانال سیگنال ارز دیجیتال": {
-   "page": null,
-   "cluster": "crypto-signal-checklist",
-   "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions); TOPIC_MAP #40, not built yet",
-   "gsc": null,
-   "updated": "2026-11-24"
-  },
-  "سیگنال معتبر ارز دیجیتال": {
-   "page": null,
-   "cluster": "crypto-signal-checklist",
-   "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions); TOPIC_MAP #40, not built yet",
-   "gsc": null,
-   "updated": "2026-11-24"
-  },
-  "معتبرترین کانال سیگنال ارز دیجیتال": {
-   "page": null,
-   "cluster": "crypto-signal-checklist",
-   "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions); TOPIC_MAP #40, not built yet",
-   "gsc": null,
-   "updated": "2026-11-24"
-  },
-  "هاوینگ بعدی بیت کوین": {
-   "page": "/learn/bitcoin-halving/",
-   "cluster": "bitcoin-halving",
-   "suggest": null,
-   "gsc": {
-    "clicks": 0.0,
-    "impressions": 1.0,
-    "ctr": 0.0,
-    "position": 8.0,
-    "window": "28-day export 2026-12-18"
-   },
-   "updated": "2026-12-19"
-  },
-  "دانلود صرافی ال بانک": {
-   "page": "/exchanges/lbank/",
-   "cluster": "exchange-lbank",
-   "suggest": null,
-   "gsc": {
-    "clicks": 0.0,
-    "impressions": 1.0,
-    "ctr": 0.0,
-    "position": 93.0,
-    "window": "28-day export 2026-12-18"
-   },
-   "updated": "2026-12-19"
-  },
-  "usdc چیست": {
-   "page": "/learn/usdc/",
-   "cluster": "usdc",
-   "suggest": "suggest «usdc» --deep (108 completions, 2026-11-26)",
-   "gsc": null,
-   "updated": "2026-11-26"
-  },
-  "ارز usdc چیست": {
-   "page": "/learn/usdc/",
-   "cluster": "usdc",
-   "suggest": "suggest «usdc چیست»",
-   "gsc": null,
-   "updated": "2026-11-26"
-  },
-  "usdc مخفف چیست": {
-   "page": "/learn/usdc/",
-   "cluster": "usdc",
-   "suggest": "suggest «usdc چیست»",
-   "gsc": null,
-   "updated": "2026-11-26"
-  },
-  "usdc e چیست": {
-   "page": "/learn/usdc/",
-   "cluster": "usdc",
-   "suggest": "suggest «usdc» --deep",
-   "gsc": null,
-   "updated": "2026-11-26"
-  },
-  "usdc روی کدام شبکه است": {
-   "page": "/learn/usdc/",
-   "cluster": "usdc",
-   "suggest": "suggest «usdc» --deep",
-   "gsc": null,
-   "updated": "2026-11-26"
-  },
-  "usdc بهتره یا usdt": {
-   "page": "/learn/usdc/",
-   "cluster": "usdc",
-   "suggest": "suggest «usdc» --deep",
-   "gsc": null,
-   "updated": "2026-11-26"
-  },
-  "تفاوت usdc و usdt": {
-   "page": "/learn/usdc/",
-   "cluster": "usdc",
-   "suggest": "suggest «usdc» --deep",
-   "gsc": null,
-   "updated": "2026-11-26"
-  },
-  "usdc متمرکز است یا غیر متمرکز": {
-   "page": "/learn/usdc/",
-   "cluster": "usdc",
-   "suggest": "suggest «usdc» --deep",
-   "gsc": null,
-   "updated": "2026-11-26"
-  },
-  "تبدیل usdc به usdt": {
-   "page": "/learn/usdc/",
-   "cluster": "usdc",
-   "suggest": "suggest «usdc» --deep",
-   "gsc": null,
-   "updated": "2026-11-26"
-  },
-  "تتر چیست": {
-   "page": "/learn/tether/",
-   "cluster": "tether",
-   "suggest": "TOPIC_MAP #2 (page live 2026-11-25; that day's KEYWORDS were left out by the hub)",
-   "gsc": null,
-   "updated": "2026-11-26"
-  },
-  "kyc چیست": {
-   "page": "/learn/kyc/",
-   "cluster": "kyc",
-   "suggest": "suggest «kyc» --deep 2026-11-27 (first completion)",
-   "gsc": null,
-   "updated": "2026-11-27"
-  },
-  "kyc مخفف چیست": {
-   "page": "/learn/kyc/",
-   "cluster": "kyc",
-   "suggest": "suggest «kyc» --deep 2026-11-27",
-   "gsc": null,
-   "updated": "2026-11-27"
-  },
-  "kyc در صرافی چیست": {
-   "page": "/learn/kyc/",
-   "cluster": "kyc",
-   "suggest": "suggest «kyc» --deep 2026-11-27",
-   "gsc": null,
-   "updated": "2026-11-27"
-  },
-  "احراز هویت صرافی ارز دیجیتال": {
-   "page": "/learn/kyc/",
-   "cluster": "kyc",
-   "suggest": "suggest «احراز هویت صرافی» --deep 2026-11-27",
-   "gsc": null,
-   "updated": "2026-11-27"
-  },
-  "احراز هویت در صرافی چقدر طول میکشد": {
-   "page": "/learn/kyc/",
-   "cluster": "kyc",
-   "suggest": "suggest «احراز هویت صرافی» --deep 2026-11-27 (FAQ)",
-   "gsc": null,
-   "updated": "2026-11-27"
-  },
-  "ایا احراز هویت در صرافی خطرناک است": {
-   "page": "/learn/kyc/",
-   "cluster": "kyc",
-   "suggest": "suggest «احراز هویت صرافی» --deep 2026-11-27 (FAQ)",
-   "gsc": null,
-   "updated": "2026-11-27"
-  },
-  "احراز هویت صرافی ال بانک": {
-   "page": "/exchanges/lbank/",
-   "cluster": "kyc / lbank",
-   "suggest": "suggest «احراز هویت صرافی» 2026-11-27",
-   "gsc": null,
-   "updated": "2026-11-27"
-  },
-  "احراز هویت صرافی اوربیت": {
-   "page": "/exchanges/ourbit/",
-   "cluster": "kyc / ourbit",
-   "suggest": "suggest «احراز هویت صرافی» 2026-11-27",
-   "gsc": null,
-   "updated": "2026-11-27"
-  },
-  "پامپ و دامپ چیست": {
-   "page": "/learn/pump-and-dump/",
-   "cluster": "pump-and-dump",
-   "suggest": "suggest «پامپ و دامپ» --deep 2026-11-28 (24 completions)",
-   "gsc": null,
-   "updated": "2026-11-28"
-  },
-  "پامپ و دامپ در ارز دیجیتال": {
-   "page": "/learn/pump-and-dump/",
-   "cluster": "pump-and-dump",
-   "suggest": "suggest «پامپ و دامپ» --deep 2026-11-28 (24 completions)",
-   "gsc": null,
-   "updated": "2026-11-28"
-  },
-  "پامپ و دامپ جعلی چیست": {
-   "page": "/learn/pump-and-dump/",
-   "cluster": "pump-and-dump",
-   "suggest": "suggest «پامپ و دامپ» --deep 2026-11-28 (24 completions)",
-   "gsc": null,
-   "updated": "2026-11-28"
-  },
-  "فرق پامپ و دامپ": {
-   "page": "/learn/pump-and-dump/",
-   "cluster": "pump-and-dump",
-   "suggest": "suggest «پامپ و دامپ» --deep 2026-11-28 (24 completions)",
-   "gsc": null,
-   "updated": "2026-11-28"
-  },
-  "پامپ و دامپ به چه فعالیتی اشاره دارد": {
-   "page": "/learn/pump-and-dump/",
-   "cluster": "pump-and-dump",
-   "suggest": "suggest «پامپ و دامپ» --deep 2026-11-28 (24 completions)",
-   "gsc": null,
-   "updated": "2026-11-28"
-  },
-  "اندیکاتور تشخیص پامپ و دامپ": {
-   "page": "/learn/pump-and-dump/",
-   "cluster": "pump-and-dump",
-   "suggest": "suggest «پامپ و دامپ» --deep 2026-11-28 (24 completions)",
-   "gsc": null,
-   "updated": "2026-11-28"
-  },
-  "کانال پامپ شت کوین": {
-   "page": "/learn/pump-and-dump/",
-   "cluster": "pump-and-dump",
-   "suggest": "suggest «کانال پامپ» 2026-11-28",
-   "gsc": null,
-   "updated": "2026-11-28"
-  },
-  "پامپ ارز دیجیتال چیست": {
-   "page": "/learn/pump-and-dump/",
-   "cluster": "pump-and-dump",
-   "suggest": "suggest «پامپ ارز» 2026-11-28 («پامپ» alone = a TV show: not a target)",
-   "gsc": null,
-   "updated": "2026-11-28"
-  },
-  "معاملات مارجین چیست": {
-   "page": "/learn/margin-trading/",
-   "cluster": "margin-trading",
-   "suggest": "suggest «معاملات مارجین» --deep 19 (چیست، یعنی چه، و فیوچرز، آموزش) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
-   "gsc": null,
-   "updated": "2026-11-29"
-  },
-  "مارجین در ترید چیست": {
-   "page": "/learn/margin-trading/",
-   "cluster": "margin-trading",
-   "suggest": "suggest «مارجین ترید» --deep 13 (مارجین در ترید یعنی چه/چی، به چه معناست) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
-   "gsc": null,
-   "updated": "2026-11-29"
-  },
-  "فرق کراس و ایزوله": {
-   "page": "/learn/margin-trading/",
-   "cluster": "margin-trading",
-   "suggest": "suggest «کراس و ایزوله» --deep 32 (فرق/تفاوت/معنی، در فیوچرز، کراس یا ایزوله) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
-   "gsc": null,
-   "updated": "2026-11-29"
-  },
-  "کراس یا ایزوله": {
-   "page": "/learn/margin-trading/",
-   "cluster": "margin-trading",
-   "suggest": "suggest «کراس و ایزوله» --deep 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
-   "gsc": null,
-   "updated": "2026-11-29"
-  },
-  "فرق معاملات مارجین و فیوچرز": {
-   "page": "/learn/margin-trading/",
-   "cluster": "margin-trading",
-   "suggest": "suggest «معاملات مارجین» and «مارجین» --deep (تفاوت مارجین و فیوچرز) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
-   "gsc": null,
-   "updated": "2026-11-29"
-  },
-  "کال مارجین در ترید چیست": {
-   "page": "/learn/margin-trading/",
-   "cluster": "margin-trading",
-   "suggest": "suggest «مارجین ترید» --deep 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
-   "gsc": null,
-   "updated": "2026-11-29"
-  },
-  "مارجین آزاد در ترید چیست": {
-   "page": "/learn/margin-trading/",
-   "cluster": "margin-trading",
-   "suggest": "suggest «مارجین ترید» --deep 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
-   "gsc": null,
-   "updated": "2026-11-29"
-  },
-  "سطح مارجین چیست": {
-   "page": "/learn/margin-trading/",
-   "cluster": "margin-trading",
-   "suggest": "suggest «مارجین» --deep (سطح مارجین، سطح مارجین یعنی چه) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
-   "gsc": null,
-   "updated": "2026-11-29"
-  },
-  "فرق مارجین و لوریج": {
-   "page": "/learn/margin-trading/",
-   "cluster": "margin-trading",
-   "suggest": "suggest «مارجین» --deep (رابطه مارجین و لوریج) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
-   "gsc": null,
-   "updated": "2026-11-29"
-  },
-  "پرایس اکشن چیست": {
-   "page": "/learn/price-action/",
-   "cluster": "price-action",
-   "suggest": "suggest «پرایس اکشن» #1 (2026-11-30)",
-   "gsc": null,
-   "updated": "2026-11-30"
-  },
-  "پرایس اکشن یعنی چه": {
-   "page": "/learn/price-action/",
-   "cluster": "price-action",
-   "suggest": "suggest «پرایس اکشن» --deep (یعنی چه / یعنی چی / در ترید یعنی چه)",
-   "gsc": null,
-   "updated": "2026-11-30"
-  },
-  "آموزش پرایس اکشن": {
-   "page": "/learn/price-action/",
-   "cluster": "price-action",
-   "suggest": "TOPIC_MAP #4 secondary; suggest «پرایس اکشن» --deep (صفر تا صد، به زبان ساده)",
-   "gsc": null,
-   "updated": "2026-11-30"
-  },
-  "پرایس اکشن در ارز دیجیتال": {
-   "page": "/learn/price-action/",
-   "cluster": "price-action",
-   "suggest": "suggest «پرایس اکشن چیست» → «پرایس اکشن چیست در ارز دیجیتال»",
-   "gsc": null,
-   "updated": "2026-11-30"
-  },
-  "پرایس اکشن کلاسیک": {
-   "page": "/learn/price-action/",
-   "cluster": "price-action",
-   "suggest": "suggest «پرایس اکشن» #8; «پرایس اکشن کلاسیک چیست»",
-   "gsc": null,
-   "updated": "2026-11-30"
-  },
-  "پرایس اکشن ict چیست": {
-   "page": "/learn/price-action/",
-   "cluster": "price-action",
-   "suggest": "suggest «پرایس اکشن» #4; «فرق پرایس اکشن با ict»",
-   "gsc": null,
-   "updated": "2026-11-30"
-  },
-  "پرایس اکشن rtm چیست": {
-   "page": "/learn/price-action/",
-   "cluster": "price-action",
-   "suggest": "suggest «پرایس اکشن» rtm، «به سبک rtm»",
-   "gsc": null,
-   "updated": "2026-11-30"
-  },
-  "فرق پرایس اکشن با تحلیل تکنیکال": {
-   "page": "/learn/price-action/",
-   "cluster": "price-action",
-   "suggest": "suggest «پرایس اکشن فرق» (FAQ on the page)",
-   "gsc": null,
-   "updated": "2026-11-30"
-  },
-  "پرایس اکشن چند سبک دارد": {
-   "page": "/learn/price-action/",
-   "cluster": "price-action",
-   "suggest": "suggest «پرایس اکشن چ» (H2 سبک‌ها)",
-   "gsc": null,
-   "updated": "2026-11-30"
-  },
-  "آموزش ارز دیجیتال از صفر": {
-   "page": "/learn/crypto-for-beginners/",
-   "cluster": "crypto-for-beginners",
-   "suggest": "suggest «آموزش ارز دیجیتال از صفر» --deep #1",
-   "gsc": null,
-   "updated": "2026-12-01"
-  },
-  "آموزش ارز دیجیتال از صفر تا صد": {
-   "page": "/learn/crypto-for-beginners/",
-   "cluster": "crypto-for-beginners",
-   "suggest": "suggest «آموزش ارز دیجیتال از صفر» #1",
-   "gsc": null,
-   "updated": "2026-12-01"
-  },
-  "شروع ارز دیجیتال": {
-   "page": "/learn/crypto-for-beginners/",
-   "cluster": "crypto-for-beginners",
-   "suggest": "suggest «شروع ارز دیجیتال» 9 completions",
-   "gsc": null,
-   "updated": "2026-12-01"
-  },
-  "آموزش ترید ارز دیجیتال از صفر تا صد": {
-   "page": "/learn/crypto-for-beginners/",
-   "cluster": "crypto-for-beginners",
-   "suggest": "suggest «آموزش ارز دیجیتال از صفر» #3-4",
-   "gsc": null,
-   "updated": "2026-12-01"
-  },
-  "برای شروع ارز دیجیتال چقدر سرمایه لازم است": {
-   "page": "/learn/crypto-for-beginners/",
-   "cluster": "crypto-for-beginners",
-   "suggest": "suggest «شروع ارز دیجیتال» FAQ",
-   "gsc": null,
-   "updated": "2026-12-01"
-  },
-  "ساعت شروع بازار ارز دیجیتال به وقت ایران": {
-   "page": "/learn/crypto-for-beginners/",
-   "cluster": "crypto-for-beginners",
-   "suggest": "suggest «شروع ارز دیجیتال» FAQ",
-   "gsc": null,
-   "updated": "2026-12-01"
-  },
-  "اوپن اینترست چیست": {
-   "page": "/learn/open-interest/",
-   "cluster": "open-interest",
-   "suggest": "suggest «اوپن اینترست» --deep (چیه، به چه معناست، به چه چیزی اشاره دارد)",
-   "gsc": null,
-   "updated": "2026-12-02"
-  },
-  "اوپن اینترست به چه معناست": {
-   "page": "/learn/open-interest/",
-   "cluster": "open-interest",
-   "suggest": "suggest «اوپن اینترست» --deep",
-   "gsc": null,
-   "updated": "2026-12-02"
-  },
-  "اوپن اینترست به چه چیزی اشاره دارد": {
-   "page": "/learn/open-interest/",
-   "cluster": "open-interest",
-   "suggest": "suggest «اوپن اینترست» --deep",
-   "gsc": null,
-   "updated": "2026-12-02"
-  },
-  "اندیکاتور اوپن اینترست": {
-   "page": "/learn/open-interest/",
-   "cluster": "open-interest",
-   "suggest": "suggest «اوپن اینترست» --deep",
-   "gsc": null,
-   "updated": "2026-12-02"
-  },
-  "نمودار اوپن اینترست": {
-   "page": "/learn/open-interest/",
-   "cluster": "open-interest",
-   "suggest": "suggest «اوپن اینترست» --deep",
-   "gsc": null,
-   "updated": "2026-12-02"
-  },
-  "اپن اینترست": {
-   "page": "/learn/open-interest/",
-   "cluster": "open-interest",
-   "suggest": "suggest «اوپن اینترست» (spelling variant)",
-   "gsc": null,
-   "updated": "2026-12-02"
-  },
-  "open interest چیست": {
-   "page": "/learn/open-interest/",
-   "cluster": "open-interest",
-   "suggest": "suggest «open interest» (9: چیست، crypto، chart، btc، indicator، (oi))",
-   "gsc": null,
-   "updated": "2026-12-02"
-  },
-  "open interest crypto چیست": {
-   "page": "/learn/open-interest/",
-   "cluster": "open-interest",
-   "suggest": "suggest «open interest چیست»",
-   "gsc": null,
-   "updated": "2026-12-02"
-  },
-  "ریسک به ریوارد چیست": {
-   "page": "/learn/risk-reward/",
-   "cluster": "risk-reward",
-   "suggest": "suggest «ریسک به ریوارد» (8) + --deep (~60)",
-   "gsc": null,
-   "updated": "2026-12-03"
-  },
-  "نسبت ریسک به ریوارد": {
-   "page": "/learn/risk-reward/",
-   "cluster": "risk-reward",
-   "suggest": "suggest --deep «نسبت ریسک به ریوارد چیست»",
-   "gsc": null,
-   "updated": "2026-12-03"
-  },
-  "ریسک به ریوارد چگونه محاسبه میشود": {
-   "page": "/learn/risk-reward/",
-   "cluster": "risk-reward",
-   "suggest": "suggest --deep",
-   "gsc": null,
-   "updated": "2026-12-03"
-  },
-  "ریسک به ریوارد در ارز دیجیتال": {
-   "page": "/learn/risk-reward/",
-   "cluster": "risk-reward",
-   "suggest": "suggest --deep «… چیست»",
-   "gsc": null,
-   "updated": "2026-12-03"
-  },
-  "جدول ریسک به ریوارد و وین ریت": {
-   "page": "/learn/risk-reward/",
-   "cluster": "risk-reward",
-   "suggest": "suggest --deep",
-   "gsc": null,
-   "updated": "2026-12-03"
-  },
-  "ریسک به ریوارد ۱ به ۲": {
-   "page": "/learn/risk-reward/",
-   "cluster": "risk-reward",
-   "suggest": "suggest «ریسک به ریوارد 1 به 2»، «… یک به دو یعنی چه»",
-   "gsc": null,
-   "updated": "2026-12-03"
-  },
-  "بهترین ریسک به ریوارد": {
-   "page": "/learn/risk-reward/",
-   "cluster": "risk-reward",
-   "suggest": "suggest --deep",
-   "gsc": null,
-   "updated": "2026-12-03"
-  },
-  "ریسک به ریوارد در تریدینگ ویو": {
-   "page": "/learn/risk-reward/",
-   "cluster": "risk-reward",
-   "suggest": "suggest «ریسک به ریوارد در تریدینگ ویو»، «ابزار … تریدینگ ویو»",
-   "gsc": null,
-   "updated": "2026-12-03"
-  },
-  "واگرایی چیست": {
-   "page": "/learn/divergence/",
-   "cluster": "divergence",
-   "suggest": "primary; 2026-12-10 suggest --deep: «واگرایی» ~60 trading lines (rsi، چیست، مخفی، مثبت و منفی، مخفی مثبت، منفی چیست، یعنی چه، فرق مخفی و معمولی، فرق مثبت و منفی، فرق واگرایی و همگرایی، مکدی، استوکاستیک، ایچیموکو، تشخیص بدون اندیکاتور، سه پوش/تری پوش، اغراق آمیز، در ارز دیجیتال، بیت کوین، در پرایس اکشن، پنهان، صعودی/نزولی، حجم); off-topic dropped: سیاسی، اجتماعی، پیاژه، عصبی، نور، خاک، تکاملی",
-   "gsc": null,
-   "updated": "2026-12-10"
-  },
-  "etf بیت کوین چیست": {
-   "page": "/learn/bitcoin-etf/",
-   "cluster": "bitcoin-etf",
-   "suggest": "Google autocomplete «etf بیت کوین», first result, 2026-12-13; 9 base / 16 expanded. The full Persian seed returned 0.",
-   "gsc": null,
-   "updated": "2026-12-13"
-  },
-  "باند بولینگر چیست": {
-   "page": "/learn/bollinger-bands/",
-   "cluster": "bollinger-bands",
-   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
-   "gsc": null,
-   "updated": "2026-12-05"
-  },
-  "اندیکاتور باند بولینگر": {
-   "page": "/learn/bollinger-bands/",
-   "cluster": "bollinger-bands",
-   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
-   "gsc": null,
-   "updated": "2026-12-05"
-  },
-  "بولینگر باند آموزش": {
-   "page": "/learn/bollinger-bands/",
-   "cluster": "bollinger-bands",
-   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
-   "gsc": null,
-   "updated": "2026-12-05"
-  },
-  "تنظیمات باند بولینگر": {
-   "page": "/learn/bollinger-bands/",
-   "cluster": "bollinger-bands",
-   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
-   "gsc": null,
-   "updated": "2026-12-05"
-  },
-  "فشردگی باند بولینگر": {
-   "page": "/learn/bollinger-bands/",
-   "cluster": "bollinger-bands",
-   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
-   "gsc": null,
-   "updated": "2026-12-05"
-  },
-  "باند بولینگر و rsi": {
-   "page": "/learn/bollinger-bands/",
-   "cluster": "bollinger-bands",
-   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
-   "gsc": null,
-   "updated": "2026-12-05"
-  },
-  "بولینگر باند در تریدینگ ویو": {
-   "page": "/learn/bollinger-bands/",
-   "cluster": "bollinger-bands",
-   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
-   "gsc": null,
-   "updated": "2026-12-05"
-  },
-  "تنظیمات بولینگر باند برای اسکالپ": {
-   "page": "/learn/bollinger-bands/",
-   "cluster": "bollinger-bands",
-   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
-   "gsc": null,
-   "updated": "2026-12-05"
-  },
-  "ترکیب بولینگر باند و مکدی": {
-   "page": "/learn/bollinger-bands/",
-   "cluster": "bollinger-bands",
-   "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
-   "gsc": null,
-   "updated": "2026-12-05"
-  },
-  "ایچیموکو چیست": {
-   "page": "/learn/ichimoku/",
-   "cluster": "ichimoku",
-   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو»)",
-   "gsc": null,
-   "updated": "2026-12-17"
-  },
-  "اسمارت مانی چیست": {
-   "page": "/learn/smart-money/",
-   "cluster": "smart-money",
-   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی» --deep (172 completions) and exact (9)",
-   "gsc": null,
-   "updated": "2026-12-24"
-  },
-  "امواج الیوت چیست": {
-   "page": "/learn/elliott-wave/",
-   "cluster": "elliott-wave",
-   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت») (102 distinct raw completions incl. noise)",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "خط روند چیست": {
-   "page": "/learn/trend-line/",
-   "cluster": "trend-line",
-   "suggest": "suggest «خط روند» 6/9 on-topic (در ترید، صعودی و نزولی، در تحلیل تکنیکال; phone-number noise) — 2026-12-08 | Google Suggest «خط روند» (2026-12-17)",
-   "gsc": null,
-   "updated": "2026-12-18"
-  },
-  "استاپ لیمیت یعنی چه": {
-   "page": null,
-   "cluster": "limit-stop-order",
-   "suggest": "Google Suggest 2026-12-20, root deep «استاپ لیمیت»; existing FAQ and secondary query in market-vs-limit-order",
-   "gsc": null,
-   "updated": "2026-12-21"
-  },
-  "دی پگ شدن چیست": {
-   "page": "/learn/stablecoin-depeg/",
-   "cluster": "stablecoin-depeg",
-   "suggest": "suggest «دی پگ» #1, --deep 14 (2026-12-06)",
-   "gsc": null,
-   "updated": "2026-12-06"
-  },
-  "دی پگ چیست": {
-   "page": "/learn/stablecoin-depeg/",
-   "cluster": "stablecoin-depeg",
-   "suggest": "suggest «دی پگ» (2026-12-06)",
-   "gsc": null,
-   "updated": "2026-12-06"
-  },
-  "دی پگ شدن تتر": {
-   "page": "/learn/stablecoin-depeg/",
-   "cluster": "stablecoin-depeg",
-   "suggest": "suggest «دی پگ» (2026-12-06)",
-   "gsc": null,
-   "updated": "2026-12-06"
-  },
-  "دی پگ شدن تتر چیست": {
-   "page": "/learn/stablecoin-depeg/",
-   "cluster": "stablecoin-depeg",
-   "suggest": "suggest «دی پگ» (2026-12-06)",
-   "gsc": null,
-   "updated": "2026-12-06"
-  },
-  "دی پگ به چه وضعیتی گفته میشود": {
-   "page": "/learn/stablecoin-depeg/",
-   "cluster": "stablecoin-depeg",
-   "suggest": "suggest «دی پگ» (2026-12-06)",
-   "gsc": null,
-   "updated": "2026-12-06"
-  },
-  "دی پگ شدن یعنی چه": {
-   "page": "/learn/stablecoin-depeg/",
-   "cluster": "stablecoin-depeg",
-   "suggest": "suggest «دی پگ» --deep (2026-12-06)",
-   "gsc": null,
-   "updated": "2026-12-06"
-  },
-  "معنی دی پگ": {
-   "page": "/learn/stablecoin-depeg/",
-   "cluster": "stablecoin-depeg",
-   "suggest": "suggest «دی پگ» --deep (2026-12-06)",
-   "gsc": null,
-   "updated": "2026-12-06"
-  },
-  "پلن معاملاتی چیست": {
-   "page": null,
-   "cluster": null,
-   "suggest": "suggest «پلن معاملاتی» 9: teachers/pdf/forex noise — 2026-12-06",
-   "gsc": null,
-   "updated": "2026-12-06"
-  },
-  "لوریج چیست": {
-   "page": "/learn/leverage/",
-   "cluster": "leverage",
-   "suggest": "suggest «لوریج» 9 + --deep (2026-12-08): چیست، در ترید چیست، چیست ارز دیجیتال، leverage چیست، اهرم لوریج، ۱۰ / ۲۰ یعنی چه، بهترین برای مبتدی ها، جدول لوریج (forex/broker/religion completions dropped)",
-   "gsc": null,
-   "updated": "2026-12-08"
-  },
-  "لوریج در ترید چیست": {
-   "page": "/learn/leverage/",
-   "cluster": "leverage",
-   "suggest": "suggest «لوریج» 9 + --deep (2026-12-08): چیست، در ترید چیست، چیست ارز دیجیتال، leverage چیست، اهرم لوریج، ۱۰ / ۲۰ یعنی چه، بهترین برای مبتدی ها، جدول لوریج (forex/broker/religion completions dropped)",
-   "gsc": null,
-   "updated": "2026-12-08"
-  },
-  "اهرم در ترید چیست": {
-   "page": "/learn/leverage/",
-   "cluster": "leverage",
-   "suggest": "suggest «اهرم در ترید» 6/9 on-topic (2026-12-08)",
-   "gsc": null,
-   "updated": "2026-12-08"
-  },
-  "لیکویید شدن یعنی چی": {
-   "page": "/learn/leverage/",
-   "cluster": "leverage",
-   "suggest": "suggest «لیکویید شدن» 9/9 + --deep ~60 on-topic (2026-12-08): یعنی چی، در ارز دیجیتال، در اسپات، در فیوچرز، در چه نسبت تعهدی، قیمت لیکویید شدن، فرمول، چگونه جلوگیری کنیم، بعد از لیکویید شدن چه کنیم",
-   "gsc": null,
-   "updated": "2026-12-08"
-  },
-  "لیکویید شدن در ارز دیجیتال": {
-   "page": "/learn/leverage/",
-   "cluster": "leverage",
-   "suggest": "suggest «لیکویید شدن» 9/9 + --deep ~60 on-topic (2026-12-08): یعنی چی، در ارز دیجیتال، در اسپات، در فیوچرز، در چه نسبت تعهدی، قیمت لیکویید شدن، فرمول، چگونه جلوگیری کنیم، بعد از لیکویید شدن چه کنیم",
-   "gsc": null,
-   "updated": "2026-12-08"
-  },
-  "قیمت لیکویید شدن": {
-   "page": "/learn/leverage/",
-   "cluster": "leverage",
-   "suggest": "suggest «لیکویید شدن» 9/9 + --deep ~60 on-topic (2026-12-08): یعنی چی، در ارز دیجیتال، در اسپات، در فیوچرز، در چه نسبت تعهدی، قیمت لیکویید شدن، فرمول، چگونه جلوگیری کنیم، بعد از لیکویید شدن چه کنیم",
-   "gsc": null,
-   "updated": "2026-12-08"
-  },
-  "لیکویید شدن در اسپات": {
-   "page": "/learn/leverage/",
-   "cluster": "leverage",
-   "suggest": "suggest «لیکویید شدن» 9/9 + --deep ~60 on-topic (2026-12-08): یعنی چی، در ارز دیجیتال، در اسپات، در فیوچرز، در چه نسبت تعهدی، قیمت لیکویید شدن، فرمول، چگونه جلوگیری کنیم، بعد از لیکویید شدن چه کنیم",
-   "gsc": null,
-   "updated": "2026-12-08"
-  },
-  "سوئینگ ترید چیست": {
-   "page": "/learn/swing-trading/",
-   "cluster": "swing-trading",
-   "suggest": "suggest «سوئینگ ترید» 10/10, «سوئینگ تریدینگ» 7/7 on-topic (چیست، سوئینگ تریدر، آموزش، استراتژی; some forex) — 2026-12-08; --deep 2026-12-09: «سوئینگ ترید چیست» listed",
-   "gsc": null,
-   "updated": "2026-12-09"
-  },
-  "سوئینگ تریدینگ چیست": {
-   "page": "/learn/swing-trading/",
-   "cluster": "swing-trading",
-   "suggest": "primary: in «سوئینگ ترید» and «سوئینگ تریدینگ» lists (2nd); --deep «سوئینگ تریدینگ/تریدر/در» 145 lines, trading-related: سوئینگ تریدر چیست/کیست/یعنی چه، سوئینگ در ترید چیست، معنی سوئینگ در ترید، سوئینگ در ارز دیجیتال چیست، سوئینگ در بازار مالی، سوئینگ در تحلیل تکنیکال، سوئینگ در چارت، سوئینگ های و سوئینگ لو، سوئینگ پوینت چیست، سوئینگ ماژور و مینور، سوئینگ سقف و کف، سوئینگ گیری در ترید، استراتژی/آموزش/کتاب سوئینگ تریدینگ (the bare «سوئینگ» tail is fitness/music) — 2026-12-09",
-   "gsc": null,
-   "updated": "2026-12-09"
-  },
-  "سوئینگ های و سوئینگ لو": {
-   "page": "/learn/swing-trading/",
-   "cluster": "swing-trading",
-   "suggest": "--deep «سوئینگ در»: «سوئینگ های و سویینگ لو»، «سوئینگ های چیست»، «سوئینگ لو چیست»، «سوئینگ پوینت چیست» — 2026-12-09 (H2 + FAQ on the page)",
-   "gsc": null,
-   "updated": "2026-12-09"
-  },
-  "اسکالپینگ چیست": {
-   "page": "/learn/scalping/",
-   "cluster": "scalping",
-   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ»); 50 root, 9 exact-question raw completions including off-intent terms",
-   "gsc": null,
-   "updated": "2026-12-21"
-  },
-  "دی تریدینگ چیست": {
-   "page": "/learn/day-trading/",
-   "cluster": "day-trading",
-   "suggest": "Google Suggest 2026-12-21, root «دی ترید» (24 deep) and «دی تریدینگ» (12 deep)",
-   "gsc": null,
-   "updated": "2026-12-22"
-  },
-  "سبک های معاملاتی ارز دیجیتال": {
-   "page": null,
-   "cluster": null,
-   "suggest": "suggest «سبک های معاملاتی» 9 all on-topic (فارکس، ترید، پرایس اکشن، کریپتو، ارز دیجیتال، انواع، بهترین) — 2026-12-09; a hub over #18/#19/#20, not built (would compete with them)",
-   "gsc": null,
-   "updated": "2026-12-09"
-  },
-  "استوکاستیک چیست": {
-   "page": "/learn/stochastic/",
-   "cluster": "stochastic",
-   "suggest": "Google suggest «استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
-   "gsc": null,
-   "updated": "2026-12-15"
-  },
-  "آلت سیزن چیست": {
-   "page": null,
-   "cluster": null,
-   "suggest": "suggest «آلت سیزن» 0 completions again — 2026-12-08",
-   "gsc": null,
-   "updated": "2026-12-08"
-  },
-  "اسکالپ چیست": {
-   "page": null,
-   "cluster": null,
-   "suggest": "suggest «اسکالپ» 9: hair/cosmetics only — 2026-12-08",
-   "gsc": null,
-   "updated": "2026-12-08"
-  },
-  "واگرایی مثبت و منفی": {
-   "page": "/learn/divergence/",
-   "cluster": "divergence",
-   "suggest": "in «واگرایی» list (1st screen) + «فرق واگرایی مثبت و منفی» — 2026-12-10",
-   "gsc": null,
-   "updated": "2026-12-10"
-  },
-  "واگرایی مخفی": {
-   "page": "/learn/divergence/",
-   "cluster": "divergence",
-   "suggest": "in «واگرایی» list (1st screen); «واگرایی مخفی چیست»، «واگرایی مخفی مثبت»، «فرق واگرایی مخفی و معمولی» — 2026-12-10",
-   "gsc": null,
-   "updated": "2026-12-10"
-  },
-  "واگرایی rsi": {
-   "page": "/learn/divergence/",
-   "cluster": "divergence",
-   "suggest": "1st of «واگرایی»; «واگرایی rsi» --deep 42 (چیست، مخفی، مثبت/منفی، در تریدینگ ویو، و macd، تایید، فیلتر، نمونه) — 2026-12-10",
-   "gsc": null,
-   "updated": "2026-12-10"
-  },
-  "واگرایی یعنی چه": {
-   "page": "/learn/divergence/",
-   "cluster": "divergence",
-   "suggest": "in «واگرایی» list; «واگرایی منفی/مثبت یعنی چی» — 2026-12-10",
-   "gsc": null,
-   "updated": "2026-12-10"
-  },
-  "واگرایی در ارز دیجیتال": {
-   "page": "/learn/divergence/",
-   "cluster": "divergence",
-   "suggest": "«واگرایی ارز دیجیتال», «واگرایی در ارز دیجیتال چیست», «واگرایی بیت کوین» — 2026-12-10",
-   "gsc": null,
-   "updated": "2026-12-10"
-  },
-  "واگرایی مکدی": {
-   "page": "/learn/divergence/",
-   "cluster": "divergence",
-   "suggest": "«واگرایی مکدی چیست», «واگرایی با macd» — a section of /learn/divergence/ (macd is a long video's slug) — 2026-12-10",
-   "gsc": null,
-   "updated": "2026-12-10"
-  },
-  "سه پوش واگرایی": {
-   "page": "/learn/divergence/",
-   "cluster": "divergence",
-   "suggest": "«سه پوش واگرایی چیست», «تری پوش واگرایی» — H3 of /learn/divergence/ — 2026-12-10",
-   "gsc": null,
-   "updated": "2026-12-10"
-  },
-  "lbank site:play.google.com": {
-   "page": null,
-   "cluster": null,
-   "suggest": null,
-   "gsc": {
-    "impressions": 1,
-    "clicks": 0,
-    "ctr": 0.0,
-    "position": 10.0,
-    "window": "28d to 2026-12-23"
-   },
-   "updated": "2026-12-24"
-  },
-  "صندوق etf بیت کوین چیست": {
-   "page": "/learn/bitcoin-etf/",
-   "cluster": "bitcoin-etf",
-   "suggest": "Google autocomplete «etf بیت کوین», 2026-12-13.",
-   "gsc": null,
-   "updated": "2026-12-13"
-  },
-  "نمودار etf بیت کوین": {
-   "page": "/learn/bitcoin-etf/",
-   "cluster": "bitcoin-etf",
-   "suggest": "Google autocomplete «etf بیت کوین», 2026-12-13.",
-   "gsc": null,
-   "updated": "2026-12-13"
-  },
-  "نماد etf بیت کوین": {
-   "page": "/learn/bitcoin-etf/",
-   "cluster": "bitcoin-etf",
-   "suggest": "Google autocomplete «etf بیت کوین», 2026-12-13.",
-   "gsc": null,
-   "updated": "2026-12-13"
-  },
-  "خرید etf بیت کوین": {
-   "page": "/learn/bitcoin-etf/",
-   "cluster": "bitcoin-etf",
-   "suggest": "Google autocomplete «etf بیت کوین» and «etf بیت کوین چگونه», 2026-12-13; article covers the purchase/ownership distinction.",
-   "gsc": null,
-   "updated": "2026-12-13"
-  },
-  "etf اسپات بیت کوین": {
-   "page": "/learn/bitcoin-etf/",
-   "cluster": "bitcoin-etf",
-   "suggest": "Farsi search result subheadings, 2026-12-13; topical variant, no autocomplete count claimed.",
-   "gsc": null,
-   "updated": "2026-12-13"
-  },
-  "etf فیوچرز بیت کوین": {
-   "page": "/learn/bitcoin-etf/",
-   "cluster": "bitcoin-etf",
-   "suggest": "Farsi search result subheadings, 2026-12-13; topical variant, no autocomplete count claimed.",
-   "gsc": null,
-   "updated": "2026-12-13"
-  },
-  "خروج پول از صندوق بیت کوین بلک راک": {
-   "page": "/learn/blackrock-ibit-outflows-end-2026-11/",
-   "cluster": "ibit-outflows-news",
-   "suggest": null,
-   "gsc": null,
-   "updated": "2026-12-13",
-   "note": "Historical news focus, separate from the evergreen ETF definition."
-  },
-  "تست نت چیست": {
-   "page": "/learn/testnet/",
-   "cluster": "testnet",
-   "suggest": "Google suggest --deep for «تست نت», suffix چ; also the exact seed yielded 1 extension «ایردراپ تست نت چیست» (2026-12-14)",
-   "gsc": null,
-   "updated": "2026-12-14"
-  },
-  "شبکه تست نت": {
-   "page": "/learn/testnet/",
-   "cluster": "testnet",
-   "suggest": "Google suggest --deep for «تست نت», suffix ش (2026-12-14)",
-   "gsc": null,
-   "updated": "2026-12-14"
-  },
-  "تست نت ارز دیجیتال": {
-   "page": "/learn/testnet/",
-   "cluster": "testnet",
-   "suggest": "Google suggest --deep for «تست نت», suffix ا (2026-12-14)",
-   "gsc": null,
-   "updated": "2026-12-14"
-  },
-  "فاست تست نت": {
-   "page": "/learn/testnet/",
-   "cluster": "testnet",
-   "suggest": "Google suggest --deep for «تست نت», suffix ف (2026-12-14)",
-   "gsc": null,
-   "updated": "2026-12-14"
-  },
-  "ایردراپ تست نت چیست": {
-   "page": "/learn/testnet/",
-   "cluster": "testnet",
-   "suggest": "Google suggest for exact seed «تست نت چیست» and the deep root run (2026-12-14)",
-   "gsc": null,
-   "updated": "2026-12-14"
-  },
-  "تست نت و مین نت": {
-   "page": "/learn/testnet/",
-   "cluster": "testnet",
-   "suggest": "Related comparison intent in reviewed Persian results; 0 direct Google suggestions for this seed (2026-12-14)",
-   "gsc": null,
-   "updated": "2026-12-14"
-  },
-  "اندیکاتور استوکاستیک چیست": {
-   "page": "/learn/stochastic/",
-   "cluster": "stochastic",
-   "suggest": "Google suggest «استوکاستیک چیست» (expanded probe from «استوکاستیک») (prepared 2026-12-14 for 2026-12-15)",
-   "gsc": null,
-   "updated": "2026-12-15"
-  },
-  "تنظیمات اندیکاتور استوکاستیک": {
-   "page": "/learn/stochastic/",
-   "cluster": "stochastic",
-   "suggest": "Google suggest «اندیکاتور استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
-   "gsc": null,
-   "updated": "2026-12-15"
-  },
-  "فرمول اندیکاتور استوکاستیک": {
-   "page": "/learn/stochastic/",
-   "cluster": "stochastic",
-   "suggest": "Google suggest «اندیکاتور استوکاستیک ف» (prepared 2026-12-14 for 2026-12-15)",
-   "gsc": null,
-   "updated": "2026-12-15"
-  },
-  "اندیکاتور استوکاستیک rsi": {
-   "page": "/learn/stochastic/",
-   "cluster": "stochastic",
-   "suggest": "Google suggest «اندیکاتور استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
-   "gsc": null,
-   "updated": "2026-12-15"
-  },
-  "اندیکاتور استوکاستیک در تریدینگ ویو": {
-   "page": "/learn/stochastic/",
-   "cluster": "stochastic",
-   "suggest": "Google suggest «اندیکاتور استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
-   "gsc": null,
-   "updated": "2026-12-15"
-  },
-  "واگرایی استوکاستیک": {
-   "page": "/learn/stochastic/",
-   "cluster": "stochastic",
-   "suggest": "Google suggest «استوکاستیک و» (prepared 2026-12-14 for 2026-12-15)",
-   "gsc": null,
-   "updated": "2026-12-15"
-  },
-  "خطوط استوکاستیک": {
-   "page": "/learn/stochastic/",
-   "cluster": "stochastic",
-   "suggest": "Google suggest «استوکاستیک خ» (prepared 2026-12-14 for 2026-12-15)",
-   "gsc": null,
-   "updated": "2026-12-15"
-  },
-  "بهترین تنظیمات استوکاستیک": {
-   "page": "/learn/stochastic/",
-   "cluster": "stochastic",
-   "suggest": "Google suggest «استوکاستیک ت» (prepared 2026-12-14 for 2026-12-15)",
-   "gsc": null,
-   "updated": "2026-12-15"
-  },
-  "آموزش اندیکاتور استوکاستیک": {
-   "page": "/learn/stochastic/",
-   "cluster": "stochastic",
-   "suggest": "Google suggest «اندیکاتور استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
-   "gsc": null,
-   "updated": "2026-12-15"
-  },
-  "اعداد اندیکاتور استوکاستیک": {
-   "page": "/learn/stochastic/",
-   "cluster": "stochastic",
-   "suggest": "Google suggest «اندیکاتور استوکاستیک ا» (prepared 2026-12-14 for 2026-12-15)",
-   "gsc": null,
-   "updated": "2026-12-15"
-  },
-  "اندیکاتور ایچیموکو چیست": {
-   "page": "/learn/ichimoku/",
-   "cluster": "ichimoku",
-   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو چیست»)",
-   "gsc": null,
-   "updated": "2026-12-17"
-  },
-  "ابر ایچیموکو چیست": {
-   "page": "/learn/ichimoku/",
-   "cluster": "ichimoku",
-   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو چیست»)",
-   "gsc": null,
-   "updated": "2026-12-17"
-  },
-  "اعداد ایچیموکو چیست": {
-   "page": "/learn/ichimoku/",
-   "cluster": "ichimoku",
-   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو چیست»)",
-   "gsc": null,
-   "updated": "2026-12-17"
-  },
-  "تنظیمات ایچیموکو": {
-   "page": "/learn/ichimoku/",
-   "cluster": "ichimoku",
-   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو ت»)",
-   "gsc": null,
-   "updated": "2026-12-17"
-  },
-  "ایچیموکو به زبان ساده": {
-   "page": "/learn/ichimoku/",
-   "cluster": "ichimoku",
-   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو ب»)",
-   "gsc": null,
-   "updated": "2026-12-17"
-  },
-  "کراس صعودی ایچیموکو چیست": {
-   "page": "/learn/ichimoku/",
-   "cluster": "ichimoku",
-   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو چیست»)",
-   "gsc": null,
-   "updated": "2026-12-17"
-  },
-  "ایچیموکو در تریدینگ ویو": {
-   "page": "/learn/ichimoku/",
-   "cluster": "ichimoku",
-   "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو د»)",
-   "gsc": null,
-   "updated": "2026-12-17"
-  },
-  "خط روند صعودی و نزولی": {
-   "page": "/learn/trend-line/",
-   "cluster": "trend-line",
-   "suggest": "Google Suggest «خط روند» (2026-12-17)",
-   "gsc": null,
-   "updated": "2026-12-18"
-  },
-  "خط روند در تحلیل تکنیکال": {
-   "page": "/learn/trend-line/",
-   "cluster": "trend-line",
-   "suggest": "Google Suggest «خط روند» (2026-12-17)",
-   "gsc": null,
-   "updated": "2026-12-18"
-  },
-  "چطور خط روند بکشیم": {
-   "page": "/learn/trend-line/",
-   "cluster": "trend-line",
-   "suggest": "Google Suggest «خط روند چطور» (2026-12-17)",
-   "gsc": null,
-   "updated": "2026-12-18"
-  },
-  "شکست خط روند چیست": {
-   "page": "/learn/trend-line/",
-   "cluster": "trend-line",
-   "suggest": "Google Suggest «خط روند چیست» (2026-12-17)",
-   "gsc": null,
-   "updated": "2026-12-18"
-  },
-  "خط روند در تریدینگ ویو": {
-   "page": "/learn/trend-line/",
-   "cluster": "trend-line",
-   "suggest": "Google Suggest «خط روند د» (2026-12-17)",
-   "gsc": null,
-   "updated": "2026-12-18"
-  },
-  "خط روند صعودی چیست": {
-   "page": "/learn/trend-line/",
-   "cluster": "trend-line",
-   "suggest": "Google Suggest «خط روند چیست» (2026-12-17)",
-   "gsc": null,
-   "updated": "2026-12-18"
-  },
-  "خط روند نزولی چیست": {
-   "page": "/learn/trend-line/",
-   "cluster": "trend-line",
-   "suggest": "Google Suggest «خط روند چیست» (2026-12-17)",
-   "gsc": null,
-   "updated": "2026-12-18"
-  },
-  "خط روند داینامیک چیست": {
-   "page": "/learn/trend-line/",
-   "cluster": "trend-line",
-   "suggest": "Google Suggest «خط روند چیست» (2026-12-17)",
-   "gsc": null,
-   "updated": "2026-12-18"
-  },
-  "شکست خط روند و پولبک": {
-   "page": "/learn/trend-line/",
-   "cluster": "trend-line",
-   "suggest": "Google Suggest «خط روند پ» (2026-12-17)",
-   "gsc": null,
-   "updated": "2026-12-18"
-  },
-  "امواج الیوت به زبان ساده": {
-   "page": "/learn/elliott-wave/",
-   "cluster": "elliott-wave",
-   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت») (102 distinct raw completions incl. noise)",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "چگونه امواج الیوت را تشخیص دهیم": {
-   "page": "/learn/elliott-wave/",
-   "cluster": "elliott-wave",
-   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت چگونه») (102 distinct raw completions incl. noise)",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "امواج الیوت اصلاحی": {
-   "page": "/learn/elliott-wave/",
-   "cluster": "elliott-wave",
-   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ا») (102 distinct raw completions incl. noise)",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "امواج الیوت در ارز دیجیتال": {
-   "page": "/learn/elliott-wave/",
-   "cluster": "elliott-wave",
-   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ا») (102 distinct raw completions incl. noise)",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "اندیکاتور امواج الیوت تریدینگ ویو": {
-   "page": "/learn/elliott-wave/",
-   "cluster": "elliott-wave",
-   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ت») (102 distinct raw completions incl. noise)",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "امواج الیوت در تریدینگ ویو": {
-   "page": "/learn/elliott-wave/",
-   "cluster": "elliott-wave",
-   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ت») (102 distinct raw completions incl. noise)",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "آموزش امواج الیوت به زبان ساده": {
-   "page": "/learn/elliott-wave/",
-   "cluster": "elliott-wave",
-   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ب») (102 distinct raw completions incl. noise)",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "رسم امواج الیوت": {
-   "page": "/learn/elliott-wave/",
-   "cluster": "elliott-wave",
-   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ر») (102 distinct raw completions incl. noise)",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "شمارش امواج الیوت": {
-   "page": "/learn/elliott-wave/",
-   "cluster": "elliott-wave",
-   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ش») (102 distinct raw completions incl. noise)",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "قوانین امواج الیوت": {
-   "page": "/learn/elliott-wave/",
-   "cluster": "elliott-wave",
-   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ق») (102 distinct raw completions incl. noise)",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "امواج الیوت نزولی": {
-   "page": "/learn/elliott-wave/",
-   "cluster": "elliott-wave",
-   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ن») (102 distinct raw completions incl. noise)",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "معایب امواج الیوت": {
-   "page": "/learn/elliott-wave/",
-   "cluster": "elliott-wave",
-   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت م») (102 distinct raw completions incl. noise)",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "امواج الیوت در تحلیل تکنیکال": {
-   "page": "/learn/elliott-wave/",
-   "cluster": "elliott-wave",
-   "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ت») (102 distinct raw completions incl. noise)",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "بهترین کانال سیگنال ارز دیجیتال رایگان نی نی سایت": {
-   "page": null,
-   "cluster": "crypto-signal-checklist",
-   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "بهترین کانال سیگنال ارز دیجیتال ایرانی": {
-   "page": null,
-   "cluster": "crypto-signal-checklist",
-   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "بهترین کانال سیگنال ارز دیجیتال تلگرام": {
-   "page": null,
-   "cluster": "crypto-signal-checklist",
-   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "بهترین کانال سیگنال ارز دیجیتال رایگان روبیکا": {
-   "page": null,
-   "cluster": "crypto-signal-checklist",
-   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "بهترین کانال سیگنال ارز دیجیتال خارجی": {
-   "page": null,
-   "cluster": "crypto-signal-checklist",
-   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "بهترین کانال سیگنال ارز دیجیتال ایرانی روبیکا": {
-   "page": null,
-   "cluster": "crypto-signal-checklist",
-   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "بهترین کانال سیگنال ارز دیجیتال رایگان تلگرام": {
-   "page": null,
-   "cluster": "crypto-signal-checklist",
-   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "بهترین کانال سیگنال ارز دیجیتال ایرانی تلگرام": {
-   "page": null,
-   "cluster": "crypto-signal-checklist",
-   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "بهترین کانال سیگنال ارز دیجیتال رایگان": {
-   "page": null,
-   "cluster": "crypto-signal-checklist",
-   "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
-   "gsc": null,
-   "updated": "2026-12-19"
-  },
-  "اسکالپینگ در ترید چیست": {
-   "page": "/learn/scalping/",
-   "cluster": "scalping",
-   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ»); 50 root, 9 exact-question raw completions including off-intent terms",
-   "gsc": null,
-   "updated": "2026-12-21"
-  },
-  "اسکالپینگ در ارز دیجیتال": {
-   "page": "/learn/scalping/",
-   "cluster": "scalping",
-   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ»); 50 root, 9 exact-question raw completions including off-intent terms",
-   "gsc": null,
-   "updated": "2026-12-21"
-  },
-  "معاملات اسکالپینگ چیست": {
-   "page": "/learn/scalping/",
-   "cluster": "scalping",
-   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ چیست»); 50 root, 9 exact-question raw completions including off-intent terms",
-   "gsc": null,
-   "updated": "2026-12-21"
-  },
-  "استراتژی اسکالپینگ چیست": {
-   "page": "/learn/scalping/",
-   "cluster": "scalping",
-   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ چیست»); 50 root, 9 exact-question raw completions including off-intent terms",
-   "gsc": null,
-   "updated": "2026-12-21"
-  },
-  "اسکالپینگ یعنی چه": {
-   "page": "/learn/scalping/",
-   "cluster": "scalping",
-   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ یعنی»); 50 root, 9 exact-question raw completions including off-intent terms",
-   "gsc": null,
-   "updated": "2026-12-21"
-  },
-  "معنی اسکالپینگ چیست": {
-   "page": "/learn/scalping/",
-   "cluster": "scalping",
-   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ چیست م»); 50 root, 9 exact-question raw completions including off-intent terms",
-   "gsc": null,
-   "updated": "2026-12-21"
-  },
-  "اندیکاتور اسکالپینگ": {
-   "page": "/learn/scalping/",
-   "cluster": "scalping",
-   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ ا»); 50 root, 9 exact-question raw completions including off-intent terms",
-   "gsc": null,
-   "updated": "2026-12-21"
-  },
-  "آموزش اسکالپینگ ارز دیجیتال": {
-   "page": "/learn/scalping/",
-   "cluster": "scalping",
-   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ ا»); 50 root, 9 exact-question raw completions including off-intent terms",
-   "gsc": null,
-   "updated": "2026-12-21"
-  },
-  "استراتژی اسکالپینگ ارز دیجیتال": {
-   "page": "/learn/scalping/",
-   "cluster": "scalping",
-   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ ا»); 50 root, 9 exact-question raw completions including off-intent terms",
-   "gsc": null,
-   "updated": "2026-12-21"
-  },
-  "اندیکاتور های اسکالپینگ": {
-   "page": "/learn/scalping/",
-   "cluster": "scalping",
-   "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ ه»); 50 root, 9 exact-question raw completions including off-intent terms",
-   "gsc": null,
-   "updated": "2026-12-21"
-  },
-  "سفارش استاپ لیمیت چیست": {
-   "page": "/learn/market-vs-limit-order/",
-   "cluster": "market-vs-limit-order",
-   "gsc": null,
-   "suggest": "Google Suggest 2026-12-20, root deep «استاپ لیمیت»; existing FAQ and secondary query in market-vs-limit-order",
-   "updated": "2026-12-21"
-  },
-  "دی ترید چیست": {
-   "page": "/learn/day-trading/",
-   "cluster": "day-trading",
-   "suggest": "Google Suggest 2026-12-21, root «دی ترید» (24 deep)",
-   "gsc": null,
-   "updated": "2026-12-22"
-  },
-  "دی تریدر کیست": {
-   "page": "/learn/day-trading/",
-   "cluster": "day-trading",
-   "suggest": "Google Suggest 2026-12-21, root «دی ترید» (24 deep) and «دی تریدر» (9)",
-   "gsc": null,
-   "updated": "2026-12-22"
-  },
-  "ترید روزانه چیست": {
-   "page": "/learn/day-trading/",
-   "cluster": "day-trading",
-   "suggest": "Google Suggest 2026-12-21, root «ترید روزانه» (30 deep, filtered off-intent forex/gold/Iran stock)",
-   "gsc": null,
-   "updated": "2026-12-22"
-  },
-  "ترید روزانه ارز دیجیتال": {
-   "page": "/learn/day-trading/",
-   "cluster": "day-trading",
-   "suggest": "Google Suggest 2026-12-21, root «ترید روزانه» (30 deep)",
-   "gsc": null,
-   "updated": "2026-12-22"
-  },
-  "آموزش دی تریدینگ": {
-   "page": "/learn/day-trading/",
-   "cluster": "day-trading",
-   "suggest": "Google Suggest 2026-12-21, root «دی تریدینگ» (12 deep)",
-   "gsc": null,
-   "updated": "2026-12-22"
-  },
-  "اسمارت مانی یعنی چی": {
-   "page": "/learn/smart-money/",
-   "cluster": "smart-money",
-   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی» --deep (from «اسمارت مانی یعنی»)",
-   "gsc": null,
-   "updated": "2026-12-24"
-  },
-  "سبک اسمارت مانی چیست": {
-   "page": "/learn/smart-money/",
-   "cluster": "smart-money",
-   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی چیست» (9)",
-   "gsc": null,
-   "updated": "2026-12-24"
-  },
-  "استراتژی اسمارت مانی چیست": {
-   "page": "/learn/smart-money/",
-   "cluster": "smart-money",
-   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی چیست» (9)",
-   "gsc": null,
-   "updated": "2026-12-24"
-  },
-  "فرق اسمارت مانی با پرایس اکشن": {
-   "page": "/learn/smart-money/",
-   "cluster": "smart-money",
-   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی فرق» & «تفاوت اسمارت مانی» (4)",
-   "gsc": null,
-   "updated": "2026-12-24"
-  },
-  "فرق اسمارت مانی با ict": {
-   "page": "/learn/smart-money/",
-   "cluster": "smart-money",
-   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی فرق» & «تفاوت اسمارت مانی» (4)",
-   "gsc": null,
-   "updated": "2026-12-24"
-  },
-  "اوردر بلاک چیست": {
-   "page": "/learn/smart-money/",
-   "cluster": "smart-money",
-   "suggest": "Google Suggest 2026-12-23, «اوردر بلاک چیست» (9 completions) & «اسمارت مانی اوردر بلاک»",
-   "gsc": null,
-   "updated": "2026-12-24"
-  },
-  "fvg در اسمارت مانی چیست": {
-   "page": "/learn/smart-money/",
-   "cluster": "smart-money",
-   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی چیست» (9)",
-   "gsc": null,
-   "updated": "2026-12-24"
-  },
-  "تله اسمارت مانی چیست": {
-   "page": "/learn/smart-money/",
-   "cluster": "smart-money",
-   "suggest": "Google Suggest 2026-12-23, «اسمارت مانی چیست» (9) & «اسمارت مانی ترپ چیست»",
-   "gsc": null,
-   "updated": "2026-12-24"
-  },
-  "سبک های معاملاتی ارز دیجیتال": {
-   "page": "/learn/trading-styles/",
-   "cluster": "trading-styles",
-   "suggest": "Google Suggest 2026-12-25, «سبک های معاملاتی» (9/9, 13 deep) & «انواع/بهترین سبک های معاملاتی»",
-   "gsc": null,
-   "updated": "2026-12-25"
-  },
-  "انواع سبک های معاملاتی": {
-   "page": "/learn/trading-styles/",
-   "cluster": "trading-styles",
-   "suggest": "Google Suggest 2026-12-25, «انواع سبک های معاملاتی» (4) & «سبک های معاملاتی»",
-   "gsc": null,
-   "updated": "2026-12-25"
-  },
-  "سبک های معاملاتی ترید": {
-   "page": "/learn/trading-styles/",
-   "cluster": "trading-styles",
-   "suggest": "Google Suggest 2026-12-25, «سبک های معاملاتی» (9/9)",
-   "gsc": null,
-   "updated": "2026-12-25"
-  },
-  "بهترین سبک معاملاتی": {
-   "page": "/learn/trading-styles/",
-   "cluster": "trading-styles",
-   "suggest": "Google Suggest 2026-12-25, «بهترین سبک معاملاتی» (6)",
-   "gsc": null,
-   "updated": "2026-12-25"
-  },
-  "سبک های معاملاتی کریپتو": {
-   "page": "/learn/trading-styles/",
-   "cluster": "trading-styles",
-   "suggest": "Google Suggest 2026-12-25, «سبک های معاملاتی» (9/9)",
-   "gsc": null,
-   "updated": "2026-12-25"
-  },
-  "سبک های معاملاتی پرایس اکشن": {
-   "page": "/learn/trading-styles/",
-   "cluster": "trading-styles",
-   "suggest": "Google Suggest 2026-12-25, «سبک های معاملاتی» (9/9) & «انواع سبک های معاملاتی»",
-   "gsc": null,
-   "updated": "2026-12-25"
+  "_note": "query -> {page, cluster, suggest, gsc: {impressions, clicks, ctr, position, window}, updated}. Filled by the daily session from Search Console and Google suggest; never a guessed volume.",
+  "queries": {
+    "کد رفرال چیست": {
+      "page": "/learn/referral-code/",
+      "cluster": "referral-code",
+      "suggest": "suggest «کد رفرال» #1 (2026-11-22)",
+      "gsc": null,
+      "updated": "2026-11-22"
+    },
+    "کد رفرال صرافی چیست": {
+      "page": "/learn/referral-code/",
+      "cluster": "referral-code",
+      "suggest": "suggest «کد رفرال چیست»",
+      "gsc": null,
+      "updated": "2026-11-22"
+    },
+    "چگونه کد رفرال بگیریم": {
+      "page": "/learn/referral-code/",
+      "cluster": "referral-code",
+      "suggest": "suggest «کد رفرال» --deep",
+      "gsc": null,
+      "updated": "2026-11-22"
+    },
+    "کد رفرال کجاست": {
+      "page": "/learn/referral-code/",
+      "cluster": "referral-code",
+      "suggest": "suggest «کد رفرال» --deep",
+      "gsc": null,
+      "updated": "2026-11-22"
+    },
+    "کد رفرال بروکر چیست": {
+      "page": "/learn/referral-code/",
+      "cluster": "referral-code",
+      "suggest": "suggest «کد رفرال»",
+      "gsc": null,
+      "updated": "2026-11-22"
+    },
+    "کد رفرال lbank": {
+      "page": "/exchanges/lbank/",
+      "cluster": "exchange-lbank",
+      "suggest": "suggest: کد رفرال ال بانک / کجاست",
+      "gsc": {
+        "clicks": 0.0,
+        "impressions": 6.0,
+        "ctr": 0.0,
+        "position": 58.17,
+        "window": "28-day export 2026-12-18"
+      },
+      "updated": "2026-12-19"
+    },
+    "کد رفرال اوربیت": {
+      "page": "/exchanges/ourbit/",
+      "cluster": "exchange-ourbit",
+      "suggest": "suggest «کد رفرال» #3",
+      "gsc": {
+        "clicks": 0.0,
+        "impressions": 4.0,
+        "ctr": 0.0,
+        "position": 44.0,
+        "window": "28-day export 2026-12-18"
+      },
+      "updated": "2026-12-19"
+    },
+    "صرافی weex": {
+      "page": "/exchanges/weex/",
+      "cluster": "exchange-weex",
+      "suggest": null,
+      "gsc": {
+        "clicks": 0.0,
+        "impressions": 1.0,
+        "ctr": 0.0,
+        "position": 67.0,
+        "window": "28-day export 2026-12-18"
+      },
+      "updated": "2026-12-19"
+    },
+    "ال بانک ثبت نام": {
+      "page": "/exchanges/lbank/",
+      "cluster": "exchange-lbank",
+      "suggest": null,
+      "gsc": {
+        "clicks": 0.0,
+        "impressions": 4.0,
+        "ctr": 0.0,
+        "position": 65.25,
+        "window": "28-day export 2026-12-18"
+      },
+      "updated": "2026-12-19"
+    },
+    "ثبت نام در lbank": {
+      "page": "/exchanges/lbank/",
+      "cluster": "exchange-lbank",
+      "suggest": null,
+      "gsc": {
+        "clicks": 0.0,
+        "impressions": 1.0,
+        "ctr": 0.0,
+        "position": 52.0,
+        "window": "28-day export 2026-12-18"
+      },
+      "updated": "2026-12-19"
+    },
+    "صرافی ویکس": {
+      "page": "/exchanges/weex/",
+      "cluster": "exchange-weex",
+      "suggest": null,
+      "gsc": {
+        "clicks": 0.0,
+        "impressions": 1.0,
+        "ctr": 0.0,
+        "position": 65.0,
+        "window": "28-day export 2026-12-18"
+      },
+      "updated": "2026-12-19"
+    },
+    "دپوزیت چیست": {
+      "page": "/glossary/#deposit",
+      "cluster": "deposit (longform exchange-withdrawal-guide owns واریز و برداشت)",
+      "suggest": null,
+      "gsc": {
+        "clicks": 0.0,
+        "impressions": 1.0,
+        "ctr": 0.0,
+        "position": 88.0,
+        "window": "28-day export 2026-12-18"
+      },
+      "updated": "2026-12-19",
+      "note": "suggest «دپوزیت» 2026-11-28 mostly hotel/car/rent; the crypto how-to is longform #92 exchange-withdrawal-guide (reserved)"
+    },
+    "سیگنال ارز دیجیتال چیست": {
+      "page": "/learn/crypto-signal/",
+      "cluster": "crypto-signal",
+      "suggest": "suggest «سیگنال ارز دیجیتال چ» (2026-11-24)",
+      "gsc": null,
+      "updated": "2026-11-24"
+    },
+    "سیگنال ارز دیجیتال یعنی چی": {
+      "page": "/learn/crypto-signal/",
+      "cluster": "crypto-signal",
+      "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
+      "gsc": null,
+      "updated": "2026-11-24"
+    },
+    "کانال سیگنال ارز دیجیتال": {
+      "page": "/learn/crypto-signal/",
+      "cluster": "crypto-signal",
+      "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
+      "gsc": null,
+      "updated": "2026-11-24"
+    },
+    "سیگنال ارز دیجیتال فیوچرز": {
+      "page": "/learn/crypto-signal/",
+      "cluster": "crypto-signal",
+      "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
+      "gsc": null,
+      "updated": "2026-11-24"
+    },
+    "سیگنال ارز دیجیتال رایگان": {
+      "page": "/learn/crypto-signal/",
+      "cluster": "crypto-signal",
+      "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
+      "gsc": null,
+      "updated": "2026-11-24"
+    },
+    "چگونه از سیگنال ارز دیجیتال استفاده کنیم": {
+      "page": "/learn/crypto-signal/",
+      "cluster": "crypto-signal",
+      "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
+      "gsc": null,
+      "updated": "2026-11-24"
+    },
+    "سیگنال ارز دیجیتال با هوش مصنوعی": {
+      "page": "/learn/crypto-signal/",
+      "cluster": "crypto-signal",
+      "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
+      "gsc": null,
+      "updated": "2026-11-24"
+    },
+    "سیگنال پامپ ارز دیجیتال": {
+      "page": "/learn/crypto-signal/",
+      "cluster": "crypto-signal",
+      "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
+      "gsc": null,
+      "updated": "2026-11-24"
+    },
+    "از کجا سیگنال ارز دیجیتال بگیریم": {
+      "page": "/learn/crypto-signal/",
+      "cluster": "crypto-signal",
+      "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
+      "gsc": null,
+      "updated": "2026-11-24"
+    },
+    "سیگنال ارز دیجیتال پولی": {
+      "page": "/learn/crypto-signal/",
+      "cluster": "crypto-signal",
+      "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24, 148 completions)",
+      "gsc": null,
+      "updated": "2026-11-24"
+    },
+    "بهترین کانال سیگنال ارز دیجیتال": {
+      "page": "/learn/crypto-signal-checklist/",
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest «بهترین کانال سیگنال ارز دیجیتال» 9 base + 22 deep (2026-12-26)",
+      "gsc": null,
+      "updated": "2026-12-26"
+    },
+    "سیگنال معتبر ارز دیجیتال": {
+      "page": "/learn/crypto-signal-checklist/",
+      "cluster": "crypto-signal-checklist",
+      "suggest": "suggest «سیگنال ارز دیجیتال» --deep (2026-11-24); mapped to /learn/crypto-signal-checklist/",
+      "gsc": null,
+      "updated": "2026-12-26"
+    },
+    "معتبرترین کانال سیگنال ارز دیجیتال": {
+      "page": "/learn/crypto-signal-checklist/",
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest «کانال سیگنال معتبر» & «کانال سیگنال ارز دیجیتال» (2026-12-26)",
+      "gsc": null,
+      "updated": "2026-12-26"
+    },
+    "هاوینگ بعدی بیت کوین": {
+      "page": "/learn/bitcoin-halving/",
+      "cluster": "bitcoin-halving",
+      "suggest": null,
+      "gsc": {
+        "clicks": 0.0,
+        "impressions": 1.0,
+        "ctr": 0.0,
+        "position": 8.0,
+        "window": "28-day export 2026-12-18"
+      },
+      "updated": "2026-12-19"
+    },
+    "دانلود صرافی ال بانک": {
+      "page": "/exchanges/lbank/",
+      "cluster": "exchange-lbank",
+      "suggest": null,
+      "gsc": {
+        "clicks": 0.0,
+        "impressions": 1.0,
+        "ctr": 0.0,
+        "position": 93.0,
+        "window": "28-day export 2026-12-18"
+      },
+      "updated": "2026-12-19"
+    },
+    "usdc چیست": {
+      "page": "/learn/usdc/",
+      "cluster": "usdc",
+      "suggest": "suggest «usdc» --deep (108 completions, 2026-11-26)",
+      "gsc": null,
+      "updated": "2026-11-26"
+    },
+    "ارز usdc چیست": {
+      "page": "/learn/usdc/",
+      "cluster": "usdc",
+      "suggest": "suggest «usdc چیست»",
+      "gsc": null,
+      "updated": "2026-11-26"
+    },
+    "usdc مخفف چیست": {
+      "page": "/learn/usdc/",
+      "cluster": "usdc",
+      "suggest": "suggest «usdc چیست»",
+      "gsc": null,
+      "updated": "2026-11-26"
+    },
+    "usdc e چیست": {
+      "page": "/learn/usdc/",
+      "cluster": "usdc",
+      "suggest": "suggest «usdc» --deep",
+      "gsc": null,
+      "updated": "2026-11-26"
+    },
+    "usdc روی کدام شبکه است": {
+      "page": "/learn/usdc/",
+      "cluster": "usdc",
+      "suggest": "suggest «usdc» --deep",
+      "gsc": null,
+      "updated": "2026-11-26"
+    },
+    "usdc بهتره یا usdt": {
+      "page": "/learn/usdc/",
+      "cluster": "usdc",
+      "suggest": "suggest «usdc» --deep",
+      "gsc": null,
+      "updated": "2026-11-26"
+    },
+    "تفاوت usdc و usdt": {
+      "page": "/learn/usdc/",
+      "cluster": "usdc",
+      "suggest": "suggest «usdc» --deep",
+      "gsc": null,
+      "updated": "2026-11-26"
+    },
+    "usdc متمرکز است یا غیر متمرکز": {
+      "page": "/learn/usdc/",
+      "cluster": "usdc",
+      "suggest": "suggest «usdc» --deep",
+      "gsc": null,
+      "updated": "2026-11-26"
+    },
+    "تبدیل usdc به usdt": {
+      "page": "/learn/usdc/",
+      "cluster": "usdc",
+      "suggest": "suggest «usdc» --deep",
+      "gsc": null,
+      "updated": "2026-11-26"
+    },
+    "تتر چیست": {
+      "page": "/learn/tether/",
+      "cluster": "tether",
+      "suggest": "TOPIC_MAP #2 (page live 2026-11-25; that day's KEYWORDS were left out by the hub)",
+      "gsc": null,
+      "updated": "2026-11-26"
+    },
+    "kyc چیست": {
+      "page": "/learn/kyc/",
+      "cluster": "kyc",
+      "suggest": "suggest «kyc» --deep 2026-11-27 (first completion)",
+      "gsc": null,
+      "updated": "2026-11-27"
+    },
+    "kyc مخفف چیست": {
+      "page": "/learn/kyc/",
+      "cluster": "kyc",
+      "suggest": "suggest «kyc» --deep 2026-11-27",
+      "gsc": null,
+      "updated": "2026-11-27"
+    },
+    "kyc در صرافی چیست": {
+      "page": "/learn/kyc/",
+      "cluster": "kyc",
+      "suggest": "suggest «kyc» --deep 2026-11-27",
+      "gsc": null,
+      "updated": "2026-11-27"
+    },
+    "احراز هویت صرافی ارز دیجیتال": {
+      "page": "/learn/kyc/",
+      "cluster": "kyc",
+      "suggest": "suggest «احراز هویت صرافی» --deep 2026-11-27",
+      "gsc": null,
+      "updated": "2026-11-27"
+    },
+    "احراز هویت در صرافی چقدر طول میکشد": {
+      "page": "/learn/kyc/",
+      "cluster": "kyc",
+      "suggest": "suggest «احراز هویت صرافی» --deep 2026-11-27 (FAQ)",
+      "gsc": null,
+      "updated": "2026-11-27"
+    },
+    "ایا احراز هویت در صرافی خطرناک است": {
+      "page": "/learn/kyc/",
+      "cluster": "kyc",
+      "suggest": "suggest «احراز هویت صرافی» --deep 2026-11-27 (FAQ)",
+      "gsc": null,
+      "updated": "2026-11-27"
+    },
+    "احراز هویت صرافی ال بانک": {
+      "page": "/exchanges/lbank/",
+      "cluster": "kyc / lbank",
+      "suggest": "suggest «احراز هویت صرافی» 2026-11-27",
+      "gsc": null,
+      "updated": "2026-11-27"
+    },
+    "احراز هویت صرافی اوربیت": {
+      "page": "/exchanges/ourbit/",
+      "cluster": "kyc / ourbit",
+      "suggest": "suggest «احراز هویت صرافی» 2026-11-27",
+      "gsc": null,
+      "updated": "2026-11-27"
+    },
+    "پامپ و دامپ چیست": {
+      "page": "/learn/pump-and-dump/",
+      "cluster": "pump-and-dump",
+      "suggest": "suggest «پامپ و دامپ» --deep 2026-11-28 (24 completions)",
+      "gsc": null,
+      "updated": "2026-11-28"
+    },
+    "پامپ و دامپ در ارز دیجیتال": {
+      "page": "/learn/pump-and-dump/",
+      "cluster": "pump-and-dump",
+      "suggest": "suggest «پامپ و دامپ» --deep 2026-11-28 (24 completions)",
+      "gsc": null,
+      "updated": "2026-11-28"
+    },
+    "پامپ و دامپ جعلی چیست": {
+      "page": "/learn/pump-and-dump/",
+      "cluster": "pump-and-dump",
+      "suggest": "suggest «پامپ و دامپ» --deep 2026-11-28 (24 completions)",
+      "gsc": null,
+      "updated": "2026-11-28"
+    },
+    "فرق پامپ و دامپ": {
+      "page": "/learn/pump-and-dump/",
+      "cluster": "pump-and-dump",
+      "suggest": "suggest «پامپ و دامپ» --deep 2026-11-28 (24 completions)",
+      "gsc": null,
+      "updated": "2026-11-28"
+    },
+    "پامپ و دامپ به چه فعالیتی اشاره دارد": {
+      "page": "/learn/pump-and-dump/",
+      "cluster": "pump-and-dump",
+      "suggest": "suggest «پامپ و دامپ» --deep 2026-11-28 (24 completions)",
+      "gsc": null,
+      "updated": "2026-11-28"
+    },
+    "اندیکاتور تشخیص پامپ و دامپ": {
+      "page": "/learn/pump-and-dump/",
+      "cluster": "pump-and-dump",
+      "suggest": "suggest «پامپ و دامپ» --deep 2026-11-28 (24 completions)",
+      "gsc": null,
+      "updated": "2026-11-28"
+    },
+    "کانال پامپ شت کوین": {
+      "page": "/learn/pump-and-dump/",
+      "cluster": "pump-and-dump",
+      "suggest": "suggest «کانال پامپ» 2026-11-28",
+      "gsc": null,
+      "updated": "2026-11-28"
+    },
+    "پامپ ارز دیجیتال چیست": {
+      "page": "/learn/pump-and-dump/",
+      "cluster": "pump-and-dump",
+      "suggest": "suggest «پامپ ارز» 2026-11-28 («پامپ» alone = a TV show: not a target)",
+      "gsc": null,
+      "updated": "2026-11-28"
+    },
+    "معاملات مارجین چیست": {
+      "page": "/learn/margin-trading/",
+      "cluster": "margin-trading",
+      "suggest": "suggest «معاملات مارجین» --deep 19 (چیست، یعنی چه، و فیوچرز، آموزش) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+      "gsc": null,
+      "updated": "2026-11-29"
+    },
+    "مارجین در ترید چیست": {
+      "page": "/learn/margin-trading/",
+      "cluster": "margin-trading",
+      "suggest": "suggest «مارجین ترید» --deep 13 (مارجین در ترید یعنی چه/چی، به چه معناست) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+      "gsc": null,
+      "updated": "2026-11-29"
+    },
+    "فرق کراس و ایزوله": {
+      "page": "/learn/margin-trading/",
+      "cluster": "margin-trading",
+      "suggest": "suggest «کراس و ایزوله» --deep 32 (فرق/تفاوت/معنی، در فیوچرز، کراس یا ایزوله) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+      "gsc": null,
+      "updated": "2026-11-29"
+    },
+    "کراس یا ایزوله": {
+      "page": "/learn/margin-trading/",
+      "cluster": "margin-trading",
+      "suggest": "suggest «کراس و ایزوله» --deep 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+      "gsc": null,
+      "updated": "2026-11-29"
+    },
+    "فرق معاملات مارجین و فیوچرز": {
+      "page": "/learn/margin-trading/",
+      "cluster": "margin-trading",
+      "suggest": "suggest «معاملات مارجین» and «مارجین» --deep (تفاوت مارجین و فیوچرز) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+      "gsc": null,
+      "updated": "2026-11-29"
+    },
+    "کال مارجین در ترید چیست": {
+      "page": "/learn/margin-trading/",
+      "cluster": "margin-trading",
+      "suggest": "suggest «مارجین ترید» --deep 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+      "gsc": null,
+      "updated": "2026-11-29"
+    },
+    "مارجین آزاد در ترید چیست": {
+      "page": "/learn/margin-trading/",
+      "cluster": "margin-trading",
+      "suggest": "suggest «مارجین ترید» --deep 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+      "gsc": null,
+      "updated": "2026-11-29"
+    },
+    "سطح مارجین چیست": {
+      "page": "/learn/margin-trading/",
+      "cluster": "margin-trading",
+      "suggest": "suggest «مارجین» --deep (سطح مارجین، سطح مارجین یعنی چه) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+      "gsc": null,
+      "updated": "2026-11-29"
+    },
+    "فرق مارجین و لوریج": {
+      "page": "/learn/margin-trading/",
+      "cluster": "margin-trading",
+      "suggest": "suggest «مارجین» --deep (رابطه مارجین و لوریج) 2026-11-29; dropped حرام/حکم, صرافی ایرانی, forex/CSS senses",
+      "gsc": null,
+      "updated": "2026-11-29"
+    },
+    "پرایس اکشن چیست": {
+      "page": "/learn/price-action/",
+      "cluster": "price-action",
+      "suggest": "suggest «پرایس اکشن» #1 (2026-11-30)",
+      "gsc": null,
+      "updated": "2026-11-30"
+    },
+    "پرایس اکشن یعنی چه": {
+      "page": "/learn/price-action/",
+      "cluster": "price-action",
+      "suggest": "suggest «پرایس اکشن» --deep (یعنی چه / یعنی چی / در ترید یعنی چه)",
+      "gsc": null,
+      "updated": "2026-11-30"
+    },
+    "آموزش پرایس اکشن": {
+      "page": "/learn/price-action/",
+      "cluster": "price-action",
+      "suggest": "TOPIC_MAP #4 secondary; suggest «پرایس اکشن» --deep (صفر تا صد، به زبان ساده)",
+      "gsc": null,
+      "updated": "2026-11-30"
+    },
+    "پرایس اکشن در ارز دیجیتال": {
+      "page": "/learn/price-action/",
+      "cluster": "price-action",
+      "suggest": "suggest «پرایس اکشن چیست» → «پرایس اکشن چیست در ارز دیجیتال»",
+      "gsc": null,
+      "updated": "2026-11-30"
+    },
+    "پرایس اکشن کلاسیک": {
+      "page": "/learn/price-action/",
+      "cluster": "price-action",
+      "suggest": "suggest «پرایس اکشن» #8; «پرایس اکشن کلاسیک چیست»",
+      "gsc": null,
+      "updated": "2026-11-30"
+    },
+    "پرایس اکشن ict چیست": {
+      "page": "/learn/price-action/",
+      "cluster": "price-action",
+      "suggest": "suggest «پرایس اکشن» #4; «فرق پرایس اکشن با ict»",
+      "gsc": null,
+      "updated": "2026-11-30"
+    },
+    "پرایس اکشن rtm چیست": {
+      "page": "/learn/price-action/",
+      "cluster": "price-action",
+      "suggest": "suggest «پرایس اکشن» rtm، «به سبک rtm»",
+      "gsc": null,
+      "updated": "2026-11-30"
+    },
+    "فرق پرایس اکشن با تحلیل تکنیکال": {
+      "page": "/learn/price-action/",
+      "cluster": "price-action",
+      "suggest": "suggest «پرایس اکشن فرق» (FAQ on the page)",
+      "gsc": null,
+      "updated": "2026-11-30"
+    },
+    "پرایس اکشن چند سبک دارد": {
+      "page": "/learn/price-action/",
+      "cluster": "price-action",
+      "suggest": "suggest «پرایس اکشن چ» (H2 سبک‌ها)",
+      "gsc": null,
+      "updated": "2026-11-30"
+    },
+    "آموزش ارز دیجیتال از صفر": {
+      "page": "/learn/crypto-for-beginners/",
+      "cluster": "crypto-for-beginners",
+      "suggest": "suggest «آموزش ارز دیجیتال از صفر» --deep #1",
+      "gsc": null,
+      "updated": "2026-12-01"
+    },
+    "آموزش ارز دیجیتال از صفر تا صد": {
+      "page": "/learn/crypto-for-beginners/",
+      "cluster": "crypto-for-beginners",
+      "suggest": "suggest «آموزش ارز دیجیتال از صفر» #1",
+      "gsc": null,
+      "updated": "2026-12-01"
+    },
+    "شروع ارز دیجیتال": {
+      "page": "/learn/crypto-for-beginners/",
+      "cluster": "crypto-for-beginners",
+      "suggest": "suggest «شروع ارز دیجیتال» 9 completions",
+      "gsc": null,
+      "updated": "2026-12-01"
+    },
+    "آموزش ترید ارز دیجیتال از صفر تا صد": {
+      "page": "/learn/crypto-for-beginners/",
+      "cluster": "crypto-for-beginners",
+      "suggest": "suggest «آموزش ارز دیجیتال از صفر» #3-4",
+      "gsc": null,
+      "updated": "2026-12-01"
+    },
+    "برای شروع ارز دیجیتال چقدر سرمایه لازم است": {
+      "page": "/learn/crypto-for-beginners/",
+      "cluster": "crypto-for-beginners",
+      "suggest": "suggest «شروع ارز دیجیتال» FAQ",
+      "gsc": null,
+      "updated": "2026-12-01"
+    },
+    "ساعت شروع بازار ارز دیجیتال به وقت ایران": {
+      "page": "/learn/crypto-for-beginners/",
+      "cluster": "crypto-for-beginners",
+      "suggest": "suggest «شروع ارز دیجیتال» FAQ",
+      "gsc": null,
+      "updated": "2026-12-01"
+    },
+    "اوپن اینترست چیست": {
+      "page": "/learn/open-interest/",
+      "cluster": "open-interest",
+      "suggest": "suggest «اوپن اینترست» --deep (چیه، به چه معناست، به چه چیزی اشاره دارد)",
+      "gsc": null,
+      "updated": "2026-12-02"
+    },
+    "اوپن اینترست به چه معناست": {
+      "page": "/learn/open-interest/",
+      "cluster": "open-interest",
+      "suggest": "suggest «اوپن اینترست» --deep",
+      "gsc": null,
+      "updated": "2026-12-02"
+    },
+    "اوپن اینترست به چه چیزی اشاره دارد": {
+      "page": "/learn/open-interest/",
+      "cluster": "open-interest",
+      "suggest": "suggest «اوپن اینترست» --deep",
+      "gsc": null,
+      "updated": "2026-12-02"
+    },
+    "اندیکاتور اوپن اینترست": {
+      "page": "/learn/open-interest/",
+      "cluster": "open-interest",
+      "suggest": "suggest «اوپن اینترست» --deep",
+      "gsc": null,
+      "updated": "2026-12-02"
+    },
+    "نمودار اوپن اینترست": {
+      "page": "/learn/open-interest/",
+      "cluster": "open-interest",
+      "suggest": "suggest «اوپن اینترست» --deep",
+      "gsc": null,
+      "updated": "2026-12-02"
+    },
+    "اپن اینترست": {
+      "page": "/learn/open-interest/",
+      "cluster": "open-interest",
+      "suggest": "suggest «اوپن اینترست» (spelling variant)",
+      "gsc": null,
+      "updated": "2026-12-02"
+    },
+    "open interest چیست": {
+      "page": "/learn/open-interest/",
+      "cluster": "open-interest",
+      "suggest": "suggest «open interest» (9: چیست، crypto، chart، btc، indicator، (oi))",
+      "gsc": null,
+      "updated": "2026-12-02"
+    },
+    "open interest crypto چیست": {
+      "page": "/learn/open-interest/",
+      "cluster": "open-interest",
+      "suggest": "suggest «open interest چیست»",
+      "gsc": null,
+      "updated": "2026-12-02"
+    },
+    "ریسک به ریوارد چیست": {
+      "page": "/learn/risk-reward/",
+      "cluster": "risk-reward",
+      "suggest": "suggest «ریسک به ریوارد» (8) + --deep (~60)",
+      "gsc": null,
+      "updated": "2026-12-03"
+    },
+    "نسبت ریسک به ریوارد": {
+      "page": "/learn/risk-reward/",
+      "cluster": "risk-reward",
+      "suggest": "suggest --deep «نسبت ریسک به ریوارد چیست»",
+      "gsc": null,
+      "updated": "2026-12-03"
+    },
+    "ریسک به ریوارد چگونه محاسبه میشود": {
+      "page": "/learn/risk-reward/",
+      "cluster": "risk-reward",
+      "suggest": "suggest --deep",
+      "gsc": null,
+      "updated": "2026-12-03"
+    },
+    "ریسک به ریوارد در ارز دیجیتال": {
+      "page": "/learn/risk-reward/",
+      "cluster": "risk-reward",
+      "suggest": "suggest --deep «… چیست»",
+      "gsc": null,
+      "updated": "2026-12-03"
+    },
+    "جدول ریسک به ریوارد و وین ریت": {
+      "page": "/learn/risk-reward/",
+      "cluster": "risk-reward",
+      "suggest": "suggest --deep",
+      "gsc": null,
+      "updated": "2026-12-03"
+    },
+    "ریسک به ریوارد ۱ به ۲": {
+      "page": "/learn/risk-reward/",
+      "cluster": "risk-reward",
+      "suggest": "suggest «ریسک به ریوارد 1 به 2»، «… یک به دو یعنی چه»",
+      "gsc": null,
+      "updated": "2026-12-03"
+    },
+    "بهترین ریسک به ریوارد": {
+      "page": "/learn/risk-reward/",
+      "cluster": "risk-reward",
+      "suggest": "suggest --deep",
+      "gsc": null,
+      "updated": "2026-12-03"
+    },
+    "ریسک به ریوارد در تریدینگ ویو": {
+      "page": "/learn/risk-reward/",
+      "cluster": "risk-reward",
+      "suggest": "suggest «ریسک به ریوارد در تریدینگ ویو»، «ابزار … تریدینگ ویو»",
+      "gsc": null,
+      "updated": "2026-12-03"
+    },
+    "واگرایی چیست": {
+      "page": "/learn/divergence/",
+      "cluster": "divergence",
+      "suggest": "primary; 2026-12-10 suggest --deep: «واگرایی» ~60 trading lines (rsi، چیست، مخفی، مثبت و منفی، مخفی مثبت، منفی چیست، یعنی چه، فرق مخفی و معمولی، فرق مثبت و منفی، فرق واگرایی و همگرایی، مکدی، استوکاستیک، ایچیموکو، تشخیص بدون اندیکاتور، سه پوش/تری پوش، اغراق آمیز، در ارز دیجیتال، بیت کوین، در پرایس اکشن، پنهان، صعودی/نزولی، حجم); off-topic dropped: سیاسی، اجتماعی، پیاژه، عصبی، نور، خاک، تکاملی",
+      "gsc": null,
+      "updated": "2026-12-10"
+    },
+    "etf بیت کوین چیست": {
+      "page": "/learn/bitcoin-etf/",
+      "cluster": "bitcoin-etf",
+      "suggest": "Google autocomplete «etf بیت کوین», first result, 2026-12-13; 9 base / 16 expanded. The full Persian seed returned 0.",
+      "gsc": null,
+      "updated": "2026-12-13"
+    },
+    "باند بولینگر چیست": {
+      "page": "/learn/bollinger-bands/",
+      "cluster": "bollinger-bands",
+      "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+      "gsc": null,
+      "updated": "2026-12-05"
+    },
+    "اندیکاتور باند بولینگر": {
+      "page": "/learn/bollinger-bands/",
+      "cluster": "bollinger-bands",
+      "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+      "gsc": null,
+      "updated": "2026-12-05"
+    },
+    "بولینگر باند آموزش": {
+      "page": "/learn/bollinger-bands/",
+      "cluster": "bollinger-bands",
+      "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+      "gsc": null,
+      "updated": "2026-12-05"
+    },
+    "تنظیمات باند بولینگر": {
+      "page": "/learn/bollinger-bands/",
+      "cluster": "bollinger-bands",
+      "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+      "gsc": null,
+      "updated": "2026-12-05"
+    },
+    "فشردگی باند بولینگر": {
+      "page": "/learn/bollinger-bands/",
+      "cluster": "bollinger-bands",
+      "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+      "gsc": null,
+      "updated": "2026-12-05"
+    },
+    "باند بولینگر و rsi": {
+      "page": "/learn/bollinger-bands/",
+      "cluster": "bollinger-bands",
+      "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+      "gsc": null,
+      "updated": "2026-12-05"
+    },
+    "بولینگر باند در تریدینگ ویو": {
+      "page": "/learn/bollinger-bands/",
+      "cluster": "bollinger-bands",
+      "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+      "gsc": null,
+      "updated": "2026-12-05"
+    },
+    "تنظیمات بولینگر باند برای اسکالپ": {
+      "page": "/learn/bollinger-bands/",
+      "cluster": "bollinger-bands",
+      "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+      "gsc": null,
+      "updated": "2026-12-05"
+    },
+    "ترکیب بولینگر باند و مکدی": {
+      "page": "/learn/bollinger-bands/",
+      "cluster": "bollinger-bands",
+      "suggest": "suggest «باند بولینگر» 9/9 on-topic; --deep 30 (2026-12-05)",
+      "gsc": null,
+      "updated": "2026-12-05"
+    },
+    "ایچیموکو چیست": {
+      "page": "/learn/ichimoku/",
+      "cluster": "ichimoku",
+      "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو»)",
+      "gsc": null,
+      "updated": "2026-12-17"
+    },
+    "اسمارت مانی چیست": {
+      "page": "/learn/smart-money/",
+      "cluster": "smart-money",
+      "suggest": "Google Suggest 2026-12-23, «اسمارت مانی» --deep (172 completions) and exact (9)",
+      "gsc": null,
+      "updated": "2026-12-24"
+    },
+    "امواج الیوت چیست": {
+      "page": "/learn/elliott-wave/",
+      "cluster": "elliott-wave",
+      "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت») (102 distinct raw completions incl. noise)",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "خط روند چیست": {
+      "page": "/learn/trend-line/",
+      "cluster": "trend-line",
+      "suggest": "suggest «خط روند» 6/9 on-topic (در ترید، صعودی و نزولی، در تحلیل تکنیکال; phone-number noise) — 2026-12-08 | Google Suggest «خط روند» (2026-12-17)",
+      "gsc": null,
+      "updated": "2026-12-18"
+    },
+    "استاپ لیمیت یعنی چه": {
+      "page": null,
+      "cluster": "limit-stop-order",
+      "suggest": "Google Suggest 2026-12-20, root deep «استاپ لیمیت»; existing FAQ and secondary query in market-vs-limit-order",
+      "gsc": null,
+      "updated": "2026-12-21"
+    },
+    "دی پگ شدن چیست": {
+      "page": "/learn/stablecoin-depeg/",
+      "cluster": "stablecoin-depeg",
+      "suggest": "suggest «دی پگ» #1, --deep 14 (2026-12-06)",
+      "gsc": null,
+      "updated": "2026-12-06"
+    },
+    "دی پگ چیست": {
+      "page": "/learn/stablecoin-depeg/",
+      "cluster": "stablecoin-depeg",
+      "suggest": "suggest «دی پگ» (2026-12-06)",
+      "gsc": null,
+      "updated": "2026-12-06"
+    },
+    "دی پگ شدن تتر": {
+      "page": "/learn/stablecoin-depeg/",
+      "cluster": "stablecoin-depeg",
+      "suggest": "suggest «دی پگ» (2026-12-06)",
+      "gsc": null,
+      "updated": "2026-12-06"
+    },
+    "دی پگ شدن تتر چیست": {
+      "page": "/learn/stablecoin-depeg/",
+      "cluster": "stablecoin-depeg",
+      "suggest": "suggest «دی پگ» (2026-12-06)",
+      "gsc": null,
+      "updated": "2026-12-06"
+    },
+    "دی پگ به چه وضعیتی گفته میشود": {
+      "page": "/learn/stablecoin-depeg/",
+      "cluster": "stablecoin-depeg",
+      "suggest": "suggest «دی پگ» (2026-12-06)",
+      "gsc": null,
+      "updated": "2026-12-06"
+    },
+    "دی پگ شدن یعنی چه": {
+      "page": "/learn/stablecoin-depeg/",
+      "cluster": "stablecoin-depeg",
+      "suggest": "suggest «دی پگ» --deep (2026-12-06)",
+      "gsc": null,
+      "updated": "2026-12-06"
+    },
+    "معنی دی پگ": {
+      "page": "/learn/stablecoin-depeg/",
+      "cluster": "stablecoin-depeg",
+      "suggest": "suggest «دی پگ» --deep (2026-12-06)",
+      "gsc": null,
+      "updated": "2026-12-06"
+    },
+    "پلن معاملاتی چیست": {
+      "page": null,
+      "cluster": null,
+      "suggest": "suggest «پلن معاملاتی» 9: teachers/pdf/forex noise — 2026-12-06",
+      "gsc": null,
+      "updated": "2026-12-06"
+    },
+    "لوریج چیست": {
+      "page": "/learn/leverage/",
+      "cluster": "leverage",
+      "suggest": "suggest «لوریج» 9 + --deep (2026-12-08): چیست، در ترید چیست، چیست ارز دیجیتال، leverage چیست، اهرم لوریج، ۱۰ / ۲۰ یعنی چه، بهترین برای مبتدی ها، جدول لوریج (forex/broker/religion completions dropped)",
+      "gsc": null,
+      "updated": "2026-12-08"
+    },
+    "لوریج در ترید چیست": {
+      "page": "/learn/leverage/",
+      "cluster": "leverage",
+      "suggest": "suggest «لوریج» 9 + --deep (2026-12-08): چیست، در ترید چیست، چیست ارز دیجیتال، leverage چیست، اهرم لوریج، ۱۰ / ۲۰ یعنی چه، بهترین برای مبتدی ها، جدول لوریج (forex/broker/religion completions dropped)",
+      "gsc": null,
+      "updated": "2026-12-08"
+    },
+    "اهرم در ترید چیست": {
+      "page": "/learn/leverage/",
+      "cluster": "leverage",
+      "suggest": "suggest «اهرم در ترید» 6/9 on-topic (2026-12-08)",
+      "gsc": null,
+      "updated": "2026-12-08"
+    },
+    "لیکویید شدن یعنی چی": {
+      "page": "/learn/leverage/",
+      "cluster": "leverage",
+      "suggest": "suggest «لیکویید شدن» 9/9 + --deep ~60 on-topic (2026-12-08): یعنی چی، در ارز دیجیتال، در اسپات، در فیوچرز، در چه نسبت تعهدی، قیمت لیکویید شدن، فرمول، چگونه جلوگیری کنیم، بعد از لیکویید شدن چه کنیم",
+      "gsc": null,
+      "updated": "2026-12-08"
+    },
+    "لیکویید شدن در ارز دیجیتال": {
+      "page": "/learn/leverage/",
+      "cluster": "leverage",
+      "suggest": "suggest «لیکویید شدن» 9/9 + --deep ~60 on-topic (2026-12-08): یعنی چی، در ارز دیجیتال، در اسپات، در فیوچرز، در چه نسبت تعهدی، قیمت لیکویید شدن، فرمول، چگونه جلوگیری کنیم، بعد از لیکویید شدن چه کنیم",
+      "gsc": null,
+      "updated": "2026-12-08"
+    },
+    "قیمت لیکویید شدن": {
+      "page": "/learn/leverage/",
+      "cluster": "leverage",
+      "suggest": "suggest «لیکویید شدن» 9/9 + --deep ~60 on-topic (2026-12-08): یعنی چی، در ارز دیجیتال، در اسپات، در فیوچرز، در چه نسبت تعهدی، قیمت لیکویید شدن، فرمول، چگونه جلوگیری کنیم، بعد از لیکویید شدن چه کنیم",
+      "gsc": null,
+      "updated": "2026-12-08"
+    },
+    "لیکویید شدن در اسپات": {
+      "page": "/learn/leverage/",
+      "cluster": "leverage",
+      "suggest": "suggest «لیکویید شدن» 9/9 + --deep ~60 on-topic (2026-12-08): یعنی چی، در ارز دیجیتال، در اسپات، در فیوچرز، در چه نسبت تعهدی، قیمت لیکویید شدن، فرمول، چگونه جلوگیری کنیم، بعد از لیکویید شدن چه کنیم",
+      "gsc": null,
+      "updated": "2026-12-08"
+    },
+    "سوئینگ ترید چیست": {
+      "page": "/learn/swing-trading/",
+      "cluster": "swing-trading",
+      "suggest": "suggest «سوئینگ ترید» 10/10, «سوئینگ تریدینگ» 7/7 on-topic (چیست، سوئینگ تریدر، آموزش، استراتژی; some forex) — 2026-12-08; --deep 2026-12-09: «سوئینگ ترید چیست» listed",
+      "gsc": null,
+      "updated": "2026-12-09"
+    },
+    "سوئینگ تریدینگ چیست": {
+      "page": "/learn/swing-trading/",
+      "cluster": "swing-trading",
+      "suggest": "primary: in «سوئینگ ترید» and «سوئینگ تریدینگ» lists (2nd); --deep «سوئینگ تریدینگ/تریدر/در» 145 lines, trading-related: سوئینگ تریدر چیست/کیست/یعنی چه، سوئینگ در ترید چیست، معنی سوئینگ در ترید، سوئینگ در ارز دیجیتال چیست، سوئینگ در بازار مالی، سوئینگ در تحلیل تکنیکال، سوئینگ در چارت، سوئینگ های و سوئینگ لو، سوئینگ پوینت چیست، سوئینگ ماژور و مینور، سوئینگ سقف و کف، سوئینگ گیری در ترید، استراتژی/آموزش/کتاب سوئینگ تریدینگ (the bare «سوئینگ» tail is fitness/music) — 2026-12-09",
+      "gsc": null,
+      "updated": "2026-12-09"
+    },
+    "سوئینگ های و سوئینگ لو": {
+      "page": "/learn/swing-trading/",
+      "cluster": "swing-trading",
+      "suggest": "--deep «سوئینگ در»: «سوئینگ های و سویینگ لو»، «سوئینگ های چیست»، «سوئینگ لو چیست»، «سوئینگ پوینت چیست» — 2026-12-09 (H2 + FAQ on the page)",
+      "gsc": null,
+      "updated": "2026-12-09"
+    },
+    "اسکالپینگ چیست": {
+      "page": "/learn/scalping/",
+      "cluster": "scalping",
+      "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ»); 50 root, 9 exact-question raw completions including off-intent terms",
+      "gsc": null,
+      "updated": "2026-12-21"
+    },
+    "دی تریدینگ چیست": {
+      "page": "/learn/day-trading/",
+      "cluster": "day-trading",
+      "suggest": "Google Suggest 2026-12-21, root «دی ترید» (24 deep) and «دی تریدینگ» (12 deep)",
+      "gsc": null,
+      "updated": "2026-12-22"
+    },
+    "سبک های معاملاتی ارز دیجیتال": {
+      "page": "/learn/trading-styles/",
+      "cluster": "trading-styles",
+      "suggest": "Google Suggest 2026-12-25, «سبک های معاملاتی» (9/9, 13 deep) & «انواع/بهترین سبک های معاملاتی»",
+      "gsc": null,
+      "updated": "2026-12-25"
+    },
+    "استوکاستیک چیست": {
+      "page": "/learn/stochastic/",
+      "cluster": "stochastic",
+      "suggest": "Google suggest «استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
+      "gsc": null,
+      "updated": "2026-12-15"
+    },
+    "آلت سیزن چیست": {
+      "page": null,
+      "cluster": null,
+      "suggest": "suggest «آلت سیزن» 0 completions again — 2026-12-08",
+      "gsc": null,
+      "updated": "2026-12-08"
+    },
+    "اسکالپ چیست": {
+      "page": null,
+      "cluster": null,
+      "suggest": "suggest «اسکالپ» 9: hair/cosmetics only — 2026-12-08",
+      "gsc": null,
+      "updated": "2026-12-08"
+    },
+    "واگرایی مثبت و منفی": {
+      "page": "/learn/divergence/",
+      "cluster": "divergence",
+      "suggest": "in «واگرایی» list (1st screen) + «فرق واگرایی مثبت و منفی» — 2026-12-10",
+      "gsc": null,
+      "updated": "2026-12-10"
+    },
+    "واگرایی مخفی": {
+      "page": "/learn/divergence/",
+      "cluster": "divergence",
+      "suggest": "in «واگرایی» list (1st screen); «واگرایی مخفی چیست»، «واگرایی مخفی مثبت»، «فرق واگرایی مخفی و معمولی» — 2026-12-10",
+      "gsc": null,
+      "updated": "2026-12-10"
+    },
+    "واگرایی rsi": {
+      "page": "/learn/divergence/",
+      "cluster": "divergence",
+      "suggest": "1st of «واگرایی»; «واگرایی rsi» --deep 42 (چیست، مخفی، مثبت/منفی، در تریدینگ ویو، و macd، تایید، فیلتر، نمونه) — 2026-12-10",
+      "gsc": null,
+      "updated": "2026-12-10"
+    },
+    "واگرایی یعنی چه": {
+      "page": "/learn/divergence/",
+      "cluster": "divergence",
+      "suggest": "in «واگرایی» list; «واگرایی منفی/مثبت یعنی چی» — 2026-12-10",
+      "gsc": null,
+      "updated": "2026-12-10"
+    },
+    "واگرایی در ارز دیجیتال": {
+      "page": "/learn/divergence/",
+      "cluster": "divergence",
+      "suggest": "«واگرایی ارز دیجیتال», «واگرایی در ارز دیجیتال چیست», «واگرایی بیت کوین» — 2026-12-10",
+      "gsc": null,
+      "updated": "2026-12-10"
+    },
+    "واگرایی مکدی": {
+      "page": "/learn/divergence/",
+      "cluster": "divergence",
+      "suggest": "«واگرایی مکدی چیست», «واگرایی با macd» — a section of /learn/divergence/ (macd is a long video's slug) — 2026-12-10",
+      "gsc": null,
+      "updated": "2026-12-10"
+    },
+    "سه پوش واگرایی": {
+      "page": "/learn/divergence/",
+      "cluster": "divergence",
+      "suggest": "«سه پوش واگرایی چیست», «تری پوش واگرایی» — H3 of /learn/divergence/ — 2026-12-10",
+      "gsc": null,
+      "updated": "2026-12-10"
+    },
+    "lbank site:play.google.com": {
+      "page": null,
+      "cluster": null,
+      "suggest": null,
+      "gsc": {
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0.0,
+        "position": 10.0,
+        "window": "28d to 2026-12-23"
+      },
+      "updated": "2026-12-24"
+    },
+    "صندوق etf بیت کوین چیست": {
+      "page": "/learn/bitcoin-etf/",
+      "cluster": "bitcoin-etf",
+      "suggest": "Google autocomplete «etf بیت کوین», 2026-12-13.",
+      "gsc": null,
+      "updated": "2026-12-13"
+    },
+    "نمودار etf بیت کوین": {
+      "page": "/learn/bitcoin-etf/",
+      "cluster": "bitcoin-etf",
+      "suggest": "Google autocomplete «etf بیت کوین», 2026-12-13.",
+      "gsc": null,
+      "updated": "2026-12-13"
+    },
+    "نماد etf بیت کوین": {
+      "page": "/learn/bitcoin-etf/",
+      "cluster": "bitcoin-etf",
+      "suggest": "Google autocomplete «etf بیت کوین», 2026-12-13.",
+      "gsc": null,
+      "updated": "2026-12-13"
+    },
+    "خرید etf بیت کوین": {
+      "page": "/learn/bitcoin-etf/",
+      "cluster": "bitcoin-etf",
+      "suggest": "Google autocomplete «etf بیت کوین» and «etf بیت کوین چگونه», 2026-12-13; article covers the purchase/ownership distinction.",
+      "gsc": null,
+      "updated": "2026-12-13"
+    },
+    "etf اسپات بیت کوین": {
+      "page": "/learn/bitcoin-etf/",
+      "cluster": "bitcoin-etf",
+      "suggest": "Farsi search result subheadings, 2026-12-13; topical variant, no autocomplete count claimed.",
+      "gsc": null,
+      "updated": "2026-12-13"
+    },
+    "etf فیوچرز بیت کوین": {
+      "page": "/learn/bitcoin-etf/",
+      "cluster": "bitcoin-etf",
+      "suggest": "Farsi search result subheadings, 2026-12-13; topical variant, no autocomplete count claimed.",
+      "gsc": null,
+      "updated": "2026-12-13"
+    },
+    "خروج پول از صندوق بیت کوین بلک راک": {
+      "page": "/learn/blackrock-ibit-outflows-end-2026-11/",
+      "cluster": "ibit-outflows-news",
+      "suggest": null,
+      "gsc": null,
+      "updated": "2026-12-13",
+      "note": "Historical news focus, separate from the evergreen ETF definition."
+    },
+    "تست نت چیست": {
+      "page": "/learn/testnet/",
+      "cluster": "testnet",
+      "suggest": "Google suggest --deep for «تست نت», suffix چ; also the exact seed yielded 1 extension «ایردراپ تست نت چیست» (2026-12-14)",
+      "gsc": null,
+      "updated": "2026-12-14"
+    },
+    "شبکه تست نت": {
+      "page": "/learn/testnet/",
+      "cluster": "testnet",
+      "suggest": "Google suggest --deep for «تست نت», suffix ش (2026-12-14)",
+      "gsc": null,
+      "updated": "2026-12-14"
+    },
+    "تست نت ارز دیجیتال": {
+      "page": "/learn/testnet/",
+      "cluster": "testnet",
+      "suggest": "Google suggest --deep for «تست نت», suffix ا (2026-12-14)",
+      "gsc": null,
+      "updated": "2026-12-14"
+    },
+    "فاست تست نت": {
+      "page": "/learn/testnet/",
+      "cluster": "testnet",
+      "suggest": "Google suggest --deep for «تست نت», suffix ف (2026-12-14)",
+      "gsc": null,
+      "updated": "2026-12-14"
+    },
+    "ایردراپ تست نت چیست": {
+      "page": "/learn/testnet/",
+      "cluster": "testnet",
+      "suggest": "Google suggest for exact seed «تست نت چیست» and the deep root run (2026-12-14)",
+      "gsc": null,
+      "updated": "2026-12-14"
+    },
+    "تست نت و مین نت": {
+      "page": "/learn/testnet/",
+      "cluster": "testnet",
+      "suggest": "Related comparison intent in reviewed Persian results; 0 direct Google suggestions for this seed (2026-12-14)",
+      "gsc": null,
+      "updated": "2026-12-14"
+    },
+    "اندیکاتور استوکاستیک چیست": {
+      "page": "/learn/stochastic/",
+      "cluster": "stochastic",
+      "suggest": "Google suggest «استوکاستیک چیست» (expanded probe from «استوکاستیک») (prepared 2026-12-14 for 2026-12-15)",
+      "gsc": null,
+      "updated": "2026-12-15"
+    },
+    "تنظیمات اندیکاتور استوکاستیک": {
+      "page": "/learn/stochastic/",
+      "cluster": "stochastic",
+      "suggest": "Google suggest «اندیکاتور استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
+      "gsc": null,
+      "updated": "2026-12-15"
+    },
+    "فرمول اندیکاتور استوکاستیک": {
+      "page": "/learn/stochastic/",
+      "cluster": "stochastic",
+      "suggest": "Google suggest «اندیکاتور استوکاستیک ف» (prepared 2026-12-14 for 2026-12-15)",
+      "gsc": null,
+      "updated": "2026-12-15"
+    },
+    "اندیکاتور استوکاستیک rsi": {
+      "page": "/learn/stochastic/",
+      "cluster": "stochastic",
+      "suggest": "Google suggest «اندیکاتور استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
+      "gsc": null,
+      "updated": "2026-12-15"
+    },
+    "اندیکاتور استوکاستیک در تریدینگ ویو": {
+      "page": "/learn/stochastic/",
+      "cluster": "stochastic",
+      "suggest": "Google suggest «اندیکاتور استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
+      "gsc": null,
+      "updated": "2026-12-15"
+    },
+    "واگرایی استوکاستیک": {
+      "page": "/learn/stochastic/",
+      "cluster": "stochastic",
+      "suggest": "Google suggest «استوکاستیک و» (prepared 2026-12-14 for 2026-12-15)",
+      "gsc": null,
+      "updated": "2026-12-15"
+    },
+    "خطوط استوکاستیک": {
+      "page": "/learn/stochastic/",
+      "cluster": "stochastic",
+      "suggest": "Google suggest «استوکاستیک خ» (prepared 2026-12-14 for 2026-12-15)",
+      "gsc": null,
+      "updated": "2026-12-15"
+    },
+    "بهترین تنظیمات استوکاستیک": {
+      "page": "/learn/stochastic/",
+      "cluster": "stochastic",
+      "suggest": "Google suggest «استوکاستیک ت» (prepared 2026-12-14 for 2026-12-15)",
+      "gsc": null,
+      "updated": "2026-12-15"
+    },
+    "آموزش اندیکاتور استوکاستیک": {
+      "page": "/learn/stochastic/",
+      "cluster": "stochastic",
+      "suggest": "Google suggest «اندیکاتور استوکاستیک» (initial probe) (prepared 2026-12-14 for 2026-12-15)",
+      "gsc": null,
+      "updated": "2026-12-15"
+    },
+    "اعداد اندیکاتور استوکاستیک": {
+      "page": "/learn/stochastic/",
+      "cluster": "stochastic",
+      "suggest": "Google suggest «اندیکاتور استوکاستیک ا» (prepared 2026-12-14 for 2026-12-15)",
+      "gsc": null,
+      "updated": "2026-12-15"
+    },
+    "اندیکاتور ایچیموکو چیست": {
+      "page": "/learn/ichimoku/",
+      "cluster": "ichimoku",
+      "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو چیست»)",
+      "gsc": null,
+      "updated": "2026-12-17"
+    },
+    "ابر ایچیموکو چیست": {
+      "page": "/learn/ichimoku/",
+      "cluster": "ichimoku",
+      "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو چیست»)",
+      "gsc": null,
+      "updated": "2026-12-17"
+    },
+    "اعداد ایچیموکو چیست": {
+      "page": "/learn/ichimoku/",
+      "cluster": "ichimoku",
+      "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو چیست»)",
+      "gsc": null,
+      "updated": "2026-12-17"
+    },
+    "تنظیمات ایچیموکو": {
+      "page": "/learn/ichimoku/",
+      "cluster": "ichimoku",
+      "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو ت»)",
+      "gsc": null,
+      "updated": "2026-12-17"
+    },
+    "ایچیموکو به زبان ساده": {
+      "page": "/learn/ichimoku/",
+      "cluster": "ichimoku",
+      "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو ب»)",
+      "gsc": null,
+      "updated": "2026-12-17"
+    },
+    "کراس صعودی ایچیموکو چیست": {
+      "page": "/learn/ichimoku/",
+      "cluster": "ichimoku",
+      "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو چیست»)",
+      "gsc": null,
+      "updated": "2026-12-17"
+    },
+    "ایچیموکو در تریدینگ ویو": {
+      "page": "/learn/ichimoku/",
+      "cluster": "ichimoku",
+      "suggest": "Google Suggest collected 2026-12-16 for F-0816 (from «ایچیموکو د»)",
+      "gsc": null,
+      "updated": "2026-12-17"
+    },
+    "خط روند صعودی و نزولی": {
+      "page": "/learn/trend-line/",
+      "cluster": "trend-line",
+      "suggest": "Google Suggest «خط روند» (2026-12-17)",
+      "gsc": null,
+      "updated": "2026-12-18"
+    },
+    "خط روند در تحلیل تکنیکال": {
+      "page": "/learn/trend-line/",
+      "cluster": "trend-line",
+      "suggest": "Google Suggest «خط روند» (2026-12-17)",
+      "gsc": null,
+      "updated": "2026-12-18"
+    },
+    "چطور خط روند بکشیم": {
+      "page": "/learn/trend-line/",
+      "cluster": "trend-line",
+      "suggest": "Google Suggest «خط روند چطور» (2026-12-17)",
+      "gsc": null,
+      "updated": "2026-12-18"
+    },
+    "شکست خط روند چیست": {
+      "page": "/learn/trend-line/",
+      "cluster": "trend-line",
+      "suggest": "Google Suggest «خط روند چیست» (2026-12-17)",
+      "gsc": null,
+      "updated": "2026-12-18"
+    },
+    "خط روند در تریدینگ ویو": {
+      "page": "/learn/trend-line/",
+      "cluster": "trend-line",
+      "suggest": "Google Suggest «خط روند د» (2026-12-17)",
+      "gsc": null,
+      "updated": "2026-12-18"
+    },
+    "خط روند صعودی چیست": {
+      "page": "/learn/trend-line/",
+      "cluster": "trend-line",
+      "suggest": "Google Suggest «خط روند چیست» (2026-12-17)",
+      "gsc": null,
+      "updated": "2026-12-18"
+    },
+    "خط روند نزولی چیست": {
+      "page": "/learn/trend-line/",
+      "cluster": "trend-line",
+      "suggest": "Google Suggest «خط روند چیست» (2026-12-17)",
+      "gsc": null,
+      "updated": "2026-12-18"
+    },
+    "خط روند داینامیک چیست": {
+      "page": "/learn/trend-line/",
+      "cluster": "trend-line",
+      "suggest": "Google Suggest «خط روند چیست» (2026-12-17)",
+      "gsc": null,
+      "updated": "2026-12-18"
+    },
+    "شکست خط روند و پولبک": {
+      "page": "/learn/trend-line/",
+      "cluster": "trend-line",
+      "suggest": "Google Suggest «خط روند پ» (2026-12-17)",
+      "gsc": null,
+      "updated": "2026-12-18"
+    },
+    "امواج الیوت به زبان ساده": {
+      "page": "/learn/elliott-wave/",
+      "cluster": "elliott-wave",
+      "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت») (102 distinct raw completions incl. noise)",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "چگونه امواج الیوت را تشخیص دهیم": {
+      "page": "/learn/elliott-wave/",
+      "cluster": "elliott-wave",
+      "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت چگونه») (102 distinct raw completions incl. noise)",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "امواج الیوت اصلاحی": {
+      "page": "/learn/elliott-wave/",
+      "cluster": "elliott-wave",
+      "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ا») (102 distinct raw completions incl. noise)",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "امواج الیوت در ارز دیجیتال": {
+      "page": "/learn/elliott-wave/",
+      "cluster": "elliott-wave",
+      "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ا») (102 distinct raw completions incl. noise)",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "اندیکاتور امواج الیوت تریدینگ ویو": {
+      "page": "/learn/elliott-wave/",
+      "cluster": "elliott-wave",
+      "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ت») (102 distinct raw completions incl. noise)",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "امواج الیوت در تریدینگ ویو": {
+      "page": "/learn/elliott-wave/",
+      "cluster": "elliott-wave",
+      "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ت») (102 distinct raw completions incl. noise)",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "آموزش امواج الیوت به زبان ساده": {
+      "page": "/learn/elliott-wave/",
+      "cluster": "elliott-wave",
+      "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ب») (102 distinct raw completions incl. noise)",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "رسم امواج الیوت": {
+      "page": "/learn/elliott-wave/",
+      "cluster": "elliott-wave",
+      "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ر») (102 distinct raw completions incl. noise)",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "شمارش امواج الیوت": {
+      "page": "/learn/elliott-wave/",
+      "cluster": "elliott-wave",
+      "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ش») (102 distinct raw completions incl. noise)",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "قوانین امواج الیوت": {
+      "page": "/learn/elliott-wave/",
+      "cluster": "elliott-wave",
+      "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ق») (102 distinct raw completions incl. noise)",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "امواج الیوت نزولی": {
+      "page": "/learn/elliott-wave/",
+      "cluster": "elliott-wave",
+      "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ن») (102 distinct raw completions incl. noise)",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "معایب امواج الیوت": {
+      "page": "/learn/elliott-wave/",
+      "cluster": "elliott-wave",
+      "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت م») (102 distinct raw completions incl. noise)",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "امواج الیوت در تحلیل تکنیکال": {
+      "page": "/learn/elliott-wave/",
+      "cluster": "elliott-wave",
+      "suggest": "Google Suggest 2026-12-18, deep root «امواج الیوت», (from «امواج الیوت ت») (102 distinct raw completions incl. noise)",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "بهترین کانال سیگنال ارز دیجیتال رایگان نی نی سایت": {
+      "page": null,
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "بهترین کانال سیگنال ارز دیجیتال ایرانی": {
+      "page": null,
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "بهترین کانال سیگنال ارز دیجیتال تلگرام": {
+      "page": null,
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "بهترین کانال سیگنال ارز دیجیتال رایگان روبیکا": {
+      "page": null,
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "بهترین کانال سیگنال ارز دیجیتال خارجی": {
+      "page": null,
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "بهترین کانال سیگنال ارز دیجیتال ایرانی روبیکا": {
+      "page": null,
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "بهترین کانال سیگنال ارز دیجیتال رایگان تلگرام": {
+      "page": null,
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "بهترین کانال سیگنال ارز دیجیتال ایرانی تلگرام": {
+      "page": null,
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "بهترین کانال سیگنال ارز دیجیتال رایگان": {
+      "page": null,
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest 2026-12-18, (from «بهترین کانال سیگنال ارز دیجیتال»); directory/channel selection intent; candidate only",
+      "gsc": null,
+      "updated": "2026-12-19"
+    },
+    "اسکالپینگ در ترید چیست": {
+      "page": "/learn/scalping/",
+      "cluster": "scalping",
+      "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ»); 50 root, 9 exact-question raw completions including off-intent terms",
+      "gsc": null,
+      "updated": "2026-12-21"
+    },
+    "اسکالپینگ در ارز دیجیتال": {
+      "page": "/learn/scalping/",
+      "cluster": "scalping",
+      "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ»); 50 root, 9 exact-question raw completions including off-intent terms",
+      "gsc": null,
+      "updated": "2026-12-21"
+    },
+    "معاملات اسکالپینگ چیست": {
+      "page": "/learn/scalping/",
+      "cluster": "scalping",
+      "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ چیست»); 50 root, 9 exact-question raw completions including off-intent terms",
+      "gsc": null,
+      "updated": "2026-12-21"
+    },
+    "استراتژی اسکالپینگ چیست": {
+      "page": "/learn/scalping/",
+      "cluster": "scalping",
+      "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ چیست»); 50 root, 9 exact-question raw completions including off-intent terms",
+      "gsc": null,
+      "updated": "2026-12-21"
+    },
+    "اسکالپینگ یعنی چه": {
+      "page": "/learn/scalping/",
+      "cluster": "scalping",
+      "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ یعنی»); 50 root, 9 exact-question raw completions including off-intent terms",
+      "gsc": null,
+      "updated": "2026-12-21"
+    },
+    "معنی اسکالپینگ چیست": {
+      "page": "/learn/scalping/",
+      "cluster": "scalping",
+      "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ چیست م»); 50 root, 9 exact-question raw completions including off-intent terms",
+      "gsc": null,
+      "updated": "2026-12-21"
+    },
+    "اندیکاتور اسکالپینگ": {
+      "page": "/learn/scalping/",
+      "cluster": "scalping",
+      "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ ا»); 50 root, 9 exact-question raw completions including off-intent terms",
+      "gsc": null,
+      "updated": "2026-12-21"
+    },
+    "آموزش اسکالپینگ ارز دیجیتال": {
+      "page": "/learn/scalping/",
+      "cluster": "scalping",
+      "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ ا»); 50 root, 9 exact-question raw completions including off-intent terms",
+      "gsc": null,
+      "updated": "2026-12-21"
+    },
+    "استراتژی اسکالپینگ ارز دیجیتال": {
+      "page": "/learn/scalping/",
+      "cluster": "scalping",
+      "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ ا»); 50 root, 9 exact-question raw completions including off-intent terms",
+      "gsc": null,
+      "updated": "2026-12-21"
+    },
+    "اندیکاتور های اسکالپینگ": {
+      "page": "/learn/scalping/",
+      "cluster": "scalping",
+      "suggest": "Google Suggest 2026-12-20, deep root/exact question (from «اسکالپینگ ه»); 50 root, 9 exact-question raw completions including off-intent terms",
+      "gsc": null,
+      "updated": "2026-12-21"
+    },
+    "سفارش استاپ لیمیت چیست": {
+      "page": "/learn/market-vs-limit-order/",
+      "cluster": "market-vs-limit-order",
+      "gsc": null,
+      "suggest": "Google Suggest 2026-12-20, root deep «استاپ لیمیت»; existing FAQ and secondary query in market-vs-limit-order",
+      "updated": "2026-12-21"
+    },
+    "دی ترید چیست": {
+      "page": "/learn/day-trading/",
+      "cluster": "day-trading",
+      "suggest": "Google Suggest 2026-12-21, root «دی ترید» (24 deep)",
+      "gsc": null,
+      "updated": "2026-12-22"
+    },
+    "دی تریدر کیست": {
+      "page": "/learn/day-trading/",
+      "cluster": "day-trading",
+      "suggest": "Google Suggest 2026-12-21, root «دی ترید» (24 deep) and «دی تریدر» (9)",
+      "gsc": null,
+      "updated": "2026-12-22"
+    },
+    "ترید روزانه چیست": {
+      "page": "/learn/day-trading/",
+      "cluster": "day-trading",
+      "suggest": "Google Suggest 2026-12-21, root «ترید روزانه» (30 deep, filtered off-intent forex/gold/Iran stock)",
+      "gsc": null,
+      "updated": "2026-12-22"
+    },
+    "ترید روزانه ارز دیجیتال": {
+      "page": "/learn/day-trading/",
+      "cluster": "day-trading",
+      "suggest": "Google Suggest 2026-12-21, root «ترید روزانه» (30 deep)",
+      "gsc": null,
+      "updated": "2026-12-22"
+    },
+    "آموزش دی تریدینگ": {
+      "page": "/learn/day-trading/",
+      "cluster": "day-trading",
+      "suggest": "Google Suggest 2026-12-21, root «دی تریدینگ» (12 deep)",
+      "gsc": null,
+      "updated": "2026-12-22"
+    },
+    "اسمارت مانی یعنی چی": {
+      "page": "/learn/smart-money/",
+      "cluster": "smart-money",
+      "suggest": "Google Suggest 2026-12-23, «اسمارت مانی» --deep (from «اسمارت مانی یعنی»)",
+      "gsc": null,
+      "updated": "2026-12-24"
+    },
+    "سبک اسمارت مانی چیست": {
+      "page": "/learn/smart-money/",
+      "cluster": "smart-money",
+      "suggest": "Google Suggest 2026-12-23, «اسمارت مانی چیست» (9)",
+      "gsc": null,
+      "updated": "2026-12-24"
+    },
+    "استراتژی اسمارت مانی چیست": {
+      "page": "/learn/smart-money/",
+      "cluster": "smart-money",
+      "suggest": "Google Suggest 2026-12-23, «اسمارت مانی چیست» (9)",
+      "gsc": null,
+      "updated": "2026-12-24"
+    },
+    "فرق اسمارت مانی با پرایس اکشن": {
+      "page": "/learn/smart-money/",
+      "cluster": "smart-money",
+      "suggest": "Google Suggest 2026-12-23, «اسمارت مانی فرق» & «تفاوت اسمارت مانی» (4)",
+      "gsc": null,
+      "updated": "2026-12-24"
+    },
+    "فرق اسمارت مانی با ict": {
+      "page": "/learn/smart-money/",
+      "cluster": "smart-money",
+      "suggest": "Google Suggest 2026-12-23, «اسمارت مانی فرق» & «تفاوت اسمارت مانی» (4)",
+      "gsc": null,
+      "updated": "2026-12-24"
+    },
+    "اوردر بلاک چیست": {
+      "page": "/learn/smart-money/",
+      "cluster": "smart-money",
+      "suggest": "Google Suggest 2026-12-23, «اوردر بلاک چیست» (9 completions) & «اسمارت مانی اوردر بلاک»",
+      "gsc": null,
+      "updated": "2026-12-24"
+    },
+    "fvg در اسمارت مانی چیست": {
+      "page": "/learn/smart-money/",
+      "cluster": "smart-money",
+      "suggest": "Google Suggest 2026-12-23, «اسمارت مانی چیست» (9)",
+      "gsc": null,
+      "updated": "2026-12-24"
+    },
+    "تله اسمارت مانی چیست": {
+      "page": "/learn/smart-money/",
+      "cluster": "smart-money",
+      "suggest": "Google Suggest 2026-12-23, «اسمارت مانی چیست» (9) & «اسمارت مانی ترپ چیست»",
+      "gsc": null,
+      "updated": "2026-12-24"
+    },
+    "انواع سبک های معاملاتی": {
+      "page": "/learn/trading-styles/",
+      "cluster": "trading-styles",
+      "suggest": "Google Suggest 2026-12-25, «انواع سبک های معاملاتی» (4) & «سبک های معاملاتی»",
+      "gsc": null,
+      "updated": "2026-12-25"
+    },
+    "سبک های معاملاتی ترید": {
+      "page": "/learn/trading-styles/",
+      "cluster": "trading-styles",
+      "suggest": "Google Suggest 2026-12-25, «سبک های معاملاتی» (9/9)",
+      "gsc": null,
+      "updated": "2026-12-25"
+    },
+    "بهترین سبک معاملاتی": {
+      "page": "/learn/trading-styles/",
+      "cluster": "trading-styles",
+      "suggest": "Google Suggest 2026-12-25, «بهترین سبک معاملاتی» (6)",
+      "gsc": null,
+      "updated": "2026-12-25"
+    },
+    "سبک های معاملاتی کریپتو": {
+      "page": "/learn/trading-styles/",
+      "cluster": "trading-styles",
+      "suggest": "Google Suggest 2026-12-25, «سبک های معاملاتی» (9/9)",
+      "gsc": null,
+      "updated": "2026-12-25"
+    },
+    "سبک های معاملاتی پرایس اکشن": {
+      "page": "/learn/trading-styles/",
+      "cluster": "trading-styles",
+      "suggest": "Google Suggest 2026-12-25, «سبک های معاملاتی» (9/9) & «انواع سبک های معاملاتی»",
+      "gsc": null,
+      "updated": "2026-12-25"
+    },
+    "کانال سیگنال معتبر": {
+      "page": "/learn/crypto-signal-checklist/",
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest «کانال سیگنال معتبر» 3 completions (2026-12-26)",
+      "gsc": null,
+      "updated": "2026-12-26"
+    },
+    "تشخیص کانال سیگنال معتبر": {
+      "page": "/learn/crypto-signal-checklist/",
+      "cluster": "crypto-signal-checklist",
+      "suggest": "TOPIC_MAP #40 evaluation intent (2026-12-26)",
+      "gsc": null,
+      "updated": "2026-12-26"
+    },
+    "بهترین کانال سیگنال دهی ارز دیجیتال": {
+      "page": "/learn/crypto-signal-checklist/",
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest «بهترین کانال سیگنال ارز دیجیتال» --deep (2026-12-26)",
+      "gsc": null,
+      "updated": "2026-12-26"
+    },
+    "کانال سیگنال ارز دیجیتال تلگرام": {
+      "page": "/learn/crypto-signal-checklist/",
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest «کانال سیگنال ارز دیجیتال» --deep 62 completions (2026-12-26)",
+      "gsc": null,
+      "updated": "2026-12-26"
+    },
+    "کانال سیگنال رایگان معتبر": {
+      "page": "/learn/crypto-signal-checklist/",
+      "cluster": "crypto-signal-checklist",
+      "suggest": "Google Suggest «بهترین کانال سیگنال ارز دیجیتال رایگان» (2026-12-26)",
+      "gsc": null,
+      "updated": "2026-12-26"
+    }
   }
- }
 }
